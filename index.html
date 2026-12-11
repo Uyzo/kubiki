@@ -58,9 +58,16 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap;text-align:cent
 .toast small{display:block;font-size:20px;color:#ffc23d}
 .toast.on{animation:rise 1s ease-out}
 @keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-95%)}}
-.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:140px;flex:none}
+.tray{display:grid;grid-template-columns:minmax(0,.85fr) repeat(3,minmax(0,1fr));gap:8px;height:140px;flex:none}
 .slot{display:grid;place-items:center;border-radius:16px;border:2px dashed var(--edge);touch-action:none;cursor:grab}
 .slot.no .pc{opacity:.3}
+.slot.hold{position:relative;border-style:solid;border-color:light-dark(#ecd9a8,#4a3d22)}
+.slot.hold::before{content:'Запас';position:absolute;top:6px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--mute)}
+.slot.hov{background:rgba(255,194,61,.2);border-color:#ffc23d}
+.pc.spin{animation:spin .25s ease-out}
+@keyframes spin{0%{transform:rotate(-90deg) scale(.8)}100%{transform:none}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:0 14px;min-height:44px;border-radius:14px;background:var(--seg);font-weight:700;font-variant-numeric:tabular-nums}
+.pill.off{color:var(--mute)}
 .pc{display:grid;gap:3px}
 .pc.in{animation:pin .3s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
 @keyframes pin{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -110,8 +117,8 @@ button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
     </div></div>
   </div>
   <div class="tray" id="tray"></div>
-  <div class="bar"><button id="restart">Новая игра</button><button id="snd" aria-pressed="true">Звук: вкл</button></div>
-  <div class="note" id="sync">Перетащите фигуру на поле</div>
+  <div class="bar"><button id="restart">Новая игра</button><button id="snd" aria-pressed="true">Звук: вкл</button><span class="pill" id="rot" title="Повороты: нажмите на фигуру, чтобы повернуть">↻ 3</span></div>
+  <div class="note" id="sync"></div>
 </div>
 <script>
 {
@@ -125,6 +132,8 @@ const RAW=[['#'],['##'],['#','#'],['###'],['#','#','#'],['####'],['#','#','#','#
 const SHAPES=RAW.map(rows=>{const cells=[];rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')cells.push([y,x])}));
   return {cells,h:rows.length,w:rows[0].length}});
 
+const RS=new Map();
+function shp(p){const rr=p.r||0,key=p.s*4+rr;if(!RS.has(key)){let sh=SHAPES[p.s];for(let i=0;i<rr;i++)sh={cells:sh.cells.map(([y,x])=>[x,sh.h-1-y]),h:sh.w,w:sh.h};RS.set(key,sh)}return RS.get(key)}
 const $=id=>document.getElementById(id);
 const boardEl=$('board'),trayEl=$('tray'),wrap=$('wrap');
 let mode='classic', C=null, D=null, S=null; // C — классика, D — задание дня, S — текущая партия
@@ -142,7 +151,12 @@ const rnd=n=>Math.floor(Math.random()*n);
 
 const fits=(b,sh,r,c)=>sh.cells.every(([y,x])=>{const R=r+y,C2=c+x;return R>=0&&C2>=0&&R<N&&C2<N&&!b[R*N+C2]});
 const anyFit=(b,sh)=>{for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c))return true;return false};
-const canMove=s=>s.tray.some(p=>p&&anyFit(s.board,SHAPES[p.s]));
+const canMove=s=>{const ps=[...s.tray,s.hold].filter(Boolean);
+  if(ps.some(p=>anyFit(s.board,shp(p))))return true;
+  if(ps.some(p=>[1,2,3].some(d=>d<=(s.rot||0)&&anyFit(s.board,shp({s:p.s,r:((p.r||0)+d)%4})))))return true;
+  return !s.hold&&s.tray.filter(Boolean).length===1};
+const getP=i=>i===3?S.hold:S.tray[i];
+const setP=(i,v)=>{if(i===3)S.hold=v;else S.tray[i]=v};
 
 function classicTray(b){
   for(let t=0;t<30;t++){const tr=[0,1,2].map(()=>({s:rnd(SHAPES.length),k:rnd(COLORS.length)}));
@@ -150,8 +164,8 @@ function classicTray(b){
   return [0,1,2].map(()=>({s:0,k:rnd(COLORS.length)}));
 }
 function dailyTray(date,k){const r=mulberry(hash(date+'#'+k));return [0,1,2].map(()=>({s:Math.floor(r()*SHAPES.length),k:Math.floor(r()*COLORS.length)}))}
-function freshClassic(){const b=Array(N*N).fill(0);return {board:b,tray:classicTray(b),score:0,combo:0,lines:0,maxCombo:0}}
-function freshDaily(){const date=today();return {date,k:0,board:Array(N*N).fill(0),tray:dailyTray(date,0),score:0,combo:0,lines:0,maxCombo:0,over:false}}
+function freshClassic(){const b=Array(N*N).fill(0);return {board:b,tray:classicTray(b),hold:null,rot:3,score:0,combo:0,lines:0,maxCombo:0}}
+function freshDaily(){const date=today();return {date,k:0,board:Array(N*N).fill(0),tray:dailyTray(date,0),hold:null,rot:3,score:0,combo:0,lines:0,maxCombo:0,over:false}}
 
 function lines(b){const rows=[],cols=[];
   for(let r=0;r<N;r++){let f=true;for(let c=0;c<N;c++)if(!b[r*N+c]){f=false;break}if(f)rows.push(r)}
@@ -161,15 +175,18 @@ function lineCells({rows,cols}){const set=new Set();rows.forEach(r=>{for(let c=0
 
 // отрисовка
 function drawBoard(){S.board.forEach((v,i)=>{const e=cellEls[i];e.className='c'+(v?' f':'');e.style.removeProperty('--d');if(v)e.style.setProperty('--col',COLORS[v-1]);else e.style.removeProperty('--col')})}
+let spinI=-1;
+function slotHTML(p,i,cell){const cls='slot'+(i===3?' hold':'');if(!p)return `<div class="${cls}" data-i="${i}"${i===3?' aria-label="Запас: перетащите сюда фигуру"':''}></div>`;
+  const sh=shp(p);const set=new Set(sh.cells.map(([y,x])=>y*5+x));let h='';
+  for(let y=0;y<sh.h;y++)for(let x=0;x<sh.w;x++)h+=set.has(y*5+x)?'<i class="k"></i>':'<i></i>';
+  const anim=spinI===i?' spin':(newTrayAnim&&i<3?' in':'');
+  return `<div class="${cls}${anyFit(S.board,sh)?'':' no'}" data-i="${i}" aria-label="${i===3?'Запас':'Фигура '+(i+1)}"><div class="pc${anim}" style="--s:${cell}px;--col:${COLORS[p.k]};--d:${i*0.07}s;grid-template-columns:repeat(${sh.w},${cell}px)">${h}</div></div>`}
 function drawTray(){
-  const cell=Math.min(22,Math.floor(trayEl.clientWidth/3/6));
-  trayEl.innerHTML=S.tray.map((p,i)=>{if(!p)return `<div class="slot" data-i="${i}"></div>`;
-    const sh=SHAPES[p.s];const set=new Set(sh.cells.map(([y,x])=>y*5+x));let h='';
-    for(let y=0;y<sh.h;y++)for(let x=0;x<sh.w;x++)h+=set.has(y*5+x)?'<i class="k"></i>':'<i></i>';
-    const ok=anyFit(S.board,sh);
-    return `<div class="slot${ok?'':' no'}" data-i="${i}" aria-label="Фигура ${i+1}"><div class="pc${newTrayAnim?' in':''}" style="--s:${cell}px;--col:${COLORS[p.k]};--d:${i*0.07}s;grid-template-columns:repeat(${sh.w},${cell}px)">${h}</div></div>`}).join('');
-  newTrayAnim=false;
+  const cell=Math.max(10,Math.min(20,Math.floor(trayEl.clientWidth/4.2/5.5)));
+  trayEl.innerHTML=slotHTML(S.hold,3,cell)+S.tray.map((p,i)=>slotHTML(p,i,cell)).join('');
+  newTrayAnim=false;spinI=-1;
 }
+function drawRot(){const n=S.rot||0;$('rot').textContent='↻ '+n;$('rot').classList.toggle('off',!n)}
 let raf2=0;
 function drawScore(instant){
   const target=S.score;
@@ -180,7 +197,7 @@ function drawScore(instant){
   if(mode==='classic'){$('bestBox').title='Рекорд';$('best').textContent=Math.max(best,S.score)}
   else{$('bestBox').title='Задание дня';$('best').textContent=S.date.slice(8)+'.'+S.date.slice(5,7)}
 }
-function render(){drawBoard();drawTray();drawScore(true);
+function render(){drawBoard();drawTray();drawScore(true);drawRot();
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
   $('restart').hidden=mode==='daily';
   $('dot').hidden=!(D&&D.date===today()&&!D.over&&mode!=='daily'&&D.k===0&&D.score===0);
@@ -205,14 +222,14 @@ function burst(cells,colors){if(calm)return;const fx=$('fx'),br=boardEl.getBound
 const WORDS=['','','Отлично!','Супер!','Невероятно!'];
 
 function place(i,r,c){
-  const p=S.tray[i],sh=SHAPES[p.s];
+  const p=getP(i),sh=shp(p);
   const placed=sh.cells.map(([y,x])=>(r+y)*N+c+x);
   placed.forEach(k=>S.board[k]=p.k+1);
-  S.tray[i]=null;S.score+=sh.cells.length;
+  setP(i,null);S.score+=sh.cells.length;
   const L=lines(S.board),n=L.rows.length+L.cols.length;
   drawBoard();placed.forEach(k=>cellEls[k].classList.add('land'));
   if(n){
-    const cl=lineCells(L);S.combo++;S.lines+=n;S.maxCombo=Math.max(S.maxCombo,S.combo);
+    const cl=lineCells(L);S.combo++;const prevL=S.lines;S.lines+=n;const gotRot=Math.floor(S.lines/5)>Math.floor(prevL/5)&&S.rot<9;if(gotRot)S.rot++;S.maxCombo=Math.max(S.maxCombo,S.combo);
     let pts=10*n*n*S.combo;
     const colors=new Map();cl.forEach(k=>colors.set(k,COLORS[S.board[k]-1]));
     const cr=r+sh.h/2,cc=c+sh.w/2;
@@ -223,7 +240,7 @@ function place(i,r,c){
     burst(cl,colors);
     if(n>=2||S.combo>=2||perfect)shake();
     const word=perfect?'Чистое поле!':(WORDS[Math.min(4,n)]||'');
-    toast(`${word?word+'<br>':''}+${pts}${S.combo>1?`<small>комбо ×${S.combo}</small>`:''}`);
+    toast(`${word?word+'<br>':''}+${pts}${S.combo>1?`<small>комбо ×${S.combo}</small>`:''}${gotRot?'<small>+1 поворот</small>':''}`);drawRot();
     [523,659,784,1046,1318].slice(0,Math.min(5,n+S.combo)).forEach((f,j)=>beep(f,.12,j*.06));buzz(n>1?[20,40,20]:20);
     setTimeout(drawBoard,560);
   }else{S.combo=0;beep(300,.05,0,'sine')}
@@ -238,6 +255,13 @@ function place(i,r,c){
   save();
 }
 
+function afterMove(){if(!canMove(S)){if(mode==='daily')S.over=true;setTimeout(gameOver,200)}save()}
+function stash(i){if(i===3)return;const p=S.tray[i];S.tray[i]=S.hold;S.hold=p;
+  if(S.tray.every(x=>!x)){if(mode==='daily'){S.k++;S.tray=dailyTray(S.date,S.k)}else S.tray=classicTray(S.board);newTrayAnim=true}
+  drawTray();beep(520,.05);afterMove()}
+function rotate(i){const p=getP(i);if(!p)return;
+  if(!(S.rot>0)){$('sync').textContent='Повороты закончились. За каждые 5 линий даётся новый';beep(200,.08,0,'sine');return}
+  p.r=((p.r||0)+1)%4;S.rot--;spinI=i;drawTray();drawRot();beep(620,.05);afterMove()}
 function untilTomorrow(){const now=new Date(),t=new Date(now);t.setHours(24,0,0,0);const m=Math.round((t-now)/60000);return `${Math.floor(m/60)} ч ${m%60} мин`}
 function gameOver(){
   const daily=mode==='daily';
@@ -255,7 +279,7 @@ function setMode(m){if(drag)return;mode=m;
   if(m==='daily'){if(!D||D.date!==today())D=freshDaily();S=D}else S=C;
   newTrayAnim=true;hideOver();render();
   if(S.over||!canMove(S)){if(m==='daily')S.over=true;gameOver()}
-  $('sync').textContent=m==='daily'?'У всех игроков сегодня одинаковые фигуры. Одна попытка в день':syncText;
+  $('sync').textContent=m==='daily'?'Сегодня у всех одинаковые фигуры. Одна попытка в день':syncText;
   saveMode();
 }
 
@@ -272,31 +296,37 @@ let drag=null,lastE=null,raf=0;
 function geom(){const r=boardEl.getBoundingClientRect();const p=8,gap=4;const cell=(r.width-p*2-gap*(N-1))/N;return {x:r.left+p,y:r.top+p,cell,pitch:cell+gap}}
 function clearPreview(){cellEls.forEach(e=>{if(e.classList.contains('gh')){e.classList.remove('gh');if(!e.classList.contains('f'))e.style.removeProperty('--col')}e.classList.remove('ln')})}
 trayEl.addEventListener('pointerdown',e=>{
-  const slot=e.target.closest('.slot');if(!slot||drag||$('over').classList.contains('on'))return;const i=+slot.dataset.i;const p=S.tray[i];if(!p)return;
-  e.preventDefault();const sh=SHAPES[p.s],g=geom();
+  const slot=e.target.closest('.slot');if(!slot||drag||$('over').classList.contains('on'))return;const i=+slot.dataset.i;const p=getP(i);if(!p)return;
+  e.preventDefault();const sh=shp(p),g=geom();
   const el=document.createElement('div');el.className='drag';el.style.gridTemplateColumns=`repeat(${sh.w},${g.cell}px)`;
   const set=new Set(sh.cells.map(([y,x])=>y*5+x));let h='';
   for(let y=0;y<sh.h;y++)for(let x=0;x<sh.w;x++)h+=set.has(y*5+x)?`<i class="k" style="width:${g.cell}px;height:${g.cell}px;background:${COLORS[p.k]}"></i>`:`<i style="width:${g.cell}px;height:${g.cell}px"></i>`;
   el.innerHTML=h;document.body.appendChild(el);
   const lift=e.pointerType==='touch'?g.pitch*sh.h*0.5+60:20;
-  drag={i,sh,el,g,lift,w:sh.w*g.pitch-4,h:sh.h*g.pitch-4,pos:null,id:e.pointerId};
+  const hs=trayEl.querySelector('[data-i="3"]');
+  drag={i,sh,el,g,lift,w:sh.w*g.pitch-4,h:sh.h*g.pitch-4,pos:null,id:e.pointerId,sx:e.clientX,sy:e.clientY,hs:i===3?null:hs,hr:i===3?null:hs.getBoundingClientRect(),toHold:false};
   slot.style.visibility='hidden';try{slot.releasePointerCapture&&slot.releasePointerCapture(e.pointerId)}catch(_){}lastE=e;frame();beep(440,.03);
 });
 function move(e){if(!drag||e.pointerId!==drag.id)return;lastE=e;if(!raf)raf=requestAnimationFrame(frame)}
 function frame(){raf=0;const e=lastE;if(!drag||!e)return;
   const {el,g,w,h,lift,sh}=drag;const lx=e.clientX-w/2,ly=e.clientY-h-lift+(e.pointerType==='touch'?0:h/2);
   el.style.transform=`translate3d(${lx}px,${ly}px,0)`;
+  const hr=drag.hr,onHold=!!hr&&e.clientX>=hr.left&&e.clientX<=hr.right&&e.clientY>=hr.top-10&&e.clientY<=hr.bottom+10;
+  if(onHold!==drag.toHold){drag.toHold=onHold;drag.hs.classList.toggle('hov',onHold)}
+  if(onHold){if(drag.key!=='hold'){drag.key='hold';clearPreview();drag.pos=null}return}
   const c=Math.round((lx-g.x)/g.pitch),r=Math.round((ly-g.y)/g.pitch);
   const key=r+','+c;if(key===drag.key)return;drag.key=key;
   clearPreview();
-  if(fits(S.board,sh,r,c)){drag.pos=[r,c];const col=COLORS[S.tray[drag.i].k];const tmp=S.board.slice();
+  if(fits(S.board,sh,r,c)){drag.pos=[r,c];const col=COLORS[getP(drag.i).k];const tmp=S.board.slice();
     sh.cells.forEach(([y,x])=>{const k=(r+y)*N+c+x;tmp[k]=1;cellEls[k].classList.add('gh');cellEls[k].style.setProperty('--col',col)});
     lineCells(lines(tmp)).forEach(k=>cellEls[k].classList.add('ln'));
   }else drag.pos=null;
 }
 function end(e){if(!drag||e.pointerId!==drag.id)return;if(raf){cancelAnimationFrame(raf);raf=0}lastE=e;frame();const d=drag;drag=null;clearPreview();d.el.remove();
   const slot=trayEl.querySelector(`[data-i="${d.i}"]`);if(slot)slot.style.visibility='';
-  if(d.pos)place(d.i,d.pos[0],d.pos[1]);}
+  if(d.hs)d.hs.classList.remove('hov');
+  const moved=Math.hypot(e.clientX-d.sx,e.clientY-d.sy);
+  if(moved<10)rotate(d.i);else if(d.toHold)stash(d.i);else if(d.pos)place(d.i,d.pos[0],d.pos[1]);}
 window.addEventListener('pointermove',move,{passive:true});
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
@@ -309,14 +339,17 @@ $('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent='Зву
   try{localStorage.setItem('kubiki.sound',sound?'1':'0')}catch(e){}});
 
 // сохранение: на устройстве всегда, классика — ещё и в облаке Claude, если оно доступно
-const okTray=t=>Array.isArray(t)&&t.length===3&&t.every(p=>p===null||(p&&Number.isInteger(p.s)&&p.s>=0&&p.s<SHAPES.length&&Number.isInteger(p.k)&&p.k>=0&&p.k<COLORS.length));
+const okP=p=>p===null||p===undefined||(p&&Number.isInteger(p.s)&&p.s>=0&&p.s<SHAPES.length&&Number.isInteger(p.k)&&p.k>=0&&p.k<COLORS.length&&(p.r===undefined||(Number.isInteger(p.r)&&p.r>=0&&p.r<4)));
+const okTray=t=>Array.isArray(t)&&t.length===3&&t.every(okP);
+const cp=p=>p?{s:p.s,k:p.k,r:p.r||0}:null;
+const rotN=v=>v===undefined?3:Math.min(9,num(v));
 const okBoard=b=>Array.isArray(b)&&b.length===64&&b.every(v=>Number.isInteger(v)&&v>=0&&v<=COLORS.length);
 const num=v=>Number.isFinite(v)&&v>=0?Math.floor(v):0;
-function readClassic(s){if(!s||!okBoard(s.board)||!okTray(s.tray)||!Number.isFinite(s.score))return null;
-  return {board:s.board.slice(),tray:s.tray.map(p=>p&&{s:p.s,k:p.k}),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),best:num(s.best),at:num(s.at)}}
-function readDaily(s){if(!s||typeof s.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s.date)||!okBoard(s.board)||!okTray(s.tray))return null;
-  return {date:s.date,k:num(s.k),board:s.board.slice(),tray:s.tray.map(p=>p&&{s:p.s,k:p.k}),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),over:!!s.over}}
-function snapC(){return {board:C.board.slice(),tray:C.tray.map(p=>p&&{s:p.s,k:p.k}),score:C.score,combo:C.combo,lines:C.lines,maxCombo:C.maxCombo,best,at:Date.now()}}
+function readClassic(s){if(!s||!okBoard(s.board)||!okTray(s.tray)||!okP(s.hold)||!Number.isFinite(s.score))return null;
+  return {board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),best:num(s.best),at:num(s.at)}}
+function readDaily(s){if(!s||typeof s.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s.date)||!okBoard(s.board)||!okTray(s.tray)||!okP(s.hold))return null;
+  return {date:s.date,k:num(s.k),board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),over:!!s.over}}
+function snapC(){return {board:C.board.slice(),tray:C.tray.map(cp),hold:cp(C.hold),rot:C.rot,score:C.score,combo:C.combo,lines:C.lines,maxCombo:C.maxCombo,best,at:Date.now()}}
 function saveMode(){try{localStorage.setItem('kubiki.mode',mode)}catch(e){}}
 async function save(){
   try{localStorage.setItem('kubiki.v1',JSON.stringify(snapC()));if(D)localStorage.setItem('kubiki.daily',JSON.stringify(D))}catch(e){}
@@ -325,7 +358,7 @@ async function save(){
   saving=false;if(dirty){dirty=false;save()}
 }
 
-let syncText='Перетащите фигуру на поле';
+let syncText='Нажмите на фигуру — повернуть. Перетащите в «Запас» — отложить';
 let localC=null;
 try{localC=readClassic(JSON.parse(localStorage.getItem('kubiki.v1')||'null'));D=readDaily(JSON.parse(localStorage.getItem('kubiki.daily')||'null'));
   sound=localStorage.getItem('kubiki.sound')!=='0';mode=localStorage.getItem('kubiki.mode')==='daily'?'daily':'classic'}catch(e){}
@@ -339,9 +372,9 @@ setMode(mode);
   const snap=await ref.get();
   if(snap.exists){const v=readClassic(snap.data());
     if(v){best=Math.max(best,v.best,v.score);
-      if(!localC||v.at>localC.at){C={board:v.board,tray:v.tray,score:v.score,combo:v.combo,lines:v.lines,maxCombo:v.maxCombo};if(mode==='classic'&&!drag){S=C;hideOver();render();if(!canMove(S))gameOver()}}
+      if(!localC||v.at>localC.at){C={board:v.board,tray:v.tray,hold:v.hold,rot:v.rot,score:v.score,combo:v.combo,lines:v.lines,maxCombo:v.maxCombo};if(mode==='classic'&&!drag){S=C;hideOver();render();if(!canMove(S))gameOver()}}
       drawScore(true)}}
-  store=ref;syncText='Партия и рекорд сохраняются между вашими устройствами';if(mode==='classic')$('sync').textContent=syncText;
+  store=ref;
   if(!snap.exists)save();
 }catch(e){}})();
 }
