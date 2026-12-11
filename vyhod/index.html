@@ -40,7 +40,7 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .daily span{color:#c9b9a6;font-weight:500;font-size:14px}
 .daily .ico{font-size:30px;flex:none}
 .grid{flex:1;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:start;padding:2px 2px 8px}
-.lv{aspect-ratio:1;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:20px;font-weight:800;border-radius:16px}
+.lv{height:64px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:20px;font-weight:800;border-radius:16px}
 .lv .st{font-size:11px;letter-spacing:1px;color:#e0a100;min-height:14px}
 .lv.cur{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .lv.cur .st{color:#2b2420}
@@ -330,7 +330,7 @@ function rotate(i){
 }
 function check(){
   if(S.done)return;
-  if(S.pos.every(p=>!p)&&S.hold<0){S.done=true;setTimeout(win,250)}
+  if(S.pos.every(p=>!p)&&S.hold<0){S.done=true;const s=S;setTimeout(()=>{if(S===s)win()},250)}
 }
 $('undo').onclick=()=>{if(!hist.length)return;S=hist.pop();render(false)};
 $('restart').onclick=()=>startLevel(ctx);
