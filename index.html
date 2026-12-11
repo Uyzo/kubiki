@@ -78,7 +78,8 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap;text-align:cent
 .pc i.k{background:var(--col)}
 .drag{position:fixed;left:0;top:0;z-index:5;pointer-events:none;display:grid;gap:4px;will-change:transform;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
 .drag i{display:block;border-radius:7px}
-.bar{display:flex;gap:10px;justify-content:center}
+.bar{display:flex;gap:8px;justify-content:center}
+.bar button,.bar .pill{padding:0 12px;white-space:nowrap}
 button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid var(--edge);background:var(--btn);color:var(--ink);cursor:pointer}
 button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
 .over{position:absolute;inset:0;display:none;place-items:center;background:rgba(21,18,15,.84);border-radius:18px;color:#fff;text-align:center;padding:16px}
@@ -95,6 +96,21 @@ button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
 .goal{flex:none;text-align:center;font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;background:rgba(255,194,61,.18);color:var(--ink,inherit)}
 .goal[hidden]{display:none}
 .goal.won{background:rgba(70,190,110,.2)}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 12px);touch-action:pan-y}
+.sheet[hidden]{display:none}
+.sin{width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.shd{display:flex;justify-content:space-between;align-items:center;font-size:22px}
+.shd button{padding:0 14px}
+.rl{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0;list-style:none;border-radius:14px;background:var(--seg);-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.rl li{display:grid;grid-template-columns:42px 1fr auto;gap:8px;padding:11px 14px;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+.rl li.me{background:rgba(255,194,61,.25);font-weight:700}
+.rl li .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rl li.gap{display:block;text-align:center;color:var(--mute);padding:4px}
+.rl .msg{display:block;padding:24px 16px;text-align:center;color:var(--mute);border:0}
+.rme{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;color:var(--mute)}
+.rme b{color:var(--ink)}.rme button{min-height:36px;padding:0 12px;font-size:14px}
+.rb{display:flex;gap:10px;justify-content:center}
+.rb .pri{background:#ffc23d;color:#2b2420;border:0}
 .note{text-align:center;color:var(--mute);font-size:13px;min-height:18px}
 @media(prefers-reduced-motion:reduce){.c.pop,.toast.on,.c.land,.pc.in,.boardwrap.shake,.score.bump{animation-duration:.01s}}
 @media(max-height:640px){.score{font-size:34px}.tray{height:104px}.boardwrap{width:min(100%,calc(100dvh - 310px))}.seg button{min-height:34px}}
@@ -118,15 +134,23 @@ button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
     <div class="over" id="over"><div>
       <p class="t" id="ovT">Ходов больше нет</p><b id="final">0</b><p id="ovSub">Рекорд: 0</p>
       <p class="st" id="ovStats"></p>
-      <div class="ob"><button class="pri" id="share" hidden>Поделиться</button><button class="pri" id="again">Ещё раз</button><button class="sec" id="toClassic" hidden>Играть в классику</button></div>
+      <div class="ob"><button class="pri" id="share" hidden>Поделиться</button><button class="pri" id="again">Ещё раз</button><button class="sec" id="toClassic" hidden>Играть в классику</button><button class="sec" id="toRate">🏆 Рейтинг</button></div>
       <p class="tiny" id="ovNote"></p>
     </div></div>
   </div>
   <div class="goal" id="goal" hidden></div>
   <div class="tray" id="tray"></div>
-  <div class="bar"><button id="restart">Новая игра</button><button id="snd" aria-pressed="true">Звук: вкл</button><span class="pill" id="rot" title="Повороты: нажмите на фигуру, чтобы повернуть">↻ 3</span></div>
+  <div class="bar"><button id="restart">Новая игра</button><button id="rateB">🏆 Рейтинг</button><button id="snd" aria-pressed="true" aria-label="Звук">🔊</button><span class="pill" id="rot" title="Повороты: нажмите на фигуру, чтобы повернуть">↻ 3</span></div>
   <div class="note" id="sync"></div>
 </div>
+<div class="sheet" id="rate" hidden><div class="sin">
+  <div class="shd"><b>Рейтинг</b><button id="rateX" aria-label="Закрыть">✕</button></div>
+  <div class="seg" id="rScope"><button data-v="world" aria-selected="true">Весь мир</button><button data-v="friends" aria-selected="false">Друзья</button></div>
+  <div class="seg" id="rKind"><button data-v="daily" aria-selected="true">Задание дня</button><button data-v="classic" aria-selected="false">Рекорд</button></div>
+  <ol class="rl" id="rList"></ol>
+  <div class="rme">Вы: <b id="rNick">…</b><button id="rEdit">Сменить ник</button></div>
+  <div class="rb"><button class="pri" id="rInvite">Пригласить друга</button><button id="rStats" hidden>Статистика</button></div>
+</div></div>
 <script>
 {
 const N=8, LINK='https://uyzo.github.io/kubiki/';
@@ -215,7 +239,7 @@ function drawScore(instant){
   drawGoal();
 }
 function render(){drawBoard();drawTray();drawScore(true);drawRot();drawGoal();
-  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
+  document.querySelectorAll('.seg button[data-m]').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
   $('restart').hidden=mode==='daily';
   $('dot').hidden=!(D&&D.date===today()&&!D.over&&mode!=='daily'&&D.k===0&&D.score===0);
 }
@@ -293,7 +317,7 @@ function gameOver(){
   $('ovStats').textContent=`Линий: ${S.lines||0} · лучшее комбо ×${S.maxCombo||0}`;
   $('share').hidden=false;$('share').textContent=daily?'Поделиться':'Бросить вызов';$('again').hidden=daily;$('toClassic').hidden=!daily;
   $('ovNote').textContent=daily?'Новое задание через '+untilTomorrow():'';
-  $('over').classList.add('on');beep(196,.3)}
+  $('over').classList.add('on');beep(196,.3);onGameEnd()}
 function hideOver(){$('over').classList.remove('on')}
 function restart(){if(mode!=='classic')return;C=freshClassic();S=C;newTrayAnim=true;hideOver();render();save()}
 
@@ -306,14 +330,79 @@ function setMode(m){if(drag)return;mode=m;
 }
 
 async function share(){
-  let text;
+  let text;const fc=profile?'&f='+profile.code:'';
   if(mode==='daily'){const d=S.date.slice(8)+'.'+S.date.slice(5,7);
-    text=`Кубики · задание дня ${d}\n🏆 ${S.score} очков · линий: ${S.lines} · комбо ×${S.maxCombo}\nТе же фигуры — сможешь больше? ${LINK}?c=${S.score}&d=${S.date}`}
-  else{const b=Math.max(best,S.score);text=`Кубики · мой рекорд ${b} очков\nПобьёшь? ${LINK}?c=${b}&m=c`}
+    text=`Кубики · задание дня ${d}\n🏆 ${S.score} очков · линий: ${S.lines} · комбо ×${S.maxCombo}\nТе же фигуры — сможешь больше? ${LINK}?c=${S.score}&d=${S.date}${fc}`}
+  else{const b=Math.max(best,S.score);text=`Кубики · мой рекорд ${b} очков\nПобьёшь? ${LINK}?c=${b}&m=c${fc}`}
+  rpcQuiet('log_event',{p_kind:'share',p_mode:mode});
   try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text);$('ovNote').textContent='Результат скопирован — вставьте его в чат другу'}
   catch(e){$('ovNote').textContent=text}
 }
+
+// сервер: рейтинг и статистика (Supabase). Ключ ниже публичный — доступ ограничен правилами в базе (supabase/schema.sql)
+const SB='https://abdocsqqsrqruxtyvany.supabase.co',SBK='sb_publishable_oL6V51iL-aEhka9Q8QLMVg_h_bhFZbc';
+let auth=null,profile=null,authP=null;
+async function sbFetch(path,body,token){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),9000);
+  try{const r=await fetch(SB+path,{method:'POST',signal:ac.signal,headers:{apikey:SBK,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body||{})});
+    const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+    if(!r.ok){const err=new Error((j&&(j.message||j.msg||j.error_description))||('HTTP '+r.status));err.status=r.status;throw err}return j}
+  finally{clearTimeout(t)}}
+function keepAuth(j){auth={at:j.access_token,rt:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};
+  try{localStorage.setItem('kubiki.auth',JSON.stringify(auth))}catch(e){}}
+async function token(){
+  if(!auth){try{const a=JSON.parse(localStorage.getItem('kubiki.auth')||'null');if(a&&typeof a.at==='string'&&typeof a.rt==='string')auth=a}catch(e){}}
+  if(auth&&auth.exp>Date.now()/1000+60)return auth.at;
+  if(!authP)authP=(async()=>{
+    if(auth&&auth.rt){try{keepAuth(await sbFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:auth.rt}));return auth.at}
+      catch(e){if(!e.status||e.status>=500)throw e}}
+    keepAuth(await sbFetch('/auth/v1/signup',{}));return auth.at})().finally(()=>{authP=null});
+  return authP}
+async function rpc(name,args){return sbFetch('/rest/v1/rpc/'+name,args,await token())}
+function rpcQuiet(name,args){return rpc(name,args).catch(()=>null)}
+async function srvMe(){if(!profile)profile=await rpc('me');return profile}
+async function srvSync(){try{await srvMe();
+  if(best>profile.best){await rpc('submit_classic',{p_score:best});profile.best=best}
+  if(D&&D.over&&D.date===today()&&D.score>0&&!D.sent){await rpc('submit_daily',{p_day:D.date,p_score:D.score});D.sent=true;save()}
+  let f=null;try{f=localStorage.getItem('kubiki.friend')}catch(e){}
+  if(f&&f!==profile.code){const n=await rpc('add_friend',{p_code:f});if(n)toast(`Вы с ${esc(n)} теперь друзья<small>Смотрите «Рейтинг → Друзья»</small>`)}
+  if(f)try{localStorage.removeItem('kubiki.friend')}catch(e){}
+}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function onGameEnd(){rpcQuiet('log_event',{p_kind:'end',p_mode:mode,p_score:S.score});srvSync()}
+
+let rScope='world',rKind='daily',rSeq=0;
+function rMsg(t){const li=document.createElement('li');li.className='msg';li.textContent=t;$('rList').replaceChildren(li)}
+async function rLoad(){const seq=++rSeq;rMsg('Загрузка…');
+  document.querySelectorAll('#rScope button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===rScope));
+  document.querySelectorAll('#rKind button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===rKind));
+  try{await srvSync();$('rNick').textContent=profile.nick;$('rStats').hidden=!profile.admin;
+    const rows=await rpc('leaderboard',{p_scope:rScope,p_kind:rKind,p_day:today()});if(seq!==rSeq)return;
+    if(!rows||!rows.length){rMsg(rScope==='friends'?'Пока пусто. Пригласите друга — кнопка ниже':rKind==='daily'?'Сегодня ещё никто не закончил задание дня':'Пока нет рекордов');return}
+    const out=[];let prev=0;
+    for(const r of rows){if(r.pos>prev+1){const g=document.createElement('li');g.className='gap';g.textContent='…';out.push(g)}prev=r.pos;
+      const li=document.createElement('li');if(r.me)li.className='me';
+      const a=document.createElement('span');a.textContent=r.pos<=3?['🥇','🥈','🥉'][r.pos-1]:r.pos;
+      const n=document.createElement('span');n.className='n';n.textContent=r.nick+(r.me?' (вы)':'');
+      const sc=document.createElement('span');sc.textContent=r.score;li.append(a,n,sc);out.push(li)}
+    $('rList').replaceChildren(...out);
+  }catch(e){if(seq===rSeq)rMsg('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз')}}
+function rOpen(){if(drag)return;$('rate').hidden=false;rLoad()}
+$('rateB').addEventListener('click',rOpen);$('toRate').addEventListener('click',rOpen);$('rateX').addEventListener('click',()=>{$('rate').hidden=true});
+$('rScope').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rScope=b.dataset.v;rLoad()}});
+$('rKind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rKind=b.dataset.v;rLoad()}});
+$('rEdit').addEventListener('click',async()=>{const v=prompt('Ваш ник (2–16 символов: буквы, цифры, пробел, _ - .)',profile?profile.nick:'');if(v===null)return;
+  try{await srvMe();profile.nick=await rpc('set_nick',{p_nick:v});$('rNick').textContent=profile.nick;rLoad()}
+  catch(e){alert(/bad_nick/.test(e.message)?'Такой ник не подходит: 2–16 символов, только буквы, цифры, пробел, _ - .':'Нет связи с сервером')}});
+$('rInvite').addEventListener('click',async()=>{let code='';try{code=(await srvMe()).code}catch(e){}
+  const text=`Давай играть в Кубики вместе — будем видеть рекорды друг друга в рейтинге друзей: ${LINK}${code?'?f='+code:''}`;
+  rpcQuiet('log_event',{p_kind:'share'});
+  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);toast('Ссылка скопирована<small>Отправьте её другу</small>')}catch(e){prompt('Скопируйте ссылку:',text)}});
+$('rStats').addEventListener('click',async()=>{rMsg('Загрузка…');try{const st=await rpc('stats');
+  const lines=[`Всего игроков: ${st.players}`,`Вернулись на следующий день: ${st.d1.returned} из ${st.d1.cohort}`,'',...st.days.map(d=>`${d.day.slice(8)}.${d.day.slice(5,7)}: игроков ${d.players} (новых ${d.new}), партий ${d.games}, поделились ${d.shares}`)];
+  $('rList').replaceChildren(...lines.map(t=>{const li=document.createElement('li');li.className='gap';li.style.textAlign='left';li.style.padding='6px 14px';li.textContent=t||' ';return li}))}
+  catch(e){rMsg('Не удалось загрузить статистику')}});
 
 // перетаскивание
 let drag=null,lastE=null,raf=0;
@@ -352,14 +441,14 @@ function end(e){if(!drag||e.pointerId!==drag.id)return;if(raf){cancelAnimationFr
   const moved=Math.hypot(e.clientX-d.sx,e.clientY-d.sy);
   if(moved<10)rotate(d.i);else if(d.toHold)stash(d.i);else if(d.pos)place(d.i,d.pos[0],d.pos[1]);}
 window.addEventListener('pointermove',move,{passive:true});
-document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('.rl'))e.preventDefault()},{passive:false});
 window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
 window.addEventListener('resize',drawTray);
 
 $('restart').addEventListener('click',restart);$('again').addEventListener('click',restart);
 $('share').addEventListener('click',share);$('bestBox').addEventListener('click',()=>{if(mode==='classic'&&best>0)share()});$('toClassic').addEventListener('click',()=>setMode('classic'));
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
-$('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent='Звук: '+(sound?'вкл':'выкл');$('snd').setAttribute('aria-pressed',sound);
+document.querySelectorAll('.seg button[data-m]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent=sound?'🔊':'🔇';$('snd').setAttribute('aria-pressed',sound);
   try{localStorage.setItem('kubiki.sound',sound?'1':'0')}catch(e){}});
 
 // сохранение: на устройстве всегда, классика — ещё и в облаке Claude, если оно доступно
@@ -372,7 +461,7 @@ const num=v=>Number.isFinite(v)&&v>=0?Math.floor(v):0;
 function readClassic(s){if(!s||!okBoard(s.board)||!okTray(s.tray)||!okP(s.hold)||!Number.isFinite(s.score))return null;
   return {board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),best:num(s.best),at:num(s.at)}}
 function readDaily(s){if(!s||typeof s.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s.date)||!okBoard(s.board)||!okTray(s.tray)||!okP(s.hold))return null;
-  return {date:s.date,k:num(s.k),board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),over:!!s.over}}
+  return {date:s.date,k:num(s.k),board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),over:!!s.over,sent:!!s.sent}}
 function snapC(){return {board:C.board.slice(),tray:C.tray.map(cp),hold:cp(C.hold),rot:C.rot,score:C.score,combo:C.combo,lines:C.lines,maxCombo:C.maxCombo,best,at:Date.now()}}
 function saveMode(){try{localStorage.setItem('kubiki.mode',mode)}catch(e){}}
 async function save(){
@@ -386,14 +475,17 @@ let syncText='Нажмите на фигуру — повернуть. Пере�
 let localC=null;
 try{localC=readClassic(JSON.parse(localStorage.getItem('kubiki.v1')||'null'));D=readDaily(JSON.parse(localStorage.getItem('kubiki.daily')||'null'));
   sound=localStorage.getItem('kubiki.sound')!=='0';mode=localStorage.getItem('kubiki.mode')==='daily'?'daily':'classic'}catch(e){}
-$('snd').textContent='Звук: '+(sound?'вкл':'выкл');
+$('snd').textContent=sound?'🔊':'🔇';
 C=localC||freshClassic();best=Math.max(localC?localC.best:0,C.score);
 try{goal=okGoal(JSON.parse(localStorage.getItem('kubiki.goal')||'null'))}catch(e){}
 try{const q=new URLSearchParams(location.search);
+  const fc=q.get('f');if(fc&&/^[0-9a-f]{8}$/.test(fc))try{localStorage.setItem('kubiki.friend',fc)}catch(e){}
   if(q.has('c')){const g=okGoal({c:+q.get('c'),m:q.has('d')?'d':'c',d:q.get('d')||''});
     if(g){goal=g;mode=g.m==='d'?'daily':'classic';try{localStorage.setItem('kubiki.goal',JSON.stringify(g))}catch(e){}}
-    try{history.replaceState(null,'',location.pathname)}catch(e){}}}catch(e){}
+    }
+  if(q.has('c')||q.has('f'))try{history.replaceState(null,'',location.pathname)}catch(e){}}catch(e){}
 setMode(mode);
+srvMe().then(()=>{rpcQuiet('log_event',{p_kind:'open'});srvSync()}).catch(()=>{});
 
 (async()=>{try{
   const db=await window.claude?.use('db');const user=await window.claude?.use('user');if(!db||!user)return;
