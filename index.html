@@ -89,6 +89,9 @@ button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
 .over .pri{background:#ffc23d;color:#2b2420}
 .over .sec{background:rgba(255,255,255,.14);color:#fff}
 .over .tiny{font-size:13px;margin:12px 0 0;color:#cbbba9}
+.goal{flex:none;text-align:center;font-size:14px;font-weight:600;padding:8px 12px;border-radius:12px;background:rgba(255,194,61,.18);color:var(--ink,inherit)}
+.goal[hidden]{display:none}
+.goal.won{background:rgba(70,190,110,.2)}
 .note{text-align:center;color:var(--mute);font-size:13px;min-height:18px}
 @media(prefers-reduced-motion:reduce){.c.pop,.toast.on,.c.land,.pc.in,.boardwrap.shake,.score.bump{animation-duration:.01s}}
 @media(max-height:640px){.score{font-size:34px}.tray{height:104px}.boardwrap{width:min(100%,calc(100dvh - 310px))}.seg button{min-height:34px}}
@@ -116,6 +119,7 @@ button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
       <p class="tiny" id="ovNote"></p>
     </div></div>
   </div>
+  <div class="goal" id="goal" hidden></div>
   <div class="tray" id="tray"></div>
   <div class="bar"><button id="restart">Новая игра</button><button id="snd" aria-pressed="true">Звук: вкл</button><span class="pill" id="rot" title="Повороты: нажмите на фигуру, чтобы повернуть">↻ 3</span></div>
   <div class="note" id="sync"></div>
@@ -157,6 +161,13 @@ const canMove=s=>{const ps=[...s.tray,s.hold].filter(Boolean);
   return !s.hold&&s.tray.filter(Boolean).length===1};
 const getP=i=>i===3?S.hold:S.tray[i];
 const setP=(i,v)=>{if(i===3)S.hold=v;else S.tray[i]=v};
+// вызов от друга: ссылка вида ?c=137&d=2026-12-11 (задание дня) или ?c=980&m=c (классика)
+let goal=null;
+const okGoal=g=>g&&Number.isInteger(g.c)&&g.c>0&&g.c<1e6&&(g.m==='c'||(g.m==='d'&&/^\d{4}-\d\d-\d\d$/.test(g.d)))?{c:g.c,m:g.m,d:g.m==='d'?g.d:''}:null;
+const goalNow=()=>!goal?0:(mode==='classic'&&goal.m==='c')||(mode==='daily'&&goal.m==='d'&&S.date===goal.d)?goal.c:0;
+function drawGoal(){const g=goalNow();const el=$('goal');el.hidden=!g;if(!g)return;
+  const left=g-S.score;el.classList.toggle('won',left<0);
+  el.innerHTML=left<0?`Рекорд друга <b>${g}</b> побит!`:`Цель — рекорд друга: <b>${g}</b> · до победы ещё ${left+1}`}
 
 function classicTray(b){
   for(let t=0;t<30;t++){const tr=[0,1,2].map(()=>({s:rnd(SHAPES.length),k:rnd(COLORS.length)}));
@@ -196,8 +207,9 @@ function drawScore(instant){
   const crown=$('bestBox').querySelector('svg');crown.style.display=mode==='classic'?'':'none';
   if(mode==='classic'){$('bestBox').title='Рекорд';$('best').textContent=Math.max(best,S.score)}
   else{$('bestBox').title='Задание дня';$('best').textContent=S.date.slice(8)+'.'+S.date.slice(5,7)}
+  drawGoal();
 }
-function render(){drawBoard();drawTray();drawScore(true);drawRot();
+function render(){drawBoard();drawTray();drawScore(true);drawRot();drawGoal();
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
   $('restart').hidden=mode==='daily';
   $('dot').hidden=!(D&&D.date===today()&&!D.over&&mode!=='daily'&&D.k===0&&D.score===0);
@@ -225,7 +237,7 @@ function place(i,r,c){
   const p=getP(i),sh=shp(p);
   const placed=sh.cells.map(([y,x])=>(r+y)*N+c+x);
   placed.forEach(k=>S.board[k]=p.k+1);
-  setP(i,null);S.score+=sh.cells.length;
+  const gained0=S.score;setP(i,null);S.score+=sh.cells.length;
   const L=lines(S.board),n=L.rows.length+L.cols.length;
   drawBoard();placed.forEach(k=>cellEls[k].classList.add('land'));
   if(n){
@@ -250,6 +262,7 @@ function place(i,r,c){
   }
   drawTray();$('score').classList.remove('bump');void $('score').offsetWidth;$('score').classList.add('bump');
   if(mode==='classic'&&S.score>best)best=S.score;
+  const g=goalNow();if(g&&S.score>g&&gained0<=g)setTimeout(()=>toast('Рекорд друга побит! 🎉'),n?700:0);
   drawScore();
   if(!canMove(S)){if(mode==='daily')S.over=true;setTimeout(gameOver,n?650:200)}
   save();
@@ -267,9 +280,11 @@ function gameOver(){
   const daily=mode==='daily';
   $('ovT').textContent=daily?'Задание дня завершено':'Ходов больше нет';
   $('final').textContent=S.score;
-  $('ovSub').textContent=daily?'Отправьте результат друзьям — у них будут те же фигуры':'Рекорд: '+best;
+  const g=goalNow();
+  $('ovSub').textContent=g?(S.score>g?`Вы обошли друга: ${S.score} против ${g} 🎉`:`Рекорд друга ${g} — не хватило ${g-S.score+1}`)
+    :daily?'Отправьте результат друзьям — у них будут те же фигуры':'Рекорд: '+best;
   $('ovStats').textContent=`Линий: ${S.lines||0} · лучшее комбо ×${S.maxCombo||0}`;
-  $('share').hidden=!daily;$('again').hidden=daily;$('toClassic').hidden=!daily;
+  $('share').hidden=false;$('share').textContent=daily?'Поделиться':'Бросить вызов';$('again').hidden=daily;$('toClassic').hidden=!daily;
   $('ovNote').textContent=daily?'Новое задание через '+untilTomorrow():'';
   $('over').classList.add('on');beep(196,.3)}
 function hideOver(){$('over').classList.remove('on')}
@@ -284,8 +299,10 @@ function setMode(m){if(drag)return;mode=m;
 }
 
 async function share(){
-  const d=S.date.slice(8)+'.'+S.date.slice(5,7);
-  const text=`Кубики · задание дня ${d}\n🏆 ${S.score} очков · линий: ${S.lines} · комбо ×${S.maxCombo}\nСможешь больше? ${LINK}`;
+  let text;
+  if(mode==='daily'){const d=S.date.slice(8)+'.'+S.date.slice(5,7);
+    text=`Кубики · задание дня ${d}\n🏆 ${S.score} очков · линий: ${S.lines} · комбо ×${S.maxCombo}\nТе же фигуры — сможешь больше? ${LINK}?c=${S.score}&d=${S.date}`}
+  else{const b=Math.max(best,S.score);text=`Кубики · мой рекорд ${b} очков\nПобьёшь? ${LINK}?c=${b}&m=c`}
   try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(text);$('ovNote').textContent='Результат скопирован — вставьте его в чат другу'}
   catch(e){$('ovNote').textContent=text}
@@ -333,7 +350,7 @@ window.addEventListener('pointerup',end);window.addEventListener('pointercancel'
 window.addEventListener('resize',drawTray);
 
 $('restart').addEventListener('click',restart);$('again').addEventListener('click',restart);
-$('share').addEventListener('click',share);$('toClassic').addEventListener('click',()=>setMode('classic'));
+$('share').addEventListener('click',share);$('bestBox').addEventListener('click',()=>{if(mode==='classic'&&best>0)share()});$('toClassic').addEventListener('click',()=>setMode('classic'));
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
 $('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent='Звук: '+(sound?'вкл':'выкл');$('snd').setAttribute('aria-pressed',sound);
   try{localStorage.setItem('kubiki.sound',sound?'1':'0')}catch(e){}});
@@ -364,6 +381,11 @@ try{localC=readClassic(JSON.parse(localStorage.getItem('kubiki.v1')||'null'));D=
   sound=localStorage.getItem('kubiki.sound')!=='0';mode=localStorage.getItem('kubiki.mode')==='daily'?'daily':'classic'}catch(e){}
 $('snd').textContent='Звук: '+(sound?'вкл':'выкл');
 C=localC||freshClassic();best=Math.max(localC?localC.best:0,C.score);
+try{goal=okGoal(JSON.parse(localStorage.getItem('kubiki.goal')||'null'))}catch(e){}
+try{const q=new URLSearchParams(location.search);
+  if(q.has('c')){const g=okGoal({c:+q.get('c'),m:q.has('d')?'d':'c',d:q.get('d')||''});
+    if(g){goal=g;mode=g.m==='d'?'daily':'classic';try{localStorage.setItem('kubiki.goal',JSON.stringify(g))}catch(e){}}
+    try{history.replaceState(null,'',location.pathname)}catch(e){}}}catch(e){}
 setMode(mode);
 
 (async()=>{try{
