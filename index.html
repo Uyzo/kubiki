@@ -109,6 +109,12 @@ button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
 .rl .msg{display:block;padding:24px 16px;text-align:center;color:var(--mute);border:0}
 .rme{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;color:var(--mute)}
 .rme b{color:var(--ink)}.rme button{min-height:36px;padding:0 12px;font-size:14px}
+.fk{grid-template-columns:repeat(3,1fr)}
+.fk button{white-space:nowrap;font-size:14px;padding:0 4px}
+@media(max-width:400px){.bar{gap:6px}.bar button,.bar .pill{padding:0 9px;font-size:15px}}
+.fbp{margin:0;color:var(--mute)}
+#fbT{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--edge);background:var(--btn);color:var(--ink);resize:none;user-select:text;-webkit-user-select:text;touch-action:auto}
+.fbm{min-height:1.4em;text-align:center;font-weight:600}
 .rb{display:flex;gap:10px;justify-content:center}
 .rb .pri{background:#ffc23d;color:#2b2420;border:0}
 .note{text-align:center;color:var(--mute);font-size:13px;min-height:18px}
@@ -140,14 +146,23 @@ button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
   </div>
   <div class="goal" id="goal" hidden></div>
   <div class="tray" id="tray"></div>
-  <div class="bar"><button id="restart">Новая игра</button><button id="rateB">🏆 Рейтинг</button><button id="snd" aria-pressed="true" aria-label="Звук">🔊</button><span class="pill" id="rot" title="Повороты: нажмите на фигуру, чтобы повернуть">↻ 3</span></div>
+  <div class="bar"><button id="restart">Заново</button><button id="rateB">🏆 Рейтинг</button><button id="snd" aria-pressed="true" aria-label="Звук">🔊</button><button id="fbB" aria-label="Написать разработчику" title="Идея или ошибка? Напишите разработчику">💬</button><span class="pill" id="rot" title="Повороты: нажмите на фигуру, чтобы повернуть">↻ 3</span></div>
   <div class="note" id="sync"></div>
 </div>
+<div class="sheet" id="fb" hidden><div class="sin">
+  <div class="shd"><b>Написать разработчику</b><button id="fbX" aria-label="Закрыть">✕</button></div>
+  <p class="fbp">Идея, ошибка, что раздражает или что понравилось — всё читаю сам и учитываю в следующих версиях.</p>
+  <div class="seg fk" id="fbK"><button data-v="idea" aria-selected="true">💡 Идея</button><button data-v="bug" aria-selected="false">🐞 Ошибка</button><button data-v="other" aria-selected="false">💬 Другое</button></div>
+  <textarea id="fbT" maxlength="1000" rows="6" placeholder="Например: хочу тёмную тему, или: фигура не ставится в угол"></textarea>
+  <div class="fbm" id="fbM" role="status"></div>
+  <div class="rb"><button class="pri" id="fbS">Отправить</button></div>
+</div></div>
 <div class="sheet" id="rate" hidden><div class="sin">
   <div class="shd"><b>Рейтинг</b><button id="rateX" aria-label="Закрыть">✕</button></div>
   <div class="seg" id="rScope"><button data-v="world" aria-selected="true">Весь мир</button><button data-v="friends" aria-selected="false">Друзья</button></div>
   <div class="seg" id="rKind"><button data-v="daily" aria-selected="true">Задание дня</button><button data-v="classic" aria-selected="false">Рекорд</button></div>
   <ol class="rl" id="rList"></ol>
+  <p class="fbp" id="rNote"></p>
   <div class="rme">Вы: <b id="rNick">…</b><button id="rEdit">Сменить ник</button></div>
   <div class="rb"><button class="pri" id="rInvite">Пригласить друга</button><button id="rStats" hidden>Статистика</button></div>
 </div></div>
@@ -179,6 +194,9 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const rnd=n=>Math.floor(Math.random()*n);
+// генератор mulberry32 с сохраняемым состоянием — тот же, что на сервере (supabase/003_protect.sql)
+const mbStep=a=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t=(t+Math.imul(t^t>>>7,61|t))^t;return [a,(t^t>>>14)>>>0]};
+const rndSeed=()=>Math.floor(Math.random()*4294967296);
 
 const fitsRot=(b,p,rot)=>[1,2,3].some(d=>d<=rot&&anyFit(b,shp({s:p.s,r:((p.r||0)+d)%4})));
 const fits=(b,sh,r,c)=>sh.cells.every(([y,x])=>{const R=r+y,C2=c+x;return R>=0&&C2>=0&&R<N&&C2<N&&!b[R*N+C2]});
@@ -197,14 +215,17 @@ function drawGoal(){const g=goalNow();const el=$('goal');el.hidden=!g;if(!g)retu
   const left=g-S.score;el.classList.toggle('won',left<0);
   el.innerHTML=left<0?`Рекорд друга <b>${g}</b> побит!`:`Цель — рекорд друга: <b>${g}</b> · до победы ещё ${left+1}`}
 
-function classicTray(b){
-  for(let t=0;t<30;t++){const tr=[0,1,2].map(()=>({s:rnd(SHAPES.length),k:rnd(COLORS.length)}));
+function classicTray(b,st){if(!Number.isInteger(st.rs))st.rs=rndSeed();
+  const R=n=>{const m=mbStep(st.rs);st.rs=m[0];return Math.floor(m[1]*n/4294967296)};
+  for(let t=0;t<30;t++){const tr=[0,1,2].map(()=>({s:R(SHAPES.length),k:R(COLORS.length)}));
     if(tr.some(p=>anyFit(b,SHAPES[p.s])))return tr}
-  return [0,1,2].map(()=>({s:0,k:rnd(COLORS.length)}));
+  return [0,1,2].map(()=>({s:0,k:R(COLORS.length)}));
 }
 function dailyTray(date,k){const r=mulberry(hash(date+'#'+k));return [0,1,2].map(()=>({s:Math.floor(r()*SHAPES.length),k:Math.floor(r()*COLORS.length)}))}
-function freshClassic(){const b=Array(N*N).fill(0);return {board:b,tray:classicTray(b),hold:null,rot:3,score:0,combo:0,lines:0,maxCombo:0}}
-function freshDaily(){const date=today();return {date,k:0,board:Array(N*N).fill(0),tray:dailyTray(date,0),hold:null,rot:3,score:0,combo:0,lines:0,maxCombo:0,over:false}}
+// g — партия от сервера {id, seed}: её результат пойдёт в рейтинг. Без сервера партия играется, но в рейтинг не попадает
+function freshClassic(g){const b=Array(N*N).fill(0);const st={rs:g?g.seed:rndSeed()};const tray=classicTray(b,st);
+  return {board:b,tray,hold:null,rot:3,score:0,combo:0,lines:0,maxCombo:0,gid:g?g.id:null,rs:st.rs,moves:[],sent:false}}
+function freshDaily(){const date=today();return {date,k:0,board:Array(N*N).fill(0),tray:dailyTray(date,0),hold:null,rot:3,score:0,combo:0,lines:0,maxCombo:0,over:false,moves:[]}}
 
 function lines(b){const rows=[],cols=[];
   for(let r=0;r<N;r++){let f=true;for(let c=0;c<N;c++)if(!b[r*N+c]){f=false;break}if(f)rows.push(r)}
@@ -262,7 +283,8 @@ function burst(cells,colors){if(calm)return;const fx=$('fx'),br=boardEl.getBound
       an.onfinish=()=>p.remove()}});}
 const WORDS=['','','Отлично!','Супер!','Невероятно!'];
 
-function place(i,r,c){
+const rec=m=>{if(Array.isArray(S.moves)){if(S.moves.length<6000)S.moves.push(m);else S.moves=null}};
+function place(i,r,c){rec([0,i,r,c]);
   const p=getP(i),sh=shp(p);
   const placed=sh.cells.map(([y,x])=>(r+y)*N+c+x);
   placed.forEach(k=>S.board[k]=p.k+1);
@@ -286,7 +308,7 @@ function place(i,r,c){
     setTimeout(drawBoard,560);
   }else{S.combo=0;beep(300,.05,0,'sine')}
   if(S.tray.every(x=>!x)){
-    if(mode==='daily'){S.k++;S.tray=dailyTray(S.date,S.k)}else S.tray=classicTray(S.board);
+    if(mode==='daily'){S.k++;S.tray=dailyTray(S.date,S.k)}else S.tray=classicTray(S.board,S);
     newTrayAnim=true;
   }
   drawTray();$('score').classList.remove('bump');void $('score').offsetWidth;$('score').classList.add('bump');
@@ -300,12 +322,12 @@ function place(i,r,c){
 function hintRot(){const ps=[...S.tray,S.hold].filter(Boolean);
   if(ps.length&&!ps.some(p=>anyFit(S.board,shp(p)))&&ps.some(p=>fitsRot(S.board,p,S.rot||0)))setTimeout(()=>toast('Места нет?<small>Нажмите на фигуру со значком ↻ — она повернётся</small>'),700)}
 function afterMove(){if(!canMove(S)){if(mode==='daily')S.over=true;setTimeout(gameOver,200)}save()}
-function stash(i){if(i===3)return;const p=S.tray[i];S.tray[i]=S.hold;S.hold=p;
-  if(S.tray.every(x=>!x)){if(mode==='daily'){S.k++;S.tray=dailyTray(S.date,S.k)}else S.tray=classicTray(S.board);newTrayAnim=true}
+function stash(i){if(i===3)return;rec([1,i]);const p=S.tray[i];S.tray[i]=S.hold;S.hold=p;
+  if(S.tray.every(x=>!x)){if(mode==='daily'){S.k++;S.tray=dailyTray(S.date,S.k)}else S.tray=classicTray(S.board,S);newTrayAnim=true}
   drawTray();beep(520,.05);hintRot();afterMove()}
 function rotate(i){const p=getP(i);if(!p)return;
   if(!(S.rot>0)){$('sync').textContent='Повороты закончились. За каждые 5 линий даётся новый';beep(200,.08,0,'sine');return}
-  p.r=((p.r||0)+1)%4;S.rot--;spinI=i;drawTray();drawRot();beep(620,.05);afterMove()}
+  rec([2,i]);p.r=((p.r||0)+1)%4;S.rot--;spinI=i;drawTray();drawRot();beep(620,.05);afterMove()}
 function untilTomorrow(){const now=new Date(),t=new Date(now);t.setHours(24,0,0,0);const m=Math.round((t-now)/60000);return `${Math.floor(m/60)} ч ${m%60} мин`}
 function gameOver(){
   const daily=mode==='daily';
@@ -319,7 +341,9 @@ function gameOver(){
   $('ovNote').textContent=daily?'Новое задание через '+untilTomorrow():'';
   $('over').classList.add('on');beep(196,.3);onGameEnd()}
 function hideOver(){$('over').classList.remove('on')}
-function restart(){if(mode!=='classic')return;C=freshClassic();S=C;newTrayAnim=true;hideOver();render();save()}
+function takeSeed(){let g=null;try{g=JSON.parse(localStorage.getItem('kubiki.seed')||'null');localStorage.removeItem('kubiki.seed')}catch(e){}
+  return g&&Number.isInteger(g.id)&&Number.isInteger(g.seed)&&g.seed>=0&&g.seed<4294967296?g:null}
+function restart(){if(mode!=='classic')return;submitClassic(C);C=freshClassic(takeSeed());S=C;newTrayAnim=true;hideOver();render();save();prefetchSeed()}
 
 function setMode(m){if(drag)return;mode=m;
   if(m==='daily'){if(!D||D.date!==today())D=freshDaily();S=D}else S=C;
@@ -362,12 +386,19 @@ async function rpc(name,args){return sbFetch('/rest/v1/rpc/'+name,args,await tok
 function rpcQuiet(name,args){return rpc(name,args).catch(()=>null)}
 async function srvMe(){if(!profile)profile=await rpc('me');return profile}
 async function srvSync(){try{await srvMe();
-  if(best>profile.best){await rpc('submit_classic',{p_score:best});profile.best=best}
-  if(D&&D.over&&D.date===today()&&D.score>0&&!D.sent){await rpc('submit_daily',{p_day:D.date,p_score:D.score});D.sent=true;save()}
+  if(C.gid&&!C.sent&&!canMove(C))await submitClassic(C);
+  if(D&&D.over&&D.date===today()&&!D.sent&&Array.isArray(D.moves)&&D.moves.length){const sc=await rpc('submit_daily',{p_day:D.date,p_moves:D.moves});D.sent=true;if(sc!==D.score)rpcQuiet('log_event',{p_kind:'mismatch',p_mode:'daily',p_score:D.score});save()}
+  await prefetchSeed();
+  // новая нетронутая партия без зерна сервера — тихо заменяем на рейтинговую
+  if(!C.gid&&C.score===0&&!C.hold&&C.moves&&!C.moves.length&&C.board.every(v=>!v)){const g=takeSeed();if(g){C=freshClassic(g);if(mode==='classic'&&!drag){S=C;newTrayAnim=true;render()}save();prefetchSeed()}}
   let f=null;try{f=localStorage.getItem('kubiki.friend')}catch(e){}
   if(f&&f!==profile.code){const n=await rpc('add_friend',{p_code:f});if(n)toast(`Вы с ${esc(n)} теперь друзья<small>Смотрите «Рейтинг → Друзья»</small>`)}
   if(f)try{localStorage.removeItem('kubiki.friend')}catch(e){}
 }catch(e){}}
+async function prefetchSeed(){try{if(localStorage.getItem('kubiki.seed'))return;await srvMe();const g=await rpc('new_game');localStorage.setItem('kubiki.seed',JSON.stringify(g))}catch(e){}}
+async function submitClassic(g){if(!g||!g.gid||g.sent||!Array.isArray(g.moves)||!g.moves.length)return;
+  try{const sc=await rpc('submit_classic',{p_game:g.gid,p_moves:g.moves});g.sent=true;if(profile)profile.best=Math.max(profile.best,sc||0);
+    if(sc!==g.score)rpcQuiet('log_event',{p_kind:'mismatch',p_mode:'classic',p_score:g.score});save()}catch(e){}}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function onGameEnd(){rpcQuiet('log_event',{p_kind:'end',p_mode:mode,p_score:S.score});srvSync()}
 
@@ -376,6 +407,7 @@ function rMsg(t){const li=document.createElement('li');li.className='msg';li.tex
 async function rLoad(){const seq=++rSeq;rMsg('Загрузка…');
   document.querySelectorAll('#rScope button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===rScope));
   document.querySelectorAll('#rKind button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===rKind));
+  $('rNote').textContent=rKind==='classic'?'Каждую партию сервер переигрывает по ходам: подделанный счёт в рейтинг не попадёт. Партия, начатая без интернета, не засчитывается.':'Сервер проверяет каждый ход. В зачёт идёт первая попытка за день.';
   try{await srvSync();$('rNick').textContent=profile.nick;$('rStats').hidden=!profile.admin;
     const rows=await rpc('leaderboard',{p_scope:rScope,p_kind:rKind,p_day:today()});if(seq!==rSeq)return;
     if(!rows||!rows.length){rMsg(rScope==='friends'?'Пока пусто. Пригласите друга — кнопка ниже':rKind==='daily'?'Сегодня ещё никто не закончил задание дня':'Пока нет рекордов');return}
@@ -388,6 +420,15 @@ async function rLoad(){const seq=++rSeq;rMsg('Загрузка…');
     $('rList').replaceChildren(...out);
   }catch(e){if(seq===rSeq)rMsg('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз')}}
 function rOpen(){if(drag)return;$('rate').hidden=false;rLoad()}
+let fbKind='idea';
+$('fbB').addEventListener('click',()=>{if(drag)return;$('fb').hidden=false;$('fbM').textContent='';setTimeout(()=>$('fbT').focus(),50)});
+$('fbX').addEventListener('click',()=>{$('fb').hidden=true});
+$('fbK').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fbKind=b.dataset.v;document.querySelectorAll('#fbK button').forEach(x=>x.setAttribute('aria-selected',x===b))});
+$('fbS').addEventListener('click',async()=>{const t=$('fbT').value.trim();if(t.length<3){$('fbM').textContent='Напишите хотя бы пару слов';return}
+  $('fbS').disabled=true;$('fbM').textContent='Отправляю…';
+  try{await srvMe();await rpc('send_feedback',{p_kind:fbKind,p_body:t});$('fbT').value='';$('fbM').textContent='Спасибо! Сообщение отправлено 🙌';setTimeout(()=>{$('fb').hidden=true},1400)}
+  catch(e){$('fbM').textContent=/too_many/.test(e.message)?'Сегодня уже много сообщений — давайте продолжим завтра':'Нет связи с сервером. Текст не потерян — попробуйте ещё раз'}
+  finally{$('fbS').disabled=false}});
 $('rateB').addEventListener('click',rOpen);$('toRate').addEventListener('click',rOpen);$('rateX').addEventListener('click',()=>{$('rate').hidden=true});
 $('rScope').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rScope=b.dataset.v;rLoad()}});
 $('rKind').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rKind=b.dataset.v;rLoad()}});
@@ -441,7 +482,7 @@ function end(e){if(!drag||e.pointerId!==drag.id)return;if(raf){cancelAnimationFr
   const moved=Math.hypot(e.clientX-d.sx,e.clientY-d.sy);
   if(moved<10)rotate(d.i);else if(d.toHold)stash(d.i);else if(d.pos)place(d.i,d.pos[0],d.pos[1]);}
 window.addEventListener('pointermove',move,{passive:true});
-document.addEventListener('touchmove',e=>{if(!e.target.closest('.rl'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('.rl,textarea'))e.preventDefault()},{passive:false});
 window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
 window.addEventListener('resize',drawTray);
 
@@ -458,11 +499,14 @@ const cp=p=>p?{s:p.s,k:p.k,r:p.r||0}:null;
 const rotN=v=>v===undefined?3:Math.min(9,num(v));
 const okBoard=b=>Array.isArray(b)&&b.length===64&&b.every(v=>Number.isInteger(v)&&v>=0&&v<=COLORS.length);
 const num=v=>Number.isFinite(v)&&v>=0?Math.floor(v):0;
+const okMoves=m=>Array.isArray(m)&&m.length<=6000&&m.every(x=>Array.isArray(x)&&x.length>=2&&x.length<=4&&x.every(Number.isInteger));
+const movesOf=m=>okMoves(m)?m.map(x=>x.slice()):null;
 function readClassic(s){if(!s||!okBoard(s.board)||!okTray(s.tray)||!okP(s.hold)||!Number.isFinite(s.score))return null;
-  return {board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),best:num(s.best),at:num(s.at)}}
+  return {board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),best:num(s.best),at:num(s.at),
+    gid:Number.isInteger(s.gid)?s.gid:null,rs:Number.isInteger(s.rs)&&s.rs>=0?s.rs:undefined,moves:movesOf(s.moves),sent:!!s.sent}}
 function readDaily(s){if(!s||typeof s.date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s.date)||!okBoard(s.board)||!okTray(s.tray)||!okP(s.hold))return null;
-  return {date:s.date,k:num(s.k),board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),over:!!s.over,sent:!!s.sent}}
-function snapC(){return {board:C.board.slice(),tray:C.tray.map(cp),hold:cp(C.hold),rot:C.rot,score:C.score,combo:C.combo,lines:C.lines,maxCombo:C.maxCombo,best,at:Date.now()}}
+  return {date:s.date,k:num(s.k),board:s.board.slice(),tray:s.tray.map(cp),hold:cp(s.hold),rot:rotN(s.rot),score:num(s.score),combo:num(s.combo),lines:num(s.lines),maxCombo:num(s.maxCombo),over:!!s.over,sent:!!s.sent,moves:movesOf(s.moves)}}
+function snapC(){return {board:C.board.slice(),tray:C.tray.map(cp),hold:cp(C.hold),rot:C.rot,score:C.score,combo:C.combo,lines:C.lines,maxCombo:C.maxCombo,best,at:Date.now(),gid:C.gid??null,rs:C.rs,moves:C.moves??null,sent:!!C.sent}}
 function saveMode(){try{localStorage.setItem('kubiki.mode',mode)}catch(e){}}
 async function save(){
   try{localStorage.setItem('kubiki.v1',JSON.stringify(snapC()));if(D)localStorage.setItem('kubiki.daily',JSON.stringify(D))}catch(e){}
@@ -484,6 +528,7 @@ try{const q=new URLSearchParams(location.search);
     if(g){goal=g;mode=g.m==='d'?'daily':'classic';try{localStorage.setItem('kubiki.goal',JSON.stringify(g))}catch(e){}}
     }
   if(q.has('c')||q.has('f'))try{history.replaceState(null,'',location.pathname)}catch(e){}}catch(e){}
+if(location.hash==='#selftest')window.__k={get S(){return S},get C(){return C},get D(){return D},place,stash,rotate,canMove,anyFit,shp,fits,restart,setMode,srvSync};
 setMode(mode);
 srvMe().then(()=>{rpcQuiet('log_event',{p_kind:'open'});srvSync()}).catch(()=>{});
 // минуты игры: отметка раз в минуту, только пока человек действительно играет

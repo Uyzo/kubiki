@@ -89,6 +89,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .plan .it b{display:block}
 .plan .it span{color:var(--mute);font-size:14px}
 .note{color:var(--mute);font-size:13px;margin-top:16px}
+.fbw{margin-top:20px;display:grid;gap:10px}
+.fbh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:14px}
+.tabs button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:10px;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink)}
+.fbi{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.fbi.new{border-color:var(--b)}
+.fbi .t{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.fbi .m{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:13px}
+.fbi .k{font-weight:700;border-radius:8px;padding:2px 8px;color:#fff}
+.fbi .a{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.fbi .a button{min-height:36px;padding:0 12px;font-size:14px}
+.fbi.done{opacity:.6}
+.fbi.done .t{text-decoration:line-through}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,40px);opacity:0;background:var(--ok);color:#fff;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.35s;z-index:30;max-width:calc(100% - 32px);text-align:center}
 .toast.on{transform:translate(-50%,0);opacity:1}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
@@ -140,8 +154,9 @@ function forget(){auth=null;try{localStorage.removeItem('pult.auth')}catch(e){}}
 async function token(){if(auth&&auth.exp>Date.now()/1000+60)return auth.at;
   if(auth&&auth.rt){keep(await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:auth.rt}));return auth.at}
   throw Object.assign(new Error('login'),{status:401})}
-async function load(){if(demo){data=sample();return}
-  data=await call('/rest/v1/rpc/stats',{},await token())}
+let fb=[],fbF='new';
+async function load(){if(demo){data=sample();fb=sampleFb();return}
+  const t=await token();[data,fb]=await Promise.all([call('/rest/v1/rpc/stats',{},t),call('/rest/v1/rpc/feedback_list',{},t).catch(()=>[])])}
 
 // ---------- проекты и цели (из плана) ----------
 const pct=(a,b)=>b?Math.round(a*100/b):0;
@@ -178,7 +193,7 @@ function drawHome(){const k=data?kubikiKpi(data):[];const won=k.filter(x=>x.v>=x
   $('vHome').innerHTML=`<div class="hero"><h1>${esc(lead)}</h1><p>Четыре проекта по плану. Нажмите на карточку, чтобы открыть подробности. Зелёным отмечены цели, которых уже достигли.</p></div>
   <div class="grid">${PROJECTS.map(p=>{const kk=p.live&&data?k:null;
     return `<a class="proj${p.live?'':' dim'}" href="#${p.id}" style="background:${p.color};text-decoration:none">
-      <span class="badge">${esc(p.live?`${won} из ${k.length} целей`:p.status)}</span>
+      <span class="badge">${esc(p.live?`${won} из ${k.length} целей`+(fb.filter(f=>f.status==='new').length?` · 💬 ${fb.filter(f=>f.status==='new').length}`:''):p.status)}</span>
       <div class="pic">${p.pic}</div>
       <div><h3>${esc(p.name)}</h3><div class="st">${esc(p.stage)}</div></div>
       <div class="kp">${kk?kk.slice(0,4).map(x=>`<div>${esc(x.l)}<b>${x.v>=x.t&&!x.few?'✓ ':''}${esc(x.v)}${esc(x.u)}</b></div>`).join('')
@@ -219,9 +234,34 @@ function drawProj(p){
       <div class="funnel">${f.map(([n,v],i)=>`<div class="row"><span>${esc(n)}</span><div style="width:${Math.max(2,v*100/fm)}%;background:${['var(--b)',p.color,'var(--ok)'][i]}"></div><b>${esc(v)}</b></div>`).join('')}</div>
       <p class="sub">Задание дня сегодня сыграли: ${esc(days.at(-1).daily)} чел.</p></div>
   </div>
+  <section class="fbw" id="fbw"></section>
   <p class="note">Возврат считается по новичкам последних 30 дней: «на следующий день» — зашёл на второй день после первого входа, «через неделю» — на восьмой. Пока новичков меньше 5, цель не засчитывается, чтобы случайность не выглядела успехом.</p>`;
+  drawFb();
   celebrate(won.map(x=>x.id),k);
 }
+
+// ---------- отзывы игроков ----------
+const KIND={idea:['Идея','var(--y)'],bug:['Ошибка','var(--r)'],other:['Другое','var(--v)']};
+const ST={new:'Новый',seen:'Прочитан',done:'Сделано'};
+function drawFb(){const el=$('fbw');if(!el)return;const nNew=fb.filter(f=>f.status==='new').length;
+  const list=fb.filter(f=>fbF==='all'||f.status===fbF);
+  el.innerHTML=`<div class="fbh"><h2>Отзывы игроков${nNew?` · новых ${nNew}`:''}</h2>
+    <div class="tabs" role="group">${[['new','Новые'],['seen','Прочитанные'],['done','Сделано'],['all','Все']].map(([v,n])=>`<button type="button" data-f="${v}" aria-pressed="${fbF===v}">${n}</button>`).join('')}</div></div>
+  ${list.length?list.map(f=>`<div class="fbi ${esc(f.status)}"><div class="t">${esc(f.body)}</div>
+    <div class="m"><span class="k" style="background:${(KIND[f.kind]||KIND.other)[1]}">${esc((KIND[f.kind]||KIND.other)[0])}</span>
+    <span>${esc(f.nick)}</span><span>${esc(new Date(f.at).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>
+    <span class="a">${Object.keys(ST).filter(x=>x!==f.status).map(x=>`<button type="button" data-id="${esc(f.id)}" data-s="${x}">${x==='new'?'Вернуть в новые':x==='seen'?'Прочитано':'Сделано ✓'}</button>`).join('')}</span></div></div>`).join('')
+    :`<p class="sub">${fbF==='new'?'Новых отзывов нет. Игроки пишут через кнопку 💬 внизу игры.':'Здесь пока пусто.'}</p>`}`;}
+document.addEventListener('click',async e=>{const t=e.target.closest('#fbw button');if(!t)return;
+  if(t.dataset.f){fbF=t.dataset.f;drawFb();return}
+  const id=+t.dataset.id,st=t.dataset.s,f=fb.find(x=>x.id===id);if(!f)return;
+  const old=f.status;f.status=st;drawFb();if(st==='done')confetti();
+  if(!demo)try{await call('/rest/v1/rpc/feedback_set',{p_id:id,p_status:st},await token())}catch(err){f.status=old;drawFb();toast('Не удалось сохранить: нет связи')}});
+function sampleFb(){const h=36e5,n=Date.now();return [
+  {id:1,kind:'idea',body:'Хочу тёмную тему, вечером глаза устают',status:'new',at:new Date(n-2*h).toISOString(),nick:'Аня'},
+  {id:2,kind:'bug',body:'Иногда фигура не ставится в правый нижний угол, хотя место есть',status:'new',at:new Date(n-5*h).toISOString(),nick:'Игрок 4821'},
+  {id:3,kind:'idea',body:'Добавьте достижения за серии дней',status:'seen',at:new Date(n-30*h).toISOString(),nick:'Дима'},
+  {id:4,kind:'other',body:'Очень залипательно, играю в метро каждый день!',status:'done',at:new Date(n-50*h).toISOString(),nick:'Марина'}]}
 
 // ---------- поздравления ----------
 function celebrate(ids,k){let seen=[];try{seen=JSON.parse(localStorage.getItem(demo?'pult.won.demo':'pult.won')||'[]')}catch(e){}
