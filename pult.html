@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Пульт проектов</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15120f);--ink:light-dark(#2b2420,#f4ece2);--mute:light-dark(#7a6c60,#a99a8b);
+--card:light-dark(#fff,#211c18);--line:light-dark(#e6dccd,#332b25);--ok:#22b35e;--okbg:light-dark(#dff6e8,#123222);
+--y:#ffc23d;--r:#ff5a4e;--b:#3d9bff;--v:#8b5cf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{margin:0;line-height:1.1}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+h2{font-size:22px;font-weight:700}
+button,input{font:inherit}
+button{min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top .meta{color:var(--mute);font-size:14px}
+.top .acts{display:flex;gap:8px;flex-wrap:wrap}
+.demo{display:inline-block;background:var(--y);color:#2b2420;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-left:6px;vertical-align:middle}
+[hidden]{display:none!important}
+/* вход */
+.login{max-width:420px;margin:8vh auto 0;display:grid;gap:14px}
+.login p{margin:0;color:var(--mute)}
+.login label{display:grid;gap:6px;font-weight:500}
+.login input{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px}
+.login .pri{background:var(--ink);color:var(--bg);border:0}
+.err{color:var(--r);font-weight:500;min-height:1.5em}
+.cubes{display:grid;grid-template-columns:repeat(4,28px);gap:6px}
+.cubes i{height:28px;border-radius:7px;display:block}
+/* главная */
+.hero{display:grid;gap:8px;margin-bottom:22px}
+.hero p{margin:0;color:var(--mute);font-size:17px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.proj{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:20px;border-radius:22px;color:#fff;text-align:left;min-height:300px;border:0;overflow:hidden;transition:transform .15s}
+.proj:hover{transform:translateY(-3px)}
+.proj .pic{height:96px;display:flex;align-items:flex-end;gap:8px}
+.proj h3{font-size:26px;font-weight:800}
+.proj .st{font-size:14px;opacity:.9;font-weight:500;margin-top:4px}
+.proj .kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.proj .kp div{background:rgba(255,255,255,.18);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.25}
+.proj .kp b{display:block;font-size:22px;font-weight:800}
+.proj .badge{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.22);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.proj.dim{filter:saturate(.75)}
+/* детали */
+.back{margin-bottom:14px}
+.head{display:grid;gap:10px;padding:22px;border-radius:22px;color:#fff;margin-bottom:16px}
+.head p{margin:0;opacity:.92;font-size:17px;max-width:70ch}
+.head .bar{height:12px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden}
+.head .bar i{display:block;height:100%;background:#fff;border-radius:999px;transition:width .8s}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:20px}
+.tile{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px;position:relative;transition:background .4s,border-color .4s}
+.tile .l{color:var(--mute);font-size:14px;font-weight:500;padding-right:36px}
+.tile .v{font-size:38px;font-weight:800;line-height:1}
+.tile .g{font-size:14px;color:var(--mute)}
+.tile .pb{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.tile .pb i{display:block;height:100%;border-radius:999px;transition:width .8s}
+.tile .h{font-size:13px;color:var(--mute)}
+.tile.won{background:var(--okbg);border-color:var(--ok)}
+.tile.won .v{color:var(--ok)}
+.tile.won::after{content:'✓';position:absolute;top:12px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:800}
+.tile.won.pop{animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.05)}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+.panel .sub{color:var(--mute);font-size:14px;margin:0}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:3px;height:150px}
+.bars div{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative}
+.bars span{display:block;border-radius:3px 3px 0 0;min-height:0}
+.bars span+span{border-radius:3px 3px 0 0}
+.ax{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);font-size:12px;color:var(--mute)}
+.ax span{white-space:nowrap;overflow:visible}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.funnel{display:grid;gap:8px}
+.funnel .row{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.funnel .row div{height:26px;border-radius:8px;transition:width .8s}
+.funnel .row b{font-size:16px}
+.plan{display:grid;gap:10px}
+.plan .it{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.plan .it i{width:26px;height:26px;border-radius:50%;border:2px dashed var(--mute);display:block;margin-top:2px}
+.plan .it b{display:block}
+.plan .it span{color:var(--mute);font-size:14px}
+.note{color:var(--mute);font-size:13px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,40px);opacity:0;background:var(--ok);color:#fff;font-weight:700;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.35s;z-index:30;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+  <section id="vLogin" class="login" hidden>
+    <div class="cubes" aria-hidden="true"><i style="background:var(--y)"></i><i style="background:var(--r)"></i><i style="background:var(--b)"></i><i style="background:var(--v)"></i></div>
+    <h1>Пульт проектов</h1>
+    <p>Статистика игр и маркетплейса. Вход только для владельца.</p>
+    <form id="fLogin" class="login" style="margin:0">
+      <label>Почта<input id="em" type="email" autocomplete="username" required></label>
+      <label>Пароль<input id="pw" type="password" autocomplete="current-password" required></label>
+      <div class="err" id="lErr" role="alert"></div>
+      <button class="pri" type="submit" id="lBtn">Войти</button>
+    </form>
+    <button id="demoBtn" type="button">Посмотреть на примере</button>
+  </section>
+
+  <section id="vApp" hidden>
+    <div class="top">
+      <div class="meta" id="meta"></div>
+      <div class="acts"><button id="reload" type="button">Обновить</button><button id="out" type="button">Выйти</button></div>
+    </div>
+    <div id="vHome"></div>
+    <div id="vProj"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const SB='https://abdocsqqsrqruxtyvany.supabase.co',SBK='sb_publishable_oL6V51iL-aEhka9Q8QLMVg_h_bhFZbc';
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let auth=null,data=null,demo=false;
+
+// ---------- сервер ----------
+async function call(path,body,token){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),10000);
+  try{const r=await fetch(SB+path,{method:'POST',signal:ac.signal,headers:{apikey:SBK,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body||{})});
+    const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+    if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description))||('HTTP '+r.status));e.status=r.status;throw e}return j}
+  finally{clearTimeout(t)}}
+function keep(j){auth={at:j.access_token,rt:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};try{localStorage.setItem('pult.auth',JSON.stringify(auth))}catch(e){}}
+function forget(){auth=null;try{localStorage.removeItem('pult.auth')}catch(e){}}
+async function token(){if(auth&&auth.exp>Date.now()/1000+60)return auth.at;
+  if(auth&&auth.rt){keep(await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:auth.rt}));return auth.at}
+  throw Object.assign(new Error('login'),{status:401})}
+async function load(){if(demo){data=sample();return}
+  data=await call('/rest/v1/rpc/stats',{},await token())}
+
+// ---------- проекты и цели (из плана) ----------
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+const PROJECTS=[
+ {id:'kubiki',name:'Кубики',color:'#e8a400',stage:'Блоки 1–2 · тест на друзьях',status:'Идёт тест',live:true,
+  pic:'<div style="display:grid;grid-template-columns:repeat(3,26px);gap:5px">'+['#fff','#ff5a4e','#fff','#3d9bff','#fff','#fff','#fff','#2b2420','#8b5cf6'].map(c=>`<i style="height:26px;border-radius:6px;background:${c};display:block;opacity:${c==='#fff'?.9:1}"></i>`).join('')+'</div>'},
+ {id:'cards',name:'Карточная игра',color:'#e5483d',stage:'Блок 3 · игра по сети',status:'Следующий',
+  pic:'<div style="position:relative;width:120px;height:96px">'+[[-14,'#fff'],[0,'#ffc23d'],[14,'#3d9bff']].map(([a,c],i)=>`<i style="position:absolute;left:${30+i*14}px;bottom:0;width:54px;height:80px;border-radius:9px;background:${c};border:3px solid #fff;transform:rotate(${a}deg);transform-origin:bottom center;display:block;box-shadow:0 4px 10px rgba(0,0,0,.2)"></i>`).join('')+'</div>',
+  plan:[['Тестировщиков','30+'],['Играют через неделю','20%'],['Доиграли партию без сбоев','4 человека с разных устройств'],['Чужие карты не видны через инструменты браузера','проверка на взлом']]},
+ {id:'levels',name:'Игра с уровнями',color:'#2f7fe0',stage:'Блок 4 · «проходилка»',status:'Позже',
+  pic:'<div style="display:flex;align-items:flex-end;gap:6px">'+[30,46,62,78,94].map((h,i)=>`<i style="width:24px;height:${h}px;border-radius:6px 6px 0 0;background:${i===4?'#ffc23d':'rgba(255,255,255,.85)'};display:block"></i>`).join('')+'</div>',
+  plan:[['Тестировщиков','50+'],['Возврат на следующий день','30%'],['Уровней, проверенных на решаемость','50'],['Самый трудный уровень бросают','не больше 20% дошедших']]},
+ {id:'market',name:'Маркетплейс',color:'#7a4fe0',stage:'Блоки 6–7 · аренда, продажа, мастера',status:'Позже',
+  pic:'<svg width="110" height="96" viewBox="0 0 110 96" aria-hidden="true"><path d="M10 48 55 10l45 38" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><rect x="22" y="44" width="66" height="48" rx="6" fill="#fff"/><rect x="47" y="62" width="17" height="30" rx="3" fill="#ffc23d"/></svg>',
+  plan:[['Мастеров на тесте','30'],['Заказчиков','100'],['Реальных заказов','50+'],['Тест в одном городе','мастера и заказчики из одного города'],['Нельзя прочитать чужой чат, телефон или заявку','проверка на взлом']]}
+];
+// цели «Кубиков»: этап 1 (10 игроков, >5 минут, 3 из 10 вернулись) и ориентиры на 30–100 тестеров
+function kubikiKpi(d){const d1=d.d1||{cohort:0,back:0},d7=d.d7||{cohort:0,back:0};
+  return [
+  {id:'played',l:'Сыграли хотя бы партию',v:d.played,t:10,u:'',h:`Цель этапа — 10 человек. Дальше — 30–100. Всего заходили: ${d.players}`},
+  {id:'mins',l:'Минут игры в день на человека',v:+d.mins_avg||0,t:5,u:' мин',h:'Цель из плана: сессия дольше 5 минут',f:1},
+  {id:'d1',l:'Вернулись на следующий день',v:pct(d1.back,d1.cohort),t:30,u:'%',h:d1.cohort?`${d1.back} из ${d1.cohort} новичков`:'Появится через день после первых игроков',few:d1.cohort<5},
+  {id:'d7',l:'Вернулись через неделю',v:pct(d7.back,d7.cohort),t:15,u:'%',h:d7.cohort?`${d7.back} из ${d7.cohort} новичков`:'Появится через 7 дней',few:d7.cohort<5},
+  {id:'games',l:'Партий в день на человека',v:+d.games_avg||0,t:3,u:'',h:'Залипательность: сколько раз за день начинают заново',f:1},
+  {id:'share',l:'Делятся игрой',v:pct(d.sharers,d.players),t:20,u:'%',h:`${d.sharers} из ${d.players} игроков отправили ссылку · пар друзей: ${d.friendships}`}]}
+
+// ---------- отрисовка ----------
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const fmtD=s=>s.slice(8)+'.'+s.slice(5,7);
+function route(){const h=location.hash.slice(1);const p=PROJECTS.find(x=>x.id===h);
+  $('vHome').hidden=!!p;$('vProj').hidden=!p;if(p)drawProj(p);else drawHome();window.scrollTo(0,0)}
+function drawHome(){const k=data?kubikiKpi(data):[];const won=k.filter(x=>x.v>=x.t&&!x.few).length;
+  const lead=data?`Кубики: ${data.played} ${plural(data.played,'игрок','игрока','игроков')} на тесте, выполнено ${won} из ${k.length} целей`:'Проекты';
+  $('vHome').innerHTML=`<div class="hero"><h1>${esc(lead)}</h1><p>Четыре проекта по плану. Нажмите на карточку, чтобы открыть подробности. Зелёным отмечены цели, которых уже достигли.</p></div>
+  <div class="grid">${PROJECTS.map(p=>{const kk=p.live&&data?k:null;
+    return `<a class="proj${p.live?'':' dim'}" href="#${p.id}" style="background:${p.color};text-decoration:none">
+      <span class="badge">${esc(p.live?`${won} из ${k.length} целей`:p.status)}</span>
+      <div class="pic">${p.pic}</div>
+      <div><h3>${esc(p.name)}</h3><div class="st">${esc(p.stage)}</div></div>
+      <div class="kp">${kk?kk.slice(0,4).map(x=>`<div>${esc(x.l)}<b>${x.v>=x.t&&!x.few?'✓ ':''}${esc(x.v)}${esc(x.u)}</b></div>`).join('')
+        :p.plan.slice(0,2).map(([a,b])=>`<div>Цель · ${esc(a.toLowerCase())}<b>${esc(b)}</b></div>`).join('')}</div></a>`}).join('')}</div>
+  <p class="note">Цели взяты из «Плана: от игры до маркетплейса». Карточки других проектов оживут, когда они запустятся.</p>`}
+function bars(days,parts,max){const m=max||Math.max(1,...days.map(d=>parts.reduce((s,p)=>s+(d[p.k]||0),0)));
+  return `<div class="bars" role="img" aria-label="${esc(parts.map(p=>p.n).join(', '))} по дням">${days.map(d=>`<div title="${fmtD(d.d)}: ${parts.map(p=>p.n+' '+(d[p.k]||0)).join(', ')}">${parts.map(p=>`<span style="height:${(d[p.k]||0)*100/m}%;background:${p.c}"></span>`).join('')}</div>`).join('')}</div>
+  <div class="ax">${days.map((d,i)=>`<span>${(i%7===0&&i<days.length-4)||i===days.length-1?fmtD(d.d):''}</span>`).join('')}</div>`}
+function drawProj(p){
+  if(!p.live){$('vProj').innerHTML=`<button class="back" type="button" onclick="location.hash=''">← Все проекты</button>
+    <div class="head" style="background:${p.color}"><div class="pic" style="height:96px;display:flex;align-items:flex-end">${p.pic}</div><h1>${esc(p.name)}: ${esc(p.status.toLowerCase())}</h1><p>${esc(p.stage)}. Статистика начнёт собираться, когда проект запустится. Вот цели, которые будем отслеживать:</p></div>
+    <div class="plan">${p.plan.map(([a,b])=>`<div class="it"><i></i><div><b>${esc(a)}</b><span>Цель: ${esc(b)}</span></div></div>`).join('')}</div>`;return}
+  if(!data)return;
+  const k=kubikiKpi(data);const won=k.filter(x=>x.v>=x.t&&!x.few);
+  const days=data.days.map(d=>({...d,ret:Math.max(0,d.dau-d.new)}));
+  const tot=days.reduce((s,d)=>({g:s.g+d.games,m:s.m+d.mins}),{g:0,m:0});
+  const f=[['Зашли в игру',data.players],['Сыграли партию',data.played],['Поделились ссылкой',data.sharers]];const fm=Math.max(1,f[0][1]);
+  $('vProj').innerHTML=`<button class="back" type="button" onclick="location.hash=''">← Все проекты</button>
+  <div class="head" style="background:${p.color}">
+    <h1>${won.length===k.length?'Все цели этапа выполнены!':`Выполнено ${won.length} из ${k.length} целей этапа`}</h1>
+    <p>${esc(p.stage)}. За 30 дней: ${tot.g} партий, ${tot.m} минут игры, лучший рекорд в классике — ${data.best}.</p>
+    <div class="bar"><i style="width:${won.length*100/k.length}%"></i></div></div>
+  <div class="tiles">${k.map(x=>{const ok=x.v>=x.t&&!x.few;return `<div class="tile${ok?' won':''}" data-id="${x.id}">
+    <div class="l">${esc(x.l)}</div><div class="v">${esc(x.v)}${esc(x.u)}</div>
+    <div class="g">Цель: ${esc(x.t)}${esc(x.u)}${x.few?' · пока мало данных':''}</div>
+    <div class="pb"><i style="width:${Math.min(100,x.v*100/x.t)}%;background:${ok?'var(--ok)':p.color}"></i></div>
+    <div class="h">${esc(x.h)}</div></div>`}).join('')}</div>
+  <div class="charts">
+    <div class="panel"><h2>Игроки по дням</h2><p class="sub">Сколько человек заходило в игру каждый день, за 30 дней</p>
+      ${bars(days,[{k:'ret',n:'вернувшиеся',c:p.color},{k:'new',n:'новые',c:'var(--b)'}])}
+      <div class="leg"><span><i style="background:${p.color}"></i>вернувшиеся</span><span><i style="background:var(--b)"></i>новые</span></div></div>
+    <div class="panel"><h2>Партии по дням</h2><p class="sub">Сколько партий доиграли до конца за день</p>
+      ${bars(days,[{k:'games',n:'партий',c:'var(--r)'}])}
+      <div class="leg"><span><i style="background:var(--r)"></i>партий за день</span></div></div>
+    <div class="panel"><h2>Минуты игры по дням</h2><p class="sub">Сколько минут все вместе провели в игре</p>
+      ${bars(days,[{k:'mins',n:'минут',c:'var(--v)'}])}</div>
+    <div class="panel"><h2>Путь игрока</h2><p class="sub">Из всех, кто зашёл: сколько дошли до партии и поделились</p>
+      <div class="funnel">${f.map(([n,v],i)=>`<div class="row"><span>${esc(n)}</span><div style="width:${Math.max(2,v*100/fm)}%;background:${['var(--b)',p.color,'var(--ok)'][i]}"></div><b>${esc(v)}</b></div>`).join('')}</div>
+      <p class="sub">Задание дня сегодня сыграли: ${esc(days.at(-1).daily)} чел.</p></div>
+  </div>
+  <p class="note">Возврат считается по новичкам последних 30 дней: «на следующий день» — зашёл на второй день после первого входа, «через неделю» — на восьмой. Пока новичков меньше 5, цель не засчитывается, чтобы случайность не выглядела успехом.</p>`;
+  celebrate(won.map(x=>x.id),k);
+}
+
+// ---------- поздравления ----------
+function celebrate(ids,k){let seen=[];try{seen=JSON.parse(localStorage.getItem(demo?'pult.won.demo':'pult.won')||'[]')}catch(e){}
+  if(demo)seen=[];const fresh=ids.filter(i=>!seen.includes(i));if(!fresh.length)return;
+  fresh.forEach(i=>document.querySelector(`.tile[data-id="${i}"]`)?.classList.add('pop'));
+  const names=fresh.map(i=>k.find(x=>x.id===i).l.toLowerCase());
+  toast(fresh.length===1?`Цель достигнута: ${names[0]} 🎉`:`Достигнуто целей: ${fresh.length} 🎉`);confetti();
+  if(!demo)try{localStorage.setItem('pult.won',JSON.stringify([...new Set([...seen,...ids])]))}catch(e){}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3500)}
+function confetti(){if(calm)return;const c=$('fx'),x=c.getContext('2d');const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;
+  const cols=['#ffc23d','#ff5a4e','#3d9bff','#22b35e','#8b5cf6','#ffffff'];
+  const ps=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*W*.03,vy:-Math.random()*H*.03-H*.005,s:(6+Math.random()*8)*devicePixelRatio,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let n=0;(function step(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=H*.0009;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++n<170)requestAnimationFrame(step);else x.clearRect(0,0,W,H)})()}
+
+// ---------- пример данных ----------
+function sample(){const t=new Date();const days=[];let r=7;
+  for(let i=29;i>=0;i--){const d=new Date(t);d.setDate(t.getDate()-i);const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const nw=i>22?Math.round(Math.random()*2):i>8?1+Math.round(Math.random()*3):Math.round(Math.random()*2);r=Math.max(1,Math.round(r*.85+nw*.9));
+    const dau=nw+r;days.push({d:iso,dau,new:nw,games:Math.round(dau*(2+Math.random()*2.5)),daily:Math.round(dau*.6),mins:Math.round(dau*(4+Math.random()*4)),shares:Math.round(Math.random()*2)})}
+  return {today:days.at(-1).d,players:42,played:37,friendships:11,sharers:9,mins_avg:6.4,games_avg:3.2,d1:{cohort:34,back:12},d7:{cohort:21,back:2},best:2360,days}}
+
+// ---------- запуск ----------
+async function show(){try{await load()}catch(e){if(e.status===401||e.status===400||e.message==='login'){forget();$('vApp').hidden=true;$('vLogin').hidden=false;return}
+    $('meta').textContent='Нет связи с сервером: '+e.message;return}
+  $('vLogin').hidden=true;$('vApp').hidden=false;
+  $('meta').innerHTML=(demo?'Пример данных<span class="demo">не настоящие цифры</span>':'Обновлено '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'}));
+  route()}
+$('fLogin').addEventListener('submit',async e=>{e.preventDefault();$('lErr').textContent='';$('lBtn').disabled=true;
+  try{keep(await call('/auth/v1/token?grant_type=password',{email:$('em').value.trim(),password:$('pw').value}));$('pw').value='';demo=false;await show();
+    if(!data){$('lErr').textContent='Вход выполнен, но у аккаунта нет доступа к статистике'}}
+  catch(err){$('lErr').textContent=/forbidden/.test(err.message)?'У этого аккаунта нет доступа к пульту':err.status===400?'Неверная почта или пароль':'Нет связи с сервером'}
+  finally{$('lBtn').disabled=false}});
+$('demoBtn').addEventListener('click',()=>{demo=true;show()});
+$('out').addEventListener('click',()=>{forget();demo=false;data=null;location.hash='';$('vApp').hidden=true;$('vLogin').hidden=false});
+$('reload').addEventListener('click',show);
+addEventListener('hashchange',()=>{if(data)route()});
+try{const a=JSON.parse(localStorage.getItem('pult.auth')||'null');if(a&&typeof a.rt==='string')auth=a}catch(e){}
+if(auth)show();else $('vLogin').hidden=false;
+}
+</script>
+</body>
+</html>

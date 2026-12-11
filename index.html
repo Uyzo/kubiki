@@ -486,6 +486,9 @@ try{const q=new URLSearchParams(location.search);
   if(q.has('c')||q.has('f'))try{history.replaceState(null,'',location.pathname)}catch(e){}}catch(e){}
 setMode(mode);
 srvMe().then(()=>{rpcQuiet('log_event',{p_kind:'open'});srvSync()}).catch(()=>{});
+// минуты игры: отметка раз в минуту, только пока человек действительно играет
+let lastAct=0;window.addEventListener('pointerdown',()=>{lastAct=Date.now()},{passive:true});
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastAct<90000&&profile)rpcQuiet('log_event',{p_kind:'ping',p_mode:mode})},60000);
 
 (async()=>{try{
   const db=await window.claude?.use('db');const user=await window.claude?.use('user');if(!db||!user)return;
