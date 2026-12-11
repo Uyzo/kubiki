@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Кубики</title>
+<meta name="claude:search" content="Блок-головоломка на поле 8×8: перетаскиваете фигуры на поле, заполненные ряды и столбцы исчезают и приносят очки. Есть комбо, рекорд и сохранение партии. Яркие глянцевые кубики на тёмной деревянной доске, похоже на жанр block puzzle.">
+<meta name="theme-color" content="#2b2420">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: игривый, сочный, но аккуратный — как дорогая настольная игра
+   IDEA: деревянная доска с глянцевыми кубиками-леденцами
+   PICTURE: сама доска 8×8 и лоток с тремя фигурами — это и есть картинка
+   COLOUR and TYPE: тёмный орех, кремовый фон, шесть конфетных цветов; Rubik
+   LAYOUT: одна колонка: счёт, доска, лоток, кнопки; всё помещается на экран телефона */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15120f);--ink:light-dark(#2b2420,#f4ece2);--mute:light-dark(#7a6c60,#a99a8b);
+--board:#2b2420;--slot:#3a312b;--edge:light-dark(#d9cfc2,#2e2723);--btn:light-dark(#fff,#241f1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;position:fixed;inset:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{max-width:460px;height:100%;margin:0 auto;padding:12px 14px 16px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.score{text-align:center;font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.best{justify-self:end;display:flex;align-items:center;gap:6px;color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums}
+.best svg{width:18px;height:18px}
+.boardwrap{position:relative;width:min(100%,calc(100dvh - 330px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));margin:0 auto}
+.board{--gap:4px;display:grid;grid-template-columns:repeat(8,1fr);gap:var(--gap);padding:8px;background:var(--board);border-radius:18px;
+box-shadow:0 10px 30px -12px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.06);aspect-ratio:1;touch-action:none}
+.c{border-radius:7px;background:var(--slot);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.k,.c.f{box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.35)}
+.c.f{background:var(--col)}
+.c.gh{background:var(--col);opacity:.45}
+.c.ln{filter:brightness(1.35)}
+.c.pop{animation:pop .32s ease-in forwards}
+@keyframes pop{0%{transform:scale(1);filter:brightness(1.6)}100%{transform:scale(.2);opacity:0}}
+.toast{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:34px;font-weight:800;color:#fff;pointer-events:none;
+text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
+.toast.on{animation:rise .9s ease-out}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-90%)}}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:150px;flex:none}
+.slot{display:grid;place-items:center;border-radius:16px;border:2px dashed var(--edge);touch-action:none;cursor:grab}
+.slot.no .pc{opacity:.3}
+.pc{display:grid;gap:3px}
+.pc i{display:block;width:var(--s);height:var(--s);border-radius:5px}
+.pc i.k{background:var(--col)}
+.drag{position:fixed;left:0;top:0;z-index:5;pointer-events:none;display:grid;gap:4px;will-change:transform;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.drag i{display:block;border-radius:7px}
+.bar{display:flex;gap:10px;justify-content:center}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid var(--edge);background:var(--btn);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
+.over{position:absolute;inset:0;display:none;place-items:center;background:rgba(21,18,15,.78);border-radius:18px;color:#fff;text-align:center}
+.over.on{display:grid}
+.over b{display:block;font-size:56px;font-weight:800;line-height:1}
+.over p{margin:6px 0 18px;color:#e6d9ca}
+.over button{background:#ffc23d;color:#2b2420;border:0;font-size:18px;padding:0 28px}
+.note{text-align:center;color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:reduce){.c.pop,.toast.on{animation-duration:.01s}}
+@media(max-height:640px){.score{font-size:34px}.tray{height:110px}.boardwrap{width:min(100%,calc(100dvh - 270px))}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <h1>Кубики</h1>
+    <div class="score" id="score" aria-live="polite">0</div>
+    <div class="best" title="Рекорд"><svg viewBox="0 0 24 24" fill="#ffc23d" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><span id="best">0</span></div>
+  </div>
+  <div class="boardwrap">
+    <div class="board" id="board" aria-label="Игровое поле 8 на 8"></div>
+    <div class="toast" id="toast"></div>
+    <div class="over" id="over"><div><p style="margin:0 0 8px">Ходов больше нет</p><b id="final">0</b><p id="finalBest">Рекорд: 0</p><button id="again">Ещё раз</button></div></div>
+  </div>
+  <div class="tray" id="tray"></div>
+  <div class="bar"><button id="restart">Новая игра</button><button id="snd" aria-pressed="true">Звук: вкл</button></div>
+  <div class="note" id="sync">Перетащите фигуру на поле</div>
+</div>
+<script>
+{
+const N=8;
+const COLORS=['#ff5a4e','#ffc23d','#3ec46d','#3aa0ff','#b06cff','#ff8f3a'];
+const RAW=[['#'],['##'],['#','#'],['###'],['#','#','#'],['####'],['#','#','#','#'],['#####'],['#','#','#','#','#'],
+['##','##'],['###','###','###'],['##','#.'],['##','.#'],['#.','##'],['.#','##'],
+['#..','###'],['..#','###'],['###','#..'],['###','..#'],['#.','#.','##'],['.#','.#','##'],['##','#.','#.'],['##','.#','.#'],
+['###','.#.'],['.#.','###'],['#.','##','#.'],['.#','##','.#'],['##.','.##'],['.##','##.'],['#.','##','.#'],['.#','##','#.'],
+['#..','#..','###'],['..#','..#','###'],['###','#..','#..'],['###','..#','..#']];
+const SHAPES=RAW.map(rows=>{const cells=[];rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')cells.push([y,x])}));
+  return {cells,h:rows.length,w:rows[0].length}});
+
+const $=id=>document.getElementById(id);
+const boardEl=$('board'),trayEl=$('tray');
+let S; // состояние: board[64], tray[3], score, combo
+let best=0, sound=true, store=null, saving=false, dirty=false;
+
+for(let i=0;i<N*N;i++){const d=document.createElement('div');d.className='c';boardEl.appendChild(d)}
+const cellEls=[...boardEl.children];
+
+const fits=(b,sh,r,c)=>sh.cells.every(([y,x])=>{const R=r+y,C=c+x;return R>=0&&C>=0&&R<N&&C<N&&!b[R*N+C]});
+const anyFit=(b,sh)=>{for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c))return true;return false};
+const rnd=n=>Math.floor(Math.random()*n);
+
+function newTray(b){
+  for(let t=0;t<30;t++){const tr=[0,1,2].map(()=>({s:rnd(SHAPES.length),k:rnd(COLORS.length)}));
+    if(tr.some(p=>anyFit(b,SHAPES[p.s])))return tr}
+  return [0,1,2].map(()=>({s:0,k:rnd(COLORS.length)}));
+}
+function fresh(){const b=Array(N*N).fill(0);return {board:b,tray:newTray(b),score:0,combo:0}}
+
+function lines(b){const rows=[],cols=[];
+  for(let r=0;r<N;r++){let f=true;for(let c=0;c<N;c++)if(!b[r*N+c]){f=false;break}if(f)rows.push(r)}
+  for(let c=0;c<N;c++){let f=true;for(let r=0;r<N;r++)if(!b[r*N+c]){f=false;break}if(f)cols.push(c)}
+  return {rows,cols}}
+function lineCells({rows,cols}){const set=new Set();rows.forEach(r=>{for(let c=0;c<N;c++)set.add(r*N+c)});cols.forEach(c=>{for(let r=0;r<N;r++)set.add(r*N+c)});return set}
+
+function drawBoard(){S.board.forEach((v,i)=>{const e=cellEls[i];e.className='c'+(v?' f':'');if(v)e.style.setProperty('--col',COLORS[v-1]);else e.style.removeProperty('--col')})}
+function drawTray(){
+  const cell=Math.min(22,Math.floor(trayEl.clientWidth/3/6));
+  trayEl.innerHTML=S.tray.map((p,i)=>{if(!p)return `<div class="slot" data-i="${i}"></div>`;
+    const sh=SHAPES[p.s];const set=new Set(sh.cells.map(([y,x])=>y*5+x));let h='';
+    for(let y=0;y<sh.h;y++)for(let x=0;x<sh.w;x++)h+=set.has(y*5+x)?'<i class="k"></i>':'<i></i>';
+    const ok=anyFit(S.board,sh);
+    return `<div class="slot${ok?'':' no'}" data-i="${i}" aria-label="Фигура ${i+1}"><div class="pc" style="--s:${cell}px;--col:${COLORS[p.k]};grid-template-columns:repeat(${sh.w},${cell}px)">${h}</div></div>`}).join('');
+}
+function drawScore(){$('score').textContent=S.score;$('best').textContent=Math.max(best,S.score)}
+function render(){drawBoard();drawTray();drawScore()}
+
+// звук
+let ac=null;
+function beep(f,d=.08,t=0){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime+t);
+  g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch(e){}}
+
+function toast(txt){const t=$('toast');t.textContent=txt;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+
+function place(i,r,c){
+  const p=S.tray[i],sh=SHAPES[p.s];
+  sh.cells.forEach(([y,x])=>S.board[(r+y)*N+c+x]=p.k+1);
+  S.tray[i]=null;S.score+=sh.cells.length;
+  const L=lines(S.board),n=L.rows.length+L.cols.length;
+  if(n){const cl=lineCells(L);S.combo++;const pts=10*n*n*S.combo;S.score+=pts;
+    drawBoard();cl.forEach(k=>cellEls[k].classList.add('pop'));cl.forEach(k=>S.board[k]=0);
+    setTimeout(drawBoard,330);
+    toast(n>1||S.combo>1?`+${pts}${S.combo>1?'  комбо ×'+S.combo:''}`:`+${pts}`);
+    [523,659,784,1046].slice(0,Math.min(4,n+1)).forEach((f,j)=>beep(f,.12,j*.06));
+  }else{S.combo=0;drawBoard();beep(330,.05)}
+  if(S.tray.every(x=>!x))S.tray=newTray(S.board);
+  drawTray();drawScore();
+  if(S.score>best){best=S.score}
+  if(!S.tray.some(p=>p&&anyFit(S.board,SHAPES[p.s])))setTimeout(gameOver,n?450:150);
+  save();
+}
+function gameOver(){$('final').textContent=S.score;$('finalBest').textContent='Рекорд: '+best;$('over').classList.add('on');beep(196,.3)}
+function restart(){S=fresh();$('over').classList.remove('on');render();save()}
+
+// перетаскивание
+let drag=null;
+function geom(){const r=boardEl.getBoundingClientRect();const pad=8,gap=4;const cell=(r.width-pad*2-gap*(N-1))/N;return {x:r.left+pad,y:r.top+pad,cell,pitch:cell+gap}}
+function clearPreview(){cellEls.forEach(e=>{if(e.classList.contains('gh')){e.classList.remove('gh');if(!e.classList.contains('f'))e.style.removeProperty('--col')}e.classList.remove('ln')})}
+trayEl.addEventListener('pointerdown',e=>{
+  const slot=e.target.closest('.slot');if(!slot||drag)return;const i=+slot.dataset.i;const p=S.tray[i];if(!p)return;
+  e.preventDefault();const sh=SHAPES[p.s],g=geom();
+  const el=document.createElement('div');el.className='drag';el.style.gridTemplateColumns=`repeat(${sh.w},${g.cell}px)`;
+  const set=new Set(sh.cells.map(([y,x])=>y*5+x));let h='';
+  for(let y=0;y<sh.h;y++)for(let x=0;x<sh.w;x++)h+=set.has(y*5+x)?`<i class="k" style="width:${g.cell}px;height:${g.cell}px;background:${COLORS[p.k]}"></i>`:`<i style="width:${g.cell}px;height:${g.cell}px"></i>`;
+  el.innerHTML=h;document.body.appendChild(el);
+  const lift=e.pointerType==='touch'?g.pitch*sh.h*0.5+60:20;
+  drag={i,sh,el,g,lift,w:sh.w*g.pitch-4,h:sh.h*g.pitch-4,pos:null,id:e.pointerId};
+  slot.style.visibility='hidden';try{slot.releasePointerCapture&&slot.releasePointerCapture(e.pointerId)}catch(_){}lastE=e;frame();beep(440,.03);
+});
+let lastE=null,raf=0;
+function move(e){if(!drag||e.pointerId!==drag.id)return;lastE=e;if(!raf)raf=requestAnimationFrame(frame)}
+function frame(){raf=0;const e=lastE;if(!drag||!e)return;
+  const {el,g,w,h,lift,sh}=drag;const lx=e.clientX-w/2,ly=e.clientY-h-lift+(e.pointerType==='touch'?0:h/2);
+  el.style.transform=`translate3d(${lx}px,${ly}px,0)`;
+  const c=Math.round((lx-g.x)/g.pitch),r=Math.round((ly-g.y)/g.pitch);
+  const key=r+','+c;if(key===drag.key)return;drag.key=key;
+  clearPreview();
+  if(fits(S.board,sh,r,c)){drag.pos=[r,c];const col=COLORS[S.tray[drag.i].k];const tmp=S.board.slice();
+    sh.cells.forEach(([y,x])=>{const k=(r+y)*N+c+x;tmp[k]=1;cellEls[k].classList.add('gh');cellEls[k].style.setProperty('--col',col)});
+    lineCells(lines(tmp)).forEach(k=>cellEls[k].classList.add('ln'));
+  }else drag.pos=null;
+}
+function end(e){if(!drag||e.pointerId!==drag.id)return;if(raf){cancelAnimationFrame(raf);raf=0}lastE=e;frame();const d=drag;drag=null;clearPreview();d.el.remove();
+  const slot=trayEl.querySelector(`[data-i="${d.i}"]`);if(slot)slot.style.visibility='';
+  if(d.pos)place(d.i,d.pos[0],d.pos[1]);}
+window.addEventListener('pointermove',move,{passive:true});
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+window.addEventListener('resize',drawTray);
+
+$('restart').addEventListener('click',restart);$('again').addEventListener('click',restart);
+$('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent='Звук: '+(sound?'вкл':'выкл');$('snd').setAttribute('aria-pressed',sound);
+  try{localStorage.setItem('kubiki.sound',sound?'1':'0')}catch(e){}});
+
+// сохранение: на устройстве всегда, в облаке Claude — если доступно
+function valid(s){return s&&Array.isArray(s.board)&&s.board.length===64&&s.board.every(v=>Number.isInteger(v)&&v>=0&&v<=COLORS.length)
+  &&Array.isArray(s.tray)&&s.tray.length===3&&s.tray.every(p=>p===null||(Number.isInteger(p.s)&&p.s>=0&&p.s<SHAPES.length&&Number.isInteger(p.k)&&p.k>=0&&p.k<COLORS.length))
+  &&Number.isFinite(s.score)&&s.score>=0}
+function snapshot(){return {board:S.board.slice(),tray:S.tray.map(p=>p&&{s:p.s,k:p.k}),score:S.score,combo:S.combo,best,at:Date.now()}}
+async function save(){
+  try{localStorage.setItem('kubiki.v1',JSON.stringify(snapshot()))}catch(e){}
+  if(!store)return;if(saving){dirty=true;return}
+  saving=true;try{await store.set(snapshot())}catch(e){$('sync').textContent='Облако недоступно, игра сохранена на устройстве'}
+  saving=false;if(dirty){dirty=false;save()}
+}
+function load(s){if(!valid(s))return false;S={board:s.board.slice(),tray:s.tray.map(p=>p&&{s:p.s,k:p.k}),score:Math.floor(s.score),combo:Math.max(0,Math.floor(s.combo||0))};
+  best=Math.max(best,Math.floor(s.best||0),S.score);return true}
+
+let local=null;try{local=JSON.parse(localStorage.getItem('kubiki.v1')||'null');sound=localStorage.getItem('kubiki.sound')!=='0'}catch(e){}
+$('snd').textContent='Звук: '+(sound?'вкл':'выкл');
+if(!load(local))S=fresh();
+render();
+if(!S.tray.some(p=>p&&anyFit(S.board,SHAPES[p.s])))gameOver();
+
+(async()=>{try{
+  const db=await window.claude?.use('db');const user=await window.claude?.use('user');if(!db||!user)return;
+  const id=await user.id();const ref=db.doc('data/users/'+id+'/kubiki');
+  const snap=await ref.get();
+  if(snap.exists){const v=snap.data();const loc=local&&valid(local)?local:null;
+    if(!loc||(v.at||0)>(loc.at||0)){if(load(v)){$('over').classList.remove('on');render();
+      if(!S.tray.some(p=>p&&anyFit(S.board,SHAPES[p.s])))gameOver()}}
+    else best=Math.max(best,Math.floor(v.best||0));drawScore()}
+  store=ref;$('sync').textContent='Партия и рекорд сохраняются между вашими устройствами';
+  if(!snap.exists)save();
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
