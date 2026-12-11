@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f4efe6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Выход">
+<title>Кубики: Выход</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* VOICE: игривый, сочный, но аккуратный — как дорогая настольная игра (родня «Кубиков»)
+   IDEA: деревянная рамка с цветными воротами; конфетные блоки уезжают в свои ворота
+   PICTURE: поле с воротами — это и есть картинка
+   COLOUR and TYPE: тёмный орех, кремовый фон, шесть конфетных цветов; Rubik
+   LAYOUT: карта уровней → поле, ходы и звёзды сверху, «Запас» и кнопки снизу */
+@font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(https://fonts.gstatic.com/s/rubik/v28/iJWKBXyIfDnIV7nBrXw.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15120f);--ink:light-dark(#2b2420,#f4ece2);--mute:light-dark(#7a6c60,#a99a8b);
+--board:#2b2420;--slot:#3a312b;--edge:light-dark(#d9cfc2,#2e2723);--btn:light-dark(#fff,#241f1b);--seg:light-dark(#e8e0d3,#221d19)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;position:fixed;inset:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{max-width:460px;height:100%;margin:0 auto;padding:10px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.app[hidden]{display:none}
+h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+h1 small{display:block;font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid var(--edge);background:var(--btn);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:0 12px;min-height:44px;border-radius:14px;background:var(--seg);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill.off{color:var(--mute)}
+
+/* карта уровней */
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stars-total{font-weight:800;font-size:18px}
+.daily{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--board);color:#f4ece2;border:0;text-align:left;width:100%;min-height:72px}
+.daily b{display:block;font-size:18px}
+.daily span{color:#c9b9a6;font-weight:500;font-size:14px}
+.daily .ico{font-size:30px;flex:none}
+.grid{flex:1;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:start;padding:2px 2px 8px}
+.lv{aspect-ratio:1;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:20px;font-weight:800;border-radius:16px}
+.lv .st{font-size:11px;letter-spacing:1px;color:#e0a100;min-height:14px}
+.lv.cur{background:#ffc23d;border-color:#e0a100;color:#2b2420}
+.lv.cur .st{color:#2b2420}
+.lv.lock{background:var(--seg);border-color:transparent;color:var(--mute)}
+.lv.boss{border-width:2.5px;border-color:#b06cff}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:0}
+
+/* экран уровня */
+.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+.top .t{text-align:center;font-weight:800;font-size:18px;line-height:1.15}
+.top .t small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.goal{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.goal .pill{min-height:38px;font-size:15px}
+.goal .pill.ch{background:#ffc23d;color:#2b2420}
+.stage{flex:1 1 0;display:grid;place-items:center;min-height:0}
+.top,.goal,.hint,.dock{flex:none}
+.board{position:relative;background:var(--board);border-radius:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.06);touch-action:none}
+.board.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translate(-5px,2px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
+.cell{position:absolute;border-radius:7px;background:var(--slot);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.wall{position:absolute;border-radius:7px;background:repeating-linear-gradient(45deg,#5a4c42 0 6px,#4a3e36 6px 12px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.gate{position:absolute;border-radius:6px;background:var(--col);box-shadow:0 0 12px var(--col),inset 0 2px 0 rgba(255,255,255,.4)}
+.gate::after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(var(--dir),rgba(255,255,255,.35) 0 4px,transparent 4px 10px)}
+.blk{position:absolute;left:0;top:0;cursor:grab;transition:transform .12s ease-out;will-change:transform;z-index:2}
+.blk.drag{transition:transform .06s linear;z-index:5;filter:brightness(1.08) drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.blk i{position:absolute;border-radius:7px;background:var(--col);box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.35)}
+.blk.out{transition:transform .32s ease-in,opacity .32s ease-in;opacity:0;pointer-events:none}
+.blk.spin i{animation:spin .25s ease-out}
+@keyframes spin{from{transform:rotate(-90deg) scale(.8)}}
+.blk .arr{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:rgba(0,0,0,.35);font-weight:800;pointer-events:none}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:8}
+.fx i{position:absolute;width:9px;height:9px;border-radius:3px}
+.dock{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:stretch}
+.hold{position:relative;border-radius:16px;border:2px solid light-dark(#ecd9a8,#4a3d22);height:96px;display:grid;place-items:center;touch-action:none}
+.hold::before{content:'Запас';position:absolute;top:5px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--mute)}
+.hold.hov{background:rgba(255,194,61,.2);border-color:#ffc23d}
+.hold .pc{display:grid;gap:2px;margin-top:10px;cursor:grab}
+.hold .pc i{display:block;border-radius:4px;background:var(--col);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22)}
+.hold .pc i.e{background:none;box-shadow:none}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center}
+.acts button{padding:0 8px}
+.hint{min-height:20px;text-align:center;font-size:14px;color:var(--mute);margin:0}
+.toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:30px;font-weight:800;color:#fff;pointer-events:none;z-index:30;
+text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
+.toast.on{animation:rise 1s ease-out}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-95%)}}
+
+/* окно победы */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(21,18,15,.55);display:grid;place-items:center;padding:20px}
+.sheet[hidden]{display:none}
+.card{width:min(100%,360px);background:var(--bg);border-radius:22px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.card h2{margin:0;font-size:26px}
+.big-stars{color:#ffc23d;text-shadow:0 2px 0 #c98a00;font-size:46px;letter-spacing:6px;line-height:1}
+.big-stars .no{filter:grayscale(1);opacity:.25}
+.big-stars span{display:inline-block;animation:pop .4s backwards}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
+.card p{margin:0;color:var(--mute)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- карта уровней -->
+<main class="app" id="map">
+  <div class="mtop">
+    <h1>Кубики: Выход<small>Выведи каждый блок в его ворота</small></h1>
+    <div class="stars-total" id="tot">★ 0</div>
+  </div>
+  <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b>Уровень дня</b><span id="dailyTxt">Один на всех — сравни ходы с друзьями</span></span></button>
+  <div class="grid" id="grid"></div>
+  <p class="note">Черновик для теста · прогресс хранится на этом телефоне</p>
+</main>
+
+<!-- экран уровня -->
+<main class="app" id="play" hidden>
+  <div class="top">
+    <button id="back" aria-label="К карте уровней">←</button>
+    <div class="t" id="title">Уровень 1<small>Лучше всего: 4 хода</small></div>
+    <button id="restart" aria-label="Начать уровень заново">↺</button>
+  </div>
+  <div class="goal" id="goal"></div>
+  <div class="stage" id="stage"><div class="board" id="board"><div class="fx" id="fx"></div></div></div>
+  <p class="hint" id="hint">Тяни блок к воротам его цвета</p>
+  <div class="dock">
+    <div class="hold" id="hold" aria-label="Запас: перетащите сюда блок"></div>
+    <div class="acts">
+      <button id="undo">↶ Назад</button>
+      <span class="pill" id="rotP" title="Поворотов осталось">↻ 3</span>
+      <button id="share" style="grid-column:span 2">⚔ Бросить вызов</button>
+    </div>
+  </div>
+</main>
+
+<div class="sheet" id="win" hidden><div class="card">
+  <h2 id="wT">Пройдено!</h2>
+  <div class="big-stars" id="wS"></div>
+  <p id="wP"></p>
+  <div class="row"><button id="wShare">⚔ Вызов</button><button class="go" id="wNext">Дальше</button></div>
+  <button id="wMap">К уровням</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="gen.js"></script>
+<script src="levels.js"></script>
+<script>
+'use strict';
+const COLORS=['#ff5a4e','#ffc23d','#3ec46d','#3aa0ff','#b06cff','#ff8f3a'];
+const NAMES=['красные','жёлтые','зелёные','синие','фиолетовые','оранжевые'];
+const $=id=>document.getElementById(id);
+const KEY='vyhod.v1';
+const P=Object.assign({stars:{},best:{},daily:{}},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(P));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayNo=s=>Math.floor(Date.parse(s+'T00:00:00Z')/864e5);
+const ROT_BUDGET=3;
+const starsFor=(m,par)=>m<=par?3:m<=par+3?2:1;
+const TARGET=par=>par; // цель на 3 звезды = минимальное число ходов, найденное решателем
+
+/* ---------- состояние ---------- */
+let L=null,S=null,hist=[],ctx=null; // ctx: {kind:'lvl'|'day', n, day}
+const clone=o=>JSON.parse(JSON.stringify(o));
+function startLevel(c){
+  ctx=c;
+  const src=c.kind==='day'?DAILY[((dayNo(c.day)%DAILY.length)+DAILY.length)%DAILY.length]:LEVELS[c.n-1];
+  L={w:src.w,h:src.h,walls:src.walls||[],gates:src.gates,par:src.par,blocks:[]};
+  S={pos:src.blocks.map(b=>[b.y,b.x]),cells:src.blocks.map(b=>b.cells.map(q=>q.slice())),c:src.blocks.map(b=>b.c),hold:-1,moves:0,rot:ROT_BUDGET,done:false};
+  hist=[];
+  const ch=new URLSearchParams(location.search);
+  ctx.challenge=(ch.get('l')==(c.kind==='day'?'d':c.n)&&+ch.get('m'))||0;
+  $('map').hidden=true;$('play').hidden=false;$('win').hidden=true;
+  hud();layout();render(true);
+}
+// уровень в форме, понятной правилам gen.js
+const lvl=()=>({w:L.w,h:L.h,walls:L.walls,gates:L.gates,blocks:S.c.map((c,i)=>({c,cells:S.cells[i]}))});
+
+/* ---------- раскладка ---------- */
+let cs=40,pad=14;
+function layout(){
+  const st=$('stage'),W=st.clientWidth,H=st.clientHeight;
+  cs=Math.floor(Math.min((W-8)/(L.w+0.9),(H-8)/(L.h+0.9),62));pad=Math.round(cs*0.45);
+  const b=$('board');b.style.width=(L.w*cs+pad*2)+'px';b.style.height=(L.h*cs+pad*2)+'px';
+}
+const gap=()=>Math.max(3,Math.round(cs*0.08));
+const XY=(y,x)=>[pad+x*cs,pad+y*cs];
+
+/* ---------- отрисовка ---------- */
+function render(full){
+  const b=$('board');
+  if(full){
+    b.querySelectorAll('.cell,.wall,.gate,.blk').forEach(e=>e.remove());
+    const g=gap(),frag=document.createDocumentFragment();
+    for(let y=0;y<L.h;y++)for(let x=0;x<L.w;x++){
+      const e=document.createElement('div');const wall=L.walls.includes(y*L.w+x);
+      e.className=wall?'wall':'cell';const[px,py]=XY(y,x);
+      Object.assign(e.style,{left:px+g/2+'px',top:py+g/2+'px',width:cs-g+'px',height:cs-g+'px'});frag.appendChild(e);
+    }
+    const t=Math.max(6,Math.round(pad*0.42));
+    for(const q of L.gates){
+      const e=document.createElement('div');e.className='gate';e.style.setProperty('--col',COLORS[q.c]);
+      const horiz=q.side==='T'||q.side==='B',len=(q.b-q.a+1)*cs-4;
+      e.style.setProperty('--dir',horiz?'90deg':'0deg');
+      if(horiz){e.style.left=pad+q.a*cs+2+'px';e.style.width=len+'px';e.style.height=t+'px';e.style.top=(q.side==='T'?(pad-t)/2:pad+L.h*cs+(pad-t)/2)+'px'}
+      else{e.style.top=pad+q.a*cs+2+'px';e.style.height=len+'px';e.style.width=t+'px';e.style.left=(q.side==='L'?(pad-t)/2:pad+L.w*cs+(pad-t)/2)+'px'}
+      e.setAttribute('aria-label','Ворота: '+NAMES[q.c]);frag.appendChild(e);
+    }
+    b.appendChild(frag);
+  }
+  b.querySelectorAll('.blk').forEach(e=>e.remove());
+  S.pos.forEach((p,i)=>{if(p)b.appendChild(blkEl(i))});
+  holdRender();hud();
+}
+function blkEl(i){
+  const e=document.createElement('div');e.className='blk';e.dataset.i=i;e.style.setProperty('--col',COLORS[S.c[i]]);
+  const g=gap();
+  const has=new Set(S.cells[i].map(([y,x])=>y*9+x));
+  for(const[y,x]of S.cells[i]){const c=document.createElement('i');const r=has.has(y*9+x+1),d=has.has(y*9+x+9),l=has.has(y*9+x-1),u=has.has(y*9+x-9);
+    Object.assign(c.style,{left:x*cs+g/2+'px',top:y*cs+g/2+'px',width:cs-g+(r?g:0)+'px',height:cs-g+(d?g:0)+'px',
+      borderRadius:[!l&&!u,!r&&!u,!r&&!d,!l&&!d].map(k=>k?'7px':'2px').join(' ')});
+    if(d)c.style.boxShadow='inset 0 3px 0 rgba(255,255,255,'+(u?0:.35)+')';else if(u)c.style.boxShadow='inset 0 -4px 0 rgba(0,0,0,.22)';
+    e.appendChild(c)}
+  place(e,S.pos[i]);e.setAttribute('aria-label','Блок: '+NAMES[S.c[i]]);return e;
+}
+const place=(e,[y,x])=>{const[px,py]=XY(y,x);e.style.transform=`translate(${px}px,${py}px)`};
+function holdRender(){
+  const h=$('hold');h.innerHTML='';
+  if(S.hold<0)return;
+  const i=S.hold,bb=VG.bbox(S.cells[i]),set=new Set(S.cells[i].map(([y,x])=>y*9+x)),c=Math.min(16,Math.floor(70/Math.max(bb.w,bb.h)));
+  const pc=document.createElement('div');pc.className='pc';pc.style.setProperty('--col',COLORS[S.c[i]]);pc.style.gridTemplateColumns=`repeat(${bb.w},${c}px)`;
+  for(let y=0;y<bb.h;y++)for(let x=0;x<bb.w;x++){const k=document.createElement('i');if(!set.has(y*9+x))k.className='e';k.style.width=k.style.height=c+'px';pc.appendChild(k)}
+  h.appendChild(pc);
+}
+function hud(){
+  const left=S.pos.filter(Boolean).length+(S.hold>=0?1:0);
+  const title=ctx.kind==='day'?'Уровень дня':'Уровень '+ctx.n;
+  const best=ctx.kind==='day'?(P.daily[ctx.day]||0):(P.best[ctx.n]||0);
+  $('title').innerHTML='';$('title').append(title);const sm=document.createElement('small');sm.textContent=best?'Твой рекорд: '+best+' '+word(best):'Ещё не пройден';$('title').append(sm);
+  const g=$('goal');g.innerHTML='';
+  const add=(t,cls)=>{const s=document.createElement('span');s.className='pill'+(cls?' '+cls:'');s.textContent=t;g.appendChild(s)};
+  add('Ходов: '+S.moves);add('★★★ за '+TARGET(L.par));add('Осталось блоков: '+left);
+  if(ctx.challenge)add('Побей '+ctx.challenge,'ch');
+  $('rotP').textContent='↻ '+S.rot;$('rotP').classList.toggle('off',!S.rot);
+  $('undo').disabled=!hist.length;
+}
+const word=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'ход':a>=2&&a<=4&&(b<12||b>14)?'хода':'ходов'};
+
+/* ---------- правила ---------- */
+function reachFull(i){ // все позиции за одно перетаскивание; exits — позиции, где блок уходит
+  const LV=lvl(),o=VG.occ(LV,S.pos,i),cells=S.cells[i],out=[S.pos[i]],exits=[],seen=new Set([S.pos[i].join()]),st=[S.pos[i]];
+  while(st.length){const[y,x]=st.pop();
+    for(const[dy,dx]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[y+dy,x+dx],k=n.join();if(seen.has(k))continue;seen.add(k);
+      if(!VG.fits(LV,o,cells,n[0],n[1]))continue;
+      if(VG.exitAt(LV,LV.blocks[i],n[0],n[1])){exits.push(n);continue}
+      out.push(n);st.push(n)}}
+  return{out,exits};
+}
+const snap=()=>hist.push(clone(S));
+
+/* ---------- ввод ---------- */
+let drag=null;
+$('board').addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.blk');if(!el||S.done)return;
+  const i=+el.dataset.i,r=$('board').getBoundingClientRect();
+  drag={i,el,sx:e.clientX,sy:e.clientY,r,from:S.pos[i].slice(),cur:S.pos[i].slice(),R:reachFull(i),moved:false,fromHold:false};
+  el.setPointerCapture(e.pointerId);el.classList.add('drag');
+});
+$('hold').addEventListener('pointerdown',e=>{
+  if(S.hold<0||S.done)return;
+  const i=S.hold,r=$('board').getBoundingClientRect();
+  const el=blkEl0(i);$('board').appendChild(el);
+  drag={i,el,sx:e.clientX,sy:e.clientY,r,from:null,cur:null,moved:false,fromHold:true};
+  $('hold').setPointerCapture(e.pointerId);el.classList.add('drag');el.style.opacity='0';
+});
+function blkEl0(i){const save=S.pos[i];S.pos[i]=[0,0];const e=blkEl(i);S.pos[i]=save;return e}
+addEventListener('pointermove',e=>{
+  if(!drag)return;const d=drag;
+  const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.hypot(dx,dy)>8)d.moved=true;if(!d.moved)return;
+  const hr=$('hold').getBoundingClientRect(),overHold=e.clientX>=hr.left&&e.clientX<=hr.right&&e.clientY>=hr.top-6&&e.clientY<=hr.bottom;
+  $('hold').classList.toggle('hov',overHold&&!d.fromHold&&S.hold<0);
+  if(d.fromHold){ // свободная постановка из запаса: позиция под пальцем
+    const bb=VG.bbox(S.cells[d.i]);
+    const y=Math.round((e.clientY-d.r.top-pad)/cs-bb.h/2-0.9),x=Math.round((e.clientX-d.r.left-pad)/cs-bb.w/2);
+    const LV=lvl(),ok=VG.fits(LV,VG.occ(LV,S.pos,d.i),S.cells[d.i],y,x);
+    d.cur=ok?[y,x]:null;d.el.style.opacity=ok?'1':'0';if(ok)place(d.el,[y,x]);return;
+  }
+  const ty=d.from[0]+dy/cs,tx=d.from[1]+dx/cs;
+  let best=null,bd=1e9;for(const p of d.R.out.concat(d.R.exits)){const q=(p[0]-ty)**2+(p[1]-tx)**2;if(q<bd){bd=q;best=p}}
+  if(best&&(best[0]!==d.cur[0]||best[1]!==d.cur[1])){d.cur=best;place(d.el,best);
+    if(d.R.exits.some(p=>p[0]===best[0]&&p[1]===best[1])){finishDrag(true)}}
+});
+addEventListener('pointerup',e=>{if(drag)finishDrag(false,e)});
+addEventListener('pointercancel',()=>{if(drag){const d=drag;drag=null;render(false)}});
+function finishDrag(exited,e){
+  const d=drag;drag=null;$('hold').classList.remove('hov');d.el.classList.remove('drag');
+  if(d.fromHold){
+    if(!d.moved||!d.cur){d.el.remove();if(!d.moved)hint('Тяни блок из запаса на свободное место');return}
+    snap();S.pos[d.i]=d.cur;S.hold=-1;S.moves++;sfx('drop');
+    if(VG.exitAt(lvl(),lvl().blocks[d.i],d.cur[0],d.cur[1])){render(false);leave(d.i);return}
+    render(false);check();return;
+  }
+  if(!d.moved){rotate(d.i);return}
+  const hr=$('hold').getBoundingClientRect();
+  if(!exited&&e&&S.hold<0&&e.clientX>=hr.left&&e.clientX<=hr.right&&e.clientY>=hr.top-6&&e.clientY<=hr.bottom){
+    snap();S.pos[d.i]=null;S.hold=d.i;S.moves++;sfx('drop');render(false);hint('Блок в запасе — верни его на поле, когда освободится место');return;
+  }
+  if(exited){snap();S.pos[d.i]=d.cur;S.moves++;leave(d.i,d.el);return}
+  if(d.cur[0]===d.from[0]&&d.cur[1]===d.from[1]){place(d.el,d.from);if(!d.R.out.length&&!d.R.exits.length)bump(d.el);return}
+  snap();S.pos[d.i]=d.cur;S.moves++;sfx('drop');hud();
+}
+function leave(i,el){
+  el=el||$('board').querySelector(`.blk[data-i="${i}"]`);
+  const g=L.gates.find(q=>VG.exitAt(lvl(),lvl().blocks[i],S.pos[i][0],S.pos[i][1])===q)||VG.exitAt(lvl(),lvl().blocks[i],S.pos[i][0],S.pos[i][1]);
+  const [y,x]=S.pos[i],far=Math.max(L.w,L.h)+1,v={T:[-far,0],B:[far,0],L:[0,-far],R:[0,far]}[g.side];
+  burst(g,S.c[i]);S.pos[i]=null;sfx('out');
+  requestAnimationFrame(()=>{el.classList.add('out');place(el,[y+v[0],x+v[1]])});
+  setTimeout(()=>{el.remove();hud();check()},330);
+}
+function rotate(i){
+  if(!S.rot){hint('Повороты на этом уровне закончились');bump($('rotP'));return}
+  const LV=lvl(),o=VG.occ(LV,S.pos,i),r=VG.rot(S.cells[i]),[y,x]=S.pos[i];
+  for(const[ay,ax]of[[0,0],[0,-1],[-1,0],[-1,-1],[0,1],[1,0]]){
+    if(VG.fits(LV,o,r,y+ay,x+ax)){snap();S.cells[i]=r;S.pos[i]=[y+ay,x+ax];S.rot--;sfx('rot');render(false);
+      const el=$('board').querySelector(`.blk[data-i="${i}"]`);el.classList.add('spin');
+      if(VG.exitAt(lvl(),lvl().blocks[i],S.pos[i][0],S.pos[i][1]))setTimeout(()=>leave(i),200);
+      return}
+  }
+  hint('Здесь не развернуться — мало места');bump($('board').querySelector(`.blk[data-i="${i}"]`));
+}
+function check(){
+  if(S.done)return;
+  if(S.pos.every(p=>!p)&&S.hold<0){S.done=true;setTimeout(win,250)}
+}
+$('undo').onclick=()=>{if(!hist.length)return;S=hist.pop();render(false)};
+$('restart').onclick=()=>startLevel(ctx);
+$('back').onclick=showMap;
+$('share').onclick=()=>share(false);
+
+/* ---------- победа ---------- */
+function win(){
+  const st=starsFor(S.moves,L.par);
+  if(ctx.kind==='lvl'){P.stars[ctx.n]=Math.max(P.stars[ctx.n]||0,st);if(!P.best[ctx.n]||S.moves<P.best[ctx.n])P.best[ctx.n]=S.moves}
+  else{if(!P.daily[ctx.day]||S.moves<P.daily[ctx.day])P.daily[ctx.day]=S.moves}
+  save();hud();confetti();sfx('win');
+  $('wT').textContent=st===3?'Идеально!':st===2?'Отлично!':'Пройдено!';
+  $('wS').innerHTML=[1,2,3].map(k=>`<span class="${k<=st?'':'no'}" style="animation-delay:${k*0.15}s">★</span>`).join('');
+  let p=`${S.moves} ${word(S.moves)}. На три звезды — ${TARGET(L.par)}.`;
+  if(ctx.challenge)p+=S.moves<ctx.challenge?' Вызов побеждён! 🎉':S.moves===ctx.challenge?' Ничья с другом.':' Друг пока впереди.';
+  $('wP').textContent=p;
+  $('wNext').hidden=ctx.kind==='day'||ctx.n>=LEVELS.length;
+  $('win').hidden=false;
+}
+$('wNext').onclick=()=>startLevel({kind:'lvl',n:ctx.n+1});
+$('wMap').onclick=showMap;
+$('wShare').onclick=()=>share(true);
+async function share(after){
+  const id=ctx.kind==='day'?'d':ctx.n,m=after?S.moves:(ctx.kind==='day'?P.daily[ctx.day]:P.best[ctx.n]);
+  if(!m){hint('Сначала пройди уровень — тогда будет чем похвастаться');return}
+  const url=location.origin+location.pathname+'?l='+id+'&m='+m+(ctx.kind==='day'?'&d='+ctx.day:'');
+  const text=(ctx.kind==='day'?'Уровень дня':'Уровень '+ctx.n)+` в «Кубики: Выход» — я прошёл за ${m} ${word(m)}. Сможешь быстрее?`;
+  try{if(navigator.share){await navigator.share({title:'Кубики: Выход',text,url});return}}catch(_){return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Ссылка скопирована')}catch(_){prompt('Скопируй ссылку',url)}
+}
+
+/* ---------- карта ---------- */
+function showMap(){
+  $('play').hidden=true;$('win').hidden=true;$('map').hidden=false;
+  const done=Object.keys(P.stars).map(Number),open=Math.max(0,...done)+1;
+  const tot=Object.values(P.stars).reduce((a,b)=>a+b,0);$('tot').textContent='★ '+tot+' / '+LEVELS.length*3;
+  const g=$('grid');g.innerHTML='';
+  LEVELS.forEach((_,k)=>{const n=k+1,b=document.createElement('button');const s=P.stars[n]||0;
+    b.className='lv'+(n===open?' cur':'')+(n>open?' lock':'')+(n%10===0?' boss':'');
+    b.innerHTML=`<span>${n>open?'🔒':n}</span><span class="st">${s?'★'.repeat(s):''}</span>`;
+    b.setAttribute('aria-label','Уровень '+n+(s?', звёзд: '+s:'')+(n>open?', закрыт':''));
+    b.disabled=n>open;b.onclick=()=>startLevel({kind:'lvl',n});g.appendChild(b)});
+  const dd=P.daily[today()];$('dailyTxt').textContent=dd?`Сегодня: ${dd} ${word(dd)} · попробуй быстрее`:'Один на всех — сравни ходы с друзьями';
+  const cur=g.querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});
+}
+$('dailyBtn').onclick=()=>startLevel({kind:'day',day:today()});
+
+/* ---------- эффекты ---------- */
+let AC=null;
+function sfx(k){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+  const f={drop:220,rot:330,out:520,win:660}[k];o.type='triangle';o.frequency.setValueAtTime(f,t);if(k==='out'||k==='win')o.frequency.exponentialRampToValueAtTime(f*2,t+.18);
+  g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(k==='win'?.5:.15));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.5)}catch(_){}}
+function hint(t){$('hint').textContent=t;clearTimeout(hint.t);hint.t=setTimeout(()=>$('hint').textContent='Тяни блок к воротам · тап — повернуть',3500)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+function bump(el){if(!el)return;el.animate([{transform:el.style.transform+' translateX(0)'},{transform:el.style.transform+' translateX(-5px)'},{transform:el.style.transform+' translateX(5px)'},{transform:el.style.transform}],{duration:220})}
+function burst(g,c){const fx=$('fx');const horiz=g.side==='T'||g.side==='B';
+  const mx=horiz?pad+(g.a+g.b+1)/2*cs:(g.side==='L'?pad/2:pad+L.w*cs+pad/2),my=horiz?(g.side==='T'?pad/2:pad+L.h*cs+pad/2):pad+(g.a+g.b+1)/2*cs;
+  for(let k=0;k<14;k++){const i=document.createElement('i');i.style.background=COLORS[c];i.style.left=mx+'px';i.style.top=my+'px';fx.appendChild(i);
+    const a=Math.random()*Math.PI*2,r=30+Math.random()*50;i.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(200deg)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>i.remove()}}
+function confetti(){for(let k=0;k<50;k++){const i=document.createElement('i');Object.assign(i.style,{position:'fixed',left:Math.random()*100+'vw',top:'-12px',width:'9px',height:'9px',borderRadius:'3px',background:COLORS[k%6],zIndex:40,pointerEvents:'none'});document.body.appendChild(i);
+  i.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+40}px) rotate(${360+Math.random()*360}deg)`}],{duration:1400+Math.random()*900,easing:'cubic-bezier(.3,.6,.6,1)'}).onfinish=()=>i.remove()}}
+addEventListener('resize',()=>{if(!$('play').hidden){layout();render(true)}});
+
+/* ---------- старт: ссылка-вызов ведёт сразу в уровень ---------- */
+(function(){
+  const q=new URLSearchParams(location.search),l=q.get('l');
+  showMap();
+  if(l==='d')startLevel({kind:'day',day:/^\d{4}-\d\d-\d\d$/.test(q.get('d')||'')?q.get('d'):today()});
+  else if(+l>=1&&+l<=LEVELS.length)startLevel({kind:'lvl',n:+l});
+})();
+window.__v={get S(){return S},get L(){return L},startLevel,reachFull};
+</script>
+</body>
+</html>

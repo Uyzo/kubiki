@@ -166,7 +166,7 @@ const PROJECTS=[
  {id:'cards',name:'Карточная игра',color:'#e5483d',stage:'Блок 3 · игра по сети',status:'Следующий',
   pic:'<div style="position:relative;width:120px;height:96px">'+[[-14,'#fff'],[0,'#ffc23d'],[14,'#3d9bff']].map(([a,c],i)=>`<i style="position:absolute;left:${30+i*14}px;bottom:0;width:54px;height:80px;border-radius:9px;background:${c};border:3px solid #fff;transform:rotate(${a}deg);transform-origin:bottom center;display:block;box-shadow:0 4px 10px rgba(0,0,0,.2)"></i>`).join('')+'</div>',
   plan:[['Тестировщиков','30+'],['Играют через неделю','20%'],['Доиграли партию без сбоев','4 человека с разных устройств'],['Чужие карты не видны через инструменты браузера','проверка на взлом']]},
- {id:'levels',name:'Игра с уровнями',color:'#2f7fe0',stage:'Блок 4 · «проходилка»',status:'Позже',
+ {id:'levels',name:'Игра с уровнями',color:'#2f7fe0',stage:'Блок 4 · «Кубики: Выход»',status:'Черновик',link:'vyhod/',
   pic:'<div style="display:flex;align-items:flex-end;gap:6px">'+[30,46,62,78,94].map((h,i)=>`<i style="width:24px;height:${h}px;border-radius:6px 6px 0 0;background:${i===4?'#ffc23d':'rgba(255,255,255,.85)'};display:block"></i>`).join('')+'</div>',
   plan:[['Тестировщиков','50+'],['Возврат на следующий день','30%'],['Уровней, проверенных на решаемость','50'],['Самый трудный уровень бросают','не больше 20% дошедших']]},
  {id:'market',name:'Маркетплейс',color:'#7a4fe0',stage:'Блоки 6–7 · аренда, продажа, мастера',status:'Позже',
@@ -204,7 +204,7 @@ function bars(days,parts,max){const m=max||Math.max(1,...days.map(d=>parts.reduc
   <div class="ax">${days.map((d,i)=>`<span>${(i%7===0&&i<days.length-4)||i===days.length-1?fmtD(d.d):''}</span>`).join('')}</div>`}
 function drawProj(p){
   if(!p.live){$('vProj').innerHTML=`<button class="back" type="button" onclick="location.hash=''">← Все проекты</button>
-    <div class="head" style="background:${p.color}"><div class="pic" style="height:96px;display:flex;align-items:flex-end">${p.pic}</div><h1>${esc(p.name)}: ${esc(p.status.toLowerCase())}</h1><p>${esc(p.stage)}. Статистика начнёт собираться, когда проект запустится. Вот цели, которые будем отслеживать:</p></div>
+    <div class="head" style="background:${p.color}"><div class="pic" style="height:96px;display:flex;align-items:flex-end">${p.pic}</div><h1>${esc(p.name)}: ${esc(p.status.toLowerCase())}</h1><p>${esc(p.stage)}. Статистика начнёт собираться, когда проект запустится. Вот цели, которые будем отслеживать:</p>${p.link?`<p><a href="${p.link}" style="color:#fff;font-weight:800">Открыть черновик →</a></p>`:''}</div>
     <div class="plan">${p.plan.map(([a,b])=>`<div class="it"><i></i><div><b>${esc(a)}</b><span>Цель: ${esc(b)}</span></div></div>`).join('')}</div>`;return}
   if(!data)return;
   const k=kubikiKpi(data);const won=k.filter(x=>x.v>=x.t&&!x.few);
