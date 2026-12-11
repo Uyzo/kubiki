@@ -61,6 +61,9 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap;text-align:cent
 .tray{display:grid;grid-template-columns:minmax(0,.85fr) repeat(3,minmax(0,1fr));gap:8px;height:140px;flex:none}
 .slot{display:grid;place-items:center;border-radius:16px;border:2px dashed var(--edge);touch-action:none;cursor:grab}
 .slot.no .pc{filter:grayscale(.7) opacity(.3)}
+.slot{position:relative}
+.slot.rt .pc{filter:grayscale(.3) opacity(.6)}
+.slot.rt::after{content:'↻';position:absolute;right:6px;bottom:4px;font-size:18px;font-weight:800;color:#e0a100}
 .slot.hold{position:relative;border-style:solid;border-color:light-dark(#ecd9a8,#4a3d22)}
 .slot.hold::before{content:'Запас';position:absolute;top:6px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--mute)}
 .slot.hov{background:rgba(255,194,61,.2);border-color:#ffc23d}
@@ -153,6 +156,7 @@ const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.im
 const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const rnd=n=>Math.floor(Math.random()*n);
 
+const fitsRot=(b,p,rot)=>[1,2,3].some(d=>d<=rot&&anyFit(b,shp({s:p.s,r:((p.r||0)+d)%4})));
 const fits=(b,sh,r,c)=>sh.cells.every(([y,x])=>{const R=r+y,C2=c+x;return R>=0&&C2>=0&&R<N&&C2<N&&!b[R*N+C2]});
 const anyFit=(b,sh)=>{for(let r=0;r<=N-sh.h;r++)for(let c=0;c<=N-sh.w;c++)if(fits(b,sh,r,c))return true;return false};
 const canMove=s=>{const ps=[...s.tray,s.hold].filter(Boolean);
@@ -191,7 +195,8 @@ function slotHTML(p,i,cell){const cls='slot'+(i===3?' hold':'');if(!p)return `<d
   const sh=shp(p);const set=new Set(sh.cells.map(([y,x])=>y*5+x));let h='';
   for(let y=0;y<sh.h;y++)for(let x=0;x<sh.w;x++)h+=set.has(y*5+x)?'<i class="k"></i>':'<i></i>';
   const anim=spinI===i?' spin':(newTrayAnim&&i<3?' in':'');
-  return `<div class="${cls}${anyFit(S.board,sh)?'':' no'}" data-i="${i}" aria-label="${i===3?'Запас':'Фигура '+(i+1)}"><div class="pc${anim}" style="--s:${cell}px;--col:${COLORS[p.k]};--d:${i*0.07}s;grid-template-columns:repeat(${sh.w},${cell}px)">${h}</div></div>`}
+  const st=anyFit(S.board,sh)?'':fitsRot(S.board,p,S.rot||0)?' no rt':' no';
+  return `<div class="${cls}${st}" data-i="${i}" aria-label="${i===3?'Запас':'Фигура '+(i+1)}"><div class="pc${anim}" style="--s:${cell}px;--col:${COLORS[p.k]};--d:${i*0.07}s;grid-template-columns:repeat(${sh.w},${cell}px)">${h}</div></div>`}
 function drawTray(){
   const cell=Math.max(10,Math.min(20,Math.floor(trayEl.clientWidth/4.2/5.5)));
   trayEl.innerHTML=slotHTML(S.hold,3,cell)+S.tray.map((p,i)=>slotHTML(p,i,cell)).join('');
@@ -264,14 +269,16 @@ function place(i,r,c){
   if(mode==='classic'&&S.score>best)best=S.score;
   const g=goalNow();if(g&&S.score>g&&gained0<=g)setTimeout(()=>toast('Рекорд друга побит! 🎉'),n?700:0);
   drawScore();
-  if(!canMove(S)){if(mode==='daily')S.over=true;setTimeout(gameOver,n?650:200)}
+  if(!canMove(S)){if(mode==='daily')S.over=true;setTimeout(gameOver,n?650:200)}else hintRot();
   save();
 }
 
+function hintRot(){const ps=[...S.tray,S.hold].filter(Boolean);
+  if(ps.length&&!ps.some(p=>anyFit(S.board,shp(p)))&&ps.some(p=>fitsRot(S.board,p,S.rot||0)))setTimeout(()=>toast('Места нет?<small>Нажмите на фигуру со значком ↻ — она повернётся</small>'),700)}
 function afterMove(){if(!canMove(S)){if(mode==='daily')S.over=true;setTimeout(gameOver,200)}save()}
 function stash(i){if(i===3)return;const p=S.tray[i];S.tray[i]=S.hold;S.hold=p;
   if(S.tray.every(x=>!x)){if(mode==='daily'){S.k++;S.tray=dailyTray(S.date,S.k)}else S.tray=classicTray(S.board);newTrayAnim=true}
-  drawTray();beep(520,.05);afterMove()}
+  drawTray();beep(520,.05);hintRot();afterMove()}
 function rotate(i){const p=getP(i);if(!p)return;
   if(!(S.rot>0)){$('sync').textContent='Повороты закончились. За каждые 5 линий даётся новый';beep(200,.08,0,'sine');return}
   p.r=((p.r||0)+1)%4;S.rot--;spinI=i;drawTray();drawRot();beep(620,.05);afterMove()}
@@ -319,7 +326,7 @@ trayEl.addEventListener('pointerdown',e=>{
   const set=new Set(sh.cells.map(([y,x])=>y*5+x));let h='';
   for(let y=0;y<sh.h;y++)for(let x=0;x<sh.w;x++)h+=set.has(y*5+x)?`<i class="k" style="width:${g.cell}px;height:${g.cell}px;background:${COLORS[p.k]}"></i>`:`<i style="width:${g.cell}px;height:${g.cell}px"></i>`;
   el.innerHTML=h;document.body.appendChild(el);
-  const lift=e.pointerType==='touch'?g.pitch*sh.h*0.5+60:20;
+  const lift=e.pointerType==='touch'?70:20;
   const hs=trayEl.querySelector('[data-i="3"]');
   drag={i,sh,el,g,lift,w:sh.w*g.pitch-4,h:sh.h*g.pitch-4,pos:null,id:e.pointerId,sx:e.clientX,sy:e.clientY,hs:i===3?null:hs,hr:i===3?null:hs.getBoundingClientRect(),toHold:false};
   slot.style.visibility='hidden';try{slot.releasePointerCapture&&slot.releasePointerCapture(e.pointerId)}catch(_){}lastE=e;frame();beep(440,.03);
@@ -328,7 +335,7 @@ function move(e){if(!drag||e.pointerId!==drag.id)return;lastE=e;if(!raf)raf=requ
 function frame(){raf=0;const e=lastE;if(!drag||!e)return;
   const {el,g,w,h,lift,sh}=drag;const lx=e.clientX-w/2,ly=e.clientY-h-lift+(e.pointerType==='touch'?0:h/2);
   el.style.transform=`translate3d(${lx}px,${ly}px,0)`;
-  const hr=drag.hr,onHold=!!hr&&e.clientX>=hr.left&&e.clientX<=hr.right&&e.clientY>=hr.top-10&&e.clientY<=hr.bottom+10;
+  const hr=drag.hr,onHold=!!hr&&e.clientX>=hr.left&&e.clientX<=hr.right+8&&e.clientY>=hr.top-10&&ly+h>g.y+(N+0.5)*g.pitch;
   if(onHold!==drag.toHold){drag.toHold=onHold;drag.hs.classList.toggle('hov',onHold)}
   if(onHold){if(drag.key!=='hold'){drag.key='hold';clearPreview();drag.pos=null}return}
   const c=Math.round((lx-g.x)/g.pitch),r=Math.round((ly-g.y)/g.pitch);
