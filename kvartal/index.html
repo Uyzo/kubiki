@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f4efe6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Квартал">
+<title>Кубики: Квартал</title>
+<style>
+/* VOICE: игривый, сочный, аккуратный — родня «Кубиков»
+   IDEA: маленький город-кольцо из 24 клеток; ты застройщик, строишь районы и собираешь аренду
+   PICTURE: поле-кольцо с кубиками в центре — это и есть картинка
+   COLOUR and TYPE: тёмный орех, кремовый фон, шесть конфетных цветов районов; Rubik/system
+   LAYOUT: поле 7×7 на всю ширину, в центре кубики и кнопки, под полем — игроки */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#15120f);--ink:light-dark(#2b2420,#f4ece2);--mute:light-dark(#7a6c60,#a99a8b);
+--board:#2b2420;--cell:light-dark(#fffaf2,#2a241f);--edge:light-dark(#d9cfc2,#3a322c);--btn:light-dark(#fff,#241f1b);--seg:light-dark(#e8e0d3,#221d19)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;position:fixed;inset:0;background:var(--bg);color:var(--ink);font:15px/1.35 Rubik,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app{max-width:480px;height:100%;margin:0 auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px}
+.app[hidden]{display:none}
+button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 14px;border-radius:14px;border:1.5px solid var(--edge);background:var(--btn);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
+h1{margin:0;font-size:26px;font-weight:800}
+.mute{color:var(--mute)}
+
+/* старт */
+#home{justify-content:center;gap:14px}
+.hero{background:var(--board);color:#f4ece2;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.hero h1{color:#fff}
+.hero p{margin:0;color:#c9b9a6}
+.skyline{display:flex;align-items:flex-end;gap:5px;height:70px;margin-bottom:6px}
+.skyline i{display:block;width:26px;border-radius:6px 6px 2px 2px}
+.opts{display:grid;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--seg);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;min-height:38px;border-radius:10px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.feat{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:0;padding:12px 14px;border-radius:16px;background:var(--seg);font-size:14px}
+.feat dt{font-size:18px}.feat dd{margin:0}
+
+/* поле */
+.board{position:relative;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;padding:4px;background:var(--board);border-radius:16px;aspect-ratio:1;width:100%;flex:none;
+box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.c{position:relative;background:var(--cell);border-radius:7px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9px;font-size:9.5px;line-height:1.1;text-align:center;font-weight:700;cursor:pointer;border:2px solid transparent}
+.c .band{position:absolute;left:0;right:0;top:0;height:7px;background:var(--g)}
+.c .nm{padding:0 1px;overflow:hidden;max-width:100%;white-space:nowrap;text-overflow:ellipsis}
+.c .pr{font-size:9px;color:var(--mute);font-weight:600;margin-top:1px}
+.c .ic{font-size:17px;margin-top:-2px}
+.c.sp{justify-content:center;padding-top:0}
+.c.own{border-color:var(--o)}
+.c.own .pr{color:var(--o);font-weight:800}
+.c .lv{display:flex;gap:2px;margin-top:2px}
+.c .lv i{width:6px;height:6px;border-radius:2px;background:#2b2420;display:block}
+.c.hl{box-shadow:0 0 0 3px #ffc23d inset}
+.c .tk{position:absolute;bottom:2px;left:2px;right:2px;display:flex;justify-content:center;gap:1px;flex-wrap:wrap}
+.tk i{width:13px;height:13px;border-radius:50%;border:2px solid #fff;display:block;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.mid{grid-area:2/2/7/7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#f4ece2;padding:4px;text-align:center}
+.mid .who{font-weight:800;font-size:15px}
+.mid .rnd{font-size:12px;color:#c9b9a6}
+.dice{display:flex;gap:8px;align-items:center;margin-top:12px}
+.die{width:44px;height:44px;border-radius:11px;background:#fffaf2;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);cursor:pointer;border:0;min-height:0}
+.die i{width:7px;height:7px;border-radius:50%;background:#2b2420;place-self:center;display:block}
+.die.roll{animation:roll .45s ease-out}
+@keyframes roll{0%{transform:rotate(-200deg) scale(.6)}100%{transform:none}}
+.die.pick{outline:3px solid #ffc23d;outline-offset:2px}
+.die.ghost{opacity:.25}
+.res{width:48px;height:48px;border-radius:12px;border:2px dashed #6b5a4c;display:grid;place-items:center;position:relative}
+.res::before{content:'Запас';position:absolute;top:-15px;font-size:10px;color:#c9b9a6;font-weight:700}
+.res .die{transform:scale(.85)}
+.mbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mbtn button{min-height:38px;padding:0 10px;font-size:14px;border-radius:12px}
+.msg{font-size:12.5px;color:#e8dccd;min-height:32px;max-width:100%;line-height:1.25}
+
+/* игроки */
+.pl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;flex:none}
+.p{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:var(--seg);font-weight:700;font-size:14px;border:2px solid transparent}
+.p.now{border-color:var(--pc)}
+.p.out{opacity:.4;text-decoration:line-through}
+.p i{width:14px;height:14px;border-radius:50%;background:var(--pc);flex:none}
+.p .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p .cash{font-variant-numeric:tabular-nums}
+.p .cash.dn{color:#e5483d}.p .cash.up{color:#2a9d57}
+.bar{display:flex;gap:6px;justify-content:space-between;align-items:center;flex:none}
+.bar .t{font-size:13px;color:var(--mute);font-weight:600}
+.log{flex:1;min-height:0;overflow-y:auto;font-size:12.5px;color:var(--mute);touch-action:pan-y;padding:0 2px}
+.log div{padding:2px 0;border-bottom:1px dashed var(--edge)}
+
+/* окна */
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(21,18,15,.55);display:grid;place-items:end center;padding:12px}
+.sheet[hidden]{display:none}
+.card{width:min(100%,420px);background:var(--bg);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.4);max-height:88vh;overflow:auto}
+.card h2{margin:0;font-size:21px;display:flex;align-items:center;gap:8px}
+.card h2 .sw{width:18px;height:18px;border-radius:5px;background:var(--g);flex:none}
+.card p{margin:0}
+.card table{width:100%;border-collapse:collapse;font-size:14px}
+.card td{padding:4px 0;border-bottom:1px solid var(--edge)}
+.card td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.card tr.cur td{color:#e0a100}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rank{display:grid;gap:6px}
+.rank div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:12px;background:var(--seg);font-weight:700}
+.rank div.me{background:#ffc23d;color:#2b2420}
+.toast{position:fixed;left:50%;top:13%;transform:translate(-50%,-50%);font-size:26px;font-weight:800;color:#fff;pointer-events:none;z-index:30;
+text-shadow:0 3px 0 rgba(0,0,0,.4);opacity:0;white-space:nowrap}
+.toast.on{animation:rise 1.2s ease-out}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-95%)}}
+@media (max-height:560px){.log{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- старт -->
+<main class="app" id="home">
+  <div class="hero">
+    <div class="skyline" aria-hidden="true" id="sky"></div>
+    <h1>Кубики: Квартал</h1>
+    <p>Покупай участки, собирай районы, вызывай мастеров и получай аренду. Партия — 20 кругов, около 15 минут.</p>
+  </div>
+  <div class="opts">
+    <div class="mute" style="font-weight:700">Соперники</div>
+    <div class="seg" id="nb"><button data-n="1">1 бот</button><button data-n="2">2 бота</button><button data-n="3" aria-pressed="true">3 бота</button></div>
+    <button class="go" id="newG">Новая партия</button>
+    <button id="dayG">📅 Партия дня — один город и кубики для всех</button>
+    <button id="contG" hidden>Продолжить партию</button>
+  </div>
+  <dl class="feat">
+    <dt>🎲</dt><dd><b>Запас кубика.</b> Отложи один кубик на следующий ход — и попадай куда нужно.</dd>
+    <dt>↻</dt><dd><b>Переброс.</b> Три на партию: не нравится бросок — бросай заново.</dd>
+    <dt>🔧</dt><dd><b>Мастера.</b> Собрал район — делай ремонт, аренда растёт в разы.</dd>
+    <dt>⏱</dt><dd><b>20 кругов.</b> Побеждает самый большой капитал, а не тот, кто разорил всех.</dd>
+    <dt>⚔</dt><dd><b>Вызов другу.</b> Отправь ссылку на партию дня с твоим капиталом.</dd>
+  </dl>
+  <p class="mute" style="font-size:12px;text-align:center;margin:0">Черновик для теста · партия хранится на этом телефоне</p>
+</main>
+
+<!-- партия -->
+<main class="app" id="game" hidden>
+  <div class="bar"><button id="menu" aria-label="Меню">☰</button><span class="t" id="goalT"></span><button id="rulesB" aria-label="Правила">?</button></div>
+  <div class="board" id="board">
+    <div class="mid" id="mid">
+      <div class="rnd" id="rnd"></div>
+      <div class="who" id="who"></div>
+      <div class="dice"><button class="die" id="d0" aria-label="Кубик 1"></button><button class="die" id="d1" aria-label="Кубик 2"></button><div class="res" id="res" aria-label="Запас кубика"></div></div>
+      <div class="msg" id="msg"></div>
+      <div class="mbtn" id="acts"></div>
+    </div>
+  </div>
+  <div class="pl" id="pl"></div>
+  <div class="log" id="log" aria-live="polite"></div>
+</main>
+
+<div class="sheet" id="sh" hidden><div class="card" id="shc"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ---------- город ---------- */
+const GC=['#3ec46d','#3aa0ff','#ff8f3a','#b06cff','#ff5a4e','#ffc23d'];
+const GN=['Сады','Набережная','Старый город','Холмы','Центр','Золотая миля'];
+const PN=[['Вишня','Липы','Сад'],['Причал','Маяк','Пляж'],['Ратуша','Рынок','Мост'],['Сосны','Звезда','Пик'],['Театр','Галерея','Арена'],['Башня','Сити','Шпиль']];
+const PRICE=[[60,60,80],[100,100,120],[140,140,160],[180,180,200],[220,220,240],[260,260,300]];
+const BUILD=[50,50,100,100,150,150];
+const LVL=['участок','квартиры','дом','жилой комплекс'];
+const SPEC={0:{t:'start',ic:'🏁',nm:'Старт'},4:{t:'news',ic:'📰',nm:'Новости'},9:{t:'tax',ic:'🧾',nm:'Налог'},12:{t:'shop',ic:'🔧',nm:'Мастера'},16:{t:'news',ic:'📰',nm:'Новости'},20:{t:'park',ic:'🌳',nm:'Парк'}};
+const CELLS=[];{let k=0;for(let i=0;i<24;i++){if(SPEC[i]){CELLS.push({...SPEC[i]});continue}const g=Math.floor(k/3),j=k%3;CELLS.push({t:'plot',g,nm:PN[g][j],price:PRICE[g][j]});k++}}
+const rentOf=(i,o,G)=>{const c=CELLS[i],base=Math.max(5,Math.round(c.price*0.12/5)*5),full=ownsGroup(G,o.p,c.g);
+  return o.lvl?base*[1,5,12,25][o.lvl]:base*(full?2:1)};
+const START=200,CASH0=1500,ROUNDS=20,REROLLS=3;
+const NEWS=[
+ {t:'Нашёл клад на даче',f:(G,p)=>money(G,p,100)},
+ {t:'Штраф за парковку',f:(G,p)=>money(G,p,-50)},
+ {t:'День рождения: каждый дарит тебе 20',f:(G,p)=>G.P.forEach((q,k)=>{if(k!==p&&!q.out){money(G,k,-20);money(G,p,20)}})},
+ {t:'Проверка жилья: 30 за каждый уровень ремонта',f:(G,p)=>money(G,p,-30*Object.values(G.own).filter(o=>o.p===p).reduce((s,o)=>s+o.lvl,0))},
+ {t:'Попутка до Старта',f:(G,p)=>{G.P[p].pos=0;money(G,p,START)}},
+ {t:'Курсы мастеров: следующий ремонт за полцены',f:(G,p)=>{G.P[p].half=true}},
+ {t:'Подарок: ещё один переброс',f:(G,p)=>{G.P[p].rr++}},
+ {t:'Благотворительность',f:(G,p)=>money(G,p,-60)},
+ {t:'Сдал квартиру туристам',f:(G,p)=>money(G,p,150)},
+ {t:'Пробка: следующий ход пропускаешь',f:(G,p)=>{G.P[p].skip=true}}
+];
+const PCOL=['#ffc23d','#3aa0ff','#ff5a4e','#3ec46d'];
+const BOTS=['Лиса','Енот','Сова'];
+const DAT=k=>k===0?'тебе':{'Лиса':'Лисе','Енот':'Еноту','Сова':'Сове'}[G.P[k].nm];
+
+/* ---------- случайность: одна и та же для «партии дня» ---------- */
+function hash(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function rnd(G){let a=G.rs=(G.rs+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296}
+const die=G=>1+Math.floor(rnd(G)*6);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- состояние ---------- */
+const $=id=>document.getElementById(id);
+const KEY='kvartal.game',BEST='kvartal.best';
+let G=null,busy=false,nBots=3;
+function newGame(n,day){
+  G={v:1,day:day||null,rs:day?hash('kvartal#'+day):(Math.random()*4294967296)>>>0,round:1,turn:0,own:{},log:[],phase:'roll',dice:null,pick:-1,over:false,
+    P:[{nm:'Ты',col:PCOL[0],bot:false},...BOTS.slice(0,n).map((nm,k)=>({nm,col:PCOL[k+1],bot:true}))].map(p=>({...p,cash:CASH0,pos:0,rr:REROLLS,res:0,skip:false,half:false,out:false}))};
+  const q=new URLSearchParams(location.search);G.goal=day&&q.get('d')===day?+q.get('s')||0:0;
+  log(day?'Партия дня '+day+'. Город и кубики у всех одинаковые.':'Новая партия. Удачи, застройщик!');
+  save();show();
+}
+const save=()=>{if(G)localStorage.setItem(KEY,JSON.stringify(G))};
+const me=()=>G.P[0];
+const cur=()=>G.P[G.turn];
+function ownsGroup(G,p,g){return CELLS.every((c,i)=>c.t!=='plot'||c.g!==g||(G.own[i]&&G.own[i].p===p))}
+function money(G,p,v){G.P[p].cash+=v;flash(p,v)}
+function log(t){G.log.unshift(t);G.log.length=Math.min(G.log.length,60);renderLog()}
+function worth(p){return G.P[p].out?0:G.P[p].cash+Object.entries(G.own).filter(([,o])=>o.p===p).reduce((s,[i,o])=>s+CELLS[i].price+o.lvl*BUILD[CELLS[i].g],0)}
+const FAST=location.hash==='#fast';const sleep=ms=>new Promise(r=>setTimeout(r,FAST?1:ms));
+
+/* ---------- поле ---------- */
+const RC=i=>i<=6?[6,6-i]:i<=12?[12-i,0]:i<=18?[0,i-12]:[i-18,6];
+function buildBoard(){
+  const b=$('board');b.querySelectorAll('.c').forEach(e=>e.remove());
+  CELLS.forEach((c,i)=>{const e=document.createElement('div');e.className='c'+(c.t==='plot'?'':' sp');e.dataset.i=i;
+    const[r,cc]=RC(i);e.style.gridArea=`${r+1}/${cc+1}`;
+    if(c.t==='plot'){e.style.setProperty('--g',GC[c.g]);e.innerHTML=`<span class="band"></span><span class="nm"></span><span class="pr"></span><span class="lv"></span>`;e.querySelector('.nm').textContent=c.nm}
+    else{e.innerHTML=`<span class="ic"></span><span class="nm"></span>`;e.querySelector('.ic').textContent=c.ic;e.querySelector('.nm').textContent=c.nm}
+    e.insertAdjacentHTML('beforeend','<span class="tk"></span>');
+    e.setAttribute('role','button');e.onclick=()=>cellSheet(i);b.appendChild(e)});
+}
+function render(){
+  document.querySelectorAll('.c').forEach(e=>{const i=+e.dataset.i,c=CELLS[i],o=G.own[i];
+    if(c.t==='plot'){e.classList.toggle('own',!!o);if(o)e.style.setProperty('--o',G.P[o.p].col);
+      e.querySelector('.pr').textContent=o?(o.p===0?'твой':G.P[o.p].nm):c.price;
+      e.querySelector('.lv').innerHTML=o?'<i></i>'.repeat(o.lvl):'';
+      e.setAttribute('aria-label',c.nm+', '+(o?'владелец '+G.P[o.p].nm+', '+LVL[o.lvl]:'цена '+c.price))}
+    const tk=e.querySelector('.tk');tk.innerHTML='';G.P.forEach((p,k)=>{if(!p.out&&p.pos===i){const t=document.createElement('i');t.style.background=p.col;t.title=p.nm;tk.appendChild(t)}})});
+  $('rnd').textContent=G.over?'Партия окончена':'Круг '+Math.min(G.round,ROUNDS)+' из '+ROUNDS;
+  $('who').textContent=G.over?'':cur().bot?'Ходит '+cur().nm:'Твой ход';
+  $('goalT').textContent=G.day?'Партия дня'+(G.goal?' · побей '+G.goal:''):'Капитал: '+worth(0);
+  const pl=$('pl');pl.innerHTML='';
+  G.P.forEach((p,k)=>{const d=document.createElement('div');d.className='p'+(k===G.turn&&!G.over?' now':'')+(p.out?' out':'');d.style.setProperty('--pc',p.col);d.dataset.k=k;
+    d.innerHTML='<i></i><span class="nm"></span><span class="cash"></span>';d.querySelector('.nm').textContent=p.nm+(k===0?' · ↻'+p.rr:'');d.querySelector('.cash').textContent=p.cash+' ₽';pl.appendChild(d)});
+  dice();acts();
+}
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dieHTML(n){let h='';for(let k=0;k<9;k++)h+=PIPS[n]&&PIPS[n].includes(k)?'<i></i>':'<span></span>';return h}
+function dice(){
+  const d=G.dice||[0,0];[0,1].forEach(k=>{const e=$('d'+k);e.innerHTML=d[k]?dieHTML(d[k]):'';e.classList.toggle('pick',G.pick===k);e.classList.toggle('ghost',!d[k]||G.pick===(1-k)&&false)});
+  $('res').innerHTML=cur().res?'<span class="die">'+dieHTML(cur().res)+'</span>':'';
+}
+function acts(){
+  const a=$('acts');a.innerHTML='';const m=$('msg');
+  if(G.over){m.textContent='';add(a,'Итоги',()=>endSheet(),'go');return}
+  if(cur().bot||busy){return}
+  if(G.phase==='roll'){
+    m.textContent=me().res?'В запасе '+me().res+'. Бросаешь один кубик, второй — из запаса.':'Брось кубики.';
+    add(a,me().res?'🎲 Бросить один':'🎲 Бросить',()=>humanRoll(),'go');
+  }else if(G.phase==='move'){
+    const[s0,s1]=G.dice,sum=s0+s1,tgt=k=>CELLS[(me().pos+k)%24].nm;
+    m.textContent=G.pick<0?`Идёшь на ${sum} → ${tgt(sum)}.`+(me().res||G.fromRes?'':' Нажми на кубик, чтобы отложить его в запас.'):`Кубик ${G.dice[G.pick]} в запас. Идёшь на ${G.dice[1-G.pick]} → ${tgt(G.dice[1-G.pick])}.`;
+    add(a,'Идти',()=>humanMove(),'go');
+    if(me().rr>0&&!G.fromRes)add(a,'↻ Переброс ('+me().rr+')',()=>reroll());
+  }else if(G.phase==='act'){
+    m.textContent='Можно сделать ремонт в своих районах (нажми на участок) или закончить ход.';
+    add(a,'Закончить ход',()=>endTurn(),'go');
+  }
+}
+function add(a,t,f,cls){const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=()=>{if(!busy)f()};a.appendChild(b)}
+function renderLog(){const l=$('log');if(!l)return;l.innerHTML='';G.log.slice(0,25).forEach(t=>{const d=document.createElement('div');d.textContent=t;l.appendChild(d)})}
+function flash(p,v){if(!v)return;const e=document.querySelector(`.p[data-k="${p}"] .cash`);if(!e)return;e.classList.add(v<0?'dn':'up');setTimeout(()=>e.classList.remove('dn','up'),700)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+
+/* ---------- ход человека ---------- */
+[0,1].forEach(k=>$('d'+k).onclick=()=>{if(busy||G.phase!=='move'||cur().bot||me().res||G.fromRes)return;G.pick=G.pick===k?-1:k;render()});
+async function humanRoll(){
+  busy=true;rollDice(G.turn);G.phase='move';G.pick=-1;await rollAnim();busy=false;save();render();
+}
+function rollDice(p){const P=G.P[p];if(P.res){G.dice=[P.res,die(G)];P.res=0;G.fromRes=true}else{G.dice=[die(G),die(G)];G.fromRes=false}}
+async function rollAnim(){['d0','d1'].forEach(id=>{const e=$(id);e.classList.remove('roll');void e.offsetWidth;e.classList.add('roll')});dice();sfx(300);await sleep(450)}
+async function reroll(){if(me().rr<=0)return;me().rr--;busy=true;G.dice=[die(G),die(G)];G.pick=-1;log('Ты перебросил кубики.');await rollAnim();busy=false;save();render()}
+async function humanMove(){
+  busy=true;let steps=G.dice[0]+G.dice[1];
+  if(G.pick>=0){me().res=G.dice[G.pick];steps=G.dice[1-G.pick];log('Ты отложил '+me().res+' в запас.')}
+  await move(0,steps);await land(0);busy=false;if(G.phase!=='over')G.phase='act';save();render();
+}
+async function endTurn(){G.phase='roll';G.dice=null;await nextTurn()}
+
+/* ---------- движение и клетки ---------- */
+async function move(p,steps){
+  const P=G.P[p];
+  for(let s=0;s<steps;s++){P.pos=(P.pos+1)%24;if(P.pos===0&&s<steps-1||P.pos===0&&s===steps-1){money(G,p,START);log(P.nm+(P.bot?' проходит':' проходишь')+' Старт: +'+START)}render();sfx(520+s*30,0.03);await sleep(G.P[p].bot?110:140)}
+}
+async function land(p){
+  const P=G.P[p],i=P.pos,c=CELLS[i];
+  if(c.t==='plot'){
+    const o=G.own[i];
+    if(!o){
+      if(P.bot){if(botBuy(p,i)){money(G,p,-c.price);G.own[i]={p,lvl:0};log(`${P.nm} покупает «${c.nm}» за ${c.price}`)}}
+      else await buySheet(i);
+    }else if(o.p!==p&&!G.P[o.p].out){
+      const r=rentOf(i,o,G);pay(p,o.p,r);log(`${P.nm} ${P.bot?'платит':'платишь'} ${DAT(o.p)} аренду ${r} за «${c.nm}»`);if(p===0||o.p===0)toast((o.p===0?'+':'−')+r+' ₽');
+    }
+  }else if(c.t==='news'){
+    const n=NEWS[Math.floor(rnd(G)*NEWS.length)];log(`${P.nm}: «${n.t}»`);if(!P.bot)toast('📰');n.f(G,p);
+    if(!P.bot)await infoSheet('📰 Новости',n.t);
+    render();if(P.pos!==i)await land(p);
+  }else if(c.t==='tax'){const t=Math.round(P.cash*0.1/10)*10;money(G,p,-t);log(`${P.nm} ${P.bot?'платит':'платишь'} налог ${t}`)}
+  else if(c.t==='shop'){P.half=true;log(`${P.bot?P.nm+' у Мастеров':'Ты у Мастеров'}: следующий ремонт за полцены`)}
+  else if(c.t==='park'){P.rr++;log(`${P.nm} ${P.bot?'гуляет':'гуляешь'} в Парке: +1 переброс`)}
+  settle(p);render();
+}
+function pay(a,b,v){money(G,a,-v);money(G,b,v)}
+// нехватка денег: продаём ремонт, потом участки банку за полцены; не хватило — выбыл
+function settle(p){
+  const P=G.P[p];if(P.cash>=0||P.out)return;
+  const mine=()=>Object.entries(G.own).filter(([,o])=>o.p===p).map(([i,o])=>[+i,o]).sort((x,y)=>CELLS[x[0]].price-CELLS[y[0]].price);
+  for(const[i,o]of mine().filter(([,o])=>o.lvl)){while(o.lvl&&P.cash<0){o.lvl--;P.cash+=BUILD[CELLS[i].g]/2;log(`${P.nm} ${P.bot?'продаёт':'продаёшь'} ремонт на «${CELLS[i].nm}»`)}}
+  for(const[i]of mine()){if(P.cash>=0)break;P.cash+=CELLS[i].price/2;delete G.own[i];log(`${P.nm} ${P.bot?'продаёт':'продаёшь'} банку «${CELLS[i].nm}»`)}
+  if(P.cash<0){P.out=true;log(P.bot?`${P.nm} разорился и выбывает`:'Ты разорился');for(const[i]of mine())delete G.own[i];if(p===0)toast('Ты разорился')}
+}
+function canBuild(p,i){const o=G.own[i];if(!o||o.p!==p||o.lvl>=3||!ownsGroup(G,p,CELLS[i].g))return false;
+  // ремонт ровно: нельзя опережать соседние участки района больше чем на уровень
+  const g=CELLS[i].g,min=Math.min(...CELLS.map((c,k)=>c.t==='plot'&&c.g===g?G.own[k].lvl:9));return o.lvl===min}
+const buildCost=(p,i)=>G.P[p].half?BUILD[CELLS[i].g]/2:BUILD[CELLS[i].g];
+function doBuild(p,i){const c=buildCost(p,i);money(G,p,-c);G.P[p].half=false;G.own[i].lvl++;log(`${p?G.P[p].nm:'Тебе'}: мастера сделали ремонт на «${CELLS[i].nm}» → ${LVL[G.own[i].lvl]} (−${c})`);sfx(660)}
+
+/* ---------- обмены: без них районы не собираются ---------- */
+const plotsOf=(p,g)=>CELLS.map((c,k)=>k).filter(k=>CELLS[k].t==='plot'&&CELLS[k].g===g&&G.own[k]&&G.own[k].p===p);
+// a отдаёт b участок i, b отдаёт a участок j (j может быть null — тогда деньги)
+function swapDeal(a,b,i,j,cash){G.own[i].p=b;if(j!=null)G.own[j].p=a;if(cash){money(G,b,-cash);money(G,a,cash)}}
+// боты меняются между собой, если обоим это собирает район
+function botSwaps(){
+  const bots=G.P.map((q,k)=>k).filter(k=>k&&!G.P[k].out);
+  for(const a of bots)for(const b of bots){if(a>=b)continue;
+    for(let x=0;x<6;x++)for(let y=0;y<6;y++){if(x===y)continue;
+      const ax=plotsOf(a,x),bx=plotsOf(b,x),ay=plotsOf(a,y),by=plotsOf(b,y);
+      if(ax.length===2&&bx.length===1&&by.length===2&&ay.length===1&&!G.own[bx[0]].lvl&&!G.own[ay[0]].lvl){
+        swapDeal(b,a,bx[0],ay[0]);log(`${G.P[a].nm} и ${G.P[b].nm} меняются: «${CELLS[bx[0]].nm}» ↔ «${CELLS[ay[0]].nm}»`)}}}
+  // выкуп между ботами: у покупателя 2 участка района, у продавца 1 и ему он не нужен
+  for(const a of bots)for(const b of bots){if(a===b)continue;
+    for(let g=0;g<6;g++){const ag=plotsOf(a,g),bg=plotsOf(b,g);if(ag.length!==2||bg.length!==1||G.own[bg[0]].lvl)continue;
+      const cash=Math.round(CELLS[bg[0]].price*2.5/10)*10;if(G.P[a].cash-cash<200)continue;
+      swapDeal(b,a,bg[0],null,cash);log(`${G.P[a].nm} выкупает у ${G.P[b].nm} «${CELLS[bg[0]].nm}» за ${cash}`)}}
+}
+// бот предлагает сделку тебе: ему не хватает одного участка района, и он у тебя
+function botOffer(){
+  for(let b=1;b<G.P.length;b++){if(G.P[b].out)continue;
+    for(let g=0;g<6;g++){const bg=plotsOf(b,g),mg=plotsOf(0,g);if(bg.length!==2||mg.length!==1||G.own[mg[0]].lvl)continue;
+      const i=mg[0];if(G.refused&&G.refused[b+'#'+i]>=G.round-2)continue;
+      // обмен: бот отдаёт участок из района, где у тебя 2, а у него 1
+      for(let y=0;y<6;y++){const by=plotsOf(b,y),my=plotsOf(0,y);if(y!==g&&by.length===1&&my.length===2&&!G.own[by[0]].lvl)return{b,i,j:by[0],cash:0}}
+      const cash=Math.round(CELLS[i].price*2.5/10)*10;if(G.P[b].cash-cash>=150)return{b,i,j:null,cash};
+    }}
+  return null;
+}
+function offerSheet(o){return new Promise(res=>{sh.dataset.modal=1;const B=G.P[o.b];
+  openSheet(card=>{card.append(el('h2','🤝 '+B.nm+' предлагает сделку'));
+    card.append(el('p',o.j!=null?`Отдай «${CELLS[o.i].nm}», а взамен получи «${CELLS[o.j].nm}» — и у тебя соберётся район «${GN[CELLS[o.j].g]}».`:`Продай «${CELLS[o.i].nm}» за ${o.cash} ₽ (цена участка ${CELLS[o.i].price} ₽).`));
+    card.append(el('p',`Тогда у ${B.nm} соберётся район «${GN[CELLS[o.i].g]}» — аренда там вырастет.`,'mute'));
+    const r=el('div','','row'),no=el('button','Отказаться'),yes=el('button','Согласиться','go');
+    no.onclick=()=>{delete sh.dataset.modal;closeSheet();(G.refused=G.refused||{})[o.b+'#'+o.i]=G.round;log('Ты отказал '+B.nm);res()};
+    yes.onclick=()=>{delete sh.dataset.modal;closeSheet();swapDeal(0,o.b,o.i,o.j,o.cash);log(`Сделка с ${B.nm}: «${CELLS[o.i].nm}» → ${B.nm}`+(o.j!=null?`, «${CELLS[o.j].nm}» → тебе`:`, +${o.cash} ₽`));
+      if(o.j!=null&&ownsGroup(G,0,CELLS[o.j].g))toast('Район «'+GN[CELLS[o.j].g]+'» твой!');sfx(700);render();res()};
+    r.append(no,yes);card.append(r)})})}
+
+/* ---------- боты ---------- */
+function botBuy(p,i){const P=G.P[p],c=CELLS[i];if(P.cash<c.price)return false;
+  const mates=CELLS.filter((x,k)=>x.t==='plot'&&x.g===c.g&&G.own[k]&&G.own[k].p===p).length;
+  return P.cash-c.price>=(mates?40:120+20*G.round/4)}
+function landScore(p,steps){const P=G.P[p],i=(P.pos+steps)%24,c=CELLS[i];let s=(P.pos+steps>=24)?START:0;
+  if(c.t==='plot'){const o=G.own[i];if(!o)s+=P.cash>c.price+100?c.price*0.3:0;else if(o.p!==p)s-=rentOf(i,o,G)*1.3}
+  else if(c.t==='tax')s-=P.cash*0.1;else if(c.t==='news')s+=10;else if(c.t==='shop'||c.t==='park')s+=25;return s}
+async function botTurn(p){
+  const P=G.P[p];busy=true;render();await sleep(500);
+  rollDice(p);await rollAnim();
+  // бот выбирает: идти на сумму или отложить кубик в запас
+  let best={k:-1,s:landScore(p,G.dice[0]+G.dice[1])};
+  if(!G.fromRes)for(const k of[0,1]){const s=landScore(p,G.dice[1-k])-15+G.dice[k]*2;if(s>best.s)best={k,s}}
+  if(best.s<-120&&P.rr>0&&!G.fromRes){P.rr--;log(P.nm+' перебрасывает кубики');G.dice=[die(G),die(G)];await rollAnim();best={k:-1,s:0}}
+  let steps=G.dice[0]+G.dice[1];if(best.k>=0){P.res=G.dice[best.k];steps=G.dice[1-best.k];log(`${P.nm} откладывает ${P.res} в запас`);dice();await sleep(400)}
+  await move(p,steps);await land(p);
+  // ремонт
+  for(let guard=0;guard<9&&!P.out;guard++){const cand=Object.keys(G.own).map(Number).filter(i=>canBuild(p,i)&&P.cash-buildCost(p,i)>=200);if(!cand.length)break;doBuild(p,cand[0]);render();await sleep(250)}
+  await sleep(450);busy=false;
+}
+async function nextTurn(){
+  for(;;){
+    if(checkEnd())return;
+    G.turn=(G.turn+1)%G.P.length;if(G.turn===0){G.round++;if(checkEnd())return;botSwaps()}
+    const P=cur();if(P.out)continue;
+    if(P.skip){P.skip=false;log(P.bot?P.nm+' стоит в пробке и пропускает ход':'Ты стоишь в пробке и пропускаешь ход');render();await sleep(500);continue}
+    G.phase='roll';G.dice=null;save();render();
+    if(!P.bot){const o=botOffer();if(o){busy=true;render();await sleep(300);await offerSheet(o);busy=false;save();render()}return}
+    await botTurn(G.turn);save();
+  }
+}
+function checkEnd(){
+  const alive=G.P.filter(p=>!p.out).length;
+  if(G.round>ROUNDS||alive<2||me().out){G.over=true;G.phase='over';busy=false;save();render();setTimeout(endSheet,500);return true}
+  return false;
+}
+
+/* ---------- окна ---------- */
+const sh=$('sh'),shc=$('shc');
+function openSheet(build){shc.innerHTML='';build(shc);sh.hidden=false}
+function closeSheet(){sh.hidden=true}
+sh.addEventListener('click',e=>{if(e.target===sh&&!sh.dataset.modal)closeSheet()});
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function plotTable(i){const c=CELLS[i],base=Math.max(5,Math.round(c.price*0.12/5)*5),o=G.own[i],t=el('table');
+  const rows=[['Аренда за участок',base],['Если весь район твой',base*2],['С квартирами',base*5],['С домом',base*12],['С жилым комплексом',base*25],['Ремонт (мастера)',BUILD[c.g]]];
+  rows.forEach(([a,b],k)=>{const r=el('tr');if(o&&((o.lvl===0&&k===(ownsGroup(G,o.p,c.g)?1:0))||(o.lvl&&k===o.lvl+1)))r.className='cur';r.append(el('td',a),el('td',b+' ₽'));t.append(r)});return t}
+function head(card,i){const c=CELLS[i],h=el('h2');if(c.t==='plot'){const s=el('span','','sw');s.style.setProperty('--g',GC[c.g]);h.append(s,c.nm)}else h.append(c.ic+' '+c.nm);card.append(h);
+  if(c.t==='plot')card.append(el('p','Район «'+GN[c.g]+'» · цена '+c.price+' ₽','mute'))}
+function buySheet(i){return new Promise(res=>{const c=CELLS[i];sh.dataset.modal=1;
+  openSheet(card=>{head(card,i);card.append(plotTable(i));
+    const mates=CELLS.filter((x,k)=>x.t==='plot'&&x.g===c.g&&G.own[k]&&G.own[k].p===0).length;
+    if(mates)card.append(el('p',`У тебя уже ${mates} из 3 участков района.`,'mute'));
+    const r=el('div','','row'),no=el('button','Не покупать'),yes=el('button','Купить за '+c.price+' ₽','go');yes.disabled=me().cash<c.price;
+    no.onclick=()=>{delete sh.dataset.modal;closeSheet();log('Ты не стал покупать «'+c.nm+'»');res()};
+    yes.onclick=()=>{delete sh.dataset.modal;closeSheet();money(G,0,-c.price);G.own[i]={p:0,lvl:0};log('Ты покупаешь «'+c.nm+'» за '+c.price);sfx(700);
+      if(ownsGroup(G,0,c.g))toast('Район «'+GN[c.g]+'» твой!');res()};
+    r.append(no,yes);card.append(r)})})}
+function infoSheet(t,body){return new Promise(res=>{sh.dataset.modal=1;openSheet(card=>{card.append(el('h2',t),el('p',body));const b=el('button','Понятно','go');b.onclick=()=>{delete sh.dataset.modal;closeSheet();res()};card.append(b)})})}
+const SPEC_TXT={start:'Каждый раз, проходя или вставая сюда, получаешь '+START+' ₽.',news:'Случайное событие из жизни города: бывает приятное, бывает не очень.',tax:'Платишь 10% наличных.',shop:'Мастера дают скидку: следующий ремонт — за полцены.',park:'Отдых: +1 переброс кубиков.'};
+function cellSheet(i){
+  if(busy&&!G.over)return;const c=CELLS[i],o=G.own[i];
+  openSheet(card=>{head(card,i);
+    if(c.t!=='plot'){card.append(el('p',SPEC_TXT[c.t]));}
+    else{card.append(plotTable(i));
+      card.append(el('p',o?'Владелец: '+G.P[o.p].nm+' · '+LVL[o.lvl]:'Свободен — купить можно, встав на эту клетку.','mute'));
+      const myTurn=!G.over&&!cur().bot&&G.phase==='act';
+      if(o&&o.p===0&&myTurn){
+        if(canBuild(0,i)){const cost=buildCost(0,i),b=el('button',`🔧 Ремонт → ${LVL[o.lvl+1]} за ${cost} ₽`,'go');b.disabled=me().cash<cost;b.onclick=()=>{doBuild(0,i);closeSheet();save();render()};card.append(b)}
+        else if(!ownsGroup(G,0,c.g))card.append(el('p','Ремонт можно делать, когда весь район твой.','mute'));
+        else if(o.lvl>=3)card.append(el('p','Здесь уже максимум.','mute'));
+        else card.append(el('p','Ремонтируй район ровно: сначала подтяни соседние участки.','mute'));
+      }
+      if(o&&o.p!==0&&!G.P[o.p].out&&myTurn&&!o.lvl){
+        const offer=c.price*2,bot=o.p,mates=CELLS.filter((x,k)=>x.t==='plot'&&x.g===c.g&&G.own[k]&&G.own[k].p===bot).length;
+        const b=el('button',`🤝 Предложить выкуп за ${offer} ₽`);b.disabled=me().cash<offer;
+        b.onclick=()=>{if(G.P[bot].used===G.round+'#'+i){toast('Уже отказали');return}
+          if(mates<=1){money(G,0,-offer);money(G,bot,offer);G.own[i]={p:0,lvl:0};log(`${G.P[bot].nm} продаёт тебе «${c.nm}» за ${offer}`);toast('Сделка!');sfx(700)}
+          else{G.P[bot].used=G.round+'#'+i;log(`${G.P[bot].nm} не продаёт «${c.nm}»: собирает район`);toast(G.P[bot].nm+': нет')}
+          closeSheet();save();render()};
+        card.append(b);
+      }
+    }
+    const x=el('button','Закрыть');x.onclick=closeSheet;card.append(x)});
+}
+function endSheet(){
+  const rank=G.P.map((p,k)=>({k,nm:p.nm,w:worth(k),out:p.out})).sort((a,b)=>b.w-a.w),place=rank.findIndex(r=>r.k===0)+1,w=worth(0);
+  const best=JSON.parse(localStorage.getItem(BEST)||'{}');const bk=G.day?'day:'+G.day:'any';const rec=!best[bk]||w>best[bk];if(rec){best[bk]=w;localStorage.setItem(BEST,JSON.stringify(best))}
+  sh.dataset.modal=1;
+  openSheet(card=>{card.append(el('h2',place===1?'🏆 Ты победил!':me().out?'Ты разорился':'Ты на '+place+'-м месте'));
+    card.append(el('p','Капитал = наличные + участки + ремонт.'+(rec?' Это твой рекорд!':''),'mute'));
+    if(G.goal)card.append(el('p',w>G.goal?'Вызов друга побеждён! 🎉':'Друг впереди: у него '+G.goal+' ₽'));
+    const r=el('div','','rank');rank.forEach((x,n)=>{const d=el('div','',x.k===0?'me':'');d.append(el('span',(n+1)+'. '+x.nm+(x.out?' (выбыл)':'')),el('span',x.w+' ₽'));r.append(d)});card.append(r);
+    const row=el('div','','row'),sh1=el('button','⚔ Вызов'),again=el('button','Ещё партия','go');
+    sh1.onclick=()=>share(w);again.onclick=()=>{delete sh.dataset.modal;closeSheet();localStorage.removeItem(KEY);home()};row.append(sh1,again);card.append(row);
+    if(place===1)confetti();
+  });
+}
+async function share(w){
+  const day=G.day||today();const url=location.origin+location.pathname+'?d='+day+'&s='+w;
+  const text=G.day?`Партия дня в «Кубики: Квартал»: мой капитал ${w} ₽. Побьёшь?`:`Я собрал капитал ${w} ₽ в «Кубики: Квартал». Сыграй партию дня и попробуй больше!`;
+  try{if(navigator.share){await navigator.share({title:'Кубики: Квартал',text,url});return}}catch(_){return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Ссылка скопирована')}catch(_){prompt('Скопируй ссылку',url)}
+}
+$('menu').onclick=()=>openSheet(card=>{card.append(el('h2','Меню'));
+  const a=el('button','Продолжить','go');a.onclick=closeSheet;
+  const b=el('button','Выйти на главный экран');b.onclick=()=>{closeSheet();home()};
+  const c=el('button','Сдаться и подвести итоги');c.onclick=()=>{closeSheet();G.over=true;G.phase='over';save();render();endSheet()};card.append(a,b,c)});
+$('rulesB').onclick=()=>openSheet(card=>{card.append(el('h2','Как играть'));
+  ['Бросай кубики и иди по кругу. За каждый проход через Старт — '+START+' ₽.',
+   'Встал на свободный участок — можно купить. Встал на чужой — платишь аренду владельцу.',
+   'Собрал все 3 участка района — аренда вдвое больше, и можно звать мастеров: квартиры → дом → жилой комплекс. Аренда растёт до 25 раз.',
+   'Запас: после броска нажми на кубик — он уйдёт в запас, а ты пойдёшь только на второй. В следующий ход бросишь один кубик и прибавишь запасной.',
+   'Переброс ↻: три на партию, ещё один дают в Парке.',
+   'Чужой участок без ремонта можно попробовать выкупить за двойную цену — нажми на него в свой ход.',
+   'Не хватает денег — ремонт и участки продаются банку за полцены. Совсем не хватило — выбываешь.',
+   'Через '+ROUNDS+' кругов побеждает самый большой капитал.'].forEach(t=>card.append(el('p',t)));
+  const x=el('button','Понятно','go');x.onclick=closeSheet;card.append(x)});
+
+/* ---------- экраны ---------- */
+function home(){$('game').hidden=true;$('home').hidden=false;$('contG').hidden=!localStorage.getItem(KEY)}
+function show(){$('home').hidden=true;$('game').hidden=false;buildBoard();render();renderLog();if(!G.over&&cur().bot&&!busy)nextTurnFromBot()}
+async function nextTurnFromBot(){await botTurn(G.turn);save();await nextTurn()}
+document.querySelectorAll('#nb button').forEach(b=>b.onclick=()=>{nBots=+b.dataset.n;document.querySelectorAll('#nb button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('newG').onclick=()=>newGame(nBots);
+$('dayG').onclick=()=>newGame(3,today());
+$('contG').onclick=()=>{try{G=JSON.parse(localStorage.getItem(KEY));show();if(G.over)endSheet()}catch(_){localStorage.removeItem(KEY);home()}};
+
+/* ---------- эффекты ---------- */
+let AC=null;
+function sfx(f,d){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.15));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.3)}catch(_){}}
+function confetti(){for(let k=0;k<50;k++){const i=document.createElement('i');Object.assign(i.style,{position:'fixed',left:Math.random()*100+'vw',top:'-12px',width:'9px',height:'9px',borderRadius:'3px',background:GC[k%6],zIndex:40,pointerEvents:'none'});document.body.appendChild(i);
+  i.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+40}px) rotate(${360+Math.random()*360}deg)`}],{duration:1400+Math.random()*900,easing:'cubic-bezier(.3,.6,.6,1)'}).onfinish=()=>i.remove()}}
+$('sky').innerHTML=[44,62,36,70,52,40,66].map((h,k)=>`<i style="height:${h}px;background:${GC[k%6]}"></i>`).join('');
+
+/* ---------- старт: ссылка-вызов сразу открывает партию дня ---------- */
+(function(){const q=new URLSearchParams(location.search),d=q.get('d');home();
+  if(d&&/^\d{4}-\d\d-\d\d$/.test(d)&&q.get('s')){const s=$('dayG');s.textContent='⚔ Принять вызов: побей '+(+q.get('s'))+' ₽';s.className='go';$('newG').className='';
+    s.onclick=()=>newGame(3,d)}})();
+window.__q={get G(){return G},CELLS,worth,get busy(){return busy}};
+</script>
+</body>
+</html>

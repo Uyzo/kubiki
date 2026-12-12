@@ -169,6 +169,9 @@ const PROJECTS=[
  {id:'levels',name:'Игра с уровнями',color:'#2f7fe0',stage:'Блок 4 · «Кубики: Выход»',status:'Черновик',link:'vyhod/',
   pic:'<div style="display:flex;align-items:flex-end;gap:6px">'+[30,46,62,78,94].map((h,i)=>`<i style="width:24px;height:${h}px;border-radius:6px 6px 0 0;background:${i===4?'#ffc23d':'rgba(255,255,255,.85)'};display:block"></i>`).join('')+'</div>',
   plan:[['Тестировщиков','50+'],['Возврат на следующий день','30%'],['Уровней, проверенных на решаемость','50'],['Самый трудный уровень бросают','не больше 20% дошедших']]},
+ {id:'kvartal',name:'Квартал',color:'#2a9d57',stage:'Экономическая игра · «Кубики: Квартал»',status:'Черновик',link:'kvartal/',
+  pic:'<div style="display:flex;align-items:flex-end;gap:5px">'+[44,62,36,70,52].map((h,i)=>`<i style="width:20px;height:${h}px;border-radius:5px 5px 1px 1px;background:${['#fff','#ffc23d','#fff','#ff5a4e','#fff'][i]};display:block"></i>`).join('')+'</div>',
+  plan:[['Тестировщиков','30+'],['Доигрывают партию до конца','50%'],['Сыграли больше одной партии','40%'],['Возврат на следующий день','25%']]},
  {id:'market',name:'Маркетплейс',color:'#7a4fe0',stage:'Блоки 6–7 · аренда, продажа, мастера',status:'Позже',
   pic:'<svg width="110" height="96" viewBox="0 0 110 96" aria-hidden="true"><path d="M10 48 55 10l45 38" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><rect x="22" y="44" width="66" height="48" rx="6" fill="#fff"/><rect x="47" y="62" width="17" height="30" rx="3" fill="#ffc23d"/></svg>',
   plan:[['Мастеров на тесте','30'],['Заказчиков','100'],['Реальных заказов','50+'],['Тест в одном городе','мастера и заказчики из одного города'],['Нельзя прочитать чужой чат, телефон или заявку','проверка на взлом']]}
