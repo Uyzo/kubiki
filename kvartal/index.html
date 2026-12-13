@@ -17,7 +17,7 @@
 --board:#2b2420;--cell:light-dark(#fffaf2,#2a241f);--edge:light-dark(#d9cfc2,#3a322c);--btn:light-dark(#fff,#241f1b);--seg:light-dark(#e8e0d3,#221d19)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
-body{margin:0;position:fixed;inset:0;background:var(--bg);color:var(--ink);font:15px/1.35 Rubik,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;
+body{margin:0;position:fixed;inset:0;touch-action:manipulation;background:var(--bg);color:var(--ink);font:15px/1.35 Rubik,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .app{max-width:480px;height:100%;margin:0 auto;padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px}
 .app[hidden]{display:none}
@@ -29,7 +29,7 @@ h1{margin:0;font-size:26px;font-weight:800}
 .mute{color:var(--mute)}
 
 /* старт */
-#home{justify-content:center;gap:14px}
+#home{justify-content:flex-start;gap:12px;overflow-y:auto;touch-action:pan-y;padding-top:14px}
 .hero{background:var(--board);color:#f4ece2;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .hero h1{color:#fff}
 .hero p{margin:0;color:#c9b9a6}
@@ -57,9 +57,39 @@ box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
 .c .lv i{width:6px;height:6px;border-radius:2px;background:#2b2420;display:block}
 .c.hl{box-shadow:0 0 0 3px #ffc23d inset}
 .c .tk{position:absolute;bottom:2px;left:2px;right:2px;display:flex;justify-content:center;gap:1px;flex-wrap:wrap}
-.tk i{width:13px;height:13px;border-radius:50%;border:2px solid #fff;display:block;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.tk b{width:21px;height:21px;margin-left:-8px;border-radius:50%;background:#fff;border:2.5px solid var(--pc);display:grid;place-items:center;font-size:14px;line-height:1;box-shadow:0 2px 3px rgba(0,0,0,.35);position:relative}
+.tk b:first-child{margin-left:0}
+.tk b.hop{animation:hop .16s ease-out}
+.tk b.me{z-index:2}
+@keyframes hop{50%{transform:translateY(-9px) scale(1.1)}}
+.c.bad{animation:bad .9s ease-out}.c.good{animation:good .9s ease-out}.c.buy{animation:buyst .7s ease-out}
+@keyframes bad{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 3px #ff3b30 inset,0 0 20px 4px #ff3b30;transform:scale(1.08)}}
+@keyframes good{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 3px #2fbf63 inset,0 0 20px 4px #2fbf63;transform:scale(1.08)}}
+@keyframes buyst{0%{transform:scale(1)}30%{transform:scale(1.22) rotate(-4deg)}60%{transform:scale(.95)}100%{transform:none}}
+.board.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,1px)}80%{transform:translate(2px,-1px)}}
+.fly{position:fixed;z-index:35;pointer-events:none;font-size:20px;left:0;top:0}
+.float{position:fixed;z-index:36;pointer-events:none;font-weight:800;font-size:20px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 6px rgba(0,0,0,.25);transform:translate(-50%,-50%)}
+.float.bad{color:#ff4b3e}.float.good{color:#3ee07a}.float.info{color:#ffc23d}
+.banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:34;pointer-events:none;background:var(--bc,#2b2420);color:#fff;font-weight:800;font-size:22px;padding:12px 22px;border-radius:18px;
+box-shadow:0 12px 30px rgba(0,0,0,.4);white-space:nowrap;opacity:0;text-align:center;line-height:1.15}
+.banner small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.banner.on{animation:ban 1.5s ease-out}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+.help{display:inline-flex;align-items:center;gap:6px}
+.tip h2{font-size:20px}.tip .big{font-size:44px;line-height:1;text-align:center}
+.tip .dots{display:flex;justify-content:center;gap:6px}.tip .dots i{width:8px;height:8px;border-radius:50%;background:var(--edge)}.tip .dots i.on{background:#ffc23d}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--seg);border-radius:12px;padding:3px;gap:3px}
+.tabs button{border:0;background:none;min-height:36px;border-radius:9px;color:var(--mute);font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--btn);color:var(--ink)}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:start;margin:0}
+.legend dt{font-size:22px;line-height:1}.legend dd{margin:0}
+.figs{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.figs button{min-height:42px;padding:0;font-size:22px;border-radius:11px}
+.figs button[aria-pressed=true]{border-color:#e0a100;background:#ffe8a8}
+.msg b{color:#ffc23d}
 .mid{grid-area:2/2/7/7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#f4ece2;padding:4px;text-align:center}
-.mid .who{font-weight:800;font-size:15px}
+.mid .who{font-weight:800;font-size:15px;display:flex;align-items:center;gap:6px}
 .mid .rnd{font-size:12px;color:#c9b9a6}
 .dice{display:flex;gap:8px;align-items:center;margin-top:12px}
 .die{width:44px;height:44px;border-radius:11px;background:#fffaf2;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);cursor:pointer;border:0;min-height:0}
@@ -80,7 +110,7 @@ box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
 .p{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:var(--seg);font-weight:700;font-size:14px;border:2px solid transparent}
 .p.now{border-color:var(--pc)}
 .p.out{opacity:.4;text-decoration:line-through}
-.p i{width:14px;height:14px;border-radius:50%;background:var(--pc);flex:none}
+.p .fg{width:26px;height:26px;border-radius:50%;background:#fff;border:2.5px solid var(--pc);display:grid;place-items:center;font-size:15px;flex:none}
 .p .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p .cash{font-variant-numeric:tabular-nums}
 .p .cash.dn{color:#e5483d}.p .cash.up{color:#2a9d57}
@@ -121,11 +151,14 @@ text-shadow:0 3px 0 rgba(0,0,0,.4);opacity:0;white-space:nowrap}
     <p>Покупай участки, собирай районы, вызывай мастеров и получай аренду. Партия — 20 кругов, около 15 минут.</p>
   </div>
   <div class="opts">
+    <div class="mute" style="font-weight:700">Твоя фигурка</div>
+    <div class="figs" id="figs"></div>
     <div class="mute" style="font-weight:700">Соперники</div>
     <div class="seg" id="nb"><button data-n="1">1 бот</button><button data-n="2">2 бота</button><button data-n="3" aria-pressed="true">3 бота</button></div>
     <button class="go" id="newG">Новая партия</button>
     <button id="dayG">📅 Партия дня — один город и кубики для всех</button>
     <button id="contG" hidden>Продолжить партию</button>
+    <button id="homeRules">📖 Правила и фишки</button>
   </div>
   <dl class="feat">
     <dt>🎲</dt><dd><b>Запас кубика.</b> Отложи один кубик на следующий ход — и попадай куда нужно.</dd>
@@ -139,7 +172,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.4);opacity:0;white-space:nowrap}
 
 <!-- партия -->
 <main class="app" id="game" hidden>
-  <div class="bar"><button id="menu" aria-label="Меню">☰</button><span class="t" id="goalT"></span><button id="rulesB" aria-label="Правила">?</button></div>
+  <div class="bar"><button id="menu" aria-label="Меню">☰</button><span class="t" id="goalT"></span><button id="rulesB" class="help" aria-label="Правила и фишки">📖 Правила</button></div>
   <div class="board" id="board">
     <div class="mid" id="mid">
       <div class="rnd" id="rnd"></div>
@@ -155,6 +188,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.4);opacity:0;white-space:nowrap}
 
 <div class="sheet" id="sh" hidden><div class="card" id="shc"></div></div>
 <div class="toast" id="toast"></div>
+<div class="banner" id="banner"></div>
 
 <script>
 'use strict';
@@ -184,6 +218,9 @@ const NEWS=[
 ];
 const PCOL=['#ffc23d','#3aa0ff','#ff5a4e','#3ec46d'];
 const BOTS=['Лиса','Енот','Сова'];
+const BFIG={'Лиса':'🦊','Енот':'🦝','Сова':'🦉'};
+const MYFIGS=['🐱','🐶','🐼','🐸','🐯','🐧','🐻','🐰'];
+let myFig=localStorage.getItem('kvartal.fig')||'🐱';
 const DAT=k=>k===0?'тебе':{'Лиса':'Лисе','Енот':'Еноту','Сова':'Сове'}[G.P[k].nm];
 
 /* ---------- случайность: одна и та же для «партии дня» ---------- */
@@ -198,7 +235,7 @@ const KEY='kvartal.game',BEST='kvartal.best';
 let G=null,busy=false,nBots=3;
 function newGame(n,day){
   G={v:1,day:day||null,rs:day?hash('kvartal#'+day):(Math.random()*4294967296)>>>0,round:1,turn:0,own:{},log:[],phase:'roll',dice:null,pick:-1,over:false,
-    P:[{nm:'Ты',col:PCOL[0],bot:false},...BOTS.slice(0,n).map((nm,k)=>({nm,col:PCOL[k+1],bot:true}))].map(p=>({...p,cash:CASH0,pos:0,rr:REROLLS,res:0,skip:false,half:false,out:false}))};
+    P:[{nm:'Ты',col:PCOL[0],bot:false,fig:myFig},...BOTS.slice(0,n).map((nm,k)=>({nm,col:PCOL[k+1],bot:true,fig:BFIG[nm]}))].map(p=>({...p,cash:CASH0,pos:0,rr:REROLLS,res:0,skip:false,half:false,out:false}))};
   const q=new URLSearchParams(location.search);G.goal=day&&q.get('d')===day?+q.get('s')||0:0;
   log(day?'Партия дня '+day+'. Город и кубики у всех одинаковые.':'Новая партия. Удачи, застройщик!');
   save();show();
@@ -229,13 +266,13 @@ function render(){
       e.querySelector('.pr').textContent=o?(o.p===0?'твой':G.P[o.p].nm):c.price;
       e.querySelector('.lv').innerHTML=o?'<i></i>'.repeat(o.lvl):'';
       e.setAttribute('aria-label',c.nm+', '+(o?'владелец '+G.P[o.p].nm+', '+LVL[o.lvl]:'цена '+c.price))}
-    const tk=e.querySelector('.tk');tk.innerHTML='';G.P.forEach((p,k)=>{if(!p.out&&p.pos===i){const t=document.createElement('i');t.style.background=p.col;t.title=p.nm;tk.appendChild(t)}})});
+    const tk=e.querySelector('.tk');tk.innerHTML='';G.P.forEach((p,k)=>{if(!p.out&&p.pos===i){const t=document.createElement('b');t.style.setProperty('--pc',p.col);t.textContent=p.fig||'●';t.title=p.nm;if(k===G.turn){t.classList.add('me');if(G.hop===k)t.classList.add('hop')}tk.appendChild(t)}})});
   $('rnd').textContent=G.over?'Партия окончена':'Круг '+Math.min(G.round,ROUNDS)+' из '+ROUNDS;
-  $('who').textContent=G.over?'':cur().bot?'Ходит '+cur().nm:'Твой ход';
+  $('who').textContent=G.over?'':(cur().fig||'')+' '+(cur().bot?'Ходит '+cur().nm:'Твой ход');
   $('goalT').textContent=G.day?'Партия дня'+(G.goal?' · побей '+G.goal:''):'Капитал: '+worth(0);
   const pl=$('pl');pl.innerHTML='';
   G.P.forEach((p,k)=>{const d=document.createElement('div');d.className='p'+(k===G.turn&&!G.over?' now':'')+(p.out?' out':'');d.style.setProperty('--pc',p.col);d.dataset.k=k;
-    d.innerHTML='<i></i><span class="nm"></span><span class="cash"></span>';d.querySelector('.nm').textContent=p.nm+(k===0?' · ↻'+p.rr:'');d.querySelector('.cash').textContent=p.cash+' ₽';pl.appendChild(d)});
+    d.innerHTML='<span class="fg"></span><span class="nm"></span><span class="cash"></span>';d.querySelector('.fg').textContent=p.fig||'●';d.querySelector('.nm').textContent=p.nm+(k===0?' · ↻'+p.rr:'');d.querySelector('.cash').textContent=p.cash+' ₽';pl.appendChild(d)});
   dice();acts();
 }
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -247,7 +284,7 @@ function dice(){
 function acts(){
   const a=$('acts');a.innerHTML='';const m=$('msg');
   if(G.over){m.textContent='';add(a,'Итоги',()=>endSheet(),'go');return}
-  if(cur().bot||busy){return}
+  if(cur().bot||busy){m.innerHTML=busy&&!cur().bot&&G.note?G.note:'';return}
   if(G.phase==='roll'){
     m.textContent=me().res?'В запасе '+me().res+'. Бросаешь один кубик, второй — из запаса.':'Брось кубики.';
     add(a,me().res?'🎲 Бросить один':'🎲 Бросить',()=>humanRoll(),'go');
@@ -257,7 +294,7 @@ function acts(){
     add(a,'Идти',()=>humanMove(),'go');
     if(me().rr>0&&!G.fromRes)add(a,'↻ Переброс ('+me().rr+')',()=>reroll());
   }else if(G.phase==='act'){
-    m.textContent='Можно сделать ремонт в своих районах (нажми на участок) или закончить ход.';
+    m.innerHTML=G.note||'Можно сделать ремонт в своих районах (нажми на участок) или закончить ход.';
     add(a,'Закончить ход',()=>endTurn(),'go');
   }
 }
@@ -270,6 +307,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('on');vo
 [0,1].forEach(k=>$('d'+k).onclick=()=>{if(busy||G.phase!=='move'||cur().bot||me().res||G.fromRes)return;G.pick=G.pick===k?-1:k;render()});
 async function humanRoll(){
   busy=true;rollDice(G.turn);G.phase='move';G.pick=-1;await rollAnim();busy=false;save();render();
+  if(!G.fromRes)await tip('reserve');else await tip('fromres');
 }
 function rollDice(p){const P=G.P[p];if(P.res){G.dice=[P.res,die(G)];P.res=0;G.fromRes=true}else{G.dice=[die(G),die(G)];G.fromRes=false}}
 async function rollAnim(){['d0','d1'].forEach(id=>{const e=$(id);e.classList.remove('roll');void e.offsetWidth;e.classList.add('roll')});dice();sfx(300);await sleep(450)}
@@ -279,32 +317,51 @@ async function humanMove(){
   if(G.pick>=0){me().res=G.dice[G.pick];steps=G.dice[1-G.pick];log('Ты отложил '+me().res+' в запас.')}
   await move(0,steps);await land(0);busy=false;if(G.phase!=='over')G.phase='act';save();render();
 }
-async function endTurn(){G.phase='roll';G.dice=null;await nextTurn()}
+async function endTurn(){G.phase='roll';G.dice=null;G.note='';await nextTurn()}
 
 /* ---------- движение и клетки ---------- */
 async function move(p,steps){
   const P=G.P[p];
-  for(let s=0;s<steps;s++){P.pos=(P.pos+1)%24;if(P.pos===0&&s<steps-1||P.pos===0&&s===steps-1){money(G,p,START);log(P.nm+(P.bot?' проходит':' проходишь')+' Старт: +'+START)}render();sfx(520+s*30,0.03);await sleep(G.P[p].bot?110:140)}
+  for(let s=0;s<steps;s++){P.pos=(P.pos+1)%24;if(P.pos===0&&s<steps-1||P.pos===0&&s===steps-1){money(G,p,START);log(P.nm+(P.bot?' проходит':' проходишь')+' Старт: +'+START);fx.float(0,'+'+START+' ₽','good');fx.pulse(0,'good');fx.coins(0,'cell',p,'p',3);sfx(880,.1)}G.hop=p;render();G.hop=-1;sfx(520+s*30,0.03);await sleep(G.P[p].bot?150:180)}
 }
 async function land(p){
-  const P=G.P[p],i=P.pos,c=CELLS[i];
+  const P=G.P[p],i=P.pos,c=CELLS[i],hu=!P.bot,cash0=P.cash;G.note='';
   if(c.t==='plot'){
     const o=G.own[i];
     if(!o){
-      if(P.bot){if(botBuy(p,i)){money(G,p,-c.price);G.own[i]={p,lvl:0};log(`${P.nm} покупает «${c.nm}» за ${c.price}`)}}
-      else await buySheet(i);
-    }else if(o.p!==p&&!G.P[o.p].out){
-      const r=rentOf(i,o,G);pay(p,o.p,r);log(`${P.nm} ${P.bot?'платит':'платишь'} ${DAT(o.p)} аренду ${r} за «${c.nm}»`);if(p===0||o.p===0)toast((o.p===0?'+':'−')+r+' ₽');
+      if(P.bot){if(botBuy(p,i)){money(G,p,-c.price);G.own[i]={p,lvl:0};log(`${P.nm} покупает «${c.nm}» за ${c.price}`);render();fx.pulse(i,'buy');fx.float(i,'Куплено','info');sfx(600)}}
+      else{await tip('buy');await buySheet(i)}
+    }else if(o.p===p){
+      if(hu){fx.pulse(i,'good');fx.float(i,'Твой участок','info');sfx(760,.08);G.note=ownNote(i);await tip('own',1300)}
+    }else if(!G.P[o.p].out){
+      const r=rentOf(i,o,G);pay(p,o.p,r);log(`${P.nm} ${P.bot?'платит':'платишь'} ${DAT(o.p)} аренду ${r} за «${c.nm}»`);
+      fx.pulse(i,'bad');fx.float(i,'−'+r+' ₽','bad');fx.coins(p,'p',o.p,'p',Math.min(8,2+Math.round(r/40)));
+      if(hu){fx.shake();fx.banner('💸 Аренда −'+r+' ₽',`владелец ${G.P[o.p].fig} ${G.P[o.p].nm}`,'#c0392b');sfxBad();G.note=`Ты заплатил <b>${r} ₽</b> аренды: «${c.nm}» принадлежит ${DAT(o.p)}.`+(o.lvl?` Там ${LVL[o.lvl]} — поэтому так дорого.`:ownsGroup(G,o.p,c.g)?' У владельца весь район — аренда двойная.':'');await tip('rent',1300)}
+      else if(o.p===0){fx.banner('🪙 +'+r+' ₽',`${P.fig} ${P.nm} платит тебе аренду`,'#2a9d57');sfxGood()}
+      else sfx(260,.12);
     }
   }else if(c.t==='news'){
-    const n=NEWS[Math.floor(rnd(G)*NEWS.length)];log(`${P.nm}: «${n.t}»`);if(!P.bot)toast('📰');n.f(G,p);
-    if(!P.bot)await infoSheet('📰 Новости',n.t);
-    render();if(P.pos!==i)await land(p);
-  }else if(c.t==='tax'){const t=Math.round(P.cash*0.1/10)*10;money(G,p,-t);log(`${P.nm} ${P.bot?'платит':'платишь'} налог ${t}`)}
-  else if(c.t==='shop'){P.half=true;log(`${P.bot?P.nm+' у Мастеров':'Ты у Мастеров'}: следующий ремонт за полцены`)}
-  else if(c.t==='park'){P.rr++;log(`${P.nm} ${P.bot?'гуляет':'гуляешь'} в Парке: +1 переброс`)}
+    const n=NEWS[Math.floor(rnd(G)*NEWS.length)];log(`${P.nm}: «${n.t}»`);n.f(G,p);const d=P.cash-cash0;
+    fx.pulse(i,d<0?'bad':'good');if(d)fx.float(i,(d>0?'+':'−')+Math.abs(d)+' ₽',d<0?'bad':'good');
+    if(hu){if(d<0){fx.shake();sfxBad()}else sfxGood();await tip('news',1300);await infoSheet('📰 Новости',n.t+(d?` (${d>0?'+':'−'}${Math.abs(d)} ₽)`:''))}
+    render();if(P.pos!==i){await land(p);return}
+  }else if(c.t==='tax'){const t=Math.round(P.cash*0.1/10)*10;money(G,p,-t);log(`${P.nm} ${P.bot?'платит':'платишь'} налог ${t}`);
+    fx.pulse(i,'bad');fx.float(i,'−'+t+' ₽','bad');fx.coins(p,'p',null,'bank',3);
+    if(hu){fx.shake();fx.banner('🧾 Налог −'+t+' ₽','10% наличных','#c0392b');sfxBad();G.note=`Налог: 10% наличных, <b>${t} ₽</b>. Держи деньги в участках — налог берут только с наличных.`;await tip('tax',1300)}}
+  else if(c.t==='shop'){P.half=true;log(`${P.bot?P.nm+' у Мастеров':'Ты у Мастеров'}: следующий ремонт за полцены`);fx.pulse(i,'good');fx.float(i,'🔧 −50%','good');
+    if(hu){sfxGood();G.note='Мастера: твой <b>следующий ремонт — за полцены</b>. Ремонт можно делать, когда весь район твой.';await tip('shop',1300)}}
+  else if(c.t==='park'){P.rr++;log(`${P.nm} ${P.bot?'гуляет':'гуляешь'} в Парке: +1 переброс`);fx.pulse(i,'good');fx.float(i,'+1 ↻','good');
+    if(hu){sfxGood();G.note='Парк: <b>+1 переброс</b> кубиков. Используй, когда бросок ведёт на дорогой чужой участок.';await tip('park',1300)}}
+  else if(c.t==='start'&&hu){G.note='Старт: каждый круг приносит <b>'+START+' ₽</b>.'}
   settle(p);render();
 }
+// что значит встать на свой участок
+function ownNote(i){const c=CELLS[i],o=G.own[i],mates=plotsOf(0,c.g).length,r=rentOf(i,o,G);
+  let t=`Это <b>твой</b> участок: платить не нужно. Кто встанет сюда — заплатит тебе <b>${r} ₽</b>.`;
+  if(mates<3)t+=` В районе у тебя ${mates} из 3 — собери все, и аренда станет ${r*2} ₽.`;
+  else if(o.lvl<3&&canBuild(0,i))t+=` Район твой: нажми на участок и сделай ремонт — аренда станет ${rentOf(i,{p:0,lvl:o.lvl+1},G)} ₽.`;
+  else if(o.lvl<3)t+=' Сначала отремонтируй соседние участки района.';
+  return t}
 function pay(a,b,v){money(G,a,-v);money(G,b,v)}
 // нехватка денег: продаём ремонт, потом участки банку за полцены; не хватило — выбыл
 function settle(p){
@@ -318,7 +375,7 @@ function canBuild(p,i){const o=G.own[i];if(!o||o.p!==p||o.lvl>=3||!ownsGroup(G,p
   // ремонт ровно: нельзя опережать соседние участки района больше чем на уровень
   const g=CELLS[i].g,min=Math.min(...CELLS.map((c,k)=>c.t==='plot'&&c.g===g?G.own[k].lvl:9));return o.lvl===min}
 const buildCost=(p,i)=>G.P[p].half?BUILD[CELLS[i].g]/2:BUILD[CELLS[i].g];
-function doBuild(p,i){const c=buildCost(p,i);money(G,p,-c);G.P[p].half=false;G.own[i].lvl++;log(`${p?G.P[p].nm:'Тебе'}: мастера сделали ремонт на «${CELLS[i].nm}» → ${LVL[G.own[i].lvl]} (−${c})`);sfx(660)}
+function doBuild(p,i){const c=buildCost(p,i);money(G,p,-c);G.P[p].half=false;G.own[i].lvl++;render();fx.pulse(i,'good');fx.float(i,'🔨 '+LVL[G.own[i].lvl],'good');log(`${p?G.P[p].nm:'Тебе'}: мастера сделали ремонт на «${CELLS[i].nm}» → ${LVL[G.own[i].lvl]} (−${c})`);sfx(660)}
 
 /* ---------- обмены: без них районы не собираются ---------- */
 const plotsOf=(p,g)=>CELLS.map((c,k)=>k).filter(k=>CELLS[k].t==='plot'&&CELLS[k].g===g&&G.own[k]&&G.own[k].p===p);
@@ -386,7 +443,8 @@ async function nextTurn(){
     const P=cur();if(P.out)continue;
     if(P.skip){P.skip=false;log(P.bot?P.nm+' стоит в пробке и пропускает ход':'Ты стоишь в пробке и пропускаешь ход');render();await sleep(500);continue}
     G.phase='roll';G.dice=null;save();render();
-    if(!P.bot){const o=botOffer();if(o){busy=true;render();await sleep(300);await offerSheet(o);busy=false;save();render()}return}
+    if(!P.bot){const o=botOffer();if(o){busy=true;render();await sleep(300);await tip('offer');await offerSheet(o);busy=false;save();render()}return}
+    if(!TIPS.seen.bots){busy=true;render();await tip('bots');busy=false}
     await botTurn(G.turn);save();
   }
 }
@@ -413,8 +471,8 @@ function buySheet(i){return new Promise(res=>{const c=CELLS[i];sh.dataset.modal=
     if(mates)card.append(el('p',`У тебя уже ${mates} из 3 участков района.`,'mute'));
     const r=el('div','','row'),no=el('button','Не покупать'),yes=el('button','Купить за '+c.price+' ₽','go');yes.disabled=me().cash<c.price;
     no.onclick=()=>{delete sh.dataset.modal;closeSheet();log('Ты не стал покупать «'+c.nm+'»');res()};
-    yes.onclick=()=>{delete sh.dataset.modal;closeSheet();money(G,0,-c.price);G.own[i]={p:0,lvl:0};log('Ты покупаешь «'+c.nm+'» за '+c.price);sfx(700);
-      if(ownsGroup(G,0,c.g))toast('Район «'+GN[c.g]+'» твой!');res()};
+    yes.onclick=()=>{delete sh.dataset.modal;closeSheet();money(G,0,-c.price);G.own[i]={p:0,lvl:0};log('Ты покупаешь «'+c.nm+'» за '+c.price);sfx(700);render();fx.pulse(i,'buy');fx.float(i,'Твой!','info');
+      if(ownsGroup(G,0,c.g)){fx.banner('🏙 Район «'+GN[c.g]+'» твой!','теперь можно звать мастеров','#2a9d57');sfxGood();tip('district').then(res)}else res()};
     r.append(no,yes);card.append(r)})})}
 function infoSheet(t,body){return new Promise(res=>{sh.dataset.modal=1;openSheet(card=>{card.append(el('h2',t),el('p',body));const b=el('button','Понятно','go');b.onclick=()=>{delete sh.dataset.modal;closeSheet();res()};card.append(b)})})}
 const SPEC_TXT={start:'Каждый раз, проходя или вставая сюда, получаешь '+START+' ₽.',news:'Случайное событие из жизни города: бывает приятное, бывает не очень.',tax:'Платишь 10% наличных.',shop:'Мастера дают скидку: следующий ремонт — за полцены.',park:'Отдых: +1 переброс кубиков.'};
@@ -466,31 +524,99 @@ $('menu').onclick=()=>openSheet(card=>{card.append(el('h2','Меню'));
   const a=el('button','Продолжить','go');a.onclick=closeSheet;
   const b=el('button','Выйти на главный экран');b.onclick=()=>{closeSheet();home()};
   const c=el('button','Сдаться и подвести итоги');c.onclick=()=>{closeSheet();G.over=true;G.phase='over';save();render();endSheet()};card.append(a,b,c)});
-$('rulesB').onclick=()=>openSheet(card=>{card.append(el('h2','Как играть'));
-  ['Бросай кубики и иди по кругу. За каждый проход через Старт — '+START+' ₽.',
-   'Встал на свободный участок — можно купить. Встал на чужой — платишь аренду владельцу.',
-   'Собрал все 3 участка района — аренда вдвое больше, и можно звать мастеров: квартиры → дом → жилой комплекс. Аренда растёт до 25 раз.',
-   'Запас: после броска нажми на кубик — он уйдёт в запас, а ты пойдёшь только на второй. В следующий ход бросишь один кубик и прибавишь запасной.',
-   'Переброс ↻: три на партию, ещё один дают в Парке.',
-   'Чужой участок без ремонта можно попробовать выкупить за двойную цену — нажми на него в свой ход.',
-   'Не хватает денег — ремонт и участки продаются банку за полцены. Совсем не хватило — выбываешь.',
-   'Через '+ROUNDS+' кругов побеждает самый большой капитал.'].forEach(t=>card.append(el('p',t)));
-  const x=el('button','Понятно','go');x.onclick=closeSheet;card.append(x)});
+function rulesSheet(tab){openSheet(card=>{card.append(el('h2','📖 Правила и фишки'));
+  const tabs=el('div','','tabs'),body=el('div');body.style.cssText='display:flex;flex-direction:column;gap:8px';
+  const T={rules:'Правила',cells:'Клетки',feat:'Фишки'};
+  const draw=k=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));body.innerHTML='';
+    if(k==='rules')['🎯 Цель: за '+ROUNDS+' кругов собрать самый большой капитал = наличные + участки + ремонт.',
+      '🎲 Бросай кубики и иди по кругу. Каждый проход через Старт — +'+START+' ₽.',
+      '🏠 Встал на свободный участок — можно купить. На чужой — платишь владельцу аренду. На свой — ничего не платишь.',
+      '🏙 Собрал все 3 участка района (цветная полоска сверху клетки) — аренда вдвое больше, и можно делать ремонт.',
+      '🔨 Ремонт: квартиры → дом → жилой комплекс. Аренда ×5, ×12, ×25. Ремонтируй район ровно, по очереди.',
+      '🤝 Чужой участок без ремонта можно выкупить за двойную цену — нажми на него в свой ход. Боты сами предлагают обмены.',
+      '💸 Не хватает денег — ремонт и участки продаются банку за полцены. Совсем не хватило — выбываешь.'].forEach(t=>body.append(el('p',t)));
+    if(k==='cells'){const dl=el('dl','','legend');[['🏁','Старт','+'+START+' ₽ за каждый проход'],['🟩','Участок','купить, получать аренду, ремонтировать'],['📰','Новости','случайное событие: бонус, штраф или пробка'],['🧾','Налог','10% наличных'],['🔧','Мастера','следующий ремонт за полцены'],['🌳','Парк','+1 переброс кубиков']]
+      .forEach(([i,a,b])=>{const dd=el('dd');dd.append(el('b',a),' — '+b);dl.append(el('dt',i),dd)});body.append(dl)}
+    if(k==='feat')['🎲 Запас кубика: после броска нажми на кубик — он уйдёт в запас, а ты пойдёшь только на второй. В следующий ход бросишь один кубик и прибавишь запасной. Так можно точнее попасть куда нужно.',
+      '↻ Переброс: 3 на партию, ещё один дают в Парке. Не нравится бросок — бросай заново.',
+      '📅 Партия дня: город и кубики одинаковые у всех — сравни капитал с друзьями.',
+      '⚔ Вызов: после партии отправь другу ссылку с твоим капиталом.',
+      '💾 Партия сохраняется сама — можно выйти и продолжить позже.',
+      '☰ Меню: выйти на главный экран или сдаться и посмотреть итоги.'].forEach(t=>body.append(el('p',t)));};
+  Object.entries(T).forEach(([k,v])=>{const b=el('button',v);b.dataset.k=k;b.onclick=()=>draw(k);tabs.append(b)});
+  card.append(tabs,body);draw(tab||'rules');
+  const row=el('div','','row'),again=el('button','Показать подсказки снова'),x=el('button','Понятно','go');
+  again.onclick=()=>{TIPS.seen={};TIPS.off=false;TIPS.save();closeSheet();toast('Подсказки включены')};x.onclick=closeSheet;row.append(again,x);card.append(row)})}
+$('rulesB').onclick=()=>{if(!sh.dataset.modal)rulesSheet()};
+$('homeRules').onclick=()=>rulesSheet();
+
+/* ---------- подсказки: каждая по одному разу за вход в игру ---------- */
+const TIPS={seen:JSON.parse(sessionStorage.getItem('kvartal.tips')||'{}'),off:false,save(){sessionStorage.setItem('kvartal.tips',JSON.stringify(this.seen))}};
+const TIP={
+  reserve:['🎲','Запас кубика','Нажми на любой кубик — он уйдёт в запас, а ты пойдёшь только на второй. В следующий ход бросишь один кубик и прибавишь запасной. Не нужно — просто жми «Идти».'],
+  fromres:['🎲','Кубик из запаса','Второй кубик взят из запаса. В этот ход отложить ещё один нельзя.'],
+  buy:['🏠','Свободный участок','Его можно купить. Тогда каждый, кто встанет сюда, заплатит тебе аренду. Собери все 3 участка одного цвета — аренда удвоится.'],
+  own:['🏡','Твой участок','Здесь ты ничего не платишь. Соперники, которые встанут сюда, платят тебе. Подсказка внизу поля скажет, как поднять аренду.'],
+  rent:['💸','Аренда','Ты встал на чужой участок и заплатил владельцу. Чем больше у него участков района и ремонта, тем дороже. Чтобы обходить такие клетки, пользуйся запасом кубика и перебросом.'],
+  district:['🏙','Район собран!','Теперь аренда здесь двойная. Нажми на любой участок района в свой ход и вызови мастеров: квартиры → дом → жилой комплекс. Аренда вырастет до 25 раз.'],
+  news:['📰','Новости','Случайное событие: может принести деньги, а может штраф или пробку (пропуск хода).'],
+  tax:['🧾','Налог','Берут 10% наличных. Деньги, вложенные в участки и ремонт, не облагаются.'],
+  shop:['🔧','Мастера','Следующий ремонт обойдётся вдвое дешевле. Скидка ждёт, пока не используешь.'],
+  park:['🌳','Парк','Отдых: +1 переброс кубиков.'],
+  offer:['🤝','Сделка от соперника','Соперникам тоже нужны целые районы. Обмен выгоден, если и ты собираешь свой район. Продажа — если деньги нужнее.'],
+  bots:['🦊','Ходят соперники','Следи за полем: фигурки прыгают по клеткам, а монетки летят, когда кто-то платит. Всё записывается в журнал под полем.']
+};
+async function tip(k,wait){if(TIPS.off||TIPS.seen[k]||!TIP[k]||FAST&&!window.__tips)return;TIPS.seen[k]=1;TIPS.save();const[ic,t,b]=TIP[k];if(wait)await sleep(wait);
+  return new Promise(res=>{const prev=sh.dataset.modal;sh.dataset.modal=1;openSheet(card=>{card.classList.add('tip');card.append(el('div',ic,'big'),el('h2',t),el('p',b));
+    const row=el('div','','row'),off=el('button','Хватит подсказок'),ok=el('button','Понятно','go');
+    const done=()=>{if(!prev)delete sh.dataset.modal;closeSheet();card.classList.remove('tip');res()};
+    off.onclick=()=>{TIPS.off=true;done()};ok.onclick=done;row.append(off,ok);card.append(row)})})}
+function intro(){TIPS.seen.intro=1;TIPS.save();if(FAST&&!window.__tips)return Promise.resolve();
+  const S=[['🏙','Добро пожаловать в Квартал!','Ты — застройщик. Покупай участки, собирай районы и получай аренду. Через '+ROUNDS+' кругов побеждает самый большой капитал.'],
+    [me().fig,'Это ты','Твоя фигурка — '+me().fig+'. Соперники: '+G.P.slice(1).map(p=>p.fig+' '+p.nm).join(', ')+'. Цвет рамки участка показывает владельца.'],
+    ['🎲','Как ходить','Жми «Бросить» и «Идти». Фишки: запас кубика и переброс помогают попасть куда нужно и обойти дорогую аренду.'],
+    ['📖','Правила всегда под рукой','Кнопка «📖 Правила» сверху. Нажми на любую клетку — увидишь цену, аренду и владельца.']];
+  return new Promise(res=>{let k=0;sh.dataset.modal=1;
+    const draw=()=>openSheet(card=>{card.classList.add('tip');const[ic,t,b]=S[k];card.append(el('div',ic,'big'),el('h2',t),el('p',b));
+      const dots=el('div','','dots');S.forEach((_,n)=>{const i=el('i');if(n===k)i.className='on';dots.append(i)});card.append(dots);
+      const row=el('div','','row'),skip=el('button','Пропустить'),nx=el('button',k<S.length-1?'Дальше':'Играть!','go');
+      const done=()=>{delete sh.dataset.modal;closeSheet();card.classList.remove('tip');res()};
+      skip.onclick=done;nx.onclick=()=>{if(++k<S.length)draw();else done()};row.append(skip,nx);card.append(row)});
+    draw()})}
 
 /* ---------- экраны ---------- */
 function home(){$('game').hidden=true;$('home').hidden=false;$('contG').hidden=!localStorage.getItem(KEY)}
-function show(){$('home').hidden=true;$('game').hidden=false;buildBoard();render();renderLog();if(!G.over&&cur().bot&&!busy)nextTurnFromBot()}
+async function show(){$('home').hidden=true;$('game').hidden=false;buildBoard();render();renderLog();
+  if(!G.over&&!TIPS.seen.intro){busy=true;render();await intro();busy=false;render()}
+  if(!G.over&&cur().bot&&!busy)nextTurnFromBot()}
 async function nextTurnFromBot(){await botTurn(G.turn);save();await nextTurn()}
 document.querySelectorAll('#nb button').forEach(b=>b.onclick=()=>{nBots=+b.dataset.n;document.querySelectorAll('#nb button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $('newG').onclick=()=>newGame(nBots);
 $('dayG').onclick=()=>newGame(3,today());
-$('contG').onclick=()=>{try{G=JSON.parse(localStorage.getItem(KEY));show();if(G.over)endSheet()}catch(_){localStorage.removeItem(KEY);home()}};
+$('contG').onclick=()=>{try{G=JSON.parse(localStorage.getItem(KEY));G.P.forEach(p=>{if(!p.fig)p.fig=p.bot?BFIG[p.nm]:myFig});show();if(G.over)endSheet()}catch(_){localStorage.removeItem(KEY);home()}};
 
 /* ---------- эффекты ---------- */
+const fx={
+  ctr(kind,x){const e=kind==='cell'?document.querySelector(`.c[data-i="${x}"]`):kind==='p'?document.querySelector(`.p[data-k="${x}"] .fg`):$('mid');if(!e)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},
+  pulse(i,k){const e=document.querySelector(`.c[data-i="${i}"]`);if(!e)return;e.classList.remove('bad','good','buy');void e.offsetWidth;e.classList.add(k);setTimeout(()=>e.classList.remove(k),950)},
+  float(i,t,k){const c=fx.ctr('cell',i);if(!c)return;const e=document.createElement('div');e.className='float '+k;e.textContent=t;e.style.left=c[0]+'px';e.style.top=c[1]+'px';document.body.append(e);
+    e.animate([{opacity:0,transform:'translate(-50%,-30%) scale(.6)'},{opacity:1,transform:'translate(-50%,-80%) scale(1.15)',offset:.2},{opacity:1,transform:'translate(-50%,-140%)',offset:.75},{opacity:0,transform:'translate(-50%,-190%)'}],{duration:1400,easing:'ease-out'}).onfinish=()=>e.remove()},
+  // монетки летят от плательщика к получателю (игрок, клетка или банк в центре)
+  coins(a,ak,b,bk,n){const A=fx.ctr(ak==='p'?'p':'cell',a),B=bk==='bank'?fx.ctr('bank'):fx.ctr(bk==='p'?'p':'cell',b);if(!A||!B)return;
+    for(let k=0;k<n;k++){const e=document.createElement('div');e.className='fly';e.textContent='🪙';document.body.append(e);const dx=B[0]-A[0],dy=B[1]-A[1],up=-40-Math.random()*40;
+      e.animate([{transform:`translate(${A[0]-10}px,${A[1]-10}px) scale(.6)`,opacity:0},{transform:`translate(${A[0]-10+dx*.5}px,${A[1]-10+dy*.5+up}px) scale(1.1)`,opacity:1,offset:.5},{transform:`translate(${B[0]-10}px,${B[1]-10}px) scale(.7)`,opacity:.9}],
+        {duration:650+k*70,delay:k*60,easing:'ease-in-out',fill:'both'}).onfinish=()=>{e.remove();if(k===n-1)sfx(1200,.05)}}},
+  shake(){const b=$('board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');if(navigator.vibrate)try{navigator.vibrate(60)}catch(_){}},
+  banner(t,sub,col){const e=$('banner');e.textContent=t;if(sub){const s=document.createElement('small');s.textContent=sub;e.append(s)}e.style.setProperty('--bc',col);e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+};
+function sfxBad(){sfx(220,.25);setTimeout(()=>sfx(160,.3),120)}
+function sfxGood(){[660,880,1100].forEach((f,k)=>setTimeout(()=>sfx(f,.12),k*80))}
 let AC=null;
 function sfx(f,d){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.15));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.3)}catch(_){}}
 function confetti(){for(let k=0;k<50;k++){const i=document.createElement('i');Object.assign(i.style,{position:'fixed',left:Math.random()*100+'vw',top:'-12px',width:'9px',height:'9px',borderRadius:'3px',background:GC[k%6],zIndex:40,pointerEvents:'none'});document.body.appendChild(i);
   i.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+40}px) rotate(${360+Math.random()*360}deg)`}],{duration:1400+Math.random()*900,easing:'cubic-bezier(.3,.6,.6,1)'}).onfinish=()=>i.remove()}}
+function figs(){const f=$('figs');f.innerHTML='';MYFIGS.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-label','Фигурка '+x);b.setAttribute('aria-pressed',x===myFig);b.onclick=()=>{myFig=x;localStorage.setItem('kvartal.fig',x);figs()};f.append(b)})}
+figs();
 $('sky').innerHTML=[44,62,36,70,52,40,66].map((h,k)=>`<i style="height:${h}px;background:${GC[k%6]}"></i>`).join('');
 
 /* ---------- старт: ссылка-вызов сразу открывает партию дня ---------- */
