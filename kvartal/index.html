@@ -159,6 +159,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.4);opacity:0;white-space:nowrap}
     <button id="dayG">📅 Партия дня — один город и кубики для всех</button>
     <button id="contG" hidden>Продолжить партию</button>
     <button id="homeRules">📖 Правила и фишки</button>
+    <button id="homeFb">💬 Написать разработчику</button>
   </div>
   <dl class="feat">
     <dt>🎲</dt><dd><b>Запас кубика.</b> Отложи один кубик на следующий ход — и попадай куда нужно.</dd>
@@ -172,7 +173,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.4);opacity:0;white-space:nowrap}
 
 <!-- партия -->
 <main class="app" id="game" hidden>
-  <div class="bar"><button id="menu" aria-label="Меню">☰</button><span class="t" id="goalT"></span><button id="rulesB" class="help" aria-label="Правила и фишки">📖 Правила</button></div>
+  <div class="bar"><button id="menu" aria-label="Меню">☰</button><span class="t" id="goalT"></span><span style="display:flex;gap:6px"><button id="fbB" aria-label="Написать разработчику">💬</button><button id="rulesB" class="help" aria-label="Правила и фишки">📖 Правила</button></span></div>
   <div class="board" id="board">
     <div class="mid" id="mid">
       <div class="rnd" id="rnd"></div>
@@ -190,6 +191,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.4);opacity:0;white-space:nowrap}
 <div class="toast" id="toast"></div>
 <div class="banner" id="banner"></div>
 
+<script src="../fb.js"></script>
 <script>
 'use strict';
 /* ---------- город ---------- */
@@ -510,7 +512,7 @@ function endSheet(){
     if(G.goal)card.append(el('p',w>G.goal?'Вызов друга побеждён! 🎉':'Друг впереди: у него '+G.goal+' ₽'));
     const r=el('div','','rank');rank.forEach((x,n)=>{const d=el('div','',x.k===0?'me':'');d.append(el('span',(n+1)+'. '+x.nm+(x.out?' (выбыл)':'')),el('span',x.w+' ₽'));r.append(d)});card.append(r);
     const row=el('div','','row'),sh1=el('button','⚔ Вызов'),again=el('button','Ещё партия','go');
-    sh1.onclick=()=>share(w);again.onclick=()=>{delete sh.dataset.modal;closeSheet();localStorage.removeItem(KEY);home()};row.append(sh1,again);card.append(row);
+    sh1.onclick=()=>share(w);const fbb=el('button','💬 Рассказать, как игра');fbb.onclick=()=>KubikiFB.open('Квартал, итоги: '+place+'-е место');card.append(fbb);again.onclick=()=>{delete sh.dataset.modal;closeSheet();localStorage.removeItem(KEY);home()};row.append(sh1,again);card.append(row);
     if(place===1)confetti();
   });
 }
@@ -549,6 +551,8 @@ function rulesSheet(tab){openSheet(card=>{card.append(el('h2','📖 Правил
   again.onclick=()=>{TIPS.seen={};TIPS.off=false;TIPS.save();closeSheet();toast('Подсказки включены')};x.onclick=closeSheet;row.append(again,x);card.append(row)})}
 $('rulesB').onclick=()=>{if(!sh.dataset.modal)rulesSheet()};
 $('homeRules').onclick=()=>rulesSheet();
+$('homeFb').onclick=()=>KubikiFB.open('Квартал');
+$('fbB').onclick=()=>KubikiFB.open('Квартал'+(G?', круг '+Math.min(G.round,ROUNDS):''));
 
 /* ---------- подсказки: каждая по одному разу за вход в игру ---------- */
 const TIPS={seen:JSON.parse(sessionStorage.getItem('kvartal.tips')||'{}'),off:false,save(){sessionStorage.setItem('kvartal.tips',JSON.stringify(this.seen))}};

@@ -111,6 +111,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
   </div>
   <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b>Уровень дня</b><span id="dailyTxt">Один на всех — сравни ходы с друзьями</span></span></button>
   <div class="grid" id="grid"></div>
+  <button id="fbMap">💬 Написать разработчику</button>
   <p class="note">Черновик для теста · прогресс хранится на этом телефоне</p>
 </main>
 
@@ -129,7 +130,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
     <div class="acts">
       <button id="undo">↶ Назад</button>
       <span class="pill" id="rotP" title="Поворотов осталось">↻ 3</span>
-      <button id="share" style="grid-column:span 2">⚔ Бросить вызов</button>
+      <button id="share">⚔ Вызов</button><button id="fbPlay" aria-label="Написать разработчику">💬 Отзыв</button>
     </div>
   </div>
 </main>
@@ -143,6 +144,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
 </div></div>
 <div class="toast" id="toast"></div>
 
+<script src="../fb.js"></script>
 <script src="gen.js"></script>
 <script src="levels.js"></script>
 <script>
@@ -336,6 +338,7 @@ $('undo').onclick=()=>{if(!hist.length)return;S=hist.pop();render(false)};
 $('restart').onclick=()=>startLevel(ctx);
 $('back').onclick=showMap;
 $('share').onclick=()=>share(false);
+$('fbMap').onclick=$('fbPlay').onclick=()=>KubikiFB.open('Выход'+(ctx&&!$('play').hidden?(ctx.kind==='day'?', уровень дня':', уровень '+ctx.n):''));
 
 /* ---------- победа ---------- */
 function win(){
