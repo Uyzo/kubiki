@@ -90,6 +90,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .plan .it span{color:var(--mute);font-size:14px}
 .note{color:var(--mute);font-size:13px;margin-top:16px}
 .fbw{margin-top:20px;display:grid;gap:10px}
+.fbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}
+.fbbar small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.fbbar .n{flex:none;background:var(--b);color:#fff;border-radius:999px;padding:4px 12px;font-size:15px;white-space:nowrap}
+.fbbar .n.z{background:var(--line);color:var(--mute)}
+.gtag{font-weight:800;font-size:12px;padding:2px 8px;border-radius:8px;color:#fff}
+.tabs{flex-wrap:wrap;max-width:100%}.tabs button{white-space:nowrap;flex:none;padding:0 11px}
+.tabs.g button .c{display:inline-block;min-width:18px;margin-left:4px;padding:0 5px;border-radius:9px;background:var(--b);color:#fff;font-size:12px;line-height:18px}
 .fbh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tabs{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:14px}
 .tabs button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:10px;color:var(--mute)}
@@ -132,6 +139,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     </div>
     <div id="vHome"></div>
     <div id="vProj"></div>
+    <div id="vFb" hidden></div>
   </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -154,7 +162,12 @@ function forget(){auth=null;try{localStorage.removeItem('pult.auth')}catch(e){}}
 async function token(){if(auth&&auth.exp>Date.now()/1000+60)return auth.at;
   if(auth&&auth.rt){keep(await call('/auth/v1/token?grant_type=refresh_token',{refresh_token:auth.rt}));return auth.at}
   throw Object.assign(new Error('login'),{status:401})}
-let fb=[],fbF='new';
+let fb=[],fbF='new',fbG='all';
+// игра отзыва — по пометке в начале текста: [Выход, уровень 12], [Квартал, круг 5]; без пометки — «Кубики»
+const GAMES=[{id:'kubiki',name:'Кубики',proj:'kubiki',col:'#e8a400'},{id:'vyhod',name:'Выход',proj:'levels',col:'#2f7fe0'},{id:'kvartal',name:'Квартал',proj:'kvartal',col:'#2a9d57'}];
+function fbParse(f){if(f._g)return f;const m=/^\[(Выход|Квартал)([^\]]*)\]\s*/.exec(f.body||'');
+  f._g=m?(m[1]==='Выход'?'vyhod':'kvartal'):'kubiki';f._where=m?m[2].replace(/^\s*,\s*/,''):'';f._text=m?f.body.slice(m[0].length):f.body;return f}
+const fbNew=g=>fb.map(fbParse).filter(f=>f.status==='new'&&(!g||f._g===g)).length;
 async function load(){if(demo){data=sample();fb=sampleFb();return}
   const t=await token();[data,fb]=await Promise.all([call('/rest/v1/rpc/stats',{},t),call('/rest/v1/rpc/feedback_list',{},t).catch(()=>[])])}
 
@@ -189,14 +202,16 @@ function kubikiKpi(d){const d1=d.d1||{cohort:0,back:0},d7=d.d7||{cohort:0,back:0
 // ---------- отрисовка ----------
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
 const fmtD=s=>s.slice(8)+'.'+s.slice(5,7);
-function route(){const h=location.hash.slice(1);const p=PROJECTS.find(x=>x.id===h);
-  $('vHome').hidden=!!p;$('vProj').hidden=!p;if(p)drawProj(p);else drawHome();window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);const isFb=h.startsWith('otzyvy');const p=!isFb&&PROJECTS.find(x=>x.id===h);
+  if(isFb){const g=h.split('/')[1];fbG=GAMES.some(x=>x.id===g)?g:'all'}
+  $('vHome').hidden=!!p||isFb;$('vProj').hidden=!p;$('vFb').hidden=!isFb;if(isFb)drawFbView();else if(p)drawProj(p);else drawHome();window.scrollTo(0,0)}
 function drawHome(){const k=data?kubikiKpi(data):[];const won=k.filter(x=>x.v>=x.t&&!x.few).length;
   const lead=data?`Кубики: ${data.played} ${plural(data.played,'игрок','игрока','игроков')} на тесте, выполнено ${won} из ${k.length} целей`:'Проекты';
-  $('vHome').innerHTML=`<div class="hero"><h1>${esc(lead)}</h1><p>Четыре проекта по плану. Нажмите на карточку, чтобы открыть подробности. Зелёным отмечены цели, которых уже достигли.</p></div>
-  <div class="grid">${PROJECTS.map(p=>{const kk=p.live&&data?k:null;
+  $('vHome').innerHTML=`<div class="hero"><h1>${esc(lead)}</h1><p>Проекты по плану. Нажмите на карточку, чтобы открыть подробности. Зелёным отмечены цели, которых уже достигли.</p></div>
+  <a class="fbbar" href="#otzyvy"><span>💬 Отзывы игроков<small>Все игры в одном месте: Кубики, Выход, Квартал</small></span><span class="n${fbNew()?'':' z'}">${fbNew()?'новых '+fbNew():'новых нет'}</span></a>
+  <div class="grid">${PROJECTS.map(p=>{const kk=p.live&&data?k:null;const gm=GAMES.find(g=>g.proj===p.id),nn=gm?fbNew(gm.id):0;
     return `<a class="proj${p.live?'':' dim'}" href="#${p.id}" style="background:${p.color};text-decoration:none">
-      <span class="badge">${esc(p.live?`${won} из ${k.length} целей`+(fb.filter(f=>f.status==='new').length?` · 💬 ${fb.filter(f=>f.status==='new').length}`:''):p.status)}</span>
+      <span class="badge">${esc((p.live?`${won} из ${k.length} целей`:p.status)+(nn?` · 💬 ${nn}`:''))}</span>
       <div class="pic">${p.pic}</div>
       <div><h3>${esc(p.name)}</h3><div class="st">${esc(p.stage)}</div></div>
       <div class="kp">${kk?kk.slice(0,4).map(x=>`<div>${esc(x.l)}<b>${x.v>=x.t&&!x.few?'✓ ':''}${esc(x.v)}${esc(x.u)}</b></div>`).join('')
@@ -207,7 +222,7 @@ function bars(days,parts,max){const m=max||Math.max(1,...days.map(d=>parts.reduc
   <div class="ax">${days.map((d,i)=>`<span>${(i%7===0&&i<days.length-4)||i===days.length-1?fmtD(d.d):''}</span>`).join('')}</div>`}
 function drawProj(p){
   if(!p.live){$('vProj').innerHTML=`<button class="back" type="button" onclick="location.hash=''">← Все проекты</button>
-    <div class="head" style="background:${p.color}"><div class="pic" style="height:96px;display:flex;align-items:flex-end">${p.pic}</div><h1>${esc(p.name)}: ${esc(p.status.toLowerCase())}</h1><p>${esc(p.stage)}. Статистика начнёт собираться, когда проект запустится. Вот цели, которые будем отслеживать:</p>${p.link?`<p><a href="${p.link}" style="color:#fff;font-weight:800">Открыть черновик →</a></p>`:''}</div>
+    <div class="head" style="background:${p.color}"><div class="pic" style="height:96px;display:flex;align-items:flex-end">${p.pic}</div><h1>${esc(p.name)}: ${esc(p.status.toLowerCase())}</h1><p>${esc(p.stage)}. Статистика начнёт собираться, когда проект запустится. Вот цели, которые будем отслеживать:</p>${p.link?`<p><a href="${p.link}" style="color:#fff;font-weight:800">Открыть черновик →</a></p>`:''}</div>${fbLink(p)}
     <div class="plan">${p.plan.map(([a,b])=>`<div class="it"><i></i><div><b>${esc(a)}</b><span>Цель: ${esc(b)}</span></div></div>`).join('')}</div>`;return}
   if(!data)return;
   const k=kubikiKpi(data);const won=k.filter(x=>x.v>=x.t&&!x.few);
@@ -237,32 +252,39 @@ function drawProj(p){
       <div class="funnel">${f.map(([n,v],i)=>`<div class="row"><span>${esc(n)}</span><div style="width:${Math.max(2,v*100/fm)}%;background:${['var(--b)',p.color,'var(--ok)'][i]}"></div><b>${esc(v)}</b></div>`).join('')}</div>
       <p class="sub">Задание дня сегодня сыграли: ${esc(days.at(-1).daily)} чел.</p></div>
   </div>
-  <section class="fbw" id="fbw"></section>
+  ${fbLink(p)}
   <p class="note">Возврат считается по новичкам последних 30 дней: «на следующий день» — зашёл на второй день после первого входа, «через неделю» — на восьмой. Пока новичков меньше 5, цель не засчитывается, чтобы случайность не выглядела успехом.</p>`;
-  drawFb();
   celebrate(won.map(x=>x.id),k);
 }
 
 // ---------- отзывы игроков ----------
 const KIND={idea:['Идея','var(--y)'],bug:['Ошибка','var(--r)'],other:['Другое','var(--v)']};
 const ST={new:'Новый',seen:'Прочитан',done:'Сделано'};
-function drawFb(){const el=$('fbw');if(!el)return;const nNew=fb.filter(f=>f.status==='new').length;
-  const list=fb.filter(f=>fbF==='all'||f.status===fbF);
-  el.innerHTML=`<div class="fbh"><h2>Отзывы игроков${nNew?` · новых ${nNew}`:''}</h2>
+function fbLink(p){const g=GAMES.find(x=>x.proj===p.id);if(!g)return'';const n=fbNew(g.id),all=fb.map(fbParse).filter(f=>f._g===g.id).length;
+  return `<a class="fbbar" style="margin-top:16px" href="#otzyvy/${g.id}"><span>💬 Отзывы об игре «${esc(g.name)}»<small>${all?'всего '+all:'пока нет'}</small></span><span class="n${n?'':' z'}">${n?'новых '+n:'новых нет'}</span></a>`}
+function drawFbView(){$('vFb').innerHTML=`<button class="back" type="button" onclick="location.hash=''">← Все проекты</button><section class="fbw" id="fbw" style="margin-top:0"></section>`;drawFb()}
+function drawFb(){const el=$('fbw');if(!el)return;fb.forEach(fbParse);const inG=fb.filter(f=>fbG==='all'||f._g===fbG);const nNew=inG.filter(f=>f.status==='new').length;
+  const list=inG.filter(f=>fbF==='all'||f.status===fbF);const gm=GAMES.find(g=>g.id===fbG);
+  el.innerHTML=`<div class="fbh"><h2>Отзывы${gm?' · '+esc(gm.name):' игроков'}${nNew?` · новых ${nNew}`:''}</h2></div>
+    <div class="tabs g" role="group" aria-label="Игра">${[{id:'all',name:'Все игры'},...GAMES].map(g=>{const n=fbNew(g.id==='all'?null:g.id);return `<button type="button" data-g="${g.id}" aria-pressed="${fbG===g.id}">${esc(g.name)}${n?`<span class="c">${n}</span>`:''}</button>`}).join('')}</div>
+    <div class="fbh">
     <div class="tabs" role="group">${[['new','Новые'],['seen','Прочитанные'],['done','Сделано'],['all','Все']].map(([v,n])=>`<button type="button" data-f="${v}" aria-pressed="${fbF===v}">${n}</button>`).join('')}</div></div>
-  ${list.length?list.map(f=>`<div class="fbi ${esc(f.status)}"><div class="t">${esc(f.body)}</div>
-    <div class="m"><span class="k" style="background:${(KIND[f.kind]||KIND.other)[1]}">${esc((KIND[f.kind]||KIND.other)[0])}</span>
+  ${list.length?list.map(f=>{const g=GAMES.find(x=>x.id===f._g);return `<div class="fbi ${esc(f.status)}"><div class="t">${esc(f._text)}</div>
+    <div class="m"><span class="gtag" style="background:${g.col}">${esc(g.name)}</span>${f._where?`<span>${esc(f._where)}</span>`:''}<span class="k" style="background:${(KIND[f.kind]||KIND.other)[1]}">${esc((KIND[f.kind]||KIND.other)[0])}</span>
     <span>${esc(f.nick)}</span><span>${esc(new Date(f.at).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span>
-    <span class="a">${Object.keys(ST).filter(x=>x!==f.status).map(x=>`<button type="button" data-id="${esc(f.id)}" data-s="${x}">${x==='new'?'Вернуть в новые':x==='seen'?'Прочитано':'Сделано ✓'}</button>`).join('')}</span></div></div>`).join('')
-    :`<p class="sub">${fbF==='new'?'Новых отзывов нет. Игроки пишут через кнопку 💬 внизу игры.':'Здесь пока пусто.'}</p>`}`;}
+    <span class="a">${Object.keys(ST).filter(x=>x!==f.status).map(x=>`<button type="button" data-id="${esc(f.id)}" data-s="${x}">${x==='new'?'Вернуть в новые':x==='seen'?'Прочитано':'Сделано ✓'}</button>`).join('')}</span></div></div>`}).join('')
+    :`<p class="sub">${fbF==='new'?'Новых отзывов нет. Игроки пишут через кнопку 💬 в игре.':'Здесь пока пусто.'}</p>`}`;}
 document.addEventListener('click',async e=>{const t=e.target.closest('#fbw button');if(!t)return;
   if(t.dataset.f){fbF=t.dataset.f;drawFb();return}
+  if(t.dataset.g){location.hash=t.dataset.g==='all'?'otzyvy':'otzyvy/'+t.dataset.g;return}
   const id=+t.dataset.id,st=t.dataset.s,f=fb.find(x=>x.id===id);if(!f)return;
   const old=f.status;f.status=st;drawFb();if(st==='done')confetti();
   if(!demo)try{await call('/rest/v1/rpc/feedback_set',{p_id:id,p_status:st},await token())}catch(err){f.status=old;drawFb();toast('Не удалось сохранить: нет связи')}});
 function sampleFb(){const h=36e5,n=Date.now();return [
   {id:1,kind:'idea',body:'Хочу тёмную тему, вечером глаза устают',status:'new',at:new Date(n-2*h).toISOString(),nick:'Аня'},
   {id:2,kind:'bug',body:'Иногда фигура не ставится в правый нижний угол, хотя место есть',status:'new',at:new Date(n-5*h).toISOString(),nick:'Игрок 4821'},
+  {id:5,kind:'bug',body:'[Выход, уровень 12] Не понял, почему синий блок не уходит в синие ворота',status:'new',at:new Date(n-3*h).toISOString(),nick:'Игрок 1177'},
+  {id:6,kind:'idea',body:'[Квартал, круг 7] Боты слишком часто предлагают обмен',status:'new',at:new Date(n-8*h).toISOString(),nick:'Аня'},
   {id:3,kind:'idea',body:'Добавьте достижения за серии дней',status:'seen',at:new Date(n-30*h).toISOString(),nick:'Дима'},
   {id:4,kind:'other',body:'Очень залипательно, играю в метро каждый день!',status:'done',at:new Date(n-50*h).toISOString(),nick:'Марина'}]}
 
