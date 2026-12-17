@@ -82,8 +82,31 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .hold .pc{display:grid;gap:2px;margin-top:10px;cursor:grab}
 .hold .pc i{display:block;border-radius:4px;background:var(--col);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22)}
 .hold .pc i.e{background:none;box-shadow:none}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center}
-.acts button{padding:0 8px}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-content:center}
+.acts #share{grid-column:span 2}
+.eco{display:flex;gap:8px;align-items:center}
+.eco .pill{min-height:38px;font-size:15px}
+.eco .fire.cold{filter:grayscale(1);opacity:.6}
+.eco button{min-height:38px;margin-left:auto}
+.week{display:flex;gap:5px;margin-top:6px}
+.week i{width:22px;height:22px;border-radius:7px;background:#3a312b;display:grid;place-items:center;font-style:normal;font-size:12px;color:#8a7a6b}
+.week i.on{background:#ff8f3a;color:#2b2420}
+.week i.chest{background:none;font-size:18px}
+.week i.chest.on{background:#ffc23d}
+.reward{background:var(--seg);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-weight:700}
+.reward small{color:var(--mute);font-weight:500}
+.ghost{position:absolute;left:0;top:0;z-index:3;pointer-events:none;animation:gh 1.1s ease-in-out 3}
+.ghost i{position:absolute;border-radius:7px;border:3px dashed var(--col);background:color-mix(in srgb,var(--col) 25%,transparent)}
+@keyframes gh{50%{opacity:.25}}
+.blk.hintme{animation:hm .55s ease-in-out 4}
+@keyframes hm{50%{filter:brightness(1.35) drop-shadow(0 0 12px #fff)}}
+.skins{display:grid;gap:8px;text-align:left}
+.skin{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--edge);min-height:56px}
+.skin.sel{border-color:#ffc23d;background:color-mix(in srgb,#ffc23d 15%,transparent)}
+.skin .sw{display:flex;gap:2px;flex:none}.skin .sw i{width:11px;height:22px;border-radius:4px}
+.skin b{flex:1}
+.skin button{min-height:38px;padding:0 12px}
+.acts button,.acts .pill{padding:0 6px;white-space:nowrap;justify-content:center}
 .hint{min-height:20px;text-align:center;font-size:14px;color:var(--mute);margin:0}
 .toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:30px;font-weight:800;color:#fff;pointer-events:none;z-index:30;
 text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
@@ -111,7 +134,8 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
     <h1>Кубики: Выход<small>Выведи каждый блок в его ворота</small></h1>
     <div class="stars-total" id="tot">★ 0</div>
   </div>
-  <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b>Уровень дня</b><span id="dailyTxt">Один на всех — сравни ходы с друзьями</span></span></button>
+  <div class="eco"><span class="pill fire" id="fire" title="Серия дней">🔥 0</span><span class="pill" id="coins" title="Монеты">🪙 0</span><button id="shopB">🎨 Цвета</button></div>
+  <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b>Уровень дня</b><span id="dailyTxt">Один на всех — сравни ходы с друзьями</span><span class="week" id="week"></span></span></button>
   <div class="grid" id="grid"></div>
   <button id="fbMap">💬 Написать разработчику</button>
   <p class="note">Черновик для теста · прогресс хранится на этом телефоне</p>
@@ -130,9 +154,10 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
   <div class="dock">
     <div class="hold" id="hold" aria-label="Запас: перетащите сюда блок"></div>
     <div class="acts">
-      <button id="undo">↶ Назад</button>
-      <span class="pill" id="rotP" title="Поворотов осталось">↻ 3</span>
-      <button id="share">⚔ Вызов</button><button id="fbPlay" aria-label="Написать разработчику">💬 Отзыв</button>
+      <button id="undo" aria-label="Отменить ход">↶ Ход</button>
+      <span class="pill" id="rotP" role="button" title="Поворотов осталось">↻ 3</span>
+      <button id="hintB" aria-label="Подсказка">💡 15</button>
+      <button id="share">⚔ Вызов</button><button id="fbPlay" aria-label="Написать разработчику">💬</button>
     </div>
   </div>
 </main>
@@ -141,9 +166,11 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
   <h2 id="wT">Пройдено!</h2>
   <div class="big-stars" id="wS"></div>
   <p id="wP"></p>
+  <div class="reward" id="wR" hidden></div>
   <div class="row"><button id="wShare">⚔ Вызов</button><button class="go" id="wNext">Дальше</button></div>
   <button id="wMap">К уровням</button>
 </div></div>
+<div class="sheet" id="shop" hidden><div class="card"><h2>🎨 Цвета блоков</h2><p>Открываются за монеты или в сундуке за 7 дней подряд.</p><div class="skins" id="skins"></div><button id="shopX">Закрыть</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="../fb.js"></script>
@@ -151,15 +178,30 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
 <script src="levels.js"></script>
 <script>
 'use strict';
-const COLORS=['#ff5a4e','#ffc23d','#3ec46d','#3aa0ff','#b06cff','#ff8f3a'];
+// цвета по порядку: красный, жёлтый, зелёный, синий, фиолетовый, оранжевый — названия ворот не меняются
+const SKINS=[
+  {id:'candy',nm:'Конфеты',price:0,c:['#ff5a4e','#ffc23d','#3ec46d','#3aa0ff','#b06cff','#ff8f3a']},
+  {id:'pastel',nm:'Пастель',price:60,c:['#ff8a80','#ffe082','#a5d6a7','#90caf9','#ce93d8','#ffcc80']},
+  {id:'neon',nm:'Неон',price:90,c:['#ff2d55','#ffe600','#39ff14','#00e5ff','#d500f9','#ff9100']},
+  {id:'berry',nm:'Ягоды',price:120,c:['#c62828','#f9a825','#2e7d32','#1565c0','#6a1b9a','#e65100']},
+  {id:'sea',nm:'Море',price:150,c:['#ff6f61','#ffd166','#06d6a0','#118ab2','#9b5de5','#f78c6b']}];
+let COLORS=SKINS[0].c.slice();
 const NAMES=['красные','жёлтые','зелёные','синие','фиолетовые','оранжевые'];
 const $=id=>document.getElementById(id);
 const KEY='vyhod.v1';
-const P=Object.assign({stars:{},best:{},daily:{}},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const P=Object.assign({stars:{},best:{},daily:{},coins:0,streak:{n:0,last:null},skin:'candy',skins:['candy'],got:{}},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const HINT=15,ROT_PRICE=10;
+function applySkin(){COLORS=(SKINS.find(k=>k.id===P.skin)||SKINS[0]).c.slice()}applySkin();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(P));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayNo=s=>Math.floor(Date.parse(s+'T00:00:00Z')/864e5);
 const ROT_BUDGET=3;
+const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+const yesterday=()=>dstr(dayNo(today())-1);
+const streakNow=()=>P.streak.last===today()||P.streak.last===yesterday()?P.streak.n:0;
+if(!P.welcome){P.welcome=1;P.coins+=30;}
+function nextSkin(){return SKINS.find(k=>!P.skins.includes(k.id))}
+function untilMidnight(){const d=new Date(),m=new Date(d);m.setHours(24,0,0,0);const t=Math.max(0,m-d),h=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return h+' ч '+mm+' мин'}
 const starsFor=(m,par)=>m<=par?3:m<=par+3?2:1;
 const TARGET=par=>par; // цель на 3 звезды = минимальное число ходов, найденное решателем
 
@@ -245,9 +287,10 @@ function hud(){
   const add=(t,cls)=>{const s=document.createElement('span');s.className='pill'+(cls?' '+cls:'');s.textContent=t;g.appendChild(s)};
   add('Ходов: '+S.moves);add('★★★ за '+TARGET(L.par));add('Осталось блоков: '+left);
   if(ctx.challenge)add('Побей '+ctx.challenge,'ch');
-  $('rotP').textContent='↻ '+S.rot;$('rotP').classList.toggle('off',!S.rot);
+  $('rotP').textContent=S.rot?'↻ '+S.rot:'+↻ '+ROT_PRICE+'🪙';$('rotP').classList.toggle('off',!S.rot);$('hintB').textContent='💡 '+HINT;$('hintB').title='Подсказка · у тебя '+P.coins+' 🪙';
   $('undo').disabled=!hist.length;
 }
+const dayW=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'день':a>=2&&a<=4&&(b<12||b>14)?'дня':'дней'};
 const word=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'ход':a>=2&&a<=4&&(b<12||b>14)?'хода':'ходов'};
 
 /* ---------- правила ---------- */
@@ -332,7 +375,7 @@ function leave(i,el){
   setTimeout(()=>{el.remove();hud();check()},330);
 }
 function rotate(i){
-  if(!S.rot){hint('Повороты на этом уровне закончились');bump($('rotP'));return}
+  if(!S.rot){hint(`Повороты закончились — нажми ↻ и купи ещё за ${ROT_PRICE} 🪙`);bump($('rotP'));return}
   const LV=lvl(),o=VG.occ(LV,S.pos,i),r=VG.rot(S.cells[i]),[y,x]=S.pos[i];
   for(const[ay,ax]of[[0,0],[0,-1],[-1,0],[-1,-1],[0,1],[1,0]]){
     if(VG.fits(LV,o,r,y+ay,x+ax)){snap();S.cells[i]=r;S.pos[i]=[y+ay,x+ax];S.rot--;sfx('rot');render(false);
@@ -346,6 +389,36 @@ function check(){
   if(S.done)return;
   if(S.pos.every(p=>!p)&&S.hold<0){S.done=true;const s=S;setTimeout(()=>{if(S===s)win()},250)}
 }
+function plan(){
+  const LV=lvl();for(let i=0;i<S.pos.length;i++)if(S.pos[i]){const r=reachFull(i);if(r.exits.length)return{i,t:r.exits[0]}}
+  const key=q=>q.map(v=>v?v.join(':'):'x').join(','),ex=q=>{let a=true;while(a){a=false;for(let i=0;i<q.length;i++)if(q[i]&&VG.reach(LV,q,i).exit){q[i]=null;a=true}}};
+  const start=S.pos.map(v=>v&&v.slice()),seen=new Set([key(start)]);let fr=[[start,null]];
+  while(fr.length&&seen.size<120000){const nx=[];for(const[q,f0]of fr)for(let i=0;i<q.length;i++){if(!q[i])continue;for(const t of VG.reach(LV,q,i).out){const r=q.slice();r[i]=t;const f=f0||{i,t};ex(r);const k=key(r);if(seen.has(k))continue;seen.add(k);if(r.every(v=>!v))return f;nx.push([r,f])}}fr=nx}
+  return null}
+$('hintB').onclick=()=>{
+  if(S.done)return;if(S.hold>=0){hint('Сначала верни блок из запаса на поле');return}
+  if(P.coins<HINT){hint(`Нужно ${HINT} 🪙 — их дают за уровень дня и новые звёзды`);bump($('hintB'));return}
+  const m=plan();if(!m){hint('Отсюда не выйти — нажми «Назад» или ↺');return}
+  P.coins-=HINT;save();hud();
+  const b=$('board'),e=b.querySelector(`.blk[data-i="${m.i}"]`);if(e){e.classList.remove('hintme');void e.offsetWidth;e.classList.add('hintme')}
+  const g=blkEl(m.i);g.className='ghost';g.removeAttribute('data-i');place(g,m.t);b.appendChild(g);setTimeout(()=>g.remove(),3400);
+  hint('Подсказка: перетащи мигающий блок в пунктир');
+};
+$('rotP').onclick=()=>{
+  if(S.done||S.rot)return;
+  if(P.coins<ROT_PRICE){hint(`Ещё поворот — ${ROT_PRICE} 🪙, а монет не хватает`);return}
+  P.coins-=ROT_PRICE;save();S.rot++;hist.forEach(h=>h.rot++);hud();toast('+1 поворот');
+};
+function shop(){const w=$('skins');w.innerHTML='';
+  SKINS.forEach(k=>{const r=document.createElement('div');r.className='skin'+(P.skin===k.id?' sel':'');
+    const sw=document.createElement('span');sw.className='sw';k.c.forEach(c=>{const i=document.createElement('i');i.style.background=c;sw.appendChild(i)});
+    const nm=document.createElement('b');nm.textContent=k.nm;const b=document.createElement('button');
+    const own=P.skins.includes(k.id);b.textContent=P.skin===k.id?'Выбрано':own?'Выбрать':k.price+' 🪙';b.disabled=P.skin===k.id||(!own&&P.coins<k.price);if(!own&&P.coins>=k.price)b.className='go';
+    b.onclick=()=>{if(!own){P.coins-=k.price;P.skins.push(k.id);toast('Открыто!')}P.skin=k.id;applySkin();save();shop();showMap()};
+    r.append(sw,nm,b);w.appendChild(r)});
+  $('shop').hidden=false}
+$('shopB').onclick=shop;$('shopX').onclick=()=>$('shop').hidden=true;
+$('shop').addEventListener('click',e=>{if(e.target.id==='shop')$('shop').hidden=true});
 $('undo').onclick=()=>{if(!hist.length)return;S=hist.pop();render(false)};
 $('restart').onclick=()=>startLevel(ctx);
 $('back').onclick=showMap;
@@ -354,16 +427,24 @@ $('fbMap').onclick=$('fbPlay').onclick=()=>KubikiFB.open('Выход'+(ctx&&!$('
 
 /* ---------- победа ---------- */
 function win(){
-  const st=starsFor(S.moves,L.par);
-  if(ctx.kind==='lvl'){P.stars[ctx.n]=Math.max(P.stars[ctx.n]||0,st);if(!P.best[ctx.n]||S.moves<P.best[ctx.n])P.best[ctx.n]=S.moves}
-  else{if(!P.daily[ctx.day]||S.moves<P.daily[ctx.day])P.daily[ctx.day]=S.moves}
+  const st=starsFor(S.moves,L.par),rw=[];
+  if(ctx.kind==='lvl'){const was=P.stars[ctx.n]||0;P.stars[ctx.n]=Math.max(was,st);if(!P.best[ctx.n]||S.moves<P.best[ctx.n])P.best[ctx.n]=S.moves;
+    const add=Math.max(0,st-was)*5;if(add){P.coins+=add;rw.push(`+${add} 🪙 за новые звёзды`)}}
+  else{if(!P.daily[ctx.day]||S.moves<P.daily[ctx.day])P.daily[ctx.day]=S.moves;
+    if(ctx.day===today()&&P.streak.last!==today()){
+      P.streak.n=P.streak.last===yesterday()?P.streak.n+1:1;P.streak.last=today();const n=P.streak.n,add=20+Math.min(30,5*(n-1));P.coins+=add;
+      rw.push(`🔥 Серия: ${n} ${dayW(n)} подряд · +${add} 🪙`);
+      if(n%7===0){const k=nextSkin();if(k){P.skins.push(k.id);P.skin=k.id;applySkin();rw.push(`🎁 Сундук! Новые цвета «${k.nm}» — уже включены`)}else{P.coins+=100;rw.push('🎁 Сундук: +100 🪙')}}
+      else rw.push(`<small>До сундука ${7-n%7} ${dayW(7-n%7)} · новый уровень дня через ${untilMidnight()}</small>`);
+    }else if(ctx.day===today())rw.push(`<small>Награда за сегодня уже получена · новый уровень через ${untilMidnight()}</small>`)}
+  $('wR').hidden=!rw.length;$('wR').innerHTML=rw.map(t=>'<div>'+t+'</div>').join('');
   save();hud();confetti();sfx('win');
   $('wT').textContent=st===3?'Идеально!':st===2?'Отлично!':'Пройдено!';
   $('wS').innerHTML=[1,2,3].map(k=>`<span class="${k<=st?'':'no'}" style="animation-delay:${k*0.15}s">★</span>`).join('');
   let p=`${S.moves} ${word(S.moves)}. На три звезды — ${TARGET(L.par)}.`;
   if(ctx.challenge)p+=S.moves<ctx.challenge?' Вызов побеждён! 🎉':S.moves===ctx.challenge?' Ничья с другом.':' Друг пока впереди.';
   $('wP').textContent=p;
-  $('wNext').hidden=ctx.kind==='day'||ctx.n>=LEVELS.length;
+  $('wNext').hidden=ctx.kind==='day'||ctx.n>=LEVELS.length;$('wShare').style.gridColumn=$('wNext').hidden?'span 2':'';
   $('win').hidden=false;
 }
 $('wNext').onclick=()=>startLevel({kind:'lvl',n:ctx.n+1});
@@ -389,7 +470,13 @@ function showMap(){
     b.innerHTML=`<span>${n>open?'🔒':n}</span><span class="st">${s?'★'.repeat(s):''}</span>`;
     b.setAttribute('aria-label','Уровень '+n+(s?', звёзд: '+s:'')+(n>open?', закрыт':''));
     b.disabled=n>open;b.onclick=()=>startLevel({kind:'lvl',n});g.appendChild(b)});
-  const dd=P.daily[today()];$('dailyTxt').textContent=dd?`Сегодня: ${dd} ${word(dd)} · попробуй быстрее`:'Один на всех — сравни ходы с друзьями';
+  if(P.streak.n&&!streakNow()){const was=P.streak.n;P.streak.n=0;save();setTimeout(()=>toast('Серия '+was+' 🔥 сгорела'),400)}
+  const n=streakNow(),doneToday=P.streak.last===today();
+  $('fire').textContent='🔥 '+n;$('fire').classList.toggle('cold',!doneToday);$('fire').title=doneToday?'Серия дней: сегодня засчитан':'Пройди уровень дня, чтобы продлить серию';
+  $('coins').textContent='🪙 '+P.coins;
+  const dd=P.daily[today()];$('dailyTxt').textContent=dd?`Сегодня: ${dd} ${word(dd)} · новый через ${untilMidnight()}`:`+${20+Math.min(30,5*n)} 🪙 и 🔥 серия`+(n?` (сейчас ${n})`:'');
+  const pos=!n||(!doneToday&&n%7===0)?0:((n-1)%7)+1,wk=$('week');wk.innerHTML='';
+  for(let k=1;k<=7;k++){const i=document.createElement('i');i.textContent=k===7?'🎁':'';i.className=(k===7?'chest':'')+(k<=pos?' on':'');wk.appendChild(i)}
   const cur=g.querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});
 }
 $('dailyBtn').onclick=()=>startLevel({kind:'day',day:today()});
@@ -417,7 +504,7 @@ addEventListener('resize',()=>{if(!$('play').hidden){layout();render(true)}});
   if(l==='d')startLevel({kind:'day',day:/^\d{4}-\d\d-\d\d$/.test(q.get('d')||'')?q.get('d'):today()});
   else if(+l>=1&&+l<=LEVELS.length)startLevel({kind:'lvl',n:+l});
 })();
-window.__v={get S(){return S},get L(){return L},startLevel,reachFull};
+window.__v={get S(){return S},get L(){return L},startLevel,reachFull,plan,render:()=>render(false),lvl,leave};
 </script>
 </body>
 </html>
