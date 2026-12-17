@@ -19,7 +19,7 @@
 --board:#2b2420;--slot:#3a312b;--edge:light-dark(#d9cfc2,#2e2723);--btn:light-dark(#fff,#241f1b);--seg:light-dark(#e8e0d3,#221d19)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
-body{margin:0;position:fixed;inset:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+body{margin:0;position:fixed;inset:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .app{max-width:460px;height:100%;margin:0 auto;padding:10px 14px 14px;display:flex;flex-direction:column;gap:12px}
 .app[hidden]{display:none}
@@ -63,6 +63,8 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .cell{position:absolute;border-radius:7px;background:var(--slot);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
 .wall{position:absolute;border-radius:7px;background:repeating-linear-gradient(45deg,#5a4c42 0 6px,#4a3e36 6px 12px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
 .gate{position:absolute;border-radius:6px;background:var(--col);box-shadow:0 0 12px var(--col),inset 0 2px 0 rgba(255,255,255,.4)}
+.gate.on{animation:gp .5s ease-in-out infinite alternate}@keyframes gp{to{box-shadow:0 0 26px 6px var(--col),inset 0 2px 0 rgba(255,255,255,.4);filter:brightness(1.3)}}
+.blk.ready{filter:brightness(1.2) drop-shadow(0 0 10px #fff)}
 .gate::after{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(var(--dir),rgba(255,255,255,.35) 0 4px,transparent 4px 10px)}
 .blk{position:absolute;left:0;top:0;cursor:grab;transition:transform .12s ease-out;will-change:transform;z-index:2}
 .blk.drag{transition:transform .06s linear;z-index:5;filter:brightness(1.08) drop-shadow(0 8px 10px rgba(0,0,0,.4))}
@@ -201,7 +203,7 @@ function render(full){
     }
     const t=Math.max(6,Math.round(pad*0.42));
     for(const q of L.gates){
-      const e=document.createElement('div');e.className='gate';e.style.setProperty('--col',COLORS[q.c]);
+      const e=document.createElement('div');e.className='gate';e.dataset.g=L.gates.indexOf(q);e.style.setProperty('--col',COLORS[q.c]);
       const horiz=q.side==='T'||q.side==='B',len=(q.b-q.a+1)*cs-4;
       e.style.setProperty('--dir',horiz?'90deg':'0deg');
       if(horiz){e.style.left=pad+q.a*cs+2+'px';e.style.width=len+'px';e.style.height=t+'px';e.style.top=(q.side==='T'?(pad-t)/2:pad+L.h*cs+(pad-t)/2)+'px'}
@@ -265,7 +267,7 @@ let drag=null;
 $('board').addEventListener('pointerdown',e=>{
   const el=e.target.closest('.blk');if(!el||S.done)return;
   const i=+el.dataset.i,r=$('board').getBoundingClientRect();
-  drag={i,el,sx:e.clientX,sy:e.clientY,r,from:S.pos[i].slice(),cur:S.pos[i].slice(),R:reachFull(i),moved:false,fromHold:false};
+  const R=reachFull(i);drag={i,el,sx:e.clientX,sy:e.clientY,r,from:S.pos[i].slice(),cur:S.pos[i].slice(),R,ok:new Set(R.out.concat(R.exits).map(q=>q.join())),ex:new Set(R.exits.map(q=>q.join())),moved:false,fromHold:false};
   el.setPointerCapture(e.pointerId);el.classList.add('drag');
 });
 $('hold').addEventListener('pointerdown',e=>{
@@ -287,15 +289,25 @@ addEventListener('pointermove',e=>{
     const LV=lvl(),ok=VG.fits(LV,VG.occ(LV,S.pos,d.i),S.cells[d.i],y,x);
     d.cur=ok?[y,x]:null;d.el.style.opacity=ok?'1':'0';if(ok)place(d.el,[y,x]);return;
   }
-  const ty=d.from[0]+dy/cs,tx=d.from[1]+dx/cs;
-  let best=null,bd=1e9;for(const p of d.R.out.concat(d.R.exits)){const q=(p[0]-ty)**2+(p[1]-tx)**2;if(q<bd){bd=q;best=p}}
-  if(best&&(best[0]!==d.cur[0]||best[1]!==d.cur[1])){d.cur=best;place(d.el,best);
-    if(d.R.exits.some(p=>p[0]===best[0]&&p[1]===best[1])){finishDrag(true)}}
+  // блок идёт за пальцем по клеткам и упирается в препятствия — без прыжков через стены
+  const ty=d.from[0]+dy/cs,tx=d.from[1]+dx/cs,D=p=>(p[0]-ty)**2+(p[1]-tx)**2;
+  let c=d.cur;
+  for(let k=0;k<40;k++){let nb=null,nd=D(c)-0.12;
+    if(d.ex.has(c.join()))break; // у ворот дальше не идём, только назад
+    for(const[sy,sx]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[c[0]+sy,c[1]+sx];if(!d.ok.has(n.join()))continue;const q=D(n);if(q<nd){nd=q;nb=n}}
+    if(!nb)break;c=nb}
+  if(d.ex.has(c.join())){const back=[[1,0],[-1,0],[0,1],[0,-1]].map(([sy,sx])=>[c[0]+sy,c[1]+sx]).filter(n=>d.ok.has(n.join())&&!d.ex.has(n.join()));
+    const b=back.find(n=>D(n)<D(c)-0.12);if(b)c=b}
+  if(c[0]!==d.cur[0]||c[1]!==d.cur[1]){d.cur=c;place(d.el,c);const r=d.ex.has(c.join());
+    if(r&&!d.el.classList.contains('ready')){sfx('rot');hint('Отпусти — и блок уйдёт в ворота')}d.el.classList.toggle('ready',r);gateGlow(r?d.i:-1,c)}
 });
-addEventListener('pointerup',e=>{if(drag)finishDrag(false,e)});
-addEventListener('pointercancel',()=>{if(drag){const d=drag;drag=null;render(false)}});
+function gateGlow(i,c){$('board').querySelectorAll('.gate.on').forEach(g=>g.classList.remove('on'));if(i<0)return;
+  const g=VG.exitAt(lvl(),lvl().blocks[i],c[0],c[1]);const k=L.gates.indexOf(g);const e=$('board').querySelector(`.gate[data-g="${k}"]`);if(e)e.classList.add('on')}
+addEventListener('pointerup',e=>{if(drag)finishDrag(!drag.fromHold&&drag.ex&&drag.ex.has(drag.cur.join()),e)});
+addEventListener('touchmove',e=>{if(drag)e.preventDefault()},{passive:false});
+addEventListener('pointercancel',()=>{if(drag){drag=null;gateGlow(-1);render(false)}});
 function finishDrag(exited,e){
-  const d=drag;drag=null;$('hold').classList.remove('hov');d.el.classList.remove('drag');
+  const d=drag;drag=null;$('hold').classList.remove('hov');d.el.classList.remove('drag','ready');gateGlow(-1);
   if(d.fromHold){
     if(!d.moved||!d.cur){d.el.remove();if(!d.moved)hint('Тяни блок из запаса на свободное место');return}
     snap();S.pos[d.i]=d.cur;S.hold=-1;S.moves++;sfx('drop');

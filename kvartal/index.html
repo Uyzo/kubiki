@@ -27,6 +27,7 @@ button:disabled{opacity:.4;cursor:default}
 button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 h1{margin:0;font-size:26px;font-weight:800}
 .mute{color:var(--mute)}
+.deal{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--edge)}.deal .dt{flex:1;min-width:0;font-size:14px}.deal .dt small{color:var(--mute)}.deal .ok{color:#2a9d57;font-size:13px;font-weight:700}.deal .no{color:var(--mute);font-size:13px}.deal button{flex:none;min-width:92px}.deal .sw{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--g);margin-right:6px;vertical-align:-1px}
 
 /* старт */
 #home{justify-content:flex-start;gap:12px;overflow-y:auto;touch-action:pan-y;padding-top:14px}
@@ -298,6 +299,7 @@ function acts(){
   }else if(G.phase==='act'){
     m.innerHTML=G.note||'Можно сделать ремонт в своих районах (нажми на участок) или закончить ход.';
     add(a,'Закончить ход',()=>endTurn(),'go');
+    const dl=dealList();if(dl.length){const n=dl.filter(x=>x.will&&me().cash>=x.price).length;add(a,'🤝 Сделки'+(n?' ('+n+')':''),()=>dealsSheet())}
   }
 }
 function add(a,t,f,cls){const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=()=>{if(!busy)f()};a.appendChild(b)}
@@ -318,6 +320,7 @@ async function humanMove(){
   busy=true;let steps=G.dice[0]+G.dice[1];
   if(G.pick>=0){me().res=G.dice[G.pick];steps=G.dice[1-G.pick];log('Ты отложил '+me().res+' в запас.')}
   await move(0,steps);await land(0);busy=false;if(G.phase!=='over')G.phase='act';save();render();
+  if(G.phase==='act'&&dealList().some(x=>x.will&&x.mine===2&&me().cash>=x.price)){busy=true;render();await tip('deals',600);busy=false;render()}
 }
 async function endTurn(){G.phase='roll';G.dice=null;G.note='';await nextTurn()}
 
@@ -360,7 +363,9 @@ async function land(p){
 // что значит встать на свой участок
 function ownNote(i){const c=CELLS[i],o=G.own[i],mates=plotsOf(0,c.g).length,r=rentOf(i,o,G);
   let t=`Это <b>твой</b> участок: платить не нужно. Кто встанет сюда — заплатит тебе <b>${r} ₽</b>.`;
-  if(mates<3)t+=` В районе у тебя ${mates} из 3 — собери все, и аренда станет ${r*2} ₽.`;
+  if(mates<3){t+=` В районе у тебя ${mates} из 3 — собери все, и аренда станет ${r*2} ₽.`;
+    const oth=CELLS.map((x,k)=>k).filter(k=>CELLS[k].t==='plot'&&CELLS[k].g===c.g&&G.own[k]&&G.own[k].p!==0);
+    if(oth.length)t+=` Недостающий участок у ${G.P[G.own[oth[0]].p].nm==='Лиса'?'Лисы':G.P[G.own[oth[0]].p].nm==='Сова'?'Совы':'Енота'} — попробуй выкупить через «🤝 Сделки».`}
   else if(o.lvl<3&&canBuild(0,i))t+=` Район твой: нажми на участок и сделай ремонт — аренда станет ${rentOf(i,{p:0,lvl:o.lvl+1},G)} ₽.`;
   else if(o.lvl<3)t+=' Сначала отремонтируй соседние участки района.';
   return t}
@@ -478,6 +483,25 @@ function buySheet(i){return new Promise(res=>{const c=CELLS[i];sh.dataset.modal=
     r.append(no,yes);card.append(r)})})}
 function infoSheet(t,body){return new Promise(res=>{sh.dataset.modal=1;openSheet(card=>{card.append(el('h2',t),el('p',body));const b=el('button','Понятно','go');b.onclick=()=>{delete sh.dataset.modal;closeSheet();res()};card.append(b)})})}
 const SPEC_TXT={start:'Каждый раз, проходя или вставая сюда, получаешь '+START+' ₽.',news:'Случайное событие из жизни города: бывает приятное, бывает не очень.',tax:'Платишь 10% наличных.',shop:'Мастера дают скидку: следующий ремонт — за полцены.',park:'Отдых: +1 переброс кубиков.'};
+// выкуп у соперника: двойная цена; продаёт, если у него в этом районе только этот участок
+function dealList(){return CELLS.map((c,i)=>({c,i,o:G.own[i]})).filter(x=>x.c.t==='plot'&&x.o&&x.o.p!==0&&!x.o.lvl&&!G.P[x.o.p].out)
+  .map(x=>({...x,price:x.c.price*2,will:willSell(x.i),mine:plotsOf(0,x.c.g).length}))
+  .sort((a,b)=>(b.will-a.will)||(b.mine-a.mine)||(a.price-b.price))}
+function willSell(i){const c=CELLS[i],o=G.own[i];return G.P[o.p].used!==G.round+'#'+i&&CELLS.filter((x,k)=>x.t==='plot'&&x.g===c.g&&G.own[k]&&G.own[k].p===o.p).length<=1}
+function buyout(i){const c=CELLS[i],bot=G.own[i].p,offer=c.price*2;
+  if(G.P[bot].used===G.round+'#'+i){toast('Уже отказали в этом круге');return false}
+  if(willSell(i)){money(G,0,-offer);money(G,bot,offer);G.own[i]={p:0,lvl:0};log(`${G.P[bot].nm} продаёт тебе «${c.nm}» за ${offer}`);toast('Сделка!');sfx(700);fx.pulse(i,'buy');fx.float(i,'Твой!','info');
+    if(ownsGroup(G,0,c.g)){fx.banner('🏙 Район «'+GN[c.g]+'» твой!','теперь можно звать мастеров','#2a9d57');sfxGood()}return true}
+  G.P[bot].used=G.round+'#'+i;log(`${G.P[bot].nm} не продаёт «${c.nm}»: собирает район`);toast(G.P[bot].nm+': нет');return false}
+function dealsSheet(){openSheet(card=>{card.append(el('h2','🤝 Сделки'));
+  card.append(el('p','Участок соперника без ремонта можно выкупить за двойную цену. Соперник продаёт, если у него в этом районе только этот участок.','mute'));
+  const L=dealList();if(!L.length)card.append(el('p','Сейчас выкупать нечего: у соперников нет участков без ремонта.'));
+  L.forEach(x=>{const r=el('div','','deal'),t=el('div','','dt');
+    const sw=el('span','','sw');sw.style.setProperty('--g',GC[x.c.g]);t.append(sw,el('b',x.c.nm),el('small',` · ${G.P[x.o.p].fig} ${G.P[x.o.p].nm}`+(x.mine===2?' · соберёшь район!':x.mine?' · у тебя '+x.mine+' из 3':'')));
+    t.append(el('div',x.will?'✅ продаст':'✋ не продаст — собирает район',x.will?'ok':'no'));
+    const b=el('button',x.price+' ₽',x.will&&x.mine===2?'go':'');b.disabled=!x.will||me().cash<x.price;
+    b.onclick=()=>{buyout(x.i);closeSheet();save();render()};r.append(t,b);card.append(r)});
+  const z=el('button','Закрыть');z.onclick=closeSheet;card.append(z)})}
 function cellSheet(i){
   if(busy&&!G.over)return;const c=CELLS[i],o=G.own[i];
   openSheet(card=>{head(card,i);
@@ -492,14 +516,9 @@ function cellSheet(i){
         else card.append(el('p','Ремонтируй район ровно: сначала подтяни соседние участки.','mute'));
       }
       if(o&&o.p!==0&&!G.P[o.p].out&&myTurn&&!o.lvl){
-        const offer=c.price*2,bot=o.p,mates=CELLS.filter((x,k)=>x.t==='plot'&&x.g===c.g&&G.own[k]&&G.own[k].p===bot).length;
-        const b=el('button',`🤝 Предложить выкуп за ${offer} ₽`);b.disabled=me().cash<offer;
-        b.onclick=()=>{if(G.P[bot].used===G.round+'#'+i){toast('Уже отказали');return}
-          if(mates<=1){money(G,0,-offer);money(G,bot,offer);G.own[i]={p:0,lvl:0};log(`${G.P[bot].nm} продаёт тебе «${c.nm}» за ${offer}`);toast('Сделка!');sfx(700)}
-          else{G.P[bot].used=G.round+'#'+i;log(`${G.P[bot].nm} не продаёт «${c.nm}»: собирает район`);toast(G.P[bot].nm+': нет')}
-          closeSheet();save();render()};
-        card.append(b);
-      }
+        const b=el('button',`🤝 Выкупить за ${c.price*2} ₽`);b.disabled=me().cash<c.price*2;
+        b.onclick=()=>{buyout(i);closeSheet();save();render()};card.append(b);
+      }else if(o&&o.p!==0&&o.lvl)card.append(el('p','С ремонтом участок не продаётся.','mute'));
     }
     const x=el('button','Закрыть');x.onclick=closeSheet;card.append(x)});
 }
@@ -535,7 +554,7 @@ function rulesSheet(tab){openSheet(card=>{card.append(el('h2','📖 Правил
       '🏠 Встал на свободный участок — можно купить. На чужой — платишь владельцу аренду. На свой — ничего не платишь.',
       '🏙 Собрал все 3 участка района (цветная полоска сверху клетки) — аренда вдвое больше, и можно делать ремонт.',
       '🔨 Ремонт: квартиры → дом → жилой комплекс. Аренда ×5, ×12, ×25. Ремонтируй район ровно, по очереди.',
-      '🤝 Чужой участок без ремонта можно выкупить за двойную цену — нажми на него в свой ход. Боты сами предлагают обмены.',
+      '🤝 Чужой участок без ремонта можно выкупить за двойную цену: кнопка «🤝 Сделки» внизу после хода или нажми на участок. Боты сами предлагают обмены.',
       '💸 Не хватает денег — ремонт и участки продаются банку за полцены. Совсем не хватило — выбываешь.'].forEach(t=>body.append(el('p',t)));
     if(k==='cells'){const dl=el('dl','','legend');[['🏁','Старт','+'+START+' ₽ за каждый проход'],['🟩','Участок','купить, получать аренду, ремонтировать'],['📰','Новости','случайное событие: бонус, штраф или пробка'],['🧾','Налог','10% наличных'],['🔧','Мастера','следующий ремонт за полцены'],['🌳','Парк','+1 переброс кубиков']]
       .forEach(([i,a,b])=>{const dd=el('dd');dd.append(el('b',a),' — '+b);dl.append(el('dt',i),dd)});body.append(dl)}
@@ -568,6 +587,7 @@ const TIP={
   shop:['🔧','Мастера','Следующий ремонт обойдётся вдвое дешевле. Скидка ждёт, пока не используешь.'],
   park:['🌳','Парк','Отдых: +1 переброс кубиков.'],
   offer:['🤝','Сделка от соперника','Соперникам тоже нужны целые районы. Обмен выгоден, если и ты собираешь свой район. Продажа — если деньги нужнее.'],
+  deals:['🤝','Выкуп у соперников','Не хватает участка до целого района? Жми «🤝 Сделки»: там видно, кто продаст и за сколько.'],
   bots:['🦊','Ходят соперники','Следи за полем: фигурки прыгают по клеткам, а монетки летят, когда кто-то платит. Всё записывается в журнал под полем.']
 };
 async function tip(k,wait){if(TIPS.off||TIPS.seen[k]||!TIP[k]||FAST&&!window.__tips)return;TIPS.seen[k]=1;TIPS.save();const[ic,t,b]=TIP[k];if(wait)await sleep(wait);
