@@ -164,6 +164,28 @@
     return c;
   }
 
-  const api = { SHAPES, dragStep, COLORS, bbox, rot, occ, fits, exitAt, reach, solve, attempt, generate, mb };
+  // Сложность уровня n (0..1): после 40 стартовых уровней волны по 60 уровней от 0.55 до 1;
+  // каждый 5-й уровень — передышка, каждый 10-й — «босс». Общая для сборки уровней и игры.
+  function diffFor(n) {
+    if (n <= 40) return Math.min(1, 0.05 + n * 0.0125);
+    const base = 0.55 + 0.45 * ((n - 41) % 60) / 59;
+    if (n % 10 === 0) return Math.min(1, base + 0.15);
+    if (n % 5 === 0) return Math.max(0.35, base - 0.25);
+    return base;
+  }
+  // Уровень по номеру для бесконечной игры: без ограничения по времени, поэтому на всех телефонах
+  // получается один и тот же уровень (важно для вызовов друзьям). Решатель проверяет, что он проходим.
+  function levelFor(n, tries) {
+    const diff = diffFor(n), want = wantExtra(diff); let best = null, bd = 1e9;
+    for (let k = 0; k < (tries || 30); k++) {
+      const L = attempt(n * 1000 * 7919 + k, diff); if (!L) continue;
+      const d = Math.abs(L.extra - want) + (L.extra < want ? 0.5 : 0);
+      if (d < bd) { bd = d; best = L; if (d === 0) break; }
+    }
+    return best && { w: best.w, h: best.h, par: best.par, walls: best.walls, gates: best.gates,
+      blocks: best.blocks.map(b => ({ cells: b.cells, c: b.c, y: b.y, x: b.x })) };
+  }
+
+  const api = { SHAPES, dragStep, diffFor, levelFor, COLORS, bbox, rot, occ, fits, exitAt, reach, solve, attempt, generate, mb };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VG = api;
 })(this);

@@ -5,8 +5,6 @@
 const path = require('path'), fs = require('fs');
 const dir = path.join(__dirname, '..');
 const VG = require(path.join(dir, 'gen.js'));
-const file = process.argv[2] || path.join(dir, 'levels.js');
-const packs = new Function(fs.readFileSync(file, 'utf8') + ';return {LEVELS:typeof LEVELS!=="undefined"?LEVELS:[],DAILY:typeof DAILY!=="undefined"?DAILY:[]}')();
 
 function reachFull(L, pos, i) { // как reachFull в игре
   const o = VG.occ(L, pos, i), b = L.blocks[i], out = [pos[i]], exits = [], seen = new Set([pos[i].join()]), st = [pos[i]];
@@ -65,8 +63,12 @@ function checkLevel(L) {
 }
 module.exports = { checkLevel, reachFull, bestPath, draggable };
 if (require.main === module) {
+  const files = process.argv.slice(2).length ? process.argv.slice(2) : [path.join(dir, 'levels.js')];
+  const packs = new Function(files.map(f => fs.readFileSync(f, 'utf8')).join(';\n') + ';return {LEVELS:typeof LEVELS!=="undefined"?LEVELS:[],DAILY:typeof DAILY!=="undefined"?DAILY:[]}')();
   let bad = 0, n = 0;
-  for (const [nm, list] of [['L', packs.LEVELS], ['D', packs.DAILY]]) list.forEach((L, k) => { n++; const e = checkLevel(L); if (e.length) { bad++; console.log(nm + (k + 1) + ': ' + e.join('; ')); } });
+  // SHARD=k/m — проверить только каждый m-й уровень со сдвигом k (для параллельного запуска)
+  const [sk, sm] = (process.env.SHARD || '0/1').split('/').map(Number); let idx = 0;
+  for (const [nm, list] of [['L', packs.LEVELS], ['D', packs.DAILY]]) list.forEach((L, k) => { if (idx++ % sm !== sk) return; n++; const e = checkLevel(L); if (e.length) { bad++; console.log(nm + (k + 1) + ': ' + e.join('; ')); } });
   console.log('Проверено уровней: ' + n + ', с ошибками: ' + bad);
   process.exit(bad ? 1 : 0);
 }

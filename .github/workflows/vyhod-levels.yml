@@ -1,0 +1,22 @@
+# Проверка уровней «Выхода» при каждом изменении: поле, проходимость, par и ходы пальцем
+name: Проверка уровней «Выхода»
+on:
+  push:
+    paths: ['vyhod/**']
+  pull_request:
+    paths: ['vyhod/**']
+jobs:
+  levels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node vyhod/tests/check-levels.js vyhod/levels.js $(ls vyhod/levels-*.js 2>/dev/null)
+        env:
+          SHARD: ${{ matrix.shard }}/4

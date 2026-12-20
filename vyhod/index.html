@@ -130,6 +130,8 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
 .card p{margin:0;color:var(--mute)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--ink);text-decoration:underline;font-weight:600;font-size:13px}
+.code{font-size:30px;font-weight:800;letter-spacing:4px;font-variant-numeric:tabular-nums;user-select:text;-webkit-user-select:text}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -145,7 +147,7 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
   <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b>Уровень дня</b><span id="dailyTxt">Один на всех — сравни ходы с друзьями</span><span class="week" id="week"></span></span></button>
   <div class="grid" id="grid"></div>
   <button id="fbMap">💬 Написать разработчику</button>
-  <p class="note">Черновик для теста · прогресс хранится на этом телефоне</p>
+  <p class="note">Прогресс сохраняется в аккаунте · <button class="link" id="moveB">Перенести на другой телефон</button></p>
 </main>
 
 <!-- экран уровня -->
@@ -181,11 +183,18 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
 <div class="sheet" id="nameS" hidden><div class="card"><h2>Как тебя подписать?</h2><p>Друг увидит это имя в вызове и в ответе.</p>
   <input id="nameI" maxlength="16" autocomplete="nickname" placeholder="Например: Аня"><p id="nameM" role="status"></p>
   <div class="row"><button id="nameSkip">Пропустить</button><button class="go" id="nameOk">Готово</button></div></div></div>
+<div class="sheet" id="moveS" hidden><div class="card"><h2>🔑 Перенос прогресса</h2>
+  <p>Твой код. Введи его на новом телефоне, и звёзды, монеты и серия переедут туда.</p>
+  <div class="code" id="moveCode">…</div>
+  <p>Есть код со старого телефона?</p>
+  <input id="moveI" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Например: K7QX2MPA"><p id="moveM" role="status"></p>
+  <div class="row"><button id="moveX">Закрыть</button><button class="go" id="moveOk">Перенести</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="../fb.js"></script>
 <script src="gen.js"></script>
 <script src="levels.js"></script>
+<script src="levels-pack.js"></script>
 <script>
 'use strict';
 // цвета по порядку: красный, жёлтый, зелёный, синий, фиолетовый, оранжевый — названия ворот не меняются
@@ -202,7 +211,26 @@ const KEY='vyhod.v1';
 const P=Object.assign({stars:{},best:{},daily:{},coins:0,streak:{n:0,last:null},skin:'candy',skins:['candy'],got:{}},JSON.parse(localStorage.getItem(KEY)||'{}'));
 const HINT=15,ROT_PRICE=10;
 function applySkin(){COLORS=(SKINS.find(k=>k.id===P.skin)||SKINS[0]).c.slice()}applySkin();
-const save=()=>localStorage.setItem(KEY,JSON.stringify(P));
+const save=()=>{P.t=Date.now();localStorage.setItem(KEY,JSON.stringify(P));pushSoon()};
+/* ---------- прогресс в аккаунте: сервер хранит копию, телефон сливает её со своей ---------- */
+let pushT=null;
+function pushSoon(){clearTimeout(pushT);pushT=setTimeout(()=>{if(window.KubikiSB)KubikiSB.rpc('vyhod_save',{p_data:P}).catch(()=>{})},2500)}
+function mergeProgress(a,b){ // a — на телефоне, b — с сервера; ничего заработанного не теряем
+  if(!b||typeof b!=='object')return a;const r=Object.assign({},b,a);
+  const mx=(x,y)=>{const o=Object.assign({},x);for(const k in y||{})o[k]=Math.max(o[k]||0,y[k]||0);return o};
+  const mn=(x,y)=>{const o=Object.assign({},x);for(const k in y||{}){const v=y[k];if(v>0&&(!o[k]||v<o[k]))o[k]=v}return o};
+  r.stars=mx(a.stars,b.stars);r.best=mn(a.best,b.best);r.daily=mn(a.daily,b.daily);r.got=Object.assign({},b.got,a.got);
+  const newer=(+b.t||0)>(+a.t||0)?b:a;r.coins=+newer.coins||0;r.skin=newer.skin||a.skin;r.t=Math.max(+a.t||0,+b.t||0);r.skins=[...new Set([].concat(a.skins||[],b.skins||[]))];
+  const sa=a.streak||{n:0,last:null},sb=b.streak||{n:0,last:null};r.streak=(sb.last||'')>(sa.last||'')||(sb.last===sa.last&&sb.n>sa.n)?sb:sa;
+  for(const k of['welcome','named','sent','noads'])if(a[k]||b[k])r[k]=a[k]||b[k];
+  return r}
+async function pullProgress(){
+  if(!window.KubikiSB)return;
+  try{await KubikiSB.rpc('me',{});const d=await KubikiSB.rpc('vyhod_load',{});
+    const m=mergeProgress(P,d);const changed=JSON.stringify(m)!==JSON.stringify(P);Object.assign(P,m);applySkin();
+    localStorage.setItem(KEY,JSON.stringify(P));if(changed&&!$('map').hidden)showMap();
+    if(!d||changed)pushSoon()}catch(_){}}
+const logEv=(k,lv,m)=>{if(window.KubikiSB)KubikiSB.rpc('vyhod_log',{p_kind:k,p_level:lv==null?null:lv,p_moves:m==null?null:m}).catch(()=>{})};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayNo=s=>Math.floor(Date.parse(s+'T00:00:00Z')/864e5);
 const ROT_BUDGET=3;
@@ -220,7 +248,9 @@ let L=null,S=null,hist=[],ctx=null; // ctx: {kind:'lvl'|'day', n, day}
 const clone=o=>JSON.parse(JSON.stringify(o));
 function startLevel(c){
   ctx=c;ctx.cid=c.cid||null;ctx.chNick=c.chNick||null;ctx.chMine=!!c.chMine;
-  const src=c.kind==='day'?DAILY[((dayNo(c.day)%DAILY.length)+DAILY.length)%DAILY.length]:LEVELS[c.n-1];
+  const src=c.kind==='day'?DAILY[((dayNo(c.day)%DAILY.length)+DAILY.length)%DAILY.length]:levelSrc(c.n);
+  if(!src){waitLevel(c);return}
+  prefetch(c.kind==='day'?0:c.n);
   L={w:src.w,h:src.h,walls:src.walls||[],gates:src.gates,par:src.par,blocks:[]};
   S={pos:src.blocks.map(b=>[b.y,b.x]),cells:src.blocks.map(b=>b.cells.map(q=>q.slice())),c:src.blocks.map(b=>b.c),hold:-1,moves:0,rot:ROT_BUDGET,done:false};
   hist=[];
@@ -230,8 +260,22 @@ function startLevel(c){
   else{ctx.challenge=c.chMoves||0}
   $('map').hidden=true;$('play').hidden=false;$('win').hidden=true;
   hud();layout();render(true);
+  logEv('start',lvNo());
 }
+const lvNo=()=>ctx?(ctx.kind==='day'?0:ctx.n):null;
 // уровень в форме, понятной правилам gen.js
+/* ---------- бесконечные уровни: после готовых уровней игра собирает новые сама, в фоне ---------- */
+const MAXLV=9999,GENK='vyhod.gen.';let worker=null;const pending=new Set();
+function levelSrc(n){if(n<=LEVELS.length)return LEVELS[n-1];try{return JSON.parse(localStorage.getItem(GENK+n)||'null')}catch(_){return null}}
+function genLevel(n){if(n<=LEVELS.length||n>MAXLV||pending.has(n)||levelSrc(n))return;pending.add(n);
+  if(!worker){try{worker=new Worker('gen-worker.js');worker.onmessage=e=>{const{n,L}=e.data;pending.delete(n);if(L){try{localStorage.setItem(GENK+n,JSON.stringify(L))}catch(_){}}
+    if(waitFor&&waitFor.n===n){const c=waitFor;waitFor=null;startLevel(c)}}}catch(_){worker=null}}
+  if(worker)worker.postMessage(n);else setTimeout(()=>{const L=VG.levelFor(n);pending.delete(n);if(L)localStorage.setItem(GENK+n,JSON.stringify(L));if(waitFor&&waitFor.n===n){const c=waitFor;waitFor=null;startLevel(c)}},30)}
+function prefetch(n){const top=Math.max(n,Object.keys(P.stars).reduce((a,k)=>Math.max(a,+k),0));for(let k=top+1;k<=top+3;k++)if(k>LEVELS.length-3)genLevel(k)}
+let waitFor=null;
+function waitLevel(c){waitFor=c;genLevel(c.n);$('map').hidden=true;$('play').hidden=false;$('win').hidden=true;
+  $('board').querySelectorAll('.cell,.wall,.gate,.blk').forEach(e=>e.remove());$('goal').innerHTML='';$('title').textContent='Уровень '+c.n;
+  $('hint').textContent='Собираю новый уровень… это несколько секунд'}
 const lvl=()=>({w:L.w,h:L.h,walls:L.walls,gates:L.gates,blocks:S.c.map((c,i)=>({c,cells:S.cells[i]}))});
 
 /* ---------- раскладка ---------- */
@@ -405,7 +449,7 @@ $('hintB').onclick=()=>{
   if(S.done)return;if(S.hold>=0){hint('Сначала верни блок из запаса на поле');return}
   if(P.coins<HINT){hint(`Нужно ${HINT} 🪙 — их дают за уровень дня и новые звёзды`);bump($('hintB'));return}
   const m=plan();if(!m){hint('Отсюда не выйти — нажми «Назад» или ↺');return}
-  P.coins-=HINT;save();hud();
+  P.coins-=HINT;save();hud();logEv('hint',lvNo());
   const b=$('board'),e=b.querySelector(`.blk[data-i="${m.i}"]`);if(e){e.classList.remove('hintme');void e.offsetWidth;e.classList.add('hintme')}
   const g=blkEl(m.i);g.className='ghost';g.removeAttribute('data-i');place(g,m.t);b.appendChild(g);setTimeout(()=>g.remove(),3400);
   hint('Подсказка: перетащи мигающий блок в пунктир');
@@ -427,13 +471,13 @@ $('shopB').onclick=shop;$('shopX').onclick=()=>$('shop').hidden=true;
 $('shop').addEventListener('click',e=>{if(e.target.id==='shop')$('shop').hidden=true});
 $('undo').onclick=()=>{if(!hist.length)return;S=hist.pop();render(false)};
 $('restart').onclick=()=>startLevel(ctx);
-$('back').onclick=showMap;
+$('back').onclick=()=>{if(S&&!S.done)logEv('quit',lvNo(),S.moves);showMap()};
 $('share').onclick=()=>share(false);
 $('fbMap').onclick=$('fbPlay').onclick=()=>KubikiFB.open('Выход'+(ctx&&!$('play').hidden?(ctx.kind==='day'?', уровень дня':', уровень '+ctx.n):''));
 
 /* ---------- победа ---------- */
 function win(){
-  const st=starsFor(S.moves,L.par),rw=[];
+  const st=starsFor(S.moves,L.par),rw=[];logEv('win',lvNo(),S.moves);
   if(ctx.kind==='lvl'){const was=P.stars[ctx.n]||0;P.stars[ctx.n]=Math.max(was,st);if(!P.best[ctx.n]||S.moves<P.best[ctx.n])P.best[ctx.n]=S.moves;
     const add=Math.max(0,st-was)*5;if(add){P.coins+=add;rw.push(`+${add} 🪙 за новые звёзды`)}}
   else{if(!P.daily[ctx.day]||S.moves<P.daily[ctx.day])P.daily[ctx.day]=S.moves;
@@ -451,7 +495,7 @@ function win(){
   if(ctx.challenge){const who=ctx.chNick||'Друг';p+=` ${who}: ${ctx.challenge}, ты: ${S.moves} — `+(S.moves<ctx.challenge?'победа! 🎉':S.moves===ctx.challenge?'ничья.':'пока впереди '+who+'.')}
   if(ctx.cid&&!ctx.chMine){const cid=ctx.cid,m=S.moves;askName().then(()=>SB('challenge_answer',{p_id:cid,p_moves:m})).then(r=>{if(r){P.sent=1;save()}if(r&&!$('win').hidden&&ctx.cid===cid){rw.push(`<small>${esc(ctx.chNick||'Друг')} увидит твой результат и сможет ответить</small>`);$('wR').hidden=false;$('wR').innerHTML=rw.map(t=>'<div>'+t+'</div>').join('')}}).catch(()=>{})}
   $('wP').textContent=p;
-  $('wNext').hidden=ctx.kind==='day'||ctx.n>=LEVELS.length;$('wShare').style.gridColumn=$('wNext').hidden?'span 2':'';
+  $('wNext').hidden=ctx.kind==='day'||ctx.n>=MAXLV;$('wShare').style.gridColumn=$('wNext').hidden?'span 2':'';
   $('win').hidden=false;
 }
 $('wNext').onclick=()=>startLevel({kind:'lvl',n:ctx.n+1});
@@ -489,7 +533,7 @@ async function inbox(){
   const box=$('inbox');box.innerHTML='';if(!Array.isArray(L))return;
   L.filter(a=>a.game==='vyhod').slice(0,3).forEach(a=>{
     const day=/^d\d{4}-\d\d-\d\d$/.test(a.level)?a.level.slice(1):null,n=+a.level,where=day?'уровень дня':'уровень '+n;
-    if(!day&&!(n>=1&&n<=LEVELS.length))return;
+    if(!day&&!(n>=1&&n<=MAXLV))return;
     const won=a.moves<a.my_moves,tie=a.moves===a.my_moves,c=document.createElement('div');c.className='ans'+(won?' hot':'');
     const t=document.createElement('div');t.className='at';
     const b=document.createElement('b');b.textContent='⚔ '+a.nick;
@@ -505,14 +549,16 @@ async function inbox(){
 /* ---------- карта ---------- */
 function showMap(){
   $('play').hidden=true;$('win').hidden=true;$('map').hidden=false;
-  const done=Object.keys(P.stars).map(Number),open=Math.max(0,...done)+1;
-  const tot=Object.values(P.stars).reduce((a,b)=>a+b,0);$('tot').textContent='★ '+tot+' / '+LEVELS.length*3;
+  const done=Object.keys(P.stars).map(Number),open=Math.min(MAXLV,Math.max(0,...done)+1);
+  const tot=Object.values(P.stars).reduce((a,b)=>a+b,0);$('tot').textContent='★ '+tot;
   const g=$('grid');g.innerHTML='';
-  LEVELS.forEach((_,k)=>{const n=k+1,b=document.createElement('button');const s=P.stars[n]||0;
+  const shown=Math.min(MAXLV,Math.max(40,open+29)); // на карте — пройденные и 30 следующих
+  for(let n=1;n<=shown;n++){const b=document.createElement('button');const s=P.stars[n]||0;
     b.className='lv'+(n===open?' cur':'')+(n>open?' lock':'')+(n%10===0?' boss':'');
     b.innerHTML=`<span>${n>open?'🔒':n}</span><span class="st">${s?'★'.repeat(s):''}</span>`;
     b.setAttribute('aria-label','Уровень '+n+(s?', звёзд: '+s:'')+(n>open?', закрыт':''));
-    b.disabled=n>open;b.onclick=()=>startLevel({kind:'lvl',n});g.appendChild(b)});
+    b.disabled=n>open;b.onclick=()=>startLevel({kind:'lvl',n});g.appendChild(b)}
+  prefetch(open-1);
   if(P.streak.n&&!streakNow()){const was=P.streak.n;P.streak.n=0;save();setTimeout(()=>toast('Серия '+was+' 🔥 сгорела'),400)}
   const n=streakNow(),doneToday=P.streak.last===today();
   $('fire').textContent='🔥 '+n;$('fire').classList.toggle('cold',!doneToday);$('fire').title=doneToday?'Серия дней: сегодня засчитан':'Пройди уровень дня, чтобы продлить серию';
@@ -523,6 +569,18 @@ function showMap(){
   const cur=g.querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});
   inbox();
 }
+$('moveB').onclick=async()=>{
+  $('moveS').hidden=false;$('moveM').textContent='';$('moveI').value='';$('moveCode').textContent='…';
+  try{await KubikiSB.rpc('me',{});await KubikiSB.rpc('vyhod_save',{p_data:P});$('moveCode').textContent=await KubikiSB.rpc('vyhod_code',{})}
+  catch(_){$('moveCode').textContent='—';$('moveM').textContent='Нет связи с сервером, попробуй позже'}};
+$('moveX').onclick=()=>$('moveS').hidden=true;
+$('moveOk').onclick=async()=>{const v=$('moveI').value.trim().toUpperCase(),m=$('moveM');
+  if(!/^[A-Z2-9]{8}$/.test(v)){m.textContent='Код — 8 букв и цифр';return}
+  m.textContent='Переношу…';
+  try{const d=await KubikiSB.rpc('vyhod_restore',{p_code:v});
+    if(!d){m.textContent='Такого кода нет — проверь буквы';return}
+    Object.assign(P,mergeProgress(P,Object.assign({},d,{t:Date.now()})));applySkin();save();m.textContent='Готово! Прогресс перенесён';setTimeout(()=>{$('moveS').hidden=true;showMap()},900)}
+  catch(e){m.textContent=/too_many/.test(e.message)?'Слишком много попыток — попробуй через час':'Не вышло, проверь интернет'}};
 $('dailyBtn').onclick=()=>startLevel({kind:'day',day:today()});
 
 /* ---------- эффекты ---------- */
@@ -548,8 +606,10 @@ addEventListener('resize',()=>{if(!$('play').hidden){layout();render(true)}});
   if(cid&&/^[0-9a-f]{10}$/.test(cid))SB('challenge_get',{p_id:cid}).then(g=>{if(!g||g.game!=='vyhod')return;LINK={nick:g.nick,mine:g.mine};
     if(ctx&&ctx.cid===cid){ctx.chNick=g.nick;ctx.chMine=g.mine;hud()}}).catch(()=>{});
   if(l==='d')startLevel({kind:'day',day:/^\d{4}-\d\d-\d\d$/.test(q.get('d')||'')?q.get('d'):today()});
-  else if(+l>=1&&+l<=LEVELS.length)startLevel({kind:'lvl',n:+l});
+  else if(+l>=1&&+l<=MAXLV)startLevel({kind:'lvl',n:+l});
 })();
+setInterval(()=>{if(!document.hidden&&!$('play').hidden)logEv('ping',lvNo())},60000);
+logEv('open');pullProgress();
 window.__v={get S(){return S},get L(){return L},startLevel,reachFull,plan,render:()=>render(false),lvl,leave};
 </script>
 </body>
