@@ -39,7 +39,7 @@
   // все позиции, куда блок i доезжает за одно перетаскивание; exit — можно ли уйти
   function reach(L, pos, i) {
     const o = occ(L, pos, i), b = L.blocks[i], seen = new Set(), out = []; let exit = false;
-    const st = [pos[i]]; seen.add(pos[i][0] * 64 + pos[i][1]);
+    const st = [pos[i]]; seen.add((pos[i][0] + 8) * 64 + pos[i][1] + 8);
     while (st.length) {
       const [y, x] = st.pop();
       for (const [dy, dx] of [[1,0],[-1,0],[0,1],[0,-1]]) {
@@ -133,6 +133,37 @@
     return best;
   }
 
-  const api = { SHAPES, COLORS, bbox, rot, occ, fits, exitAt, reach, solve, attempt, generate, mb };
+
+  // Шаг перетаскивания: куда встаёт блок, когда палец в точке, расстояние до которой D(p).
+  // ok — клетки, куда блок доезжает за одно перетаскивание (вместе с воротами), ex — клетки у ворот.
+  // 1) блок идёт за пальцем по соседним клеткам и упирается в препятствия;
+  // 2) если упёрся, а палец уже над доступной клеткой, блок идёт туда кратчайшим путём (обход стены);
+  // 3) у ворот блок только ждёт отпускания и отходит назад, если палец ушёл.
+  const DIRS = [[1,0],[-1,0],[0,1],[0,-1]];
+  function dragStep(c, ok, ex, D) {
+    for (let k = 0; k < 40; k++) {
+      if (ex.has(c.join())) break;
+      let nb = null, nd = D(c) - 0.12;
+      for (const [sy, sx] of DIRS) { const n = [c[0] + sy, c[1] + sx]; if (!ok.has(n.join())) continue; const q = D(n); if (q < nd) { nd = q; nb = n; } }
+      if (!nb) break; c = nb;
+    }
+    if (!ex.has(c.join())) {
+      let best = null, bd = Math.min(0.5, D(c) - 0.5);
+      for (const k of ok) { const p = k.split(',').map(Number), q = D(p); if (q < bd) { bd = q; best = p; } }
+      if (best) {
+        const goal = best.join(), prev = new Map([[c.join(), null]]), qu = [c];
+        while (qu.length) { const u = qu.shift(); if (u.join() === goal) break; if (ex.has(u.join())) continue;
+          for (const [sy, sx] of DIRS) { const n = [u[0] + sy, u[1] + sx], nk = n.join(); if (!ok.has(nk) || prev.has(nk)) continue; prev.set(nk, u); qu.push(n); } }
+        if (prev.has(goal)) { let len = 0, u = best; while (prev.get(u.join())) { u = prev.get(u.join()); len++; } if (len <= 20) c = best; }
+      }
+    }
+    if (ex.has(c.join())) {
+      const back = DIRS.map(([sy, sx]) => [c[0] + sy, c[1] + sx]).filter(n => ok.has(n.join()) && !ex.has(n.join()));
+      const b = back.find(n => D(n) < D(c) - 0.12); if (b) c = b;
+    }
+    return c;
+  }
+
+  const api = { SHAPES, dragStep, COLORS, bbox, rot, occ, fits, exitAt, reach, solve, attempt, generate, mb };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VG = api;
 })(this);

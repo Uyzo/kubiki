@@ -346,13 +346,7 @@ addEventListener('pointermove',e=>{
   }
   // блок идёт за пальцем по клеткам и упирается в препятствия — без прыжков через стены
   const ty=d.from[0]+dy/cs,tx=d.from[1]+dx/cs,D=p=>(p[0]-ty)**2+(p[1]-tx)**2;
-  let c=d.cur;
-  for(let k=0;k<40;k++){let nb=null,nd=D(c)-0.12;
-    if(d.ex.has(c.join()))break; // у ворот дальше не идём, только назад
-    for(const[sy,sx]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[c[0]+sy,c[1]+sx];if(!d.ok.has(n.join()))continue;const q=D(n);if(q<nd){nd=q;nb=n}}
-    if(!nb)break;c=nb}
-  if(d.ex.has(c.join())){const back=[[1,0],[-1,0],[0,1],[0,-1]].map(([sy,sx])=>[c[0]+sy,c[1]+sx]).filter(n=>d.ok.has(n.join())&&!d.ex.has(n.join()));
-    const b=back.find(n=>D(n)<D(c)-0.12);if(b)c=b}
+  const c=VG.dragStep(d.cur,d.ok,d.ex,D); // общие правила с проверкой уровней в tests/
   if(c[0]!==d.cur[0]||c[1]!==d.cur[1]){d.cur=c;place(d.el,c);const r=d.ex.has(c.join());
     if(r&&!d.el.classList.contains('ready')){sfx('rot');hint('Отпусти — и блок уйдёт в ворота')}d.el.classList.toggle('ready',r);gateGlow(r?d.i:-1,c)}
 });
