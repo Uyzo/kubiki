@@ -112,6 +112,9 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .ans button{min-height:40px;padding:0 12px;flex:none}
 .card input{font:inherit;font-size:17px;min-height:48px;border-radius:12px;border:1.5px solid var(--edge);padding:0 12px;background:var(--btn);color:var(--ink);user-select:text;-webkit-user-select:text}
 .skin button{min-height:38px;padding:0 12px}
+.shopc{max-height:88vh;overflow-y:auto;touch-action:pan-y}.shopc h3{margin:6px 0 0;font-size:18px}
+.skin small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+#wX2{background:#3ec46d;border-color:#2e9e55;color:#fff}
 .acts button,.acts .pill{padding:0 6px;white-space:nowrap;justify-content:center}
 .hint{min-height:20px;text-align:center;font-size:14px;color:var(--mute);margin:0}
 .toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:30px;font-weight:800;color:#fff;pointer-events:none;z-index:30;
@@ -142,7 +145,7 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
     <h1>Кубики: Выход<small>Выведи каждый блок в его ворота</small></h1>
     <div class="stars-total" id="tot">★ 0</div>
   </div>
-  <div class="eco"><span class="pill fire" id="fire" title="Серия дней">🔥 0</span><span class="pill" id="coins" title="Монеты">🪙 0</span><button id="shopB">🎨 Цвета</button></div>
+  <div class="eco"><span class="pill fire" id="fire" title="Серия дней">🔥 0</span><span class="pill" id="coins" title="Монеты">🪙 0</span><button id="shopB">🛒 Магазин</button></div>
   <div id="inbox"></div>
   <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b>Уровень дня</b><span id="dailyTxt">Один на всех — сравни ходы с друзьями</span><span class="week" id="week"></span></span></button>
   <div class="grid" id="grid"></div>
@@ -176,10 +179,14 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
   <div class="big-stars" id="wS"></div>
   <p id="wP"></p>
   <div class="reward" id="wR" hidden></div>
+  <button id="wX2" hidden></button>
   <div class="row"><button id="wShare">⚔ Вызов</button><button class="go" id="wNext">Дальше</button></div>
   <button id="wMap">К уровням</button>
 </div></div>
-<div class="sheet" id="shop" hidden><div class="card"><h2>🎨 Цвета блоков</h2><p>Открываются за монеты или в сундуке за 7 дней подряд.</p><div class="skins" id="skins"></div><button id="shopX">Закрыть</button></div></div>
+<div class="sheet" id="shop" hidden><div class="card shopc"><h2>🛒 Магазин</h2>
+  <div class="skins" id="packs"></div>
+  <h3>🎨 Цвета блоков</h3><p>Открываются за монеты или в сундуке за 7 дней подряд.</p><div class="skins" id="skins"></div>
+  <button id="restoreB" hidden>Вернуть покупки</button><button id="shopX">Закрыть</button></div></div>
 <div class="sheet" id="nameS" hidden><div class="card"><h2>Как тебя подписать?</h2><p>Друг увидит это имя в вызове и в ответе.</p>
   <input id="nameI" maxlength="16" autocomplete="nickname" placeholder="Например: Аня"><p id="nameM" role="status"></p>
   <div class="row"><button id="nameSkip">Пропустить</button><button class="go" id="nameOk">Готово</button></div></div></div>
@@ -192,6 +199,7 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
 <div class="toast" id="toast"></div>
 
 <script src="../fb.js"></script>
+<script src="monet.js"></script>
 <script src="gen.js"></script>
 <script src="levels.js"></script>
 <script src="levels-pack.js"></script>
@@ -344,7 +352,7 @@ function hud(){
   const add=(t,cls)=>{const s=document.createElement('span');s.className='pill'+(cls?' '+cls:'');s.textContent=t;g.appendChild(s)};
   add('Ходов: '+S.moves);add('★★★ за '+TARGET(L.par));add('Осталось блоков: '+left);
   if(ctx.challenge)add('Побей '+(ctx.chNick?ctx.chNick+': ':'')+ctx.challenge,'ch');
-  $('rotP').textContent=S.rot?'↻ '+S.rot:'+↻ '+ROT_PRICE+'🪙';$('rotP').classList.toggle('off',!S.rot);$('hintB').textContent='💡 '+HINT;$('hintB').title='Подсказка · у тебя '+P.coins+' 🪙';
+  $('rotP').textContent=S.rot?'↻ '+S.rot:P.coins<ROT_PRICE&&Monet.canReward()?'+↻ 📺':'+↻ '+ROT_PRICE+'🪙';$('rotP').classList.toggle('off',!S.rot);$('hintB').textContent=P.coins<HINT&&Monet.canReward()?'💡 📺':'💡 '+HINT;$('hintB').title='Подсказка · у тебя '+P.coins+' 🪙';
   $('undo').disabled=!hist.length;
 }
 const dayW=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'день':a>=2&&a<=4&&(b<12||b>14)?'дня':'дней'};
@@ -446,21 +454,37 @@ function plan(){
   const start=S.pos.map(v=>v&&v.slice()),seen=new Set([key(start)]);let fr=[[start,null]];
   while(fr.length&&seen.size<120000){const nx=[];for(const[q,f0]of fr)for(let i=0;i<q.length;i++){if(!q[i])continue;for(const t of VG.reach(LV,q,i).out){const r=q.slice();r[i]=t;const f=f0||{i,t};ex(r);const k=key(r);if(seen.has(k))continue;seen.add(k);if(r.every(v=>!v))return f;nx.push([r,f])}}fr=nx}
   return null}
-$('hintB').onclick=()=>{
+// реклама за награду: смотрим, отмечаем в пульте; true — награду можно выдать
+async function adFor(what){hint('Реклама… после неё — '+what);const ok=await Monet.rewarded();if(ok){logEv('ad',lvNo());return true}hint('Реклама не загрузилась — попробуй чуть позже');return false}
+$('hintB').onclick=async()=>{
   if(S.done)return;if(S.hold>=0){hint('Сначала верни блок из запаса на поле');return}
-  if(P.coins<HINT){hint(`Нужно ${HINT} 🪙 — их дают за уровень дня и новые звёзды`);bump($('hintB'));return}
   const m=plan();if(!m){hint('Отсюда не выйти — нажми «Назад» или ↺');return}
-  P.coins-=HINT;save();hud();logEv('hint',lvNo());
+  if(P.coins<HINT){if(!Monet.canReward()){hint(`Нужно ${HINT} 🪙 — их дают за уровень дня и новые звёзды`);bump($('hintB'));return}
+    const s0=S;if(!await adFor('подсказка')||S!==s0)return}
+  else P.coins-=HINT;
+  save();hud();logEv('hint',lvNo());
   const b=$('board'),e=b.querySelector(`.blk[data-i="${m.i}"]`);if(e){e.classList.remove('hintme');void e.offsetWidth;e.classList.add('hintme')}
   const g=blkEl(m.i);g.className='ghost';g.removeAttribute('data-i');place(g,m.t);b.appendChild(g);setTimeout(()=>g.remove(),3400);
   hint('Подсказка: перетащи мигающий блок в пунктир');
 };
 $('rotP').onclick=()=>{
   if(S.done||S.rot)return;
-  if(P.coins<ROT_PRICE){hint(`Ещё поворот — ${ROT_PRICE} 🪙, а монет не хватает`);return}
+  if(P.coins<ROT_PRICE){if(!Monet.canReward()){hint(`Ещё поворот — ${ROT_PRICE} 🪙, а монет не хватает`);return}
+    const s0=S;adFor('поворот').then(ok=>{if(ok&&S===s0){S.rot++;hist.forEach(h=>h.rot++);hud();toast('+1 поворот')}});return}
   P.coins-=ROT_PRICE;save();S.rot++;hist.forEach(h=>h.rot++);hud();toast('+1 поворот');
 };
-function shop(){const w=$('skins');w.innerHTML='';
+function packs(){const w=$('packs');w.innerHTML='';
+  if(!Monet.canBuy()){w.innerHTML='<p class="note">Монеты и «Без рекламы» можно купить в приложении из Google Play.</p>';return}
+  Monet.PRODUCTS.forEach(p=>{if(p.kind==='noads'&&P.noads)return;const r=document.createElement('div');r.className='skin';
+    const nm=document.createElement('b');nm.textContent=p.title;const sm=document.createElement('small');sm.textContent=p.note;nm.appendChild(sm);
+    const b=document.createElement('button');b.className='go';b.textContent=Monet.price(p);
+    b.onclick=async()=>{b.disabled=true;const ok=await Monet.buy(p.id);b.disabled=false;if(!ok)return;
+      if(p.kind==='noads'){P.noads=1;toast('Рекламы больше не будет')}else{P.coins+=p.coins;toast('+'+p.coins+' 🪙')}
+      logEv('buy',null,p.coins||0);save();hud();packs();showMap()};
+    r.append(nm,b);w.appendChild(r)});
+  $('restoreB').hidden=!Monet.native()}
+$('restoreB').onclick=async()=>{const ids=await Monet.restore();if(ids.includes('vyhod_noads')){P.noads=1;save();packs();toast('Покупки возвращены')}else toast('Покупок не нашлось')};
+function shop(){packs();const w=$('skins');w.innerHTML='';
   SKINS.forEach(k=>{const r=document.createElement('div');r.className='skin'+(P.skin===k.id?' sel':'');
     const sw=document.createElement('span');sw.className='sw';k.c.forEach(c=>{const i=document.createElement('i');i.style.background=c;sw.appendChild(i)});
     const nm=document.createElement('b');nm.textContent=k.nm;const b=document.createElement('button');
@@ -478,12 +502,12 @@ $('fbMap').onclick=$('fbPlay').onclick=()=>KubikiFB.open('Выход'+(ctx&&!$('
 
 /* ---------- победа ---------- */
 function win(){
-  const st=starsFor(S.moves,L.par),rw=[];logEv('win',lvNo(),S.moves);
+  const st=starsFor(S.moves,L.par),rw=[];let earned=0;logEv('win',lvNo(),S.moves);
   if(ctx.kind==='lvl'){const was=P.stars[ctx.n]||0;P.stars[ctx.n]=Math.max(was,st);if(!P.best[ctx.n]||S.moves<P.best[ctx.n])P.best[ctx.n]=S.moves;
-    const add=Math.max(0,st-was)*5;if(add){P.coins+=add;rw.push(`+${add} 🪙 за новые звёзды`)}}
+    const add=Math.max(0,st-was)*5;if(add){P.coins+=add;earned+=add;rw.push(`+${add} 🪙 за новые звёзды`)}}
   else{if(!P.daily[ctx.day]||S.moves<P.daily[ctx.day])P.daily[ctx.day]=S.moves;
     if(ctx.day===today()&&P.streak.last!==today()){
-      P.streak.n=P.streak.last===yesterday()?P.streak.n+1:1;P.streak.last=today();const n=P.streak.n,add=20+Math.min(30,5*(n-1));P.coins+=add;
+      P.streak.n=P.streak.last===yesterday()?P.streak.n+1:1;P.streak.last=today();const n=P.streak.n,add=20+Math.min(30,5*(n-1));P.coins+=add;earned+=add;
       rw.push(`🔥 Серия: ${n} ${dayW(n)} подряд · +${add} 🪙`);
       if(n%7===0){const k=nextSkin();if(k){P.skins.push(k.id);P.skin=k.id;applySkin();rw.push(`🎁 Сундук! Новые цвета «${k.nm}» — уже включены`)}else{P.coins+=100;rw.push('🎁 Сундук: +100 🪙')}}
       else rw.push(`<small>До сундука ${7-n%7} ${dayW(7-n%7)} · новый уровень дня через ${untilMidnight()}</small>`);
@@ -496,10 +520,12 @@ function win(){
   if(ctx.challenge){const who=ctx.chNick||'Друг';p+=` ${who}: ${ctx.challenge}, ты: ${S.moves} — `+(S.moves<ctx.challenge?'победа! 🎉':S.moves===ctx.challenge?'ничья.':'пока впереди '+who+'.')}
   if(ctx.cid&&!ctx.chMine){const cid=ctx.cid,m=S.moves;askName().then(()=>SB('challenge_answer',{p_id:cid,p_moves:m})).then(r=>{if(r){P.sent=1;save()}if(r&&!$('win').hidden&&ctx.cid===cid){rw.push(`<small>${esc(ctx.chNick||'Друг')} увидит твой результат и сможет ответить</small>`);$('wR').hidden=false;$('wR').innerHTML=rw.map(t=>'<div>'+t+'</div>').join('')}}).catch(()=>{})}
   $('wP').textContent=p;
+  const x2=$('wX2');x2.hidden=!(earned&&Monet.canReward());x2.disabled=false;x2.textContent='📺 Удвоить: ещё +'+earned+' 🪙';
+  x2.onclick=async()=>{x2.disabled=true;if(await Monet.rewarded()){logEv('ad',lvNo());P.coins+=earned;save();hud();toast('+'+earned+' 🪙');x2.hidden=true}else x2.disabled=false};
   $('wNext').hidden=ctx.kind==='day'||ctx.n>=MAXLV;$('wShare').style.gridColumn=$('wNext').hidden?'span 2':'';
   $('win').hidden=false;
 }
-$('wNext').onclick=()=>startLevel({kind:'lvl',n:ctx.n+1});
+$('wNext').onclick=async()=>{const n=ctx.n;$('wNext').disabled=true;await Monet.afterWin(n,P.noads);$('wNext').disabled=false;startLevel({kind:'lvl',n:n+1})};
 $('wMap').onclick=showMap;
 $('wShare').onclick=()=>share(true);
 async function share(after){
@@ -611,6 +637,7 @@ addEventListener('resize',()=>{if(!$('play').hidden){layout();render(true)}});
 })();
 setInterval(()=>{if(!document.hidden&&!$('play').hidden)logEv('ping',lvNo())},60000);
 logEv('open');pullProgress();
+Monet.init().then(()=>Monet.native()&&Monet.restore()).then(ids=>{if(ids&&ids.includes('vyhod_noads')&&!P.noads){P.noads=1;save()}}).catch(()=>{});
 window.__v={get S(){return S},get L(){return L},startLevel,reachFull,plan,render:()=>render(false),lvl,leave};
 </script>
 </body>
