@@ -5,6 +5,8 @@ on:
   push:
     branches: [vyhod-play]
     paths: ['vyhod-app/scripts/shots.js', 'vyhod/lang/**', 'vyhod/index.html', '.github/workflows/vyhod-shots.yml']
+permissions:
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -24,3 +26,9 @@ jobs:
           NODE_PATH=/tmp/pw/node_modules node vyhod-app/scripts/shots.js
       - uses: actions/upload-artifact@v4
         with: { name: vyhod-shots, path: vyhod-app/shots, retention-days: 30 }
+      - name: Скриншоты в ветку vyhod-shots (чтобы смотреть прямо на GitHub)
+        run: |
+          cd vyhod-app/shots
+          git init -q -b vyhod-shots && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Скриншоты для Google Play"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vyhod-shots
