@@ -141,7 +141,12 @@ begin
       'levels', (select coalesce(json_agg(json_build_object('n', level, 'started', started, 'won', won) order by level), '[]') from lv where level <= 200),
       'ads', (select count(*) from ev where kind = 'ad'),
       'buys', (select count(*) from ev where kind = 'buy'),
-      'hints', (select count(*) from ev where kind = 'hint')
+      'hints', (select count(*) from ev where kind = 'hint'),
+      'days', (select coalesce(json_agg(json_build_object('d', g.d,
+          'dau', (select count(*) from act a where a.d = g.d), 'new', (select count(*) from pl where pl.d0 = g.d),
+          'wins', (select count(*) from ev where ev.d = g.d and ev.kind = 'win'), 'mins', (select count(*) from ev where ev.d = g.d and ev.kind = 'ping'),
+          'ads', (select count(*) from ev where ev.d = g.d and ev.kind = 'ad'), 'buys', (select count(*) from ev where ev.d = g.d and ev.kind = 'buy')
+        ) order by g.d), '[]') from (select generate_series(today - 29, today, interval '1 day')::date as d) g)
     ));
 end $$;
 

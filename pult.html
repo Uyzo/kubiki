@@ -149,7 +149,7 @@ const SB='https://abdocsqqsrqruxtyvany.supabase.co',SBK='sb_publishable_oL6V51iL
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let auth=null,data=null,demo=false;
+let auth=null,data=null,vdata=null,demo=false;
 
 // ---------- сервер ----------
 async function call(path,body,token){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),10000);
@@ -168,8 +168,8 @@ const GAMES=[{id:'kubiki',name:'Кубики',proj:'kubiki',col:'#e8a400'},{id:'
 function fbParse(f){if(f._g)return f;const m=/^\[(Выход|Квартал)([^\]]*)\]\s*/.exec(f.body||'');
   f._g=m?(m[1]==='Выход'?'vyhod':'kvartal'):'kubiki';f._where=m?m[2].replace(/^\s*,\s*/,''):'';f._text=m?f.body.slice(m[0].length):f.body;return f}
 const fbNew=g=>fb.map(fbParse).filter(f=>f.status==='new'&&(!g||f._g===g)).length;
-async function load(){if(demo){data=sample();fb=sampleFb();return}
-  const t=await token();[data,fb]=await Promise.all([call('/rest/v1/rpc/stats',{},t),call('/rest/v1/rpc/feedback_list',{},t).catch(()=>[])])}
+async function load(){if(demo){data=sample();fb=sampleFb();vdata=sampleV();return}
+  const t=await token();[data,fb,vdata]=await Promise.all([call('/rest/v1/rpc/stats',{},t),call('/rest/v1/rpc/feedback_list',{},t).catch(()=>[]),call('/rest/v1/rpc/vyhod_stats',{},t).catch(()=>null)])}
 
 // ---------- проекты и цели (из плана) ----------
 const pct=(a,b)=>b?Math.round(a*100/b):0;
@@ -179,7 +179,7 @@ const PROJECTS=[
  {id:'cards',name:'Карточная игра',color:'#e5483d',stage:'Блок 3 · игра по сети',status:'Следующий',
   pic:'<div style="position:relative;width:120px;height:96px">'+[[-14,'#fff'],[0,'#ffc23d'],[14,'#3d9bff']].map(([a,c],i)=>`<i style="position:absolute;left:${30+i*14}px;bottom:0;width:54px;height:80px;border-radius:9px;background:${c};border:3px solid #fff;transform:rotate(${a}deg);transform-origin:bottom center;display:block;box-shadow:0 4px 10px rgba(0,0,0,.2)"></i>`).join('')+'</div>',
   plan:[['Тестировщиков','30+'],['Играют через неделю','20%'],['Доиграли партию без сбоев','4 человека с разных устройств'],['Чужие карты не видны через инструменты браузера','проверка на взлом']]},
- {id:'levels',name:'Игра с уровнями',color:'#2f7fe0',stage:'Блок 4 · «Кубики: Выход»',status:'Черновик',link:'vyhod/',
+ {id:'levels',name:'Игра с уровнями',color:'#2f7fe0',stage:'Блок 4 · «Кубики: Выход»',status:'Готовим к Google Play',link:'vyhod/',
   pic:'<div style="display:flex;align-items:flex-end;gap:6px">'+[30,46,62,78,94].map((h,i)=>`<i style="width:24px;height:${h}px;border-radius:6px 6px 0 0;background:${i===4?'#ffc23d':'rgba(255,255,255,.85)'};display:block"></i>`).join('')+'</div>',
   plan:[['Тестировщиков','50+'],['Возврат на следующий день','30%'],['Уровней, проверенных на решаемость','50'],['Самый трудный уровень бросают','не больше 20% дошедших']]},
  {id:'kvartal',name:'Квартал',color:'#2a9d57',stage:'Экономическая игра · «Кубики: Квартал»',status:'Черновик',link:'kvartal/',
@@ -190,6 +190,18 @@ const PROJECTS=[
   plan:[['Мастеров на тесте','30'],['Заказчиков','100'],['Реальных заказов','50+'],['Тест в одном городе','мастера и заказчики из одного города'],['Нельзя прочитать чужой чат, телефон или заявку','проверка на взлом']]}
 ];
 // цели «Кубиков»: этап 1 (10 игроков, >5 минут, 3 из 10 вернулись) и ориентиры на 30–100 тестеров
+// цели «Выхода» (Блок 4 плана): 50+ тестировщиков, возврат на следующий день 30%, самый трудный уровень бросают не больше 20%
+function hardest(v){return (v.levels||[]).filter(l=>l.started>=5).map(l=>({...l,drop:pct(l.started-l.won,l.started)})).sort((a,b)=>b.drop-a.drop)}
+function vyhodKpi(v){const d1=v.d1||{cohort:0,back:0},d7=v.d7||{cohort:0,back:0},h=hardest(v),w=h[0];
+  return [
+  {id:'v_players',l:'Тестировщиков',v:v.players,t:50,u:'',h:`Прошли хотя бы уровень: ${v.played}`},
+  {id:'v_d1',l:'Вернулись на следующий день',v:pct(d1.back,d1.cohort),t:30,u:'%',h:d1.cohort?`${d1.back} из ${d1.cohort} новичков`:'Появится через день после первых игроков',few:d1.cohort<5},
+  {id:'v_drop',l:'Самый трудный уровень бросают',v:w?w.drop:0,t:20,u:'%',h:w?`Уровень ${w.n}: начали ${w.started}, прошли ${w.won}`:'Нужно, чтобы уровень начали хотя бы 5 человек',few:!w,low:1},
+  {id:'v_d7',l:'Вернулись через неделю',v:pct(d7.back,d7.cohort),t:15,u:'%',h:d7.cohort?`${d7.back} из ${d7.cohort} новичков`:'Появится через 7 дней',few:d7.cohort<5},
+  {id:'v_mins',l:'Минут игры в день на человека',v:+v.mins_avg||0,t:5,u:' мин',h:'Сессия дольше 5 минут',f:1},
+  {id:'v_wins',l:'Уровней в день на человека',v:+v.wins_avg||0,t:5,u:'',h:`Самый дальний пройденный уровень: ${v.max_level}`,f:1}]}
+const ok=x=>!x.few&&(x.low?x.v<=x.t:x.v>=x.t);
+function kpiFor(p){return p.id==='kubiki'&&data?kubikiKpi(data):p.id==='levels'&&vdata&&vdata.players?vyhodKpi(vdata):null}
 function kubikiKpi(d){const d1=d.d1||{cohort:0,back:0},d7=d.d7||{cohort:0,back:0};
   return [
   {id:'played',l:'Сыграли хотя бы партию',v:d.played,t:10,u:'',h:`Цель этапа — 10 человек. Дальше — 30–100. Всего заходили: ${d.players}`},
@@ -209,18 +221,19 @@ function drawHome(){const k=data?kubikiKpi(data):[];const won=k.filter(x=>x.v>=x
   const lead=data?`Кубики: ${data.played} ${plural(data.played,'игрок','игрока','игроков')} на тесте, выполнено ${won} из ${k.length} целей`:'Проекты';
   $('vHome').innerHTML=`<div class="hero"><h1>${esc(lead)}</h1><p>Проекты по плану. Нажмите на карточку, чтобы открыть подробности. Зелёным отмечены цели, которых уже достигли.</p></div>
   <a class="fbbar" href="#otzyvy"><span>💬 Отзывы игроков<small>Все игры в одном месте: Кубики, Выход, Квартал</small></span><span class="n${fbNew()?'':' z'}">${fbNew()?'новых '+fbNew():'новых нет'}</span></a>
-  <div class="grid">${PROJECTS.map(p=>{const kk=p.live&&data?k:null;const gm=GAMES.find(g=>g.proj===p.id),nn=gm?fbNew(gm.id):0;
-    return `<a class="proj${p.live?'':' dim'}" href="#${p.id}" style="background:${p.color};text-decoration:none">
-      <span class="badge">${esc((p.live?`${won} из ${k.length} целей`:p.status)+(nn?` · 💬 ${nn}`:''))}</span>
+  <div class="grid">${PROJECTS.map(p=>{const kk=kpiFor(p),wk=kk?kk.filter(ok).length:0;const gm=GAMES.find(g=>g.proj===p.id),nn=gm?fbNew(gm.id):0;
+    return `<a class="proj${p.live||kk?'':' dim'}" href="#${p.id}" style="background:${p.color};text-decoration:none">
+      <span class="badge">${esc((kk?`${wk} из ${kk.length} целей`:p.status)+(nn?` · 💬 ${nn}`:''))}</span>
       <div class="pic">${p.pic}</div>
       <div><h3>${esc(p.name)}</h3><div class="st">${esc(p.stage)}</div></div>
-      <div class="kp">${kk?kk.slice(0,4).map(x=>`<div>${esc(x.l)}<b>${x.v>=x.t&&!x.few?'✓ ':''}${esc(x.v)}${esc(x.u)}</b></div>`).join('')
+      <div class="kp">${kk?kk.slice(0,4).map(x=>`<div>${esc(x.l)}<b>${ok(x)?'✓ ':''}${esc(x.v)}${esc(x.u)}</b></div>`).join('')
         :p.plan.slice(0,2).map(([a,b])=>`<div>Цель · ${esc(a.toLowerCase())}<b>${esc(b)}</b></div>`).join('')}</div></a>`}).join('')}</div>
   <p class="note">Цели взяты из «Плана: от игры до маркетплейса». Карточки других проектов оживут, когда они запустятся.</p>`}
 function bars(days,parts,max){const m=max||Math.max(1,...days.map(d=>parts.reduce((s,p)=>s+(d[p.k]||0),0)));
   return `<div class="bars" role="img" aria-label="${esc(parts.map(p=>p.n).join(', '))} по дням">${days.map(d=>`<div title="${fmtD(d.d)}: ${parts.map(p=>p.n+' '+(d[p.k]||0)).join(', ')}">${parts.map(p=>`<span style="height:${(d[p.k]||0)*100/m}%;background:${p.c}"></span>`).join('')}</div>`).join('')}</div>
   <div class="ax">${days.map((d,i)=>`<span>${(i%7===0&&i<days.length-4)||i===days.length-1?fmtD(d.d):''}</span>`).join('')}</div>`}
 function drawProj(p){
+  if(p.id==='levels'&&vdata&&vdata.players)return drawVyhod(p);
   if(!p.live){$('vProj').innerHTML=`<button class="back" type="button" onclick="location.hash=''">← Все проекты</button>
     <div class="head" style="background:${p.color}"><div class="pic" style="height:96px;display:flex;align-items:flex-end">${p.pic}</div><h1>${esc(p.name)}: ${esc(p.status.toLowerCase())}</h1><p>${esc(p.stage)}. Статистика начнёт собираться, когда проект запустится. Вот цели, которые будем отслеживать:</p>${p.link?`<p><a href="${p.link}" style="color:#fff;font-weight:800">Открыть черновик →</a></p>`:''}</div>${fbLink(p)}
     <div class="plan">${p.plan.map(([a,b])=>`<div class="it"><i></i><div><b>${esc(a)}</b><span>Цель: ${esc(b)}</span></div></div>`).join('')}</div>`;return}
@@ -256,6 +269,46 @@ function drawProj(p){
   <p class="note">Возврат считается по новичкам последних 30 дней: «на следующий день» — зашёл на второй день после первого входа, «через неделю» — на восьмой. Пока новичков меньше 5, цель не засчитывается, чтобы случайность не выглядела успехом.</p>`;
   celebrate(won.map(x=>x.id),k);
 }
+
+// «Выход»: цели, игроки, уровни и монетизация по дням, самые трудные уровни
+function drawVyhod(p){const v=vdata,k=vyhodKpi(v),won=k.filter(ok);const days=(v.days||[]).map(d=>({...d,ret:Math.max(0,d.dau-d.new)}));
+  const tot=days.reduce((s,d)=>({w:s.w+d.wins,m:s.m+d.mins,a:s.a+d.ads,b:s.b+d.buys}),{w:0,m:0,a:0,b:0});
+  const lv=(v.levels||[]).filter(l=>l.n<=60),lm=Math.max(1,...lv.map(l=>l.started));const h=hardest(v).slice(0,5);
+  $('vProj').innerHTML=`<button class="back" type="button" onclick="location.hash=''">← Все проекты</button>
+  <div class="head" style="background:${p.color}">
+    <h1>${won.length===k.length?'Все цели этапа выполнены!':`Выполнено ${won.length} из ${k.length} целей этапа`}</h1>
+    <p>«Кубики: Выход». За 30 дней: ${tot.w} пройденных уровней, ${tot.m} минут игры, ${tot.a} просмотров рекламы, ${tot.b} покупок, ${v.hints} подсказок. <a href="vyhod/" style="color:#fff;font-weight:800">Открыть игру →</a></p>
+    <div class="bar"><i style="width:${won.length*100/k.length}%"></i></div></div>
+  <div class="tiles">${k.map(x=>{const g=ok(x);return `<div class="tile${g?' won':''}" data-id="${x.id}">
+    <div class="l">${esc(x.l)}</div><div class="v">${esc(x.v)}${esc(x.u)}</div>
+    <div class="g">Цель: ${x.low?'не больше ':''}${esc(x.t)}${esc(x.u)}${x.few?' · пока мало данных':''}</div>
+    <div class="pb"><i style="width:${x.low?(x.few?0:Math.max(0,Math.min(100,(100-x.v)*100/(100-x.t)))):Math.min(100,x.v*100/x.t)}%;background:${g?'var(--ok)':p.color}"></i></div>
+    <div class="h">${esc(x.h)}</div></div>`}).join('')}</div>
+  <div class="charts">
+    <div class="panel"><h2>Игроки по дням</h2><p class="sub">Сколько человек заходило в игру каждый день, за 30 дней</p>
+      ${bars(days,[{k:'ret',n:'вернувшиеся',c:p.color},{k:'new',n:'новые',c:'var(--b)'}])}
+      <div class="leg"><span><i style="background:${p.color}"></i>вернувшиеся</span><span><i style="background:var(--b)"></i>новые</span></div></div>
+    <div class="panel"><h2>Пройдено уровней по дням</h2><p class="sub">Сколько уровней все вместе прошли за день</p>
+      ${bars(days,[{k:'wins',n:'уровней',c:'var(--r)'}])}</div>
+    <div class="panel"><h2>Минуты игры по дням</h2><p class="sub">Сколько минут все вместе провели в игре</p>
+      ${bars(days,[{k:'mins',n:'минут',c:'var(--v)'}])}</div>
+    <div class="panel"><h2>Реклама и покупки по дням</h2><p class="sub">Просмотры рекламы и покупки в приложении</p>
+      ${bars(days,[{k:'ads',n:'реклама',c:'var(--b)'},{k:'buys',n:'покупки',c:'var(--ok)'}])}
+      <div class="leg"><span><i style="background:var(--b)"></i>реклама</span><span><i style="background:var(--ok)"></i>покупки</span></div></div>
+    <div class="panel"><h2>Уровни 1–60: начали и прошли</h2><p class="sub">Сколько человек начали каждый уровень и сколько из них его прошли</p>
+      ${lv.length?`<div class="bars" role="img" aria-label="начали и прошли по уровням">${lv.map(l=>`<div title="Уровень ${l.n}: начали ${l.started}, прошли ${l.won}"><span style="height:${l.won*100/lm}%;background:var(--ok)"></span><span style="height:${(l.started-l.won)*100/lm}%;background:var(--r)"></span></div>`).join('')}</div>
+      <div class="leg"><span><i style="background:var(--ok)"></i>прошли</span><span><i style="background:var(--r)"></i>бросили</span></div>`:'<p class="sub">Пока нет данных</p>'}</div>
+    <div class="panel"><h2>Самые трудные уровни</h2><p class="sub">Где чаще всего бросают (уровни, которые начали хотя бы 5 человек)</p>
+      ${h.length?`<div class="funnel">${h.map(l=>`<div class="row"><span>Уровень ${l.n}</span><div style="width:${Math.max(2,l.drop)}%;background:var(--r)"></div><b>${l.drop}%</b></div>`).join('')}</div>`:'<p class="sub">Пока мало данных</p>'}</div>
+  </div>
+  ${fbLink(p)}
+  <p class="note">Данные за 60 дней по событиям из игры (сайт и приложение). Возврат считается по новичкам последних 30 дней. Пока данных мало, цель не засчитывается, чтобы случайность не выглядела успехом.</p>`;
+  celebrate(won.map(x=>x.id),k);
+}
+function sampleV(){const t=new Date(),days=[];for(let i=29;i>=0;i--){const d=new Date(t-i*864e5).toISOString().slice(0,10),n=Math.round(4+(29-i)*.8+Math.random()*4),nw=Math.round(n*.35);
+  days.push({d,dau:n,new:nw,wins:n*6,mins:n*9,ads:n*3,buys:Math.random()<.2?1:0})}
+  return {players:58,played:51,mins_avg:8.4,wins_avg:6.2,d1:{cohort:40,back:15},d7:{cohort:22,back:4},max_level:184,ads:610,buys:6,hints:240,days,
+    levels:Array.from({length:60},(_,i)=>{const st=Math.max(5,Math.round(55*Math.exp(-i/22)));return {n:i+1,started:st,won:Math.round(st*(i%13===12?.7:.93))}})}}
 
 // ---------- отзывы игроков ----------
 const KIND={idea:['Идея','var(--y)'],bug:['Ошибка','var(--r)'],other:['Другое','var(--v)']};
