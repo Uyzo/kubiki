@@ -45,7 +45,7 @@
     root.innerHTML = `<div class="in" role="dialog" aria-label="Написать разработчику"><h2>💬 Написать разработчику</h2>
 <p>Идея, ошибка, что непонятно или что понравилось — всё читаю и учитываю в следующих версиях.</p>
 <div class="k"><button data-v="idea" aria-pressed="true">💡 Идея</button><button data-v="bug" aria-pressed="false">🐞 Ошибка</button><button data-v="other" aria-pressed="false">💬 Другое</button></div>
-<textarea maxlength="980" placeholder="Например: непонятно, зачем запас кубика; или: уровень 12 слишком сложный"></textarea>
+<textarea maxlength="980" placeholder="Например: непонятно, как выкупить участок; или: уровень 12 слишком сложный"></textarea>
 <div class="m" role="status"></div><div class="r"><button data-x>Закрыть</button><button class="go" data-s>Отправить</button></div></div>`;
     document.body.append(root);
     const ta = root.querySelector('textarea'), m = root.querySelector('.m'), send = root.querySelector('[data-s]');
@@ -66,5 +66,7 @@
     };
   }
   function close() { root.hidden = true }
+  // общий доступ к серверу для игр (вызовы друзьям и т.п.)
+  window.KubikiSB = { rpc };
   window.KubikiFB = { open(g) { game = g; if (!root) build(); root.querySelector('.m').textContent = ''; root.hidden = false; setTimeout(() => root.querySelector('textarea').focus(), 50) } };
 })();
