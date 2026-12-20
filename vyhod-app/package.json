@@ -1,0 +1,19 @@
+{
+  "name": "vyhod-app",
+  "private": true,
+  "description": "«Кубики: Выход» для Android: игра из папки vyhod в обёртке Capacitor с AdMob и покупками Google Play",
+  "scripts": {
+    "web": "node scripts/copy-web.js",
+    "android:add": "npm run web && npx cap add android && node scripts/patch-android.js",
+    "android:sync": "npm run web && npx cap sync android && node scripts/patch-android.js"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^9.1.1",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capgo/native-purchases": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}
