@@ -1,0 +1,26 @@
+# Скриншоты «Выхода» для Google Play на всех языках (Playwright + Chromium). Результат — артефакт vyhod-shots.
+name: vyhod-shots
+on:
+  workflow_dispatch:
+  push:
+    branches: [vyhod-play]
+    paths: ['vyhod-app/scripts/shots.js', 'vyhod/lang/**', 'vyhod/index.html', '.github/workflows/vyhod-shots.yml']
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Шрифты для всех алфавитов
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji
+      - name: Playwright
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1 && npx playwright install --with-deps chromium
+      - name: Снимки
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          NODE_PATH=/tmp/pw/node_modules node vyhod-app/scripts/shots.js
+      - uses: actions/upload-artifact@v4
+        with: { name: vyhod-shots, path: vyhod-app/shots, retention-days: 30 }
