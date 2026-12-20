@@ -42,11 +42,13 @@
 .kfb .r{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kfb .go{background:#ffc23d;border-color:#e0a100;color:#2b2420}`;
     document.head.append(st);
     root = document.createElement('div'); root.className = 'kfb'; root.hidden = true;
-    root.innerHTML = `<div class="in" role="dialog" aria-label="Написать разработчику"><h2>💬 Написать разработчику</h2>
-<p>Идея, ошибка, что непонятно или что понравилось — всё читаю и учитываю в следующих версиях.</p>
-<div class="k"><button data-v="idea" aria-pressed="true">💡 Идея</button><button data-v="bug" aria-pressed="false">🐞 Ошибка</button><button data-v="other" aria-pressed="false">💬 Другое</button></div>
-<textarea maxlength="980" placeholder="Например: непонятно, как выкупить участок; или: уровень 12 слишком сложный"></textarea>
-<div class="m" role="status"></div><div class="r"><button data-x>Закрыть</button><button class="go" data-s>Отправить</button></div></div>`;
+    // тексты переводит игра, если подключила i18n.js (window.T); иначе остаются по-русски
+    const ph = window.T ? tr('Например: уровень 12 слишком сложный') : 'Например: непонятно, как выкупить участок; или: уровень 12 слишком сложный';
+    root.innerHTML = `<div class="in" role="dialog" aria-label="${tr('Написать разработчику')}"><h2>💬 ${tr('Написать разработчику')}</h2>
+<p>${tr('Идея, ошибка, что непонятно или что понравилось — всё читаю и учитываю в следующих версиях.')}</p>
+<div class="k"><button data-v="idea" aria-pressed="true">💡 ${tr('Идея')}</button><button data-v="bug" aria-pressed="false">🐞 ${tr('Ошибка')}</button><button data-v="other" aria-pressed="false">💬 ${tr('Другое')}</button></div>
+<textarea maxlength="980" placeholder="${ph}"></textarea>
+<div class="m" role="status"></div><div class="r"><button data-x>${tr('Закрыть')}</button><button class="go" data-s>${tr('Отправить')}</button></div></div>`;
     document.body.append(root);
     const ta = root.querySelector('textarea'), m = root.querySelector('.m'), send = root.querySelector('[data-s]');
     root.addEventListener('click', e => { if (e.target === root) close() });
@@ -55,16 +57,17 @@
     // поле ввода не должно глотаться жестами игры
     ['pointerdown', 'touchstart', 'touchmove'].forEach(ev => root.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
     send.onclick = async () => {
-      const t = ta.value.trim(); if (t.length < 3) { m.textContent = 'Напиши хотя бы пару слов 🙂'; return }
-      send.disabled = true; m.textContent = 'Отправляю…';
+      const t = ta.value.trim(); if (t.length < 3) { m.textContent = tr('Напиши хотя бы пару слов 🙂'); return }
+      send.disabled = true; m.textContent = tr('Отправляю…');
       try {
         await rpc('me'); await rpc('send_feedback', { p_kind: kind, p_body: '[' + game + '] ' + t });
-        ta.value = ''; m.textContent = 'Спасибо! Сообщение отправлено 🙌'; setTimeout(close, 1400);
+        ta.value = ''; m.textContent = tr('Спасибо! Сообщение отправлено 🙌'); setTimeout(close, 1400);
       } catch (e) {
-        m.textContent = e.code === 'PGRST202' ? 'Отзывы скоро заработают — попробуй чуть позже.' : /too_many/.test(e.message) ? 'На сегодня хватит — спасибо! Продолжим завтра.' : 'Не получилось отправить: проверь интернет и попробуй ещё раз.';
+        m.textContent = e.code === 'PGRST202' ? tr('Отзывы скоро заработают — попробуй чуть позже.') : /too_many/.test(e.message) ? tr('На сегодня хватит — спасибо! Продолжим завтра.') : tr('Не получилось отправить: проверь интернет и попробуй ещё раз.');
       } finally { send.disabled = false }
     };
   }
+  function tr(x) { return window.T ? window.T(x) : x }
   function close() { root.hidden = true }
   // общий доступ к серверу для игр (вызовы друзьям и т.п.)
   window.KubikiSB = { rpc };

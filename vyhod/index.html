@@ -77,7 +77,7 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .fx i{position:absolute;width:9px;height:9px;border-radius:3px}
 .dock{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:stretch}
 .hold{position:relative;border-radius:16px;border:2px solid light-dark(#ecd9a8,#4a3d22);height:96px;display:grid;place-items:center;touch-action:none}
-.hold::before{content:'Запас';position:absolute;top:5px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--mute)}
+.hold::before{content:attr(data-label);position:absolute;top:5px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--mute)}
 .hold.hov{background:rgba(255,194,61,.2);border-color:#ffc23d}
 .hold .pc{display:grid;gap:2px;margin-top:10px;cursor:grab}
 .hold .pc i{display:block;border-radius:4px;background:var(--col);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22)}
@@ -142,63 +142,64 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
 <!-- карта уровней -->
 <main class="app" id="map">
   <div class="mtop">
-    <h1>Кубики: Выход<small>Выведи каждый блок в его ворота</small></h1>
+    <h1><span data-t>Кубики: Выход</span><small data-t>Выведи каждый блок в его ворота</small></h1>
     <div class="stars-total" id="tot">★ 0</div>
   </div>
-  <div class="eco"><span class="pill fire" id="fire" title="Серия дней">🔥 0</span><span class="pill" id="coins" title="Монеты">🪙 0</span><button id="shopB">🛒 Магазин</button></div>
+  <div class="eco"><span class="pill fire" id="fire" title="Серия дней" data-t-title>🔥 0</span><span class="pill" id="coins" title="Монеты" data-t-title>🪙 0</span><button id="langB" aria-label="Язык">🌐</button><button id="shopB" data-t>🛒 Магазин</button></div>
   <div id="inbox"></div>
-  <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b>Уровень дня</b><span id="dailyTxt">Один на всех — сравни ходы с друзьями</span><span class="week" id="week"></span></span></button>
+  <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b data-t>Уровень дня</b><span id="dailyTxt"></span><span class="week" id="week"></span></span></button>
   <div class="grid" id="grid"></div>
-  <button id="fbMap">💬 Написать разработчику</button>
-  <p class="note">Прогресс сохраняется в аккаунте · <button class="link" id="moveB">Перенести на другой телефон</button></p>
+  <button id="fbMap" data-t>💬 Написать разработчику</button>
+  <p class="note"><span data-t>Прогресс сохраняется в аккаунте</span> · <button class="link" id="moveB" data-t>Перенести на другой телефон</button></p>
 </main>
 
 <!-- экран уровня -->
 <main class="app" id="play" hidden>
   <div class="top">
-    <button id="back" aria-label="К карте уровней">←</button>
-    <div class="t" id="title">Уровень 1<small>Лучше всего: 4 хода</small></div>
-    <button id="restart" aria-label="Начать уровень заново">↺</button>
+    <button id="back" aria-label="К карте уровней" data-t-aria>←</button>
+    <div class="t" id="title"></div>
+    <button id="restart" aria-label="Начать уровень заново" data-t-aria>↺</button>
   </div>
   <div class="goal" id="goal"></div>
   <div class="stage" id="stage"><div class="board" id="board"><div class="fx" id="fx"></div></div></div>
-  <p class="hint" id="hint">Тяни блок к воротам его цвета</p>
+  <p class="hint" id="hint" data-t>Тяни блок к воротам его цвета</p>
   <div class="dock">
-    <div class="hold" id="hold" aria-label="Запас: перетащите сюда блок"></div>
+    <div class="hold" id="hold" data-label="Запас" data-t-label aria-label="Запас: перетащите сюда блок" data-t-aria></div>
     <div class="acts">
-      <button id="undo" aria-label="Отменить ход">↶ Ход</button>
-      <span class="pill" id="rotP" role="button" title="Поворотов осталось">↻ 3</span>
-      <button id="hintB" aria-label="Подсказка">💡 15</button>
-      <button id="share">⚔ Вызов</button><button id="fbPlay" aria-label="Написать разработчику">💬</button>
+      <button id="undo" aria-label="Отменить ход" data-t-aria data-t>↶ Ход</button>
+      <span class="pill" id="rotP" role="button" title="Поворотов осталось" data-t-title>↻ 3</span>
+      <button id="hintB" aria-label="Подсказка" data-t-aria>💡 15</button>
+      <button id="share" data-t>⚔ Вызов</button><button id="fbPlay" aria-label="Написать разработчику" data-t-aria>💬</button>
     </div>
   </div>
 </main>
 
 <div class="sheet" id="win" hidden><div class="card">
-  <h2 id="wT">Пройдено!</h2>
+  <h2 id="wT"></h2>
   <div class="big-stars" id="wS"></div>
   <p id="wP"></p>
   <div class="reward" id="wR" hidden></div>
   <button id="wX2" hidden></button>
-  <div class="row"><button id="wShare">⚔ Вызов</button><button class="go" id="wNext">Дальше</button></div>
-  <button id="wMap">К уровням</button>
+  <div class="row"><button id="wShare" data-t>⚔ Вызов</button><button class="go" id="wNext" data-t>Дальше</button></div>
+  <button id="wMap" data-t>К уровням</button>
 </div></div>
-<div class="sheet" id="shop" hidden><div class="card shopc"><h2>🛒 Магазин</h2>
+<div class="sheet" id="shop" hidden><div class="card shopc"><h2 data-t>🛒 Магазин</h2>
   <div class="skins" id="packs"></div>
-  <h3>🎨 Цвета блоков</h3><p>Открываются за монеты или в сундуке за 7 дней подряд.</p><div class="skins" id="skins"></div>
-  <button id="restoreB" hidden>Вернуть покупки</button><button id="shopX">Закрыть</button></div></div>
-<div class="sheet" id="nameS" hidden><div class="card"><h2>Как тебя подписать?</h2><p>Друг увидит это имя в вызове и в ответе.</p>
-  <input id="nameI" maxlength="16" autocomplete="nickname" placeholder="Например: Аня"><p id="nameM" role="status"></p>
-  <div class="row"><button id="nameSkip">Пропустить</button><button class="go" id="nameOk">Готово</button></div></div></div>
-<div class="sheet" id="moveS" hidden><div class="card"><h2>🔑 Перенос прогресса</h2>
-  <p>Твой код. Введи его на новом телефоне, и звёзды, монеты и серия переедут туда.</p>
+  <h3 data-t>🎨 Цвета блоков</h3><p data-t>Открываются за монеты или в сундуке за 7 дней подряд.</p><div class="skins" id="skins"></div>
+  <button id="restoreB" hidden data-t>Вернуть покупки</button><button id="shopX" data-t>Закрыть</button></div></div>
+<div class="sheet" id="nameS" hidden><div class="card"><h2 data-t>Как тебя подписать?</h2><p data-t>Друг увидит это имя в вызове и в ответе.</p>
+  <input id="nameI" maxlength="16" autocomplete="nickname" placeholder="Например: Аня" data-t-ph><p id="nameM" role="status"></p>
+  <div class="row"><button id="nameSkip" data-t>Пропустить</button><button class="go" id="nameOk" data-t>Готово</button></div></div></div>
+<div class="sheet" id="moveS" hidden><div class="card"><h2 data-t>🔑 Перенос прогресса</h2>
+  <p data-t>Твой код. Введи его на новом телефоне, и звёзды, монеты и серия переедут туда.</p>
   <div class="code" id="moveCode">…</div>
-  <p>Есть код со старого телефона?</p>
-  <input id="moveI" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Например: K7QX2MPA"><p id="moveM" role="status"></p>
-  <div class="row"><button id="moveX">Закрыть</button><button class="go" id="moveOk">Перенести</button></div></div></div>
+  <p data-t>Есть код со старого телефона?</p>
+  <input id="moveI" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="Например: K7QX2MPA" data-t-ph><p id="moveM" role="status"></p>
+  <div class="row"><button id="moveX" data-t>Закрыть</button><button class="go" id="moveOk" data-t>Перенести</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="../fb.js"></script>
+<script src="i18n.js"></script>
 <script src="monet.js"></script>
 <script src="gen.js"></script>
 <script src="levels.js"></script>
@@ -206,15 +207,16 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
 <script src="levels-daily.js"></script>
 <script>
 'use strict';
+I18N.apply(document);
 // цвета по порядку: красный, жёлтый, зелёный, синий, фиолетовый, оранжевый — названия ворот не меняются
 const SKINS=[
-  {id:'candy',nm:'Конфеты',price:0,c:['#ff5a4e','#ffc23d','#3ec46d','#3aa0ff','#b06cff','#ff8f3a']},
-  {id:'pastel',nm:'Пастель',price:60,c:['#ff8a80','#ffe082','#a5d6a7','#90caf9','#ce93d8','#ffcc80']},
-  {id:'neon',nm:'Неон',price:90,c:['#ff2d55','#ffe600','#39ff14','#00e5ff','#d500f9','#ff9100']},
-  {id:'berry',nm:'Ягоды',price:120,c:['#c62828','#f9a825','#2e7d32','#1565c0','#6a1b9a','#e65100']},
-  {id:'sea',nm:'Море',price:150,c:['#ff6f61','#ffd166','#06d6a0','#118ab2','#9b5de5','#f78c6b']}];
+  {id:'candy',nm:T('Конфеты'),price:0,c:['#ff5a4e','#ffc23d','#3ec46d','#3aa0ff','#b06cff','#ff8f3a']},
+  {id:'pastel',nm:T('Пастель'),price:60,c:['#ff8a80','#ffe082','#a5d6a7','#90caf9','#ce93d8','#ffcc80']},
+  {id:'neon',nm:T('Неон'),price:90,c:['#ff2d55','#ffe600','#39ff14','#00e5ff','#d500f9','#ff9100']},
+  {id:'berry',nm:T('Ягоды'),price:120,c:['#c62828','#f9a825','#2e7d32','#1565c0','#6a1b9a','#e65100']},
+  {id:'sea',nm:T('Море'),price:150,c:['#ff6f61','#ffd166','#06d6a0','#118ab2','#9b5de5','#f78c6b']}];
 let COLORS=SKINS[0].c.slice();
-const NAMES=['красные','жёлтые','зелёные','синие','фиолетовые','оранжевые'];
+const NAMES=['красные','жёлтые','зелёные','синие','фиолетовые','оранжевые'].map(x=>T(x));
 const $=id=>document.getElementById(id);
 const KEY='vyhod.v1';
 const P=Object.assign({stars:{},best:{},daily:{},coins:0,streak:{n:0,last:null},skin:'candy',skins:['candy'],got:{}},JSON.parse(localStorage.getItem(KEY)||'{}'));
@@ -248,7 +250,7 @@ const yesterday=()=>dstr(dayNo(today())-1);
 const streakNow=()=>P.streak.last===today()||P.streak.last===yesterday()?P.streak.n:0;
 if(!P.welcome){P.welcome=1;P.coins+=30;}
 function nextSkin(){return SKINS.find(k=>!P.skins.includes(k.id))}
-function untilMidnight(){const d=new Date(),m=new Date(d);m.setHours(24,0,0,0);const t=Math.max(0,m-d),h=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return h+' ч '+mm+' мин'}
+function untilMidnight(){const d=new Date(),m=new Date(d);m.setHours(24,0,0,0);const t=Math.max(0,m-d),h=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return T('{h} ч {m} мин',{h,m:mm})}
 const starsFor=(m,par)=>m<=par?3:m<=par+3?2:1;
 const TARGET=par=>par; // цель на 3 звезды = минимальное число ходов, найденное решателем
 
@@ -283,8 +285,8 @@ function genLevel(n){if(n<=LEVELS.length||n>MAXLV||pending.has(n)||levelSrc(n))r
 function prefetch(n){const top=Math.max(n,Object.keys(P.stars).reduce((a,k)=>Math.max(a,+k),0));for(let k=top+1;k<=top+3;k++)if(k>LEVELS.length-3)genLevel(k)}
 let waitFor=null;
 function waitLevel(c){waitFor=c;genLevel(c.n);$('map').hidden=true;$('play').hidden=false;$('win').hidden=true;
-  $('board').querySelectorAll('.cell,.wall,.gate,.blk').forEach(e=>e.remove());$('goal').innerHTML='';$('title').textContent='Уровень '+c.n;
-  $('hint').textContent='Собираю новый уровень… это несколько секунд'}
+  $('board').querySelectorAll('.cell,.wall,.gate,.blk').forEach(e=>e.remove());$('goal').innerHTML='';$('title').textContent=T('Уровень {n}',{n:c.n});
+  $('hint').textContent=T('Собираю новый уровень… это несколько секунд')}
 const lvl=()=>({w:L.w,h:L.h,walls:L.walls,gates:L.gates,blocks:S.c.map((c,i)=>({c,cells:S.cells[i]}))});
 
 /* ---------- раскладка ---------- */
@@ -315,7 +317,7 @@ function render(full){
       e.style.setProperty('--dir',horiz?'90deg':'0deg');
       if(horiz){e.style.left=pad+q.a*cs+2+'px';e.style.width=len+'px';e.style.height=t+'px';e.style.top=(q.side==='T'?(pad-t)/2:pad+L.h*cs+(pad-t)/2)+'px'}
       else{e.style.top=pad+q.a*cs+2+'px';e.style.height=len+'px';e.style.width=t+'px';e.style.left=(q.side==='L'?(pad-t)/2:pad+L.w*cs+(pad-t)/2)+'px'}
-      e.setAttribute('aria-label','Ворота: '+NAMES[q.c]);frag.appendChild(e);
+      e.setAttribute('aria-label',T('Ворота: {c}',{c:NAMES[q.c]}));frag.appendChild(e);
     }
     b.appendChild(frag);
   }
@@ -332,7 +334,7 @@ function blkEl(i){
       borderRadius:[!l&&!u,!r&&!u,!r&&!d,!l&&!d].map(k=>k?'7px':'2px').join(' ')});
     if(d)c.style.boxShadow='inset 0 3px 0 rgba(255,255,255,'+(u?0:.35)+')';else if(u)c.style.boxShadow='inset 0 -4px 0 rgba(0,0,0,.22)';
     e.appendChild(c)}
-  place(e,S.pos[i]);e.setAttribute('aria-label','Блок: '+NAMES[S.c[i]]);return e;
+  place(e,S.pos[i]);e.setAttribute('aria-label',T('Блок: {c}',{c:NAMES[S.c[i]]}));return e;
 }
 const place=(e,[y,x])=>{const[px,py]=XY(y,x);e.style.transform=`translate(${px}px,${py}px)`};
 function holdRender(){
@@ -345,18 +347,18 @@ function holdRender(){
 }
 function hud(){
   const left=S.pos.filter(Boolean).length+(S.hold>=0?1:0);
-  const title=ctx.kind==='day'?'Уровень дня':'Уровень '+ctx.n;
+  const title=ctx.kind==='day'?T('Уровень дня'):T('Уровень {n}',{n:ctx.n});
   const best=ctx.kind==='day'?(P.daily[ctx.day]||0):(P.best[ctx.n]||0);
-  $('title').innerHTML='';$('title').append(title);const sm=document.createElement('small');sm.textContent=best?'Твой рекорд: '+best+' '+word(best):'Ещё не пройден';$('title').append(sm);
+  $('title').innerHTML='';$('title').append(title);const sm=document.createElement('small');sm.textContent=best?T('Твой рекорд: {n} {w}',{n:best,w:word(best)}):T('Ещё не пройден');$('title').append(sm);
   const g=$('goal');g.innerHTML='';
   const add=(t,cls)=>{const s=document.createElement('span');s.className='pill'+(cls?' '+cls:'');s.textContent=t;g.appendChild(s)};
-  add('Ходов: '+S.moves);add('★★★ за '+TARGET(L.par));add('Осталось блоков: '+left);
-  if(ctx.challenge)add('Побей '+(ctx.chNick?ctx.chNick+': ':'')+ctx.challenge,'ch');
-  $('rotP').textContent=S.rot?'↻ '+S.rot:P.coins<ROT_PRICE&&Monet.canReward()?'+↻ 📺':'+↻ '+ROT_PRICE+'🪙';$('rotP').classList.toggle('off',!S.rot);$('hintB').textContent=P.coins<HINT&&Monet.canReward()?'💡 📺':'💡 '+HINT;$('hintB').title='Подсказка · у тебя '+P.coins+' 🪙';
+  add(T('Ходов: {n}',{n:S.moves}));add(T('★★★ за {n}',{n:TARGET(L.par)}));add(T('Осталось блоков: {n}',{n:left}));
+  if(ctx.challenge)add(T('Побей {who}{n}',{who:ctx.chNick?ctx.chNick+': ':'',n:ctx.challenge}),'ch');
+  $('rotP').textContent=S.rot?'↻ '+S.rot:P.coins<ROT_PRICE&&Monet.canReward()?'+↻ 📺':'+↻ '+ROT_PRICE+'🪙';$('rotP').classList.toggle('off',!S.rot);$('hintB').textContent=P.coins<HINT&&Monet.canReward()?'💡 📺':'💡 '+HINT;$('hintB').title=T('Подсказка · у тебя {n} 🪙',{n:P.coins});
   $('undo').disabled=!hist.length;
 }
-const dayW=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'день':a>=2&&a<=4&&(b<12||b>14)?'дня':'дней'};
-const word=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'ход':a>=2&&a<=4&&(b<12||b>14)?'хода':'ходов'};
+const dayW=n=>I18N.plural(n,'day');
+const word=n=>I18N.plural(n,'move');
 
 /* ---------- правила ---------- */
 function reachFull(i){ // все позиции за одно перетаскивание; exits — позиции, где блок уходит
@@ -401,7 +403,7 @@ addEventListener('pointermove',e=>{
   const ty=d.from[0]+dy/cs,tx=d.from[1]+dx/cs,D=p=>(p[0]-ty)**2+(p[1]-tx)**2;
   const c=VG.dragStep(d.cur,d.ok,d.ex,D); // общие правила с проверкой уровней в tests/
   if(c[0]!==d.cur[0]||c[1]!==d.cur[1]){d.cur=c;place(d.el,c);const r=d.ex.has(c.join());
-    if(r&&!d.el.classList.contains('ready')){sfx('rot');hint('Отпусти — и блок уйдёт в ворота')}d.el.classList.toggle('ready',r);gateGlow(r?d.i:-1,c)}
+    if(r&&!d.el.classList.contains('ready')){sfx('rot');hint(T('Отпусти — и блок уйдёт в ворота'))}d.el.classList.toggle('ready',r);gateGlow(r?d.i:-1,c)}
 });
 function gateGlow(i,c){$('board').querySelectorAll('.gate.on').forEach(g=>g.classList.remove('on'));if(i<0)return;
   const g=VG.exitAt(lvl(),lvl().blocks[i],c[0],c[1]);const k=L.gates.indexOf(g);const e=$('board').querySelector(`.gate[data-g="${k}"]`);if(e)e.classList.add('on')}
@@ -411,7 +413,7 @@ addEventListener('pointercancel',()=>{if(drag){drag=null;gateGlow(-1);render(fal
 function finishDrag(exited,e){
   const d=drag;drag=null;$('hold').classList.remove('hov');d.el.classList.remove('drag','ready');gateGlow(-1);
   if(d.fromHold){
-    if(!d.moved||!d.cur){d.el.remove();if(!d.moved)hint('Тяни блок из запаса на свободное место');return}
+    if(!d.moved||!d.cur){d.el.remove();if(!d.moved)hint(T('Тяни блок из запаса на свободное место'));return}
     snap();S.pos[d.i]=d.cur;S.hold=-1;S.moves++;sfx('drop');
     if(VG.exitAt(lvl(),lvl().blocks[d.i],d.cur[0],d.cur[1])){render(false);leave(d.i);return}
     render(false);check();return;
@@ -419,7 +421,7 @@ function finishDrag(exited,e){
   if(!d.moved){rotate(d.i);return}
   const hr=$('hold').getBoundingClientRect();
   if(!exited&&e&&S.hold<0&&e.clientX>=hr.left&&e.clientX<=hr.right&&e.clientY>=hr.top-6&&e.clientY<=hr.bottom){
-    snap();S.pos[d.i]=null;S.hold=d.i;S.moves++;sfx('drop');render(false);hint('Блок в запасе — верни его на поле, когда освободится место');return;
+    snap();S.pos[d.i]=null;S.hold=d.i;S.moves++;sfx('drop');render(false);hint(T('Блок в запасе — верни его на поле, когда освободится место'));return;
   }
   if(exited){snap();S.pos[d.i]=d.cur;S.moves++;leave(d.i,d.el);return}
   if(d.cur[0]===d.from[0]&&d.cur[1]===d.from[1]){place(d.el,d.from);if(!d.R.out.length&&!d.R.exits.length)bump(d.el);return}
@@ -434,7 +436,7 @@ function leave(i,el){
   setTimeout(()=>{el.remove();hud();check()},330);
 }
 function rotate(i){
-  if(!S.rot){hint(`Повороты закончились — нажми ↻ и купи ещё за ${ROT_PRICE} 🪙`);bump($('rotP'));return}
+  if(!S.rot){hint(T('Повороты закончились — нажми ↻ и купи ещё за {n} 🪙',{n:ROT_PRICE}));bump($('rotP'));return}
   const LV=lvl(),o=VG.occ(LV,S.pos,i),r=VG.rot(S.cells[i]),[y,x]=S.pos[i];
   for(const[ay,ax]of[[0,0],[0,-1],[-1,0],[-1,-1],[0,1],[1,0]]){
     if(VG.fits(LV,o,r,y+ay,x+ax)){snap();S.cells[i]=r;S.pos[i]=[y+ay,x+ax];S.rot--;sfx('rot');render(false);
@@ -442,7 +444,7 @@ function rotate(i){
       if(VG.exitAt(lvl(),lvl().blocks[i],S.pos[i][0],S.pos[i][1]))setTimeout(()=>leave(i),200);
       return}
   }
-  hint('Здесь не развернуться — мало места');bump($('board').querySelector(`.blk[data-i="${i}"]`));
+  hint(T('Здесь не развернуться — мало места'));bump($('board').querySelector(`.blk[data-i="${i}"]`));
 }
 function check(){
   if(S.done)return;
@@ -455,41 +457,41 @@ function plan(){
   while(fr.length&&seen.size<120000){const nx=[];for(const[q,f0]of fr)for(let i=0;i<q.length;i++){if(!q[i])continue;for(const t of VG.reach(LV,q,i).out){const r=q.slice();r[i]=t;const f=f0||{i,t};ex(r);const k=key(r);if(seen.has(k))continue;seen.add(k);if(r.every(v=>!v))return f;nx.push([r,f])}}fr=nx}
   return null}
 // реклама за награду: смотрим, отмечаем в пульте; true — награду можно выдать
-async function adFor(what){hint('Реклама… после неё — '+what);const ok=await Monet.rewarded();if(ok){logEv('ad',lvNo());return true}hint('Реклама не загрузилась — попробуй чуть позже');return false}
+async function adFor(what){hint(T('Реклама… после неё — {what}',{what}));const ok=await Monet.rewarded();if(ok){logEv('ad',lvNo());return true}hint(T('Реклама не загрузилась — попробуй чуть позже'));return false}
 $('hintB').onclick=async()=>{
-  if(S.done)return;if(S.hold>=0){hint('Сначала верни блок из запаса на поле');return}
-  const m=plan();if(!m){hint('Отсюда не выйти — нажми «Назад» или ↺');return}
-  if(P.coins<HINT){if(!Monet.canReward()){hint(`Нужно ${HINT} 🪙 — их дают за уровень дня и новые звёзды`);bump($('hintB'));return}
-    const s0=S;if(!await adFor('подсказка')||S!==s0)return}
+  if(S.done)return;if(S.hold>=0){hint(T('Сначала верни блок из запаса на поле'));return}
+  const m=plan();if(!m){hint(T('Отсюда не выйти — нажми «Назад» или ↺'));return}
+  if(P.coins<HINT){if(!Monet.canReward()){hint(T('Нужно {n} 🪙 — их дают за уровень дня и новые звёзды',{n:HINT}));bump($('hintB'));return}
+    const s0=S;if(!await adFor(T('подсказка'))||S!==s0)return}
   else P.coins-=HINT;
   save();hud();logEv('hint',lvNo());
   const b=$('board'),e=b.querySelector(`.blk[data-i="${m.i}"]`);if(e){e.classList.remove('hintme');void e.offsetWidth;e.classList.add('hintme')}
   const g=blkEl(m.i);g.className='ghost';g.removeAttribute('data-i');place(g,m.t);b.appendChild(g);setTimeout(()=>g.remove(),3400);
-  hint('Подсказка: перетащи мигающий блок в пунктир');
+  hint(T('Подсказка: перетащи мигающий блок в пунктир'));
 };
 $('rotP').onclick=()=>{
   if(S.done||S.rot)return;
-  if(P.coins<ROT_PRICE){if(!Monet.canReward()){hint(`Ещё поворот — ${ROT_PRICE} 🪙, а монет не хватает`);return}
-    const s0=S;adFor('поворот').then(ok=>{if(ok&&S===s0){S.rot++;hist.forEach(h=>h.rot++);hud();toast('+1 поворот')}});return}
-  P.coins-=ROT_PRICE;save();S.rot++;hist.forEach(h=>h.rot++);hud();toast('+1 поворот');
+  if(P.coins<ROT_PRICE){if(!Monet.canReward()){hint(T('Ещё поворот — {n} 🪙, а монет не хватает',{n:ROT_PRICE}));return}
+    const s0=S;adFor(T('поворот')).then(ok=>{if(ok&&S===s0){S.rot++;hist.forEach(h=>h.rot++);hud();toast(T('+1 поворот'))}});return}
+  P.coins-=ROT_PRICE;save();S.rot++;hist.forEach(h=>h.rot++);hud();toast(T('+1 поворот'));
 };
 function packs(){const w=$('packs');w.innerHTML='';
-  if(!Monet.canBuy()){w.innerHTML='<p class="note">Монеты и «Без рекламы» можно купить в приложении из Google Play.</p>';return}
+  if(!Monet.canBuy()){w.innerHTML='<p class="note">'+T('Монеты и «Без рекламы» можно купить в приложении из Google Play.')+'</p>';return}
   Monet.PRODUCTS.forEach(p=>{if(p.kind==='noads'&&P.noads)return;const r=document.createElement('div');r.className='skin';
-    const nm=document.createElement('b');nm.textContent=p.title;const sm=document.createElement('small');sm.textContent=p.note;nm.appendChild(sm);
+    const nm=document.createElement('b');nm.textContent=T(p.title);const sm=document.createElement('small');sm.textContent=T(p.note);nm.appendChild(sm);
     const b=document.createElement('button');b.className='go';b.textContent=Monet.price(p);
     b.onclick=async()=>{b.disabled=true;const ok=await Monet.buy(p.id);b.disabled=false;if(!ok)return;
-      if(p.kind==='noads'){P.noads=1;toast('Рекламы больше не будет')}else{P.coins+=p.coins;toast('+'+p.coins+' 🪙')}
+      if(p.kind==='noads'){P.noads=1;toast(T('Рекламы больше не будет'))}else{P.coins+=p.coins;toast('+'+p.coins+' 🪙')}
       logEv('buy',null,p.coins||0);save();hud();packs();showMap()};
     r.append(nm,b);w.appendChild(r)});
   $('restoreB').hidden=!Monet.native()}
-$('restoreB').onclick=async()=>{const ids=await Monet.restore();if(ids.includes('vyhod_noads')){P.noads=1;save();packs();toast('Покупки возвращены')}else toast('Покупок не нашлось')};
+$('restoreB').onclick=async()=>{const ids=await Monet.restore();if(ids.includes('vyhod_noads')){P.noads=1;save();packs();toast(T('Покупки возвращены'))}else toast(T('Покупок не нашлось'))};
 function shop(){packs();const w=$('skins');w.innerHTML='';
   SKINS.forEach(k=>{const r=document.createElement('div');r.className='skin'+(P.skin===k.id?' sel':'');
     const sw=document.createElement('span');sw.className='sw';k.c.forEach(c=>{const i=document.createElement('i');i.style.background=c;sw.appendChild(i)});
     const nm=document.createElement('b');nm.textContent=k.nm;const b=document.createElement('button');
-    const own=P.skins.includes(k.id);b.textContent=P.skin===k.id?'Выбрано':own?'Выбрать':k.price+' 🪙';b.disabled=P.skin===k.id||(!own&&P.coins<k.price);if(!own&&P.coins>=k.price)b.className='go';
-    b.onclick=()=>{if(!own){P.coins-=k.price;P.skins.push(k.id);toast('Открыто!')}P.skin=k.id;applySkin();save();shop();showMap()};
+    const own=P.skins.includes(k.id);b.textContent=P.skin===k.id?T('Выбрано'):own?T('Выбрать'):k.price+' 🪙';b.disabled=P.skin===k.id||(!own&&P.coins<k.price);if(!own&&P.coins>=k.price)b.className='go';
+    b.onclick=()=>{if(!own){P.coins-=k.price;P.skins.push(k.id);toast(T('Открыто!'))}P.skin=k.id;applySkin();save();shop();showMap()};
     r.append(sw,nm,b);w.appendChild(r)});
   $('shop').hidden=false}
 $('shopB').onclick=shop;$('shopX').onclick=()=>$('shop').hidden=true;
@@ -498,29 +500,29 @@ $('undo').onclick=()=>{if(!hist.length)return;S=hist.pop();render(false)};
 $('restart').onclick=()=>startLevel(ctx);
 $('back').onclick=()=>{if(S&&!S.done)logEv('quit',lvNo(),S.moves);showMap()};
 $('share').onclick=()=>share(false);
-$('fbMap').onclick=$('fbPlay').onclick=()=>KubikiFB.open('Выход'+(ctx&&!$('play').hidden?(ctx.kind==='day'?', уровень дня':', уровень '+ctx.n):''));
+$('fbMap').onclick=$('fbPlay').onclick=()=>KubikiFB.open('Выход'+(ctx&&!$('play').hidden?(ctx.kind==='day'?', уровень дня':', уровень '+ctx.n):'')+' ['+I18N.lang+']');
 
 /* ---------- победа ---------- */
 function win(){
   const st=starsFor(S.moves,L.par),rw=[];let earned=0;logEv('win',lvNo(),S.moves);
   if(ctx.kind==='lvl'){const was=P.stars[ctx.n]||0;P.stars[ctx.n]=Math.max(was,st);if(!P.best[ctx.n]||S.moves<P.best[ctx.n])P.best[ctx.n]=S.moves;
-    const add=Math.max(0,st-was)*5;if(add){P.coins+=add;earned+=add;rw.push(`+${add} 🪙 за новые звёзды`)}}
+    const add=Math.max(0,st-was)*5;if(add){P.coins+=add;earned+=add;rw.push(T('+{n} 🪙 за новые звёзды',{n:add}))}}
   else{if(!P.daily[ctx.day]||S.moves<P.daily[ctx.day])P.daily[ctx.day]=S.moves;
     if(ctx.day===today()&&P.streak.last!==today()){
       P.streak.n=P.streak.last===yesterday()?P.streak.n+1:1;P.streak.last=today();const n=P.streak.n,add=20+Math.min(30,5*(n-1));P.coins+=add;earned+=add;
-      rw.push(`🔥 Серия: ${n} ${dayW(n)} подряд · +${add} 🪙`);
-      if(n%7===0){const k=nextSkin();if(k){P.skins.push(k.id);P.skin=k.id;applySkin();rw.push(`🎁 Сундук! Новые цвета «${k.nm}» — уже включены`)}else{P.coins+=100;rw.push('🎁 Сундук: +100 🪙')}}
-      else rw.push(`<small>До сундука ${7-n%7} ${dayW(7-n%7)} · новый уровень дня через ${untilMidnight()}</small>`);
-    }else if(ctx.day===today())rw.push(`<small>Награда за сегодня уже получена · новый уровень через ${untilMidnight()}</small>`)}
+      rw.push(T('🔥 Серия: {n} {w} подряд · +{c} 🪙',{n,w:dayW(n),c:add}));
+      if(n%7===0){const k=nextSkin();if(k){P.skins.push(k.id);P.skin=k.id;applySkin();rw.push(T('🎁 Сундук! Новые цвета «{k}» — уже включены',{k:k.nm}))}else{P.coins+=100;rw.push(T('🎁 Сундук: +100 🪙'))}}
+      else rw.push('<small>'+T('До сундука {n} {w} · новый уровень дня через {t}',{n:7-n%7,w:dayW(7-n%7),t:untilMidnight()})+'</small>');
+    }else if(ctx.day===today())rw.push('<small>'+T('Награда за сегодня уже получена · новый уровень через {t}',{t:untilMidnight()})+'</small>')}
   $('wR').hidden=!rw.length;$('wR').innerHTML=rw.map(t=>'<div>'+t+'</div>').join('');
   save();hud();confetti();sfx('win');
-  $('wT').textContent=st===3?'Идеально!':st===2?'Отлично!':'Пройдено!';
+  $('wT').textContent=T(st===3?'Идеально!':st===2?'Отлично!':'Пройдено!');
   $('wS').innerHTML=[1,2,3].map(k=>`<span class="${k<=st?'':'no'}" style="animation-delay:${k*0.15}s">★</span>`).join('');
-  let p=`${S.moves} ${word(S.moves)}. На три звезды — ${TARGET(L.par)}.`;
-  if(ctx.challenge){const who=ctx.chNick||'Друг';p+=` ${who}: ${ctx.challenge}, ты: ${S.moves} — `+(S.moves<ctx.challenge?'победа! 🎉':S.moves===ctx.challenge?'ничья.':'пока впереди '+who+'.')}
-  if(ctx.cid&&!ctx.chMine){const cid=ctx.cid,m=S.moves;askName().then(()=>SB('challenge_answer',{p_id:cid,p_moves:m})).then(r=>{if(r){P.sent=1;save()}if(r&&!$('win').hidden&&ctx.cid===cid){rw.push(`<small>${esc(ctx.chNick||'Друг')} увидит твой результат и сможет ответить</small>`);$('wR').hidden=false;$('wR').innerHTML=rw.map(t=>'<div>'+t+'</div>').join('')}}).catch(()=>{})}
+  let p=T('{n} {w}. На три звезды — {t}.',{n:S.moves,w:word(S.moves),t:TARGET(L.par)});
+  if(ctx.challenge){const who=ctx.chNick||T('Друг');p+=' '+T('{who}: {a}, ты: {b} — ',{who,a:ctx.challenge,b:S.moves})+(S.moves<ctx.challenge?T('победа! 🎉'):S.moves===ctx.challenge?T('ничья.'):T('пока впереди {who}.',{who}))}
+  if(ctx.cid&&!ctx.chMine){const cid=ctx.cid,m=S.moves;askName().then(()=>SB('challenge_answer',{p_id:cid,p_moves:m})).then(r=>{if(r){P.sent=1;save()}if(r&&!$('win').hidden&&ctx.cid===cid){rw.push('<small>'+T('{who} увидит твой результат и сможет ответить',{who:esc(ctx.chNick||T('Друг'))})+'</small>');$('wR').hidden=false;$('wR').innerHTML=rw.map(t=>'<div>'+t+'</div>').join('')}}).catch(()=>{})}
   $('wP').textContent=p;
-  const x2=$('wX2');x2.hidden=!(earned&&Monet.canReward());x2.disabled=false;x2.textContent='📺 Удвоить: ещё +'+earned+' 🪙';
+  const x2=$('wX2');x2.hidden=!(earned&&Monet.canReward());x2.disabled=false;x2.textContent=T('📺 Удвоить: ещё +{n} 🪙',{n:earned});
   x2.onclick=async()=>{x2.disabled=true;if(await Monet.rewarded()){logEv('ad',lvNo());P.coins+=earned;save();hud();toast('+'+earned+' 🪙');x2.hidden=true}else x2.disabled=false};
   $('wNext').hidden=ctx.kind==='day'||ctx.n>=MAXLV;$('wShare').style.gridColumn=$('wNext').hidden?'span 2':'';
   $('win').hidden=false;
@@ -530,14 +532,14 @@ $('wMap').onclick=showMap;
 $('wShare').onclick=()=>share(true);
 async function share(after){
   const id=ctx.kind==='day'?'d':ctx.n,m=after?S.moves:(ctx.kind==='day'?P.daily[ctx.day]:P.best[ctx.n]);
-  if(!m){hint('Сначала пройди уровень — тогда будет чем похвастаться');return}
+  if(!m){hint(T('Сначала пройди уровень — тогда будет чем похвастаться'));return}
   let url=location.origin+location.pathname+'?l='+id+'&m='+m+(ctx.kind==='day'?'&d='+ctx.day:'');
   // вызов на сервере: друг ответит, и ты увидишь его результат на главном экране
   try{await askName();const cid=await SB('challenge_create',{p_game:'vyhod',p_level:ctx.kind==='day'?'d'+ctx.day:String(ctx.n),p_moves:m});
     if(typeof cid==='string'&&/^[0-9a-f]{10}$/.test(cid)){url+='&c='+cid;P.sent=1;save()}}catch(_){}
-  const text=(ctx.kind==='day'?'Уровень дня':'Уровень '+ctx.n)+` в «Кубики: Выход»: мой результат — ${m} ${word(m)}. Сможешь быстрее? Я увижу твой ответ.`;
-  try{if(navigator.share){await navigator.share({title:'Кубики: Выход',text,url});return}}catch(_){return}
-  try{await navigator.clipboard.writeText(text+' '+url);toast('Ссылка скопирована')}catch(_){prompt('Скопируй ссылку',url)}
+  const text=T('{lv} в «Кубики: Выход»: мой результат — {n} {w}. Сможешь быстрее? Я увижу твой ответ.',{lv:ctx.kind==='day'?T('Уровень дня'):T('Уровень {n}',{n:ctx.n}),n:m,w:word(m)});
+  try{if(navigator.share){await navigator.share({title:T('Кубики: Выход'),text,url});return}}catch(_){return}
+  try{await navigator.clipboard.writeText(text+' '+url);toast(T('Ссылка скопирована'))}catch(_){prompt(T('Скопируй ссылку'),url)}
 }
 
 /* ---------- сервер: вызовы с ответом ---------- */
@@ -551,25 +553,25 @@ function askName(){ // один раз предлагаем подписатьс
     const sh=$('nameS'),inp=$('nameI'),m=$('nameM');sh.hidden=false;inp.value='';m.textContent='';setTimeout(()=>inp.focus(),50);
     const done=()=>{sh.hidden=true;P.named=1;save();res()};
     $('nameSkip').onclick=done;
-    $('nameOk').onclick=async()=>{const v=inp.value.trim();if(v.length<2){m.textContent='Хотя бы 2 буквы';return}
-      try{ME.nick=await KubikiSB.rpc('set_nick',{p_nick:v});done()}catch(e){m.textContent=/bad_nick/.test(e.message)?'Только буквы, цифры и пробел, до 16 знаков':'Не вышло, попробуй ещё раз'}};
+    $('nameOk').onclick=async()=>{const v=inp.value.trim();if(v.length<2){m.textContent=T('Хотя бы 2 буквы');return}
+      try{ME.nick=await KubikiSB.rpc('set_nick',{p_nick:v});done()}catch(e){m.textContent=/bad_nick/.test(e.message)?T('Только буквы, цифры и пробел, до 16 знаков'):T('Не вышло, попробуй ещё раз')}};
   })}
 async function inbox(){
   if(!P.sent||Date.now()-inboxAt<30000)return;inboxAt=Date.now();
   let L=[];try{L=await SB('challenge_inbox')}catch(_){return}
   const box=$('inbox');box.innerHTML='';if(!Array.isArray(L))return;
   L.filter(a=>a.game==='vyhod').slice(0,3).forEach(a=>{
-    const day=/^d\d{4}-\d\d-\d\d$/.test(a.level)?a.level.slice(1):null,n=+a.level,where=day?'уровень дня':'уровень '+n;
+    const day=/^d\d{4}-\d\d-\d\d$/.test(a.level)?a.level.slice(1):null,n=+a.level,where=day?T('уровень дня'):T('уровень {n}',{n});
     if(!day&&!(n>=1&&n<=MAXLV))return;
     const won=a.moves<a.my_moves,tie=a.moves===a.my_moves,c=document.createElement('div');c.className='ans'+(won?' hot':'');
     const t=document.createElement('div');t.className='at';
     const b=document.createElement('b');b.textContent='⚔ '+a.nick;
-    t.append(b,document.createTextNode(won?` — ${a.moves} ${word(a.moves)} против твоих ${a.my_moves}. Твой вызов побит!`:tie?` — тоже ${a.moves} ${word(a.moves)}. Ничья!`:` — ${a.moves} ${word(a.moves)}, у тебя ${a.my_moves}. Ты впереди 💪`));
+    t.append(b,document.createTextNode(T(won?' — {n} {w} против твоих {m}. Твой вызов побит!':tie?' — тоже {n} {w}. Ничья!':' — {n} {w}, у тебя {m}. Ты впереди 💪',{n:a.moves,w:word(a.moves),m:a.my_moves})));
     const s=document.createElement('small');s.textContent=where;t.append(s);
     const seen=()=>{SB('challenge_seen',{p_ids:[a.id]}).catch(()=>{});c.remove()};
-    const go=document.createElement('button');go.className='go';go.textContent=won||tie?'Ответить':'Ещё раз';
+    const go=document.createElement('button');go.className='go';go.textContent=T(won||tie?'Ответить':'Ещё раз');
     go.onclick=()=>{seen();startLevel(day?{kind:'day',day,cid:a.counter,chMoves:a.moves,chNick:a.nick}:{kind:'lvl',n,cid:a.counter,chMoves:a.moves,chNick:a.nick})};
-    const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','Скрыть');x.onclick=seen;
+    const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label',T('Скрыть'));x.onclick=seen;
     c.append(t,go,x);box.appendChild(c)});
 }
 
@@ -583,14 +585,14 @@ function showMap(){
   for(let n=1;n<=shown;n++){const b=document.createElement('button');const s=P.stars[n]||0;
     b.className='lv'+(n===open?' cur':'')+(n>open?' lock':'')+(n%10===0?' boss':'');
     b.innerHTML=`<span>${n>open?'🔒':n}</span><span class="st">${s?'★'.repeat(s):''}</span>`;
-    b.setAttribute('aria-label','Уровень '+n+(s?', звёзд: '+s:'')+(n>open?', закрыт':''));
+    b.setAttribute('aria-label',T('Уровень {n}',{n})+(s?T(', звёзд: {s}',{s}):'')+(n>open?T(', закрыт'):''));
     b.disabled=n>open;b.onclick=()=>startLevel({kind:'lvl',n});g.appendChild(b)}
   prefetch(open-1);
-  if(P.streak.n&&!streakNow()){const was=P.streak.n;P.streak.n=0;save();setTimeout(()=>toast('Серия '+was+' 🔥 сгорела'),400)}
+  if(P.streak.n&&!streakNow()){const was=P.streak.n;P.streak.n=0;save();setTimeout(()=>toast(T('Серия {n} 🔥 сгорела',{n:was})),400)}
   const n=streakNow(),doneToday=P.streak.last===today();
-  $('fire').textContent='🔥 '+n;$('fire').classList.toggle('cold',!doneToday);$('fire').title=doneToday?'Серия дней: сегодня засчитан':'Пройди уровень дня, чтобы продлить серию';
+  $('fire').textContent='🔥 '+n;$('fire').classList.toggle('cold',!doneToday);$('fire').title=T(doneToday?'Серия дней: сегодня засчитан':'Пройди уровень дня, чтобы продлить серию');
   $('coins').textContent='🪙 '+P.coins;
-  const dd=P.daily[today()];$('dailyTxt').textContent=dd?`Сегодня: ${dd} ${word(dd)} · новый через ${untilMidnight()}`:`+${20+Math.min(30,5*n)} 🪙 и 🔥 серия`+(n?` (сейчас ${n})`:'');
+  const dd=P.daily[today()];$('dailyTxt').textContent=dd?T('Сегодня: {n} {w} · новый через {t}',{n:dd,w:word(dd),t:untilMidnight()}):T('+{c} 🪙 и 🔥 серия',{c:20+Math.min(30,5*n)})+(n?T(' (сейчас {n})',{n}):'');
   const pos=!n||(!doneToday&&n%7===0)?0:((n-1)%7)+1,wk=$('week');wk.innerHTML='';
   for(let k=1;k<=7;k++){const i=document.createElement('i');i.textContent=k===7?'🎁':'';i.className=(k===7?'chest':'')+(k<=pos?' on':'');wk.appendChild(i)}
   const cur=g.querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});
@@ -599,15 +601,16 @@ function showMap(){
 $('moveB').onclick=async()=>{
   $('moveS').hidden=false;$('moveM').textContent='';$('moveI').value='';$('moveCode').textContent='…';
   try{await KubikiSB.rpc('me',{});await KubikiSB.rpc('vyhod_save',{p_data:P});$('moveCode').textContent=await KubikiSB.rpc('vyhod_code',{})}
-  catch(_){$('moveCode').textContent='—';$('moveM').textContent='Нет связи с сервером, попробуй позже'}};
+  catch(_){$('moveCode').textContent='—';$('moveM').textContent=T('Нет связи с сервером, попробуй позже')}};
 $('moveX').onclick=()=>$('moveS').hidden=true;
 $('moveOk').onclick=async()=>{const v=$('moveI').value.trim().toUpperCase(),m=$('moveM');
-  if(!/^[A-Z2-9]{8}$/.test(v)){m.textContent='Код — 8 букв и цифр';return}
-  m.textContent='Переношу…';
+  if(!/^[A-Z2-9]{8}$/.test(v)){m.textContent=T('Код — 8 букв и цифр');return}
+  m.textContent=T('Переношу…');
   try{const d=await KubikiSB.rpc('vyhod_restore',{p_code:v});
-    if(!d){m.textContent='Такого кода нет — проверь буквы';return}
-    Object.assign(P,mergeProgress(P,Object.assign({},d,{t:Date.now()})));applySkin();save();m.textContent='Готово! Прогресс перенесён';setTimeout(()=>{$('moveS').hidden=true;showMap()},900)}
-  catch(e){m.textContent=/too_many/.test(e.message)?'Слишком много попыток — попробуй через час':'Не вышло, проверь интернет'}};
+    if(!d){m.textContent=T('Такого кода нет — проверь буквы');return}
+    Object.assign(P,mergeProgress(P,Object.assign({},d,{t:Date.now()})));applySkin();save();m.textContent=T('Готово! Прогресс перенесён');setTimeout(()=>{$('moveS').hidden=true;showMap()},900)}
+  catch(e){m.textContent=/too_many/.test(e.message)?T('Слишком много попыток — попробуй через час'):T('Не вышло, проверь интернет')}};
+$('langB').onclick=()=>I18N.picker();
 $('dailyBtn').onclick=()=>startLevel({kind:'day',day:today()});
 
 /* ---------- эффекты ---------- */
@@ -615,7 +618,7 @@ let AC=null;
 function sfx(k){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
   const f={drop:220,rot:330,out:520,win:660}[k];o.type='triangle';o.frequency.setValueAtTime(f,t);if(k==='out'||k==='win')o.frequency.exponentialRampToValueAtTime(f*2,t+.18);
   g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(k==='win'?.5:.15));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.5)}catch(_){}}
-function hint(t){$('hint').textContent=t;clearTimeout(hint.t);hint.t=setTimeout(()=>$('hint').textContent='Тяни блок к воротам · тап — повернуть',3500)}
+function hint(t){$('hint').textContent=t;clearTimeout(hint.t);hint.t=setTimeout(()=>$('hint').textContent=T('Тяни блок к воротам · тап — повернуть'),3500)}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 function bump(el){if(!el)return;el.animate([{transform:el.style.transform+' translateX(0)'},{transform:el.style.transform+' translateX(-5px)'},{transform:el.style.transform+' translateX(5px)'},{transform:el.style.transform}],{duration:220})}
 function burst(g,c){const fx=$('fx');const horiz=g.side==='T'||g.side==='B';
