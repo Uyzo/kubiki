@@ -1,6 +1,15 @@
 // Azerbaijani. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"gediş","other":"gediş"},"day":{"one":"gün","other":"gün"}},
+ "_p": {
+  "move": {
+   "one": "gediş",
+   "other": "gediş"
+  },
+  "day": {
+   "one": "gün",
+   "other": "gün"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w}, səninki {m}. Çağırışında səni ötdü!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, səninki {m}. Sən öndəsən 💪",
  " — тоже {n} {w}. Ничья!": " — o da {n} {w}. Heç-heçə!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Gedişlər: {n}",
  "Хотя бы 2 буквы": "Ən azı 2 hərf",
  "Ягоды": "Giləmeyvə",
- "Язык": "Dil"
+ "Язык": "Dil",
+ "Удалить мои данные": "Məlumatlarımı sil",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Progresini, sikkələrini və çağırışlarını serverdən və bu telefondan silək? Bunu geri qaytarmaq olmaz.",
+ "Данные удалены": "Məlumatlar silindi",
+ "Политика конфиденциальности": "Məxfilik siyasəti"
 });

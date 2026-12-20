@@ -1,6 +1,17 @@
 // Portuguese (Brazil). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- "_p": {"move":{"one":"jogada","many":"jogadas","other":"jogadas"},"day":{"one":"dia","many":"dias","other":"dias"}},
+ "_p": {
+  "move": {
+   "one": "jogada",
+   "many": "jogadas",
+   "other": "jogadas"
+  },
+  "day": {
+   "one": "dia",
+   "many": "dias",
+   "other": "dias"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} contra as suas {m}. Seu desafio foi superado!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, você tem {m}. Você está na frente 💪",
  " — тоже {n} {w}. Ничья!": " — também {n} {w}. Empate!",
@@ -147,5 +158,9 @@ I18N.add({
  "Ходов: {n}": "Jogadas: {n}",
  "Хотя бы 2 буквы": "Pelo menos 2 letras",
  "Ягоды": "Frutas vermelhas",
- "Язык": "Idioma"
+ "Язык": "Idioma",
+ "Удалить мои данные": "Excluir meus dados",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Excluir seu progresso, moedas e desafios do servidor e deste celular? Não dá para desfazer.",
+ "Данные удалены": "Dados excluídos",
+ "Политика конфиденциальности": "Política de privacidade"
 });

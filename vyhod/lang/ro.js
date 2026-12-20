@@ -1,6 +1,17 @@
 // Romanian. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- "_p": {"move":{"one":"mutare","few":"mutări","other":"de mutări"},"day":{"one":"zi","few":"zile","other":"de zile"}},
+ "_p": {
+  "move": {
+   "one": "mutare",
+   "few": "mutări",
+   "other": "de mutări"
+  },
+  "day": {
+   "one": "zi",
+   "few": "zile",
+   "other": "de zile"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} față de cele {m} ale tale. Provocarea ta a fost învinsă!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, tu ai {m}. Ești în frunte 💪",
  " — тоже {n} {w}. Ничья!": " — tot {n} {w}. Egalitate!",
@@ -147,5 +158,9 @@ I18N.add({
  "Ходов: {n}": "Mutări: {n}",
  "Хотя бы 2 буквы": "Măcar 2 litere",
  "Ягоды": "Fructe de pădure",
- "Язык": "Limbă"
+ "Язык": "Limbă",
+ "Удалить мои данные": "Șterge datele mele",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Ștergi progresul, monedele și provocările de pe server și de pe acest telefon? Acțiunea nu poate fi anulată.",
+ "Данные удалены": "Datele au fost șterse",
+ "Политика конфиденциальности": "Politica de confidențialitate"
 });

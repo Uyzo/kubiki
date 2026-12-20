@@ -1,6 +1,19 @@
 // Lithuanian (Lietuvių). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"ėjimas","few":"ėjimai","many":"ėjimo","other":"ėjimų"},"day":{"one":"diena","few":"dienos","many":"dienos","other":"dienų"}},
+ "_p": {
+  "move": {
+   "one": "ėjimas",
+   "few": "ėjimai",
+   "many": "ėjimo",
+   "other": "ėjimų"
+  },
+  "day": {
+   "one": "diena",
+   "few": "dienos",
+   "many": "dienos",
+   "other": "dienų"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} prieš tavo {m}. Tavo iššūkis įveiktas!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, o tu turi {m}. Tu pirmauji 💪",
  " — тоже {n} {w}. Ничья!": " — irgi {n} {w}. Lygiosios!",
@@ -147,5 +160,9 @@ I18N.add({
  "Ходов: {n}": "Ėjimų: {n}",
  "Хотя бы 2 буквы": "Bent 2 raidės",
  "Ягоды": "Uogos",
- "Язык": "Kalba"
+ "Язык": "Kalba",
+ "Удалить мои данные": "Ištrinti mano duomenis",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Ištrinti tavo progresą, monetas ir iššūkius iš serverio ir šio telefono? To nebus galima atšaukti.",
+ "Данные удалены": "Duomenys ištrinti",
+ "Политика конфиденциальности": "Privatumo politika"
 });

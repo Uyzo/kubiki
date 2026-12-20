@@ -1,6 +1,15 @@
 // Danish (Dansk). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"træk","other":"træk"},"day":{"one":"dag","other":"dage"}},
+ "_p": {
+  "move": {
+   "one": "træk",
+   "other": "træk"
+  },
+  "day": {
+   "one": "dag",
+   "other": "dage"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} mod dine {m}. Din udfordring er slået!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, du har {m}. Du fører 💪",
  " — тоже {n} {w}. Ничья!": " — også {n} {w}. Uafgjort!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Træk: {n}",
  "Хотя бы 2 буквы": "Mindst 2 bogstaver",
  "Ягоды": "Bær",
- "Язык": "Sprog"
+ "Язык": "Sprog",
+ "Удалить мои данные": "Slet mine data",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Vil du slette dine fremskridt, mønter og udfordringer fra serveren og denne telefon? Det kan ikke fortrydes.",
+ "Данные удалены": "Data slettet",
+ "Политика конфиденциальности": "Privatlivspolitik"
 });

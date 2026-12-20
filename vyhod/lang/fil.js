@@ -1,6 +1,15 @@
 // Filipino. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"galaw","other":"galaw"},"day":{"one":"araw","other":"araw"}},
+ "_p": {
+  "move": {
+   "one": "galaw",
+   "other": "galaw"
+  },
+  "day": {
+   "one": "araw",
+   "other": "araw"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} laban sa {m} mo. Natalo ang hamon mo!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, sa iyo ay {m}. Lamang ka 💪",
  " — тоже {n} {w}. Ничья!": " — {n} {w} din. Tabla!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Galaw: {n}",
  "Хотя бы 2 буквы": "Kahit 2 letra",
  "Ягоды": "Berry",
- "Язык": "Wika"
+ "Язык": "Wika",
+ "Удалить мои данные": "Burahin ang data ko",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Burahin ang progress, coins at mga hamon mo sa server at sa phone na ito? Hindi na ito maibabalik.",
+ "Данные удалены": "Nabura na ang data",
+ "Политика конфиденциальности": "Patakaran sa privacy"
 });

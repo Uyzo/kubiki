@@ -1,6 +1,15 @@
 // Norwegian Bokmål (Norsk). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"trekk","other":"trekk"},"day":{"one":"dag","other":"dager"}},
+ "_p": {
+  "move": {
+   "one": "trekk",
+   "other": "trekk"
+  },
+  "day": {
+   "one": "dag",
+   "other": "dager"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} mot dine {m}. Utfordringen din er slått!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, du har {m}. Du leder 💪",
  " — тоже {n} {w}. Ничья!": " — også {n} {w}. Uavgjort!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Trekk: {n}",
  "Хотя бы 2 буквы": "Minst 2 bokstaver",
  "Ягоды": "Bær",
- "Язык": "Språk"
+ "Язык": "Språk",
+ "Удалить мои данные": "Slett dataene mine",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Vil du slette fremgangen, myntene og utfordringene dine fra serveren og denne telefonen? Dette kan ikke angres.",
+ "Данные удалены": "Dataene er slettet",
+ "Политика конфиденциальности": "Personvernerklæring"
 });

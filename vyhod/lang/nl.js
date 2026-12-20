@@ -1,6 +1,15 @@
 // Dutch. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- "_p": {"move":{"one":"zet","other":"zetten"},"day":{"one":"dag","other":"dagen"}},
+ "_p": {
+  "move": {
+   "one": "zet",
+   "other": "zetten"
+  },
+  "day": {
+   "one": "dag",
+   "other": "dagen"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} tegen jouw {m}. Je uitdaging is verslagen!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, jij hebt {m}. Je staat voor 💪",
  " — тоже {n} {w}. Ничья!": " — ook {n} {w}. Gelijkspel!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Zetten: {n}",
  "Хотя бы 2 буквы": "Minstens 2 letters",
  "Ягоды": "Bessen",
- "Язык": "Taal"
+ "Язык": "Taal",
+ "Удалить мои данные": "Mijn gegevens verwijderen",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Je voortgang, munten en uitdagingen van de server en deze telefoon verwijderen? Dit kan niet ongedaan worden gemaakt.",
+ "Данные удалены": "Gegevens verwijderd",
+ "Политика конфиденциальности": "Privacybeleid"
 });

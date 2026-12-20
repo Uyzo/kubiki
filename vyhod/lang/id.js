@@ -1,6 +1,13 @@
 // Indonesian. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"other":"langkah"},"day":{"other":"hari"}},
+ "_p": {
+  "move": {
+   "other": "langkah"
+  },
+  "day": {
+   "other": "hari"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} vs {m} langkahmu. Tantanganmu dikalahkan!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, kamu {m}. Kamu unggul 💪",
  " — тоже {n} {w}. Ничья!": " — sama-sama {n} {w}. Seri!",
@@ -147,5 +154,9 @@ I18N.add({
  "Ходов: {n}": "Langkah: {n}",
  "Хотя бы 2 буквы": "Minimal 2 huruf",
  "Ягоды": "Beri",
- "Язык": "Bahasa"
+ "Язык": "Bahasa",
+ "Удалить мои данные": "Hapus dataku",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Hapus progres, koin, dan tantanganmu dari server dan HP ini? Ini tidak bisa dibatalkan.",
+ "Данные удалены": "Data dihapus",
+ "Политика конфиденциальности": "Kebijakan privasi"
 });

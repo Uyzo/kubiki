@@ -1,6 +1,19 @@
 // Slovak. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"ťah","few":"ťahy","many":"ťahu","other":"ťahov"},"day":{"one":"deň","few":"dni","many":"dňa","other":"dní"}},
+ "_p": {
+  "move": {
+   "one": "ťah",
+   "few": "ťahy",
+   "many": "ťahu",
+   "other": "ťahov"
+  },
+  "day": {
+   "one": "deň",
+   "few": "dni",
+   "many": "dňa",
+   "other": "dní"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} proti tvojim {m}. Tvoja výzva je prekonaná!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, ty máš {m}. Vedieš 💪",
  " — тоже {n} {w}. Ничья!": " — tiež {n} {w}. Remíza!",
@@ -147,5 +160,9 @@ I18N.add({
  "Ходов: {n}": "Ťahy: {n}",
  "Хотя бы 2 буквы": "Aspoň 2 písmená",
  "Ягоды": "Lesné plody",
- "Язык": "Jazyk"
+ "Язык": "Jazyk",
+ "Удалить мои данные": "Vymazať moje údaje",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Vymazať tvoj postup, mince a výzvy zo servera aj z tohto telefónu? Nedá sa to vrátiť.",
+ "Данные удалены": "Údaje sú vymazané",
+ "Политика конфиденциальности": "Pravidlá ochrany súkromia"
 });

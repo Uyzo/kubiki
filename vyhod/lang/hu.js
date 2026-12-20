@@ -1,6 +1,15 @@
 // Hungarian. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"lépés","other":"lépés"},"day":{"one":"nap","other":"nap"}},
+ "_p": {
+  "move": {
+   "one": "lépés",
+   "other": "lépés"
+  },
+  "day": {
+   "one": "nap",
+   "other": "nap"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w}, neked {m} volt. Megverték a kihívásodat!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, neked {m}. Te vezetsz 💪",
  " — тоже {n} {w}. Ничья!": " — szintén {n} {w}. Döntetlen!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Lépések: {n}",
  "Хотя бы 2 буквы": "Legalább 2 betű",
  "Ягоды": "Bogyók",
- "Язык": "Nyelv"
+ "Язык": "Nyelv",
+ "Удалить мои данные": "Adataim törlése",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Törlöd a haladásodat, az érméidet és a kihívásaidat a szerverről és erről a telefonról? Ez nem vonható vissza.",
+ "Данные удалены": "Adatok törölve",
+ "Политика конфиденциальности": "Adatvédelmi irányelvek"
 });

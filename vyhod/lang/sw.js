@@ -1,6 +1,15 @@
 // Swahili. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"hatua","other":"hatua"},"day":{"one":"siku","other":"siku"}},
+ "_p": {
+  "move": {
+   "one": "hatua",
+   "other": "hatua"
+  },
+  "day": {
+   "one": "siku",
+   "other": "siku"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {w} {n} dhidi ya {m} zako. Changamoto yako imevunjwa!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {w} {n}, wewe una {m}. Uko mbele 💪",
  " — тоже {n} {w}. Ничья!": " — pia {w} {n}. Sare!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Hatua: {n}",
  "Хотя бы 2 буквы": "Angalau herufi 2",
  "Ягоды": "Beri",
- "Язык": "Lugha"
+ "Язык": "Lugha",
+ "Удалить мои данные": "Futa data yangu",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Ufute maendeleo, sarafu na changamoto zako kwenye seva na simu hii? Hili haliwezi kutenduliwa.",
+ "Данные удалены": "Data imefutwa",
+ "Политика конфиденциальности": "Sera ya faragha"
 });

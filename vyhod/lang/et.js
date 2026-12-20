@@ -1,6 +1,15 @@
 // Estonian (Eesti). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"käik","other":"käiku"},"day":{"one":"päev","other":"päeva"}},
+ "_p": {
+  "move": {
+   "one": "käik",
+   "other": "käiku"
+  },
+  "day": {
+   "one": "päev",
+   "other": "päeva"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} sinu {m} vastu. Sinu väljakutse on löödud!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, sul {m}. Sa oled ees 💪",
  " — тоже {n} {w}. Ничья!": " — samuti {n} {w}. Viik!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Käike: {n}",
  "Хотя бы 2 буквы": "Vähemalt 2 tähte",
  "Ягоды": "Marjad",
- "Язык": "Keel"
+ "Язык": "Keel",
+ "Удалить мои данные": "Kustuta minu andmed",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Kas kustutada sinu edusammud, mündid ja väljakutsed serverist ja sellest telefonist? Seda ei saa tagasi võtta.",
+ "Данные удалены": "Andmed kustutatud",
+ "Политика конфиденциальности": "Privaatsuspoliitika"
 });

@@ -1,6 +1,15 @@
 // Turkish (Türkçe). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"hamle","other":"hamle"},"day":{"one":"gün","other":"gün"}},
+ "_p": {
+  "move": {
+   "one": "hamle",
+   "other": "hamle"
+  },
+  "day": {
+   "one": "gün",
+   "other": "gün"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w}, seninki {m}. Meydan okuman geçildi!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, seninki {m}. Öndesin 💪",
  " — тоже {n} {w}. Ничья!": " — o da {n} {w}. Berabere!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Hamle: {n}",
  "Хотя бы 2 буквы": "En az 2 harf",
  "Ягоды": "Meyveler",
- "Язык": "Dil"
+ "Язык": "Dil",
+ "Удалить мои данные": "Verilerimi sil",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "İlerlemen, altınların ve meydan okumaların sunucudan ve bu telefondan silinsin mi? Bu geri alınamaz.",
+ "Данные удалены": "Veriler silindi",
+ "Политика конфиденциальности": "Gizlilik politikası"
 });

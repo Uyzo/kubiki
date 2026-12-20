@@ -1,6 +1,17 @@
 // Latvian (Latviešu). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"zero":"gājienu","one":"gājiens","other":"gājieni"},"day":{"zero":"dienu","one":"diena","other":"dienas"}},
+ "_p": {
+  "move": {
+   "zero": "gājienu",
+   "one": "gājiens",
+   "other": "gājieni"
+  },
+  "day": {
+   "zero": "dienu",
+   "one": "diena",
+   "other": "dienas"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} pret taviem {m}. Tavs izaicinājums ir pārspēts!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, tev {m}. Tu esi priekšā 💪",
  " — тоже {n} {w}. Ничья!": " — arī {n} {w}. Neizšķirts!",
@@ -147,5 +158,9 @@ I18N.add({
  "Ходов: {n}": "Gājieni: {n}",
  "Хотя бы 2 буквы": "Vismaz 2 burti",
  "Ягоды": "Ogas",
- "Язык": "Valoda"
+ "Язык": "Valoda",
+ "Удалить мои данные": "Dzēst manus datus",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Dzēst tavu progresu, monētas un izaicinājumus no servera un šī telefona? To nevarēs atsaukt.",
+ "Данные удалены": "Dati dzēsti",
+ "Политика конфиденциальности": "Konfidencialitātes politika"
 });

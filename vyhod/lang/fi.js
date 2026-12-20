@@ -1,6 +1,15 @@
 // Finnish (Suomi). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"siirto","other":"siirtoa"},"day":{"one":"päivä","other":"päivää"}},
+ "_p": {
+  "move": {
+   "one": "siirto",
+   "other": "siirtoa"
+  },
+  "day": {
+   "one": "päivä",
+   "other": "päivää"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} sinun {m} vastaan. Haasteesi päihitettiin!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, sinulla {m}. Olet edellä 💪",
  " — тоже {n} {w}. Ничья!": " — myös {n} {w}. Tasapeli!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Siirrot: {n}",
  "Хотя бы 2 буквы": "Vähintään 2 kirjainta",
  "Ягоды": "Marjat",
- "Язык": "Kieli"
+ "Язык": "Kieli",
+ "Удалить мои данные": "Poista tietoni",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Poistetaanko edistymisesi, kolikkosi ja haasteesi palvelimelta ja tästä puhelimesta? Tätä ei voi perua.",
+ "Данные удалены": "Tiedot poistettu",
+ "Политика конфиденциальности": "Tietosuojakäytäntö"
 });

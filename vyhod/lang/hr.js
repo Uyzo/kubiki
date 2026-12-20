@@ -1,6 +1,17 @@
 // Croatian. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"potez","few":"poteza","other":"poteza"},"day":{"one":"dan","few":"dana","other":"dana"}},
+ "_p": {
+  "move": {
+   "one": "potez",
+   "few": "poteza",
+   "other": "poteza"
+  },
+  "day": {
+   "one": "dan",
+   "few": "dana",
+   "other": "dana"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} protiv tvojih {m}. Tvoj izazov je pobijeđen!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, ti imaš {m}. Vodiš 💪",
  " — тоже {n} {w}. Ничья!": " — također {n} {w}. Neriješeno!",
@@ -147,5 +158,9 @@ I18N.add({
  "Ходов: {n}": "Potezi: {n}",
  "Хотя бы 2 буквы": "Barem 2 slova",
  "Ягоды": "Bobice",
- "Язык": "Jezik"
+ "Язык": "Jezik",
+ "Удалить мои данные": "Izbriši moje podatke",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Izbrisati tvoj napredak, novčiće i izazove sa servera i s ovog mobitela? To se ne može poništiti.",
+ "Данные удалены": "Podaci su izbrisani",
+ "Политика конфиденциальности": "Pravila o privatnosti"
 });

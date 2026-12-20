@@ -169,7 +169,18 @@ begin
   return cid;
 end $$;
 
+-- Удалить свои данные (требование Google Play): анонимный аккаунт и всё, что к нему привязано
+-- (прогресс, коды, события, вызовы, ответы, отзывы — через каскад от auth.users). Админа не удаляем.
+create or replace function public.vyhod_forget() returns void
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'not_signed_in'; end if;
+  if exists (select 1 from public.admins where id = uid) then raise exception 'admin'; end if;
+  delete from auth.users where id = uid;
+end $$;
+
 revoke all on function public.vyhod_save(jsonb), public.vyhod_load(), public.vyhod_code(), public.vyhod_restore(text),
-  public.vyhod_log(text, int, int), public.vyhod_stats() from public, anon;
+  public.vyhod_log(text, int, int), public.vyhod_stats(), public.vyhod_forget() from public, anon;
 grant execute on function public.vyhod_save(jsonb), public.vyhod_load(), public.vyhod_code(), public.vyhod_restore(text),
-  public.vyhod_log(text, int, int), public.vyhod_stats() to authenticated;
+  public.vyhod_log(text, int, int), public.vyhod_stats(), public.vyhod_forget() to authenticated;

@@ -1,6 +1,19 @@
 // Polish. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"ruch","few":"ruchy","many":"ruchów","other":"ruchu"},"day":{"one":"dzień","few":"dni","many":"dni","other":"dnia"}},
+ "_p": {
+  "move": {
+   "one": "ruch",
+   "few": "ruchy",
+   "many": "ruchów",
+   "other": "ruchu"
+  },
+  "day": {
+   "one": "dzień",
+   "few": "dni",
+   "many": "dni",
+   "other": "dnia"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} przy twoich {m}. Twoje wyzwanie pobite!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, ty masz {m}. Prowadzisz 💪",
  " — тоже {n} {w}. Ничья!": " — też {n} {w}. Remis!",
@@ -147,5 +160,9 @@ I18N.add({
  "Ходов: {n}": "Ruchy: {n}",
  "Хотя бы 2 буквы": "Co najmniej 2 litery",
  "Ягоды": "Jagody",
- "Язык": "Język"
+ "Язык": "Język",
+ "Удалить мои данные": "Usuń moje dane",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Usunąć twój postęp, monety i wyzwania z serwera i z tego telefonu? Tego nie da się cofnąć.",
+ "Данные удалены": "Dane usunięte",
+ "Политика конфиденциальности": "Polityka prywatności"
 });

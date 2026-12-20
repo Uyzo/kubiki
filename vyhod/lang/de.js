@@ -1,6 +1,15 @@
 // German. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- "_p": {"move":{"one":"Zug","other":"Züge"},"day":{"one":"Tag","other":"Tage"}},
+ "_p": {
+  "move": {
+   "one": "Zug",
+   "other": "Züge"
+  },
+  "day": {
+   "one": "Tag",
+   "other": "Tage"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} gegen deine {m}. Deine Herausforderung ist geschlagen!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, du hast {m}. Du liegst vorn 💪",
  " — тоже {n} {w}. Ничья!": " — auch {n} {w}. Unentschieden!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Züge: {n}",
  "Хотя бы 2 буквы": "Mindestens 2 Buchstaben",
  "Ягоды": "Beeren",
- "Язык": "Sprache"
+ "Язык": "Sprache",
+ "Удалить мои данные": "Meine Daten löschen",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Deinen Fortschritt, deine Münzen und Duelle vom Server und von diesem Handy löschen? Das kann nicht rückgängig gemacht werden.",
+ "Данные удалены": "Daten gelöscht",
+ "Политика конфиденциальности": "Datenschutzerklärung"
 });

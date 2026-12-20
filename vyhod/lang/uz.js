@@ -1,6 +1,15 @@
 // Uzbek (Latin). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"yurish","other":"yurish"},"day":{"one":"kun","other":"kun"}},
+ "_p": {
+  "move": {
+   "one": "yurish",
+   "other": "yurish"
+  },
+  "day": {
+   "one": "kun",
+   "other": "kun"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w}, seniki esa {m}. Chaqiruvingda seni oʻzib ketdi!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, seniki {m}. Sen oldindasan 💪",
  " — тоже {n} {w}. Ничья!": " — u ham {n} {w}. Durang!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Yurishlar: {n}",
  "Хотя бы 2 буквы": "Kamida 2 ta harf",
  "Ягоды": "Rezavorlar",
- "Язык": "Til"
+ "Язык": "Til",
+ "Удалить мои данные": "Maʼlumotlarimni oʻchirish",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Progress, tangalar va chaqiruvlaringni serverdan va shu telefondan oʻchiraylikmi? Buni ortga qaytarib boʻlmaydi.",
+ "Данные удалены": "Maʼlumotlar oʻchirildi",
+ "Политика конфиденциальности": "Maxfiylik siyosati"
 });

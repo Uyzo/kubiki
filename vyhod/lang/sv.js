@@ -1,6 +1,15 @@
 // Swedish (Svenska). Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"one":"drag","other":"drag"},"day":{"one":"dag","other":"dagar"}},
+ "_p": {
+  "move": {
+   "one": "drag",
+   "other": "drag"
+  },
+  "day": {
+   "one": "dag",
+   "other": "dagar"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w} mot dina {m}. Din utmaning är slagen!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, du har {m}. Du leder 💪",
  " — тоже {n} {w}. Ничья!": " — också {n} {w}. Oavgjort!",
@@ -147,5 +156,9 @@ I18N.add({
  "Ходов: {n}": "Drag: {n}",
  "Хотя бы 2 буквы": "Minst 2 bokstäver",
  "Ягоды": "Bär",
- "Язык": "Språk"
+ "Язык": "Språk",
+ "Удалить мои данные": "Radera mina data",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Radera dina framsteg, mynt och utmaningar från servern och den här telefonen? Det går inte att ångra.",
+ "Данные удалены": "Data har raderats",
+ "Политика конфиденциальности": "Integritetspolicy"
 });

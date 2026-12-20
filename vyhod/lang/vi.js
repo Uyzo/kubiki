@@ -1,6 +1,13 @@
 // Vietnamese. Keys are the Russian source strings (see lang/_keys.json); {placeholders} stay as they are.
 I18N.add({
- _p: {"move":{"other":"bước"},"day":{"other":"ngày"}},
+ "_p": {
+  "move": {
+   "other": "bước"
+  },
+  "day": {
+   "other": "ngày"
+  }
+ },
  " — {n} {w} против твоих {m}. Твой вызов побит!": " — {n} {w}, còn bạn {m} bước. Thử thách của bạn đã bị phá!",
  " — {n} {w}, у тебя {m}. Ты впереди 💪": " — {n} {w}, còn bạn {m} bước. Bạn đang dẫn trước 💪",
  " — тоже {n} {w}. Ничья!": " — cũng {n} {w}. Hòa!",
@@ -147,5 +154,9 @@ I18N.add({
  "Ходов: {n}": "Số bước: {n}",
  "Хотя бы 2 буквы": "Ít nhất 2 chữ cái",
  "Ягоды": "Quả mọng",
- "Язык": "Ngôn ngữ"
+ "Язык": "Ngôn ngữ",
+ "Удалить мои данные": "Xóa dữ liệu của tôi",
+ "Удалить прогресс, монеты и вызовы с сервера и с этого телефона? Это нельзя отменить.": "Xóa tiến trình, xu và thách đấu của bạn khỏi máy chủ và điện thoại này? Không thể hoàn tác.",
+ "Данные удалены": "Đã xóa dữ liệu",
+ "Политика конфиденциальности": "Chính sách quyền riêng tư"
 });
