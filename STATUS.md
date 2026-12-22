@@ -203,6 +203,6 @@
 - **Сборка под Android:** `vyhod-app/` (Capacitor 9, AdMob, покупки Google Play), собирается на GitHub (`vyhod-android.yml`): APK для проверки и AAB без подписи.
 - **51 язык:** `vyhod/i18n.js` + словари `vyhod/lang/<код>.js`; язык телефона, ручной выбор кнопкой 🌐, справа налево для ar/he/fa/ur. Новые строки: обернуть в `T()`, `node vyhod/tools/i18n-keys.js`, перевести во всех словарях, `node vyhod/tests/check-i18n.js`. Переводы машинные, носители не проверяли.
 - **Страница в магазине:** тексты `vyhod-app/store/listing/<код>.json`, значок и картинка `vyhod-app/art/` (рисует `scripts/make-icons.py`), скриншоты на всех языках — ветка `vyhod-shots` (снимает `vyhod-shots.yml`), шпаргалка `vyhod-app/store/PLAY-CONSOLE.md`.
-- **Политика конфиденциальности** `vyhod/privacy.html` (en + ru) и «Удалить мои данные» в игре (`vyhod_forget` в `005_vyhod.sql`). В политику нужно вписать почту вместо CONTACT_EMAIL.
+- **Политика конфиденциальности** `vyhod/privacy.html` (en + ru) и «Удалить мои данные» в игре (`vyhod_forget` в `005_vyhod.sql`). Почта для связи: asknova.ai.studio@gmail.com.
 
 **Дальше:** пульт со статистикой «Выхода» → проверка на телефоне → загрузочный ключ подписи → свои ID AdMob и товаров → слить `vyhod-play` в основную (тогда заработает ссылка на политику) → закрытый тест с 12 тестерами 14 дней.

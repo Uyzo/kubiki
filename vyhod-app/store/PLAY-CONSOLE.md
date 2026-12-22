@@ -6,7 +6,8 @@
 - Название пакета: `uz.uyzo.vyhod`
 - Приложение или игра: **игра**, категория **Головоломки (Puzzle)**
 - Платное или бесплатное: **бесплатное**, есть реклама и покупки в приложении
-- Политика конфиденциальности: `https://uyzo.github.io/kubiki/vyhod/privacy.html` (заработает после слияния ветки vyhod-play в main; перед этим вписать почту вместо CONTACT_EMAIL в vyhod/privacy.html)
+- Политика конфиденциальности: `https://uyzo.github.io/kubiki/vyhod/privacy.html` (заработает после слияния ветки vyhod-play в main)
+- Почта для связи (в карточке магазина и в политике): `asknova.ai.studio@gmail.com`
 
 ## Страница в магазине
 - Тексты на 51 языке: `vyhod-app/store/listing/<код>.json` (title — название до 30 знаков, short — краткое описание до 80, full — полное описание)
