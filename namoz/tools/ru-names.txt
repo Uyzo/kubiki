@@ -1,0 +1,123 @@
+CN Shanghai=Шанхай;Beijing=Пекин;Shenzhen=Шэньчжэнь;Guangzhou=Гуанчжоу;Chengdu=Чэнду;Tianjin=Тяньцзинь;Wuhan=Ухань;Dongguan=Дунгуань;Xi’an=Сиань;Nanjing=Нанкин;Hangzhou=Ханчжоу;Foshan=Фошань;Chongqing=Чунцин;Qingdao=Циндао;Shenyang=Шэньян;Harbin=Харбин;Dalian=Далянь;Xiamen=Сямынь;Jinan=Цзинань;Zhengzhou=Чжэнчжоу;Kunming=Куньмин;Ürümqi=Урумчи;Lanzhou=Ланьчжоу;Yinchuan=Иньчуань;Xining=Синин;Changsha=Чанша;Fuzhou=Фучжоу;Ningbo=Нинбо;Kashgar=Кашгар
+TW Taipei=Тайбэй;Kaohsiung=Гаосюн;Taichung=Тайчжун
+HK Hong Kong=Гонконг
+JP Tokyo=Токио;Osaka=Осака;Yokohama=Йокогама;Nagoya=Нагоя;Sapporo=Саппоро;Kyoto=Киото;Kobe=Кобе;Fukuoka=Фукуока;Hiroshima=Хиросима
+KR Seoul=Сеул;Busan=Пусан;Incheon=Инчхон;Daegu=Тэгу;Daejeon=Тэджон;Gwangju=Кванджу
+KP Pyongyang=Пхеньян
+TR Istanbul=Стамбул;Ankara=Анкара;İzmir=Измир;Bursa=Бурса;Adana=Адана;Gaziantep=Газиантеп;Konya=Конья;Antalya=Анталья;Kayseri=Кайсери;Mersin=Мерсин;Diyarbakır=Диярбакыр;Eskişehir=Эскишехир;Samsun=Самсун;Trabzon=Трабзон;Erzurum=Эрзурум;Malatya=Малатья;Van=Ван;Denizli=Денизли;Şanlıurfa=Шанлыурфа;Alanya=Аланья;Bodrum=Бодрум;Rize=Ризе;Sivas=Сивас;Kocaeli=Коджаэли
+PK Lahore=Лахор;Karachi=Карачи;Peshawar=Пешавар;Faisalabad=Фейсалабад;Rawalpindi=Равалпинди;Islamabad=Исламабад;Multan=Мултан;Quetta=Кветта;Hyderabad=Хайдарабад;Gujranwala=Гуджранвала;Sialkot=Сиялкот
+IN Mumbai=Мумбаи;Delhi=Дели;New Delhi=Нью-Дели;Bengaluru=Бангалор;Hyderabad=Хайдарабад;Ahmedabad=Ахмадабад;Chennai=Ченнаи;Kolkata=Калькутта;Surat=Сурат;Pune=Пуна;Jaipur=Джайпур;Kanpur=Канпур;Lucknow=Лакхнау;Nagpur=Нагпур;Indore=Индаур;Bhopal=Бхопал;Patna=Патна;Agra=Агра;Srinagar=Сринагар;Kochi=Кочи;Varanasi=Варанаси
+BD Dhaka=Дакка;Chattogram=Читтагонг;Khulna=Кхулна;Rajshahi=Раджшахи;Sylhet=Силхет
+LK Colombo=Коломбо
+NP Kathmandu=Катманду
+MV Male=Мале;Malé=Мале
+AF Kabul=Кабул;Kandahār=Кандагар;Kandahar=Кандагар;Herāt=Герат;Herat=Герат;Mazār-e Sharīf=Мазари-Шариф;Mazar-e Sharif=Мазари-Шариф;Jalālābād=Джелалабад;Kunduz=Кундуз
+IR Tehran=Тегеран;Mashhad=Мешхед;Isfahan=Исфахан;Karaj=Кередж;Tabriz=Тебриз;Shiraz=Шираз;Qom=Кум;Ahvaz=Ахваз;Rasht=Решт;Ardabil=Ардебиль
+IQ Baghdad=Багдад;Mosul=Мосул;Basrah=Басра;Al Başrah=Басра;Erbil=Эрбиль;Kirkuk=Киркук;Najaf=Наджаф;Karbala=Кербела
+SA Riyadh=Эр-Рияд;Jeddah=Джидда;Makkah=Мекка;Madinah=Медина;Dammam=Даммам;Ta’if=Эт-Таиф;Ta'if=Эт-Таиф;Tabuk=Табук
+AE Dubai=Дубай;Abu Dhabi=Абу-Даби;Sharjah=Шарджа;Ajman=Аджман;Al Ain City=Эль-Айн;Ras Al Khaimah City=Рас-эль-Хайма
+QA Doha=Доха
+KW Kuwait City=Эль-Кувейт
+BH Manama=Манама
+OM Muscat=Маскат;Salalah=Салала
+YE Sanaa=Сана;Aden=Аден
+JO Amman=Амман;Irbid=Ирбид;Zarqa=Эз-Зарка
+SY Damascus=Дамаск;Aleppo=Алеппо;Homs=Хомс;Latakia=Латакия
+LB Beirut=Бейрут;Tripoli=Триполи
+PS Gaza=Газа;East Jerusalem=Восточный Иерусалим;Hebron=Хеврон;Nablus=Наблус
+IL Jerusalem=Иерусалим;Tel Aviv=Тель-Авив;Haifa=Хайфа
+EG Cairo=Каир;Alexandria=Александрия;Giza=Гиза;Luxor=Луксор;Aswan=Асуан;Port Said=Порт-Саид;Suez=Суэц;Hurghada=Хургада;Sharm el-Sheikh=Шарм-эш-Шейх
+LY Tripoli=Триполи;Benghazi=Бенгази
+TN Tunis=Тунис;Sfax=Сфакс
+DZ Algiers=Алжир;Oran=Оран;Constantine=Константина
+MA Casablanca=Касабланка;Rabat=Рабат;Marrakesh=Марракеш;Fes=Фес;Fès=Фес;Tangier=Танжер;Agadir=Агадир
+SD Khartoum=Хартум;Omdurman=Омдурман
+ID Jakarta=Джакарта;Surabaya=Сурабая;Bekasi=Бекаси;Bandung=Бандунг;Medan=Медан;Depok=Депок;Tangerang=Тангеранг;Palembang=Палембанг;Semarang=Семаранг;Makassar=Макасар;Batam=Батам;Denpasar=Денпасар;Yogyakarta=Джокьякарта;Padang=Паданг;Banda Aceh=Банда-Ачех
+MY Kuala Lumpur=Куала-Лумпур;Johor Bahru=Джохор-Бару;George Town=Джорджтаун;Kota Kinabalu=Кота-Кинабалу
+SG Singapore=Сингапур
+BN Bandar Seri Begawan=Бандар-Сери-Бегаван
+TH Bangkok=Бангкок;Pattaya=Паттайя;Chiang Mai=Чиангмай;Phuket=Пхукет
+VN Ho Chi Minh City=Хошимин;Hanoi=Ханой;Da Nang=Дананг;Haiphong=Хайфон;Nha Trang=Нячанг
+PH Quezon City=Кесон-Сити;Manila=Манила;Davao=Давао
+MM Yangon=Янгон;Mandalay=Мандалай
+KH Phnom Penh=Пномпень
+LA Vientiane=Вьентьян
+MN Ulan Bator=Улан-Батор;Ulaanbaatar=Улан-Батор
+NG Lagos=Лагос;Kano=Кано;Ibadan=Ибадан;Abuja=Абуджа;Kaduna=Кадуна
+SN Dakar=Дакар
+ML Bamako=Бамако
+CI Abidjan=Абиджан
+GH Accra=Аккра;Kumasi=Кумаси
+CD Kinshasa=Киншаса
+ET Addis Ababa=Аддис-Абеба
+KE Nairobi=Найроби;Mombasa=Момбаса
+TZ Dar es Salaam=Дар-эс-Салам
+UG Kampala=Кампала
+SO Mogadishu=Могадишо;Hargeysa=Харгейса
+DJ Djibouti=Джибути
+NE Niamey=Ниамей
+TD N'Djamena=Нджамена
+BF Ouagadougou=Уагадугу
+GN Conakry=Конакри
+MR Nouakchott=Нуакшот
+ZA Johannesburg=Йоханнесбург;Cape Town=Кейптаун;Durban=Дурбан;Pretoria=Претория
+AO Luanda=Луанда
+GB London=Лондон;Birmingham=Бирмингем;Manchester=Манчестер;Liverpool=Ливерпуль;Leeds=Лидс;Glasgow=Глазго;Edinburgh=Эдинбург;Bradford=Брадфорд;Leicester=Лестер;Sheffield=Шеффилд;Bristol=Бристоль;Cardiff=Кардифф;Belfast=Белфаст
+IE Dublin=Дублин
+FR Paris=Париж;Marseille=Марсель;Lyon=Лион;Toulouse=Тулуза;Nice=Ницца;Strasbourg=Страсбург;Nantes=Нант;Bordeaux=Бордо;Lille=Лилль;Montpellier=Монпелье
+DE Berlin=Берлин;Hamburg=Гамбург;Munich=Мюнхен;Köln=Кёльн;Cologne=Кёльн;Frankfurt am Main=Франкфурт-на-Майне;Stuttgart=Штутгарт;Düsseldorf=Дюссельдорф;Dortmund=Дортмунд;Essen=Эссен;Leipzig=Лейпциг;Bremen=Бремен;Dresden=Дрезден;Hannover=Ганновер;Nuremberg=Нюрнберг;Duisburg=Дуйсбург;Mannheim=Мангейм;Bonn=Бонн
+AT Vienna=Вена;Graz=Грац;Linz=Линц;Salzburg=Зальцбург
+CH Zürich=Цюрих;Genève=Женева;Geneva=Женева;Bern=Берн;Basel=Базель
+NL Amsterdam=Амстердам;Rotterdam=Роттердам;The Hague=Гаага;Utrecht=Утрехт
+BE Brussels=Брюссель;Antwerpen=Антверпен;Gent=Гент;Liège=Льеж
+ES Madrid=Мадрид;Barcelona=Барселона;Valencia=Валенсия;Sevilla=Севилья;Málaga=Малага;Ceuta=Сеута;Melilla=Мелилья
+PT Lisbon=Лиссабон;Porto=Порту
+IT Rome=Рим;Milan=Милан;Naples=Неаполь;Turin=Турин;Bologna=Болонья;Florence=Флоренция;Venice=Венеция;Palermo=Палермо
+SE Stockholm=Стокгольм;Göteborg=Гётеборг;Malmö=Мальмё;Uppsala=Уппсала
+NO Oslo=Осло;Bergen=Берген
+DK Copenhagen=Копенгаген;Århus=Орхус
+FI Helsinki=Хельсинки;Tampere=Тампере;Turku=Турку
+EE Tallinn=Таллин;Tartu=Тарту
+LV Riga=Рига;Daugavpils=Даугавпилс
+LT Vilnius=Вильнюс;Kaunas=Каунас
+PL Warsaw=Варшава;Kraków=Краков;Łódź=Лодзь;Wrocław=Вроцлав;Poznań=Познань;Gdańsk=Гданьск
+CZ Prague=Прага;Brno=Брно
+SK Bratislava=Братислава
+HU Budapest=Будапешт
+RO Bucharest=Бухарест
+BG Sofia=София;Plovdiv=Пловдив;Varna=Варна
+RS Belgrade=Белград
+BA Sarajevo=Сараево
+HR Zagreb=Загреб
+SI Ljubljana=Любляна
+MK Skopje=Скопье
+AL Tirana=Тирана
+XK Pristina=Приштина;Prishtina=Приштина
+ME Podgorica=Подгорица
+GR Athens=Афины;Thessaloníki=Салоники
+CY Nicosia=Никосия;Limassol=Лимасол
+US New York City=Нью-Йорк;Brooklyn=Бруклин;Queens=Куинс;Manhattan=Манхэттен;The Bronx=Бронкс;Los Angeles=Лос-Анджелес;Chicago=Чикаго;Houston=Хьюстон;Philadelphia=Филадельфия;Phoenix=Финикс;San Antonio=Сан-Антонио;San Diego=Сан-Диего;Dallas=Даллас;San Francisco=Сан-Франциско;Seattle=Сиэтл;Washington=Вашингтон;Washington, D.C.=Вашингтон;Boston=Бостон;Detroit=Детройт;Miami=Майами;Atlanta=Атланта;Denver=Денвер;Dearborn=Дирборн;Minneapolis=Миннеаполис;Las Vegas=Лас-Вегас
+CA Toronto=Торонто;Montréal=Монреаль;Vancouver=Ванкувер;Calgary=Калгари;Ottawa=Оттава;Edmonton=Эдмонтон
+MX Mexico City=Мехико
+CU Havana=Гавана
+BR São Paulo=Сан-Паулу;Rio de Janeiro=Рио-де-Жанейро;Brasília=Бразилиа;Salvador=Салвадор
+AR Buenos Aires=Буэнос-Айрес
+CL Santiago=Сантьяго
+PE Lima=Лима
+CO Bogotá=Богота
+VE Caracas=Каракас
+EC Quito=Кито
+UY Montevideo=Монтевидео
+AU Sydney=Сидней;Melbourne=Мельбурн;Brisbane=Брисбен;Perth=Перт;Adelaide=Аделаида;Canberra=Канберра
+NZ Auckland=Окленд;Wellington=Веллингтон
+UA Kyiv=Киев;Kharkiv=Харьков;Odesa=Одесса;Dnipro=Днепр;Donetsk=Донецк;Lviv=Львов;Zaporizhzhya=Запорожье;Kryvyy Rih=Кривой Рог;Sevastopol=Севастополь;Mykolayiv=Николаев;Vinnytsya=Винница;Luhansk=Луганск;Simferopol=Симферополь;Chernihiv=Чернигов;Poltava=Полтава;Khmelnytskyi=Хмельницкий;Cherkasy=Черкассы;Chernivtsi=Черновцы;Zhytomyr=Житомир;Sumy=Сумы;Rivne=Ровно;Ivano-Frankivsk=Ивано-Франковск;Mariupol=Мариуполь;Ternopil=Тернополь;Lutsk=Луцк;Kherson=Херсон;Kerch=Керчь;Uzhhorod=Ужгород;Yalta=Ялта;Yevpatoriya=Евпатория;Feodosiya=Феодосия;Melitopol=Мелитополь
+AM Yerevan=Ереван;Gyumri=Гюмри
+GE Tbilisi=Тбилиси;Batumi=Батуми;Kutaisi=Кутаиси;Rustavi=Рустави;Sokhumi=Сухум
+MD Chisinau=Кишинёв;Tiraspol=Тирасполь;Bender=Бендеры;Bălţi=Бельцы
+BY Minsk=Минск;Homyel'=Гомель;Hrodna=Гродно;Vitebsk=Витебск;Mahilyow=Могилёв;Brest=Брест;Bobruysk=Бобруйск;Baranovichi=Барановичи;Barysaw=Борисов;Pinsk=Пинск;Mazyr=Мозырь;Lida=Лида;Orsha=Орша;Polotsk=Полоцк;Novopolotsk=Новополоцк;Soligorsk=Солигорск;Maladziečna=Молодечно;Zhlobin=Жлобин
+AZ Baku=Баку;Ganja=Гянджа;Sumgayit=Сумгаит;Mingachevir=Мингечевир;Lankaran=Ленкорань;Naxçıvan=Нахичевань;Sheki=Шеки;Şirvan=Ширван;Yevlakh=Евлах;Xaçmaz=Хачмаз;Khirdalan=Хырдалан
+KG Bishkek=Бишкек;Osh=Ош;Karakol=Каракол;Manas=Манас;Tokmok=Токмок;Jalal-Abad=Джалал-Абад;Naryn=Нарын;Talas=Талас;Uzgen=Узген;Balykchy=Балыкчи;Kara-Balta=Кара-Балта;Batken=Баткен;Kyzyl-Kyya=Кызыл-Кия
+TJ Dushanbe=Душанбе;Khujand=Худжанд;Kŭlob=Куляб;Bokhtar=Бохтар;Istaravshan=Истаравшан;Isfara=Исфара;Konibodom=Канибадам;Panjakent=Пенджикент;Tursunzoda=Турсунзаде;Vahdat=Вахдат;Khorugh=Хорог
+TM Ashgabat=Ашхабад;Türkmenabat=Туркменабад;Daşoguz=Дашогуз;Mary=Мары;Türkmenbaşy=Туркменбаши;Balkanabat=Балканабад;Bayramaly=Байрамали;Tejen=Теджен
+KZ Almaty=Алматы;Astana=Астана;Shymkent=Шымкент;Aktobe=Актобе;Oral=Уральск;Petropavl=Петропавловск;Ust-Kamenogorsk=Усть-Каменогорск;Taraz=Тараз;Karagandy=Караганда;Atyrau=Атырау;Aktau=Актау;Kostanay=Костанай;Kyzylorda=Кызылорда;Pavlodar=Павлодар;Semey=Семей;Turkistan=Туркестан;Zhezqazghan=Жезказган;Taldykorgan=Талдыкорган
+RU Moscow=Москва;Saint Petersburg=Санкт-Петербург;Kazan=Казань;Perm=Пермь;Tyumen=Тюмень;Astrakhan=Астрахань;Tver=Тверь;Stavropol=Ставрополь;Grozny=Грозный;Nalchik=Нальчик;Nazran=Назрань;Orël=Орёл;Magas=Магас;Artëm=Артём;Korolev=Королёв;Kiselëvsk=Киселёвск;Kolomna=Коломна;Bratsk=Братск;Sovetsk=Советск;Gorodets=Городец;Yubileyny=Юбилейный;Smolensk=Смоленск;Cherepovets=Череповец;Kuntsevo=Кунцево;Chertanovo Yuzhnoye=Чертаново Южное;Naberezhnyye Chelny=Набережные Челны

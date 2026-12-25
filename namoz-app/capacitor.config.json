@@ -1,0 +1,7 @@
+{
+  "appId": "uz.uyzo.namoz",
+  "appName": "Prayer Times",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0b1430" },
+  "plugins": { "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover" } }
+}
