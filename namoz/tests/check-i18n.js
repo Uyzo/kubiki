@@ -13,8 +13,10 @@ for (const l of (process.argv.length > 2 ? process.argv.slice(2) : LANGS.concat(
     if (!d) { err(l, 'нет I18N.add'); continue }
     for (const k of keys) { const v = d[k]; if (typeof v !== 'string' || !v.trim()) { err(l, 'нет перевода: ' + k); continue }
       if (ph(v) !== ph(k)) err(l, 'подстановки: ' + k + ' → ' + v); if (!CYRL.has(l) && /[А-Яа-яЁё]/.test(v)) err(l, 'кириллица: ' + v) }
-    for (const k of Object.keys(d)) if (k !== '_h' && !keys.includes(k)) err(l, 'лишний ключ: ' + k);
+    for (const k of Object.keys(d)) if (!['_h', '_m', '_w', '_ws', '_d'].includes(k) && !keys.includes(k)) err(l, 'лишний ключ: ' + k);
     if (!Array.isArray(d._h) || d._h.length !== 12 || d._h.some(x => !x || (!CYRL.has(l) && /[А-Яа-я]/.test(x)))) err(l, '_h: нужно 12 месяцев хиджры');
+    for (const [k, n] of [['_m', 12], ['_w', 7], ['_ws', 7]]) if (d[k] && (d[k].length !== n || d[k].some(x => !x))) err(l, k + ': нужно ' + n);
+    if (d._m && !(d._w && d._ws && /\{d\}.*\{m\}/.test(d._d || ''))) err(l, 'к _m нужны _w, _ws и _d');
     const names = ['Фаджр', 'Восход', 'Зухр', 'Аср', 'Магриб', 'Иша'].map(k => d[k]); if (new Set(names).size !== 6) err(l, 'названия намазов повторяются: ' + names.join(', '));
     for (const k of ['Сегодня', 'Месяц', 'Кибла', 'Зикр', 'Настройки']) if ([...(d[k] || '')].length > 14) err(l, 'подпись в меню длиннее 14: ' + d[k]);
   }

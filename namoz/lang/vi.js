@@ -107,5 +107,6 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Shafi’i, Maliki, Hanbali',
 'Экономия заряда может остановить напоминания.': 'Chế độ tiết kiệm pin có thể làm ngừng lời nhắc.',
 'Язык': 'Ngôn ngữ',
-_h: ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Sha’ban', 'Ramadan', 'Shawwal', 'Dhu al-Qi’dah', 'Dhu al-Hijjah']
+_h: ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Sha’ban', 'Ramadan', 'Shawwal', 'Dhu al-Qi’dah', 'Dhu al-Hijjah'],
+_ws: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"]
 });

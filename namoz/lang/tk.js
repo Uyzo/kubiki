@@ -107,5 +107,9 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Şafygy, mäliki, hanbaly',
 'Экономия заряда может остановить напоминания.': 'Batareýany tygşytlamak ýatlatmalary duruzyp biler.',
 'Язык': 'Dil',
-_h: ['Muharram', 'Sapar', 'Rabygyl-owwal', 'Rabygyl-ahyr', 'Jemadyl-owwal', 'Jemadyl-ahyr', 'Rejep', 'Şagban', 'Remezan', 'Şowwal', 'Zulkada', 'Zulhyjja']
+_h: ['Muharram', 'Sapar', 'Rabygyl-owwal', 'Rabygyl-ahyr', 'Jemadyl-owwal', 'Jemadyl-ahyr', 'Rejep', 'Şagban', 'Remezan', 'Şowwal', 'Zulkada', 'Zulhyjja'],
+_m: ["ýanwar", "fewral", "mart", "aprel", "maý", "iýun", "iýul", "awgust", "sentýabr", "oktýabr", "noýabr", "dekabr"],
+_w: ["ýekşenbe", "duşenbe", "sişenbe", "çarşenbe", "penşenbe", "anna", "şenbe"],
+_ws: ["ýek", "duş", "siş", "çar", "pen", "ann", "şen"],
+_d: "{d} {m}"
 });

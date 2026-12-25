@@ -107,5 +107,9 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Shafi’iyya, Malikiyya, Hanbaliyya',
 'Экономия заряда может остановить напоминания.': 'Tanadin baturi na iya dakatar da tunatarwa.',
 'Язык': 'Harshe',
-_h: ['Muharram', 'Safar', 'Rabi’ul Awwal', 'Rabi’us Sani', 'Jumada Ula', 'Jumada Sani', 'Rajab', 'Sha’aban', 'Ramadan', 'Shawwal', 'Zul Ƙi’ida', 'Zul Hijja']
+_h: ['Muharram', 'Safar', 'Rabi’ul Awwal', 'Rabi’us Sani', 'Jumada Ula', 'Jumada Sani', 'Rajab', 'Sha’aban', 'Ramadan', 'Shawwal', 'Zul Ƙi’ida', 'Zul Hijja'],
+_m: ["Janairu", "Faburairu", "Maris", "Afirilu", "Mayu", "Yuni", "Yuli", "Agusta", "Satumba", "Oktoba", "Nuwamba", "Disamba"],
+_w: ["Lahadi", "Litinin", "Talata", "Laraba", "Alhamis", "Jummaʼa", "Asabar"],
+_ws: ["Lah", "Lit", "Tal", "Lar", "Alh", "Jum", "Asa"],
+_d: "{d} {m}"
 });

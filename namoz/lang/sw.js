@@ -107,5 +107,6 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Shafi, Maliki, Hanbali',
 'Экономия заряда может остановить напоминания.': 'Kiokoa betri kinaweza kusimamisha vikumbusho.',
 'Язык': 'Lugha',
-_h: ['Muharram', 'Safar', 'Rabiul Awwal', 'Rabiul Thani', 'Jumadal Ula', 'Jumadal Akhira', 'Rajab', 'Shaaban', 'Ramadhani', 'Shawwal', 'Dhul Qaada', 'Dhul Hijja']
+_h: ['Muharram', 'Safar', 'Rabiul Awwal', 'Rabiul Thani', 'Jumadal Ula', 'Jumadal Akhira', 'Rajab', 'Shaaban', 'Ramadhani', 'Shawwal', 'Dhul Qaada', 'Dhul Hijja'],
+_ws: ["Jpl", "Jtt", "Jnn", "Jtn", "Alh", "Iju", "Jms"]
 });

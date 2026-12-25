@@ -107,5 +107,9 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Shafi, maliki, hanbeli',
 'Экономия заряда может остановить напоминания.': 'Kursimi i baterisë mund t’i ndalë kujtesat.',
 'Язык': 'Gjuha',
-_h: ['Muharrem', 'Safer', 'Rebiul-evel', 'Rebiul-ahir', 'Xhumadel-ula', 'Xhumadel-ahire', 'Rexheb', 'Shaban', 'Ramazan', 'Sheval', 'Dhul-kade', 'Dhul-hixhe']
+_h: ['Muharrem', 'Safer', 'Rebiul-evel', 'Rebiul-ahir', 'Xhumadel-ula', 'Xhumadel-ahire', 'Rexheb', 'Shaban', 'Ramazan', 'Sheval', 'Dhul-kade', 'Dhul-hixhe'],
+_m: ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"],
+_w: ["e diel", "e hënë", "e martë", "e mërkurë", "e enjte", "e premte", "e shtunë"],
+_ws: ["die", "hën", "mar", "mër", "enj", "pre", "sht"],
+_d: "{d} {m}"
 });

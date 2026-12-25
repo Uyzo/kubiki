@@ -38,7 +38,13 @@
     [['data-t-aria', 'aria-label'], ['data-t-ph', 'placeholder']].forEach(([m, a]) => doc.querySelectorAll('[' + m + ']').forEach(e => e.setAttribute(a, T(e.getAttribute(a)))));
   }
   const loc = lang + '-u-ca-gregory-nu-latn';
-  const df = (o, tz) => { o = Object.assign({ timeZone: tz || 'UTC' }, o); try { return new Intl.DateTimeFormat(loc, o) } catch (_) { return new Intl.DateTimeFormat('en-u-nu-latn', o) } };
+  // Во встроенном браузере Android нет дат для узбекского, казахского, татарского и ещё десятка языков («2027 M01»), поэтому их месяцы и дни недели — в словарях: _m, _w, _ws, _d
+  const df = (o, tz) => {
+    o = Object.assign({ timeZone: tz || 'UTC' }, o);
+    if (o.weekday === 'short' && dict._ws) return { format: t => dict._ws[new Date(t).getUTCDay()] };
+    if (dict._m && o.month) return { format: t => { t = new Date(t); const m = dict._m[t.getUTCMonth()]; if (o.year) return m + ' ' + t.getUTCFullYear(); const s = dict._d.replace('{d}', t.getUTCDate()).replace('{m}', m); return o.weekday ? dict._w[t.getUTCDay()] + (RTL[lang] ? '، ' : ', ') + s : s } };
+    try { return new Intl.DateTimeFormat(loc, o) } catch (_) { return new Intl.DateTimeFormat('en-u-nu-latn', o) }
+  };
   const hmonth = m => (lang === 'ru' ? RU_H : dict._h || RU_H)[m - 1];
   root.I18N = { lang, LANGS, rtl: !!RTL[lang], T, apply, df, hmonth, norm, set(c) { try { root.localStorage.setItem(KEY, c) } catch (_) {} root.location.reload() }, add(d) { dict = d } };
   root.T = T;

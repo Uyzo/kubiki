@@ -107,5 +107,9 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Shofeʼiy, molikiy, hanbaliy',
 'Экономия заряда может остановить напоминания.': 'Quvvat tejash rejimi eslatmalarni toʻxtatib qoʻyishi mumkin.',
 'Язык': 'Til',
-_h: ['Muharram', 'Safar', 'Rabiʼul avval', 'Rabiʼus soniy', 'Jumodul avval', 'Jumodus soniy', 'Rajab', 'Shaʼbon', 'Ramazon', 'Shavvol', 'Zulqaʼda', 'Zulhijja']
+_h: ['Muharram', 'Safar', 'Rabiʼul avval', 'Rabiʼus soniy', 'Jumodul avval', 'Jumodus soniy', 'Rajab', 'Shaʼbon', 'Ramazon', 'Shavvol', 'Zulqaʼda', 'Zulhijja'],
+_m: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
+_w: ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"],
+_ws: ["yak", "dush", "sesh", "chor", "pay", "jum", "shan"],
+_d: "{d}-{m}"
 });

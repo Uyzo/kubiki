@@ -21,7 +21,7 @@
   const day = d => C.times(S.place, d, opts());
   const h24 = () => S.h24 != null ? S.h24 : !/^h1[12]$/.test(new Intl.DateTimeFormat(navigator.language || 'ru', { hour: 'numeric' }).resolvedOptions().hourCycle || 'h23');
   function hm(ms) { const p = C.parts(ms, S.place.tz), m = String(p.minute).padStart(2, '0'); return h24() ? String(p.hour).padStart(2, '0') + ':' + m : (p.hour % 12 || 12) + ':' + m }
-  const ampm = ms => h24() ? '' : C.parts(ms, S.place.tz).hour < 12 ? ' AM' : ' PM';
+  const ampm = ms => h24() ? '' : ' ' + (I.lang === 'ar' ? ['ص', 'م'] : ['AM', 'PM'])[+(C.parts(ms, S.place.tz).hour >= 12)];
   const full = ms => hm(ms) + ampm(ms);
   function nextOf(t) { // ближайшее событие после момента t: сегодня или завтра
     const d = C.ymd(t, S.place.tz);
@@ -227,6 +227,9 @@
   mq.addEventListener('change', theme);
   const draw = { today, month, qibla: () => { compass(true); dial() }, zikr, more };
   function go(t) { const ch = t !== tab; tab = t; for (const k in draw) $('t-' + k).hidden = k !== t; document.querySelectorAll('nav button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false') }); if (t !== 'qibla') compass(false); if (ch) $('main').scrollTop = 0; theme(); draw[t](); tick() }
+  // Длинные подписи меню («Impostazioni», «Налаштування») чуть уменьшаем, чтобы не обрезались
+  function fitNav() { const b = $('nav'), a = [...b.querySelectorAll('span')]; for (let s = 12; s >= 8.5; s -= .5) { a.forEach(e => { e.style.fontSize = s + 'px' }); if (a.every(e => e.scrollWidth <= e.clientWidth)) break } }
+  window.addEventListener('resize', fitNav); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
   $('nav').onclick = e => { const b = e.target.closest('button'); if (b) { shift = mShift = 0; go(b.dataset.tab) } };
   $('city').onclick = () => cityPicker(); $('dPrev').onclick = () => { shift--; today() }; $('dNext').onclick = () => { shift++; today() };
   $('t-month').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { mShift += +b.dataset.m; month() } };
@@ -244,5 +247,5 @@
   function tick() { if (S.place) M.tick(now(), near()) }
   let lastD = ''; setInterval(() => { if (document.hidden || !S.place) return; const d = dkey(C.ymd(now(), S.place.tz)); if (d !== lastD) { if (lastD) schedule(); lastD = d } if (tab === 'today' && !shift) today(); tick() }, 5000);
   window.__n = { S, C, buildSchedule, nextOf, day, choose, cities, go, near }; // для проверок
-  M.init(S, save); save(); I.apply(document); theme(); go('today'); if (S.place) { schedule(); ask() }
+  M.init(S, save); save(); I.apply(document); theme(); fitNav(); go('today'); if (S.place) { schedule(); ask() }
 })();

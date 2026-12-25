@@ -107,5 +107,9 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Şafii, Maliki, Hənbəli',
 'Экономия заряда может остановить напоминания.': 'Enerjiyə qənaət rejimi xatırlatmaları dayandıra bilər.',
 'Язык': 'Dil',
-_h: ['Məhərrəm', 'Səfər', 'Rəbiüləvvəl', 'Rəbiülaxir', 'Cəmadiyüləvvəl', 'Cəmadiyülaxir', 'Rəcəb', 'Şaban', 'Ramazan', 'Şəvval', 'Zilqədə', 'Zilhiccə']
+_h: ['Məhərrəm', 'Səfər', 'Rəbiüləvvəl', 'Rəbiülaxir', 'Cəmadiyüləvvəl', 'Cəmadiyülaxir', 'Rəcəb', 'Şaban', 'Ramazan', 'Şəvval', 'Zilqədə', 'Zilhiccə'],
+_m: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"],
+_w: ["bazar", "bazar ertəsi", "çərşənbə axşamı", "çərşənbə", "cümə axşamı", "cümə", "şənbə"],
+_ws: ["B", "B.E.", "Ç.A.", "Ç.", "C.A.", "C.", "Ş."],
+_d: "{d} {m}"
 });

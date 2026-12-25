@@ -107,5 +107,9 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Şafiî, Malikî, Henbelî',
 'Экономия заряда может остановить напоминания.': 'Teserûfa pîlê dikare bîranînan rawestîne.',
 'Язык': 'Ziman',
-_h: ['Muherrem', 'Sefer', 'Rebîulewel', 'Rebîulaxir', 'Cemazîyelewel', 'Cemazîyelaxir', 'Receb', 'Şeban', 'Remezan', 'Şewal', 'Zîlqede', 'Zîlhîcce']
+_h: ['Muherrem', 'Sefer', 'Rebîulewel', 'Rebîulaxir', 'Cemazîyelewel', 'Cemazîyelaxir', 'Receb', 'Şeban', 'Remezan', 'Şewal', 'Zîlqede', 'Zîlhîcce'],
+_m: ["Çile", "Sibat", "Adar", "Nîsan", "Gulan", "Hezîran", "Tîrmeh", "Tebax", "Îlon", "Cotmeh", "Mijdar", "Berfanbar"],
+_w: ["yekşem", "duşem", "sêşem", "çarşem", "pêncşem", "în", "şemî"],
+_ws: ["yek", "du", "sê", "çar", "pên", "în", "şem"],
+_d: "{d} {m}"
 });

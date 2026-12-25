@@ -107,5 +107,9 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Šafijski, malikijski, hanbelijski',
 'Экономия заряда может остановить напоминания.': 'Štednja baterije može zaustaviti podsjetnike.',
 'Язык': 'Jezik',
-_h: ['Muharrem', 'Safer', 'Rebiul-evvel', 'Rebiul-ahir', 'Džumadel-ula', 'Džumadel-uhra', 'Redžeb', 'Ša’ban', 'Ramazan', 'Ševval', 'Zul-ka’de', 'Zul-hidždže']
+_h: ['Muharrem', 'Safer', 'Rebiul-evvel', 'Rebiul-ahir', 'Džumadel-ula', 'Džumadel-uhra', 'Redžeb', 'Ša’ban', 'Ramazan', 'Ševval', 'Zul-ka’de', 'Zul-hidždže'],
+_m: ["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"],
+_w: ["nedjelja", "ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota"],
+_ws: ["ned", "pon", "uto", "sri", "čet", "pet", "sub"],
+_d: "{d}. {m}"
 });

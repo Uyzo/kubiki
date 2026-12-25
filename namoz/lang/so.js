@@ -107,5 +107,9 @@ I18N.add({
 'Шафиитский, маликитский, ханбалитский': 'Shaafici, Maaliki, Xanbali',
 'Экономия заряда может остановить напоминания.': 'Badbaadinta batterigu way joojin kartaa xusuusinta.',
 'Язык': 'Luqadda',
-_h: ['Muxarram', 'Safar', 'Rabiicul Awal', 'Rabiicul Thaani', 'Jumaadal Uulaa', 'Jumaadal Aakhira', 'Rajab', 'Shacbaan', 'Ramadaan', 'Shawaal', 'Dul Qacda', 'Dul Xijja']
+_h: ['Muxarram', 'Safar', 'Rabiicul Awal', 'Rabiicul Thaani', 'Jumaadal Uulaa', 'Jumaadal Aakhira', 'Rajab', 'Shacbaan', 'Ramadaan', 'Shawaal', 'Dul Qacda', 'Dul Xijja'],
+_m: ["Janaayo", "Febraayo", "Maarso", "Abriil", "Maajo", "Juun", "Luuliyo", "Ogost", "Sebtembar", "Oktoobar", "Nofembar", "Desembar"],
+_w: ["Axad", "Isniin", "Talaado", "Arbaco", "Khamiis", "Jimco", "Sabti"],
+_ws: ["Axd", "Isn", "Tal", "Arb", "Kha", "Jim", "Sab"],
+_d: "{d} {m}"
 });
