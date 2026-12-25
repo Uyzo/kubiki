@@ -1,0 +1,51 @@
+# Сборка Pie or Lie под Android: APK для установки на телефон и AAB для Google Play.
+# Файлы появляются в «Artifacts» внизу страницы запуска и в ветке pie-builds.
+# AAB здесь без подписи: подписывается загрузочным ключом вне GitHub (ключа в репозитории нет).
+name: Сборка Pie or Lie под Android
+on:
+  push:
+    branches: [pie-play]
+    paths: ['pie/**', '!pie/tests/**', '!pie/tools/**', 'pie-app/**', 'fb.js', '.github/workflows/pie-android.yml']
+  workflow_dispatch:
+concurrency: { group: pie-android, cancel-in-progress: true }
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: pie-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm install
+      - run: npm run android:add
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+      - name: Версии Android SDK
+        run: grep -E 'minSdk|compileSdk|targetSdk' android/variables.gradle
+      - run: ./gradlew assembleDebug bundleRelease --no-daemon
+        working-directory: pie-app/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pie-android-${{ github.run_number }}
+          path: |
+            pie-app/android/app/build/outputs/apk/debug/*.apk
+            pie-app/android/app/build/outputs/bundle/release/*.aab
+      - name: Сборка в ветку pie-builds (без подписи и без секретов)
+        working-directory: .
+        run: |
+          mkdir -p /tmp/out && cp pie-app/android/app/build/outputs/bundle/release/app-release.aab /tmp/out/pie-unsigned.aab
+          cp pie-app/android/app/build/outputs/apk/debug/app-debug.apk /tmp/out/pie-debug.apk
+          echo "versionCode ${{ github.run_number }} · ${{ github.sha }}" > /tmp/out/VERSION.txt
+          cd /tmp/out && git init -q -b pie-builds && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Сборка ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pie-builds
