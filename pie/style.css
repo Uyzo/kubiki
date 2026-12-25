@@ -172,5 +172,5 @@ button.pill{border:0;box-shadow:none;min-height:44px;font-size:17px}
 @media (max-height:680px){.ehero,.ehero .hero{height:96px}#home{gap:8px}.logo{font-size:clamp(44px,15vw,64px)}.big{min-height:58px}}
 
 @media (min-height:740px){.pile{height:104px}.pile .card{width:70px;height:98px;border-radius:14px}.pile .card .ic{width:48px;height:48px}.order{font-size:27px;padding:8px 20px 8px 12px}.order .ic{width:54px;height:54px}.order small{font-size:14px}.msg{font-size:17px}.table{gap:14px}}
-@media (min-height:740px){.crowd .hero,.crowd>.hero:nth-child(3){height:min(62%,220px)}.crowd button{height:min(88%,310px)}.crowd .hero{margin:0 -26px}.crowd button .hero{margin:0}.crowd::before{height:38%}}
+@media (min-height:740px){.crowd .hero,.crowd>.hero:nth-child(3){height:min(52%,165px)}.crowd button{height:min(84%,245px)}.crowd .hero{margin:0 -12px}.crowd button .hero{margin:0}.crowd::before{height:38%}}
 .hd{position:relative}.day span{width:max-content}
