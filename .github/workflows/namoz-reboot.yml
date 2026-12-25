@@ -1,0 +1,23 @@
+# Временный разбор: напоминание после перезагрузки на Android 11. Берёт готовый APK из ветки namoz-ci.
+name: Next Salah, перезагрузка
+on:
+  push:
+    branches: [namoz]
+    paths: ['namoz-app/scripts/reboot-test.js', '.github/workflows/namoz-reboot.yml']
+permissions: { contents: write }
+jobs:
+  reboot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { mode: [plain, clock], api: [30, 33] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: git fetch --depth 1 origin namoz-ci && git show FETCH_HEAD:namoz-android/namoz-debug.apk > app.apk
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: '${{ matrix.api }}', target: google_apis, arch: x86_64, profile: pixel_6, disable-animations: true, script: 'node namoz-app/scripts/reboot-test.js app.apk rb ${{ matrix.mode }} || true' }
+      - run: |
+          cd rb && git init -q -b namoz-rb-${{ matrix.api }}-${{ matrix.mode }} && git add . && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Разбор перезагрузки"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD
