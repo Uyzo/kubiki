@@ -33,7 +33,7 @@
   function fakeAd() {
     return new Promise(res => {
       const d = root.document.createElement('div');
-      d.style.cssText = 'position:fixed;inset:0;z-index:99;background:#111;color:#fff;display:grid;place-items:center;font:700 20px system-ui';
+      d.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99;background:#111;color:#fff;display:grid;place-items:center;font:700 20px system-ui';
       d.textContent = 'AD · test · 3 s'; root.document.body.appendChild(d); setTimeout(() => { d.remove(); res(true) }, 3000);
     });
   }

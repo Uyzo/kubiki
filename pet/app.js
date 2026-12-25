@@ -114,7 +114,7 @@
   let joining = false;
   // смена клипа без мигания: новый кадр показываем, когда он загрузился
   let petReq = 0;
-  function showPet(o) { const n = ++petReq, d = el(Art.pet(o)), i = $('img', d), put = () => { if (n === petReq) petbox.replaceChildren(d) }; if (!petbox.firstChild) return put(); (i.decode ? i.decode() : Promise.resolve()).then(put, put) }
+  function showPet(o) { const n = ++petReq, d = el(Art.pet(o)), i = $('img', d), put = () => { if (n === petReq) { petbox.textContent = ''; petbox.append(d) } }; if (!petbox.firstChild) return put(); (i.decode ? i.decode() : Promise.resolve()).then(put, put) }
   function draw() {
     const c = cur(); if (!c) return joining ? null : start(); const s = c.st = Core.settle(c.st, now()); const st = Core.stage(s), t = part(), L = Core.leaves(s);
     const nt = frame(c); set('room', s.room + t + nt, () => { $('.rm').innerHTML = Art.room(s.room, t).replace(/<\/svg>$/, nt + '</svg>'); const g = $('.rm .note'); if (g) { g.style.cursor = 'pointer'; g.addEventListener('click', () => mail()) } });
