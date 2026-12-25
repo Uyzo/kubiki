@@ -1,0 +1,432 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-25 18:49:50.543   479   479 I ActivityManager: Memory class: 192
+12-25 18:49:53.788   479   507 I ActivityManager: Connection with lmkd established
+12-25 18:49:54.678   479   479 I ActivityManager: System now ready
+12-25 18:49:54.685   479   479 W ActivityManager: Too early to start/bind service in system_server: Phase=550 ComponentInfo{com.android.server.telecom/com.android.server.telecom.components.TelecomService}
+12-25 18:49:54.686   479   479 W ActivityManager: Too early to start/bind service in system_server: Phase=550 ComponentInfo{com.android.server.telecom/com.android.server.telecom.components.TelecomService}
+12-25 18:49:54.704   479   506 I ActivityManager: Start proc 619:com.android.bluetooth/1002 for service {com.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+12-25 18:49:54.747   479   506 I ActivityManager: Start proc 633:com.android.systemui/u0a157 for service {com.android.systemui/com.android.systemui.ImageWallpaper}
+12-25 18:49:54.782   479   506 I ActivityManager: Start proc 665:WebViewLoader-x86/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for null
+12-25 18:49:54.787   479   506 I ActivityManager: Start proc 680:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for null
+12-25 18:49:54.862   479   607 I ActivityManager: Process WebViewLoader-x86 (pid 665) has died: psvc PER 
+12-25 18:49:54.949   479   479 W AlarmManager: Unrecognized alarm listener com.android.server.stats.StatsCompanionService$AnomalyAlarmListener@8c8a9eb
+12-25 18:49:54.949   479   479 W AlarmManager: Unrecognized alarm listener com.android.server.stats.StatsCompanionService$PullingAlarmListener@7f82348
+12-25 18:49:54.949   479   479 W AlarmManager: Unrecognized alarm listener com.android.server.stats.StatsCompanionService$PeriodicAlarmListener@11725e1
+12-25 18:49:54.962   479   479 I ActivityManager: Current user:0
+12-25 18:49:54.972   479   506 I ActivityManager: Start proc 754:com.android.networkstack.process/1073 for service {com.google.android.networkstack/com.android.server.NetworkStackService}
+12-25 18:49:55.028   479   607 I ActivityManager: Process WebViewLoader-x86_64 (pid 680) has died: psvc PER 
+12-25 18:49:55.084   479   506 I ActivityManager: Start proc 817:com.android.se/1068 for added application com.android.se
+12-25 18:49:55.113   479   506 W ActivityManager: Slow operation: 73ms so far, now at startProcess: returned from zygote!
+12-25 18:49:55.113   479   506 W ActivityManager: Slow operation: 73ms so far, now at startProcess: done updating battery stats
+12-25 18:49:55.113   479   506 W ActivityManager: Slow operation: 73ms so far, now at startProcess: building log message
+12-25 18:49:55.113   479   506 I ActivityManager: Start proc 848:com.android.phone/1001 for added application com.android.phone
+12-25 18:49:55.113   479   506 W ActivityManager: Slow operation: 73ms so far, now at startProcess: starting to update pids map
+12-25 18:49:55.113   479   506 W ActivityManager: Slow operation: 73ms so far, now at startProcess: done updating pids map
+12-25 18:49:55.136   479   506 I ActivityManager: Start proc 867:com.android.settings/1000 for top-activity {com.android.settings/com.android.settings.FallbackHome}
+12-25 18:49:55.177   479   506 W ActivityManager: Slow operation: 83ms so far, now at startProcess: returned from zygote!
+12-25 18:49:55.177   479   506 W ActivityManager: Slow operation: 83ms so far, now at startProcess: done updating battery stats
+12-25 18:49:55.177   479   506 W ActivityManager: Slow operation: 83ms so far, now at startProcess: building log message
+12-25 18:49:55.177   479   506 I ActivityManager: Start proc 893:com.google.android.ext.services/u0a160 for service {com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl}
+12-25 18:49:55.177   479   506 W ActivityManager: Slow operation: 83ms so far, now at startProcess: starting to update pids map
+12-25 18:49:55.177   479   506 W ActivityManager: Slow operation: 83ms so far, now at startProcess: done updating pids map
+12-25 18:49:55.238   633   633 W AlarmManager: Unrecognized alarm listener com.android.systemui.keyguard.-$$Lambda$KeyguardSliceProvider$IhzByd8TsqFuOrSyuGurVskyPLo@a313be3
+12-25 18:49:55.318   479   479 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener } U=0: not found
+12-25 18:49:55.464   479   506 I ActivityManager: Start proc 982:com.google.android.apps.nexuslauncher/u0a154 for service {com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService}
+12-25 18:49:55.725   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.bluetooth.adapter.action.STATE_CHANGED flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:49:55.826   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.bluetooth.adapter.action.STATE_CHANGED flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:49:55.860   479  1045 W ActivityManager: Receiver with filter android.content.IntentFilter@304b744 already registered for pid 633, callerPackage is com.android.systemui
+12-25 18:49:56.204   479   506 I ActivityManager: Start proc 1110:com.google.android.gms.persistent/u0a122 for broadcast {com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}
+12-25 18:49:57.053   479   506 I ActivityManager: Start proc 1150:com.google.android.cellbroadcastreceiver/u0a164 for broadcast {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver}
+12-25 18:49:57.208   479   506 I ActivityManager: Start proc 1178:com.google.android.gms/u0a122 for service {com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}
+12-25 18:49:57.944   479   506 I ActivityManager: Start proc 1220:com.android.dialer/u0a118 for broadcast {com.android.dialer/com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver}
+12-25 18:49:57.967   479   499 I ActivityManager: About to commit checkpoint
+12-25 18:49:58.110   479   506 W ActivityManager: Slow operation: 134ms so far, now at startProcess: returned from zygote!
+12-25 18:49:58.118   479   506 W ActivityManager: Slow operation: 141ms so far, now at startProcess: done updating battery stats
+12-25 18:49:58.118   479   506 W ActivityManager: Slow operation: 141ms so far, now at startProcess: building log message
+12-25 18:49:58.118   479   506 I ActivityManager: Start proc 1242:com.google.android.inputmethod.latin/u0a131 for service {com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME}
+12-25 18:49:58.118   479   506 W ActivityManager: Slow operation: 141ms so far, now at startProcess: starting to update pids map
+12-25 18:49:58.121   479   506 W ActivityManager: Slow operation: 144ms so far, now at startProcess: done updating pids map
+12-25 18:49:58.126   479   499 I ActivityManager: User 0 state changed from BOOTING to RUNNING_LOCKED
+12-25 18:49:58.127   479   499 W ActivityManager: UserLifecycleEvent 4 received without an active userJourneySession.
+12-25 18:49:58.141   479   499 W ActivityManager: UserLifecycleEvent 5 received without an active userJourneySession.
+12-25 18:49:58.142   479   499 D ActivityManager: Started unlocking user 0
+12-25 18:49:58.142   479   499 D ActivityManager: Unlocking user 0 progress 0
+12-25 18:49:58.142   479   499 D ActivityManager: Unlocking user 0 progress 5
+12-25 18:49:58.290   479   506 W ActivityManager: Slow operation: 169ms so far, now at startProcess: returned from zygote!
+12-25 18:49:58.308   479   506 W ActivityManager: Slow operation: 188ms so far, now at startProcess: done updating battery stats
+12-25 18:49:58.308   479   506 W ActivityManager: Slow operation: 188ms so far, now at startProcess: building log message
+12-25 18:49:58.308   479   506 I ActivityManager: Start proc 1265:com.google.android.apps.wellbeing/u0a113 for on-hold
+12-25 18:49:58.308   479   506 W ActivityManager: Slow operation: 188ms so far, now at startProcess: starting to update pids map
+12-25 18:49:58.308   479   506 W ActivityManager: Slow operation: 188ms so far, now at startProcess: done updating pids map
+12-25 18:49:58.994   479  1140 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:49:59.149   479   506 I ActivityManager: Start proc 1310:android.process.acore/u0a79 for content provider {com.android.providers.blockednumber/com.android.providers.blockednumber.BlockedNumberProvider}
+12-25 18:49:59.238   479   496 I ActivityManager: User 0 state changed from RUNNING_LOCKED to RUNNING_UNLOCKING
+12-25 18:49:59.238   479   496 D ActivityManager: Unlocking user 0 progress 20
+12-25 18:49:59.321   479   506 I ActivityManager: Start proc 1336:com.google.android.providers.media.module/u0a161 for service {com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+12-25 18:49:59.367   479   506 I ActivityManager: Start proc 1357:com.google.android.googlequicksearchbox:interactor/u0a123 for service {com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService}
+12-25 18:49:59.367   479   479 W ActivityManager: Unable to start service Intent { act=android.service.contentcapture.ContentCaptureService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService } U=0: not found
+12-25 18:49:59.368   479   479 W ActivityManager: Unable to start service Intent { act=android.service.contentcapture.ContentCaptureService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService } U=0: not found
+12-25 18:49:59.368   479   479 W ActivityManager: Unable to start service Intent { act=android.service.systemcaptions.SystemCaptionsManagerService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.captions.SystemCaptionsManagerService } U=0: not found
+12-25 18:49:59.369   479   505 W ActivityManager: UserLifecycleEvent 5 received without an active userJourneySession.
+12-25 18:49:59.369   479   505 W ActivityManager: UserLifecycleEvent 6 received without an active userJourneySession.
+12-25 18:49:59.369   479   505 I ActivityManager: User 0 state changed from RUNNING_UNLOCKING to RUNNING_UNLOCKED
+12-25 18:49:59.428   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.fileprovider className=com.google.android.gms.common.app.GmsFileProvider}
+12-25 18:49:59.428   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.appstate className=com.google.android.gms.appstate.provider.AppStateContentProvider}
+12-25 18:49:59.428   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.auth.accountstate className=com.google.android.gms.auth.account.be.accountstate.AccountStateContentProvider}
+12-25 18:49:59.428   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.auth.confirm className=com.google.android.gms.auth.account.be.accountstate.CredentialStateContentProvider}
+12-25 18:49:59.428   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.auth.accounts className=com.google.android.gms.auth.account.be.legacy.AccountContentProvider}
+12-25 18:49:59.428   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.auth.proximity.multidevice.settings.provider className=com.google.android.gms.auth.proximity.multidevice.SettingsContentProvider}
+12-25 18:49:59.428   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.chromesync className=com.google.android.gms.chromesync.sync.SyncContentProvider}
+12-25 18:49:59.428   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.download className=com.google.android.gms.common.download.provider.DownloadsProvider}
+12-25 18:49:59.428   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.common.stats.net.contentprovider className=com.google.android.gms.common.stats.net.contentprovider.NetworkUsageContentProvider}
+12-25 18:49:59.429   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms className=com.google.android.gms.app.search.GmsSearchIndexablesProvider}
+12-25 18:49:59.429   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.drive.sync className=com.google.android.gms.drive.metadata.sync.syncadapter.StubContentProvider}
+12-25 18:49:59.429   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.fitness className=com.google.android.gms.fitness.sync.FitnessContentProvider}
+12-25 18:49:59.429   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.fonts className=com.google.android.gms.fonts.provider.FontsProvider}
+12-25 18:49:59.429   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.games.background className=com.google.android.gms.games.chimera.GamesContentProviderProxy}
+12-25 18:49:59.429   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.games className=com.google.android.gms.games.provider.NotificationStubContentProvider}
+12-25 18:49:59.429   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.icing.indexapi className=com.google.android.gms.icing.indexapi.IndexApiContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.icing.proxy.sms className=com.google.android.gms.icing.proxy.SmsContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.icing.proxy.apps className=com.google.android.gms.icing.proxy.AppsContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.icing.proxy className=com.google.android.gms.icing.proxy.InternalIcingCorporaProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.instantapps.provider.api className=com.google.android.gms.instantapps.routing.InstantAppsContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.location.preferences className=com.google.android.gms.location.preferences.LocationPreferencesContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.location.internal className=com.google.android.location.internal.LocationContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.location.reporting className=com.google.android.location.reporting.service.utils.ReportingContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.matchstick.dataprovider className=com.google.android.gms.matchstick.data.DatabaseProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.matchstick.appdataprovider className=com.google.android.gms.matchstick.data.AppDataProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.lighter.data className=com.google.android.gms.matchstick.data.LighterContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.nearby.fastpair className=com.google.android.gms.nearby.discovery.fastpair.slice.FastPairSliceProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.update.phone className=com.google.android.gms.update.OtaSuggestionSummaryProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.people className=com.google.android.gms.people.service.PeopleContentProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.people.gal.provider className=com.google.android.gms.people.service.galprovider.PeopleGalProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.plus;com.google.android.gms.plus.action className=com.google.android.gms.plus.provider.PlusProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.reminders className=com.google.android.gms.reminders.provider.RemindersProvider}
+12-25 18:49:59.430   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.security.provider className=com.google.android.gms.security.provider.SecurityProvider}
+12-25 18:49:59.431   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.subscribedfeeds className=com.google.android.gms.subscribedfeeds.GmsSubscribedFeedsProvider}
+12-25 18:49:59.431   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.thunderbird.config className=com.google.android.gms.thunderbird.config.EmergencyConfigContentProvider}
+12-25 18:49:59.431   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.thunderbird.settings className=com.google.android.gms.thunderbird.settings.ThunderbirdSettingsContentProvider}
+12-25 18:49:59.431   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.trustagent.framework.model.be.provider className=com.google.android.gms.trustagent.framework.model.be.ModelContentProvider}
+12-25 18:49:59.431   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.wallet className=com.google.android.gms.wallet.setupwizard.PaymentsSetupWizardSuggestionStateProvider}
+12-25 18:49:59.431   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.chimera.container.sharedmoduleprovider className=com.google.android.gms.chimera.container.SharedModuleProvider}
+12-25 18:49:59.431   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.lifecycle-process className=android.arch.lifecycle.ProcessLifecycleOwnerInitializer}
+12-25 18:49:59.432   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.android.dialer.files className=android.support.v4.content.FileProvider}
+12-25 18:49:59.432   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.android.dialer.blocking.filterednumberprovider className=com.android.dialer.blocking.FilteredNumberProvider}
+12-25 18:49:59.432   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.android.dialer.annotatedcalllog className=com.android.dialer.calllog.database.AnnotatedCallLogContentProvider}
+12-25 18:49:59.432   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.android.dialer.phonelookuphistory className=com.android.dialer.phonelookup.database.PhoneLookupHistoryContentProvider}
+12-25 18:49:59.432   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.android.dialer.preferredsimfallback className=com.android.dialer.preferredsim.impl.PreferredSimFallbackProvider}
+12-25 18:49:59.432   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.fileprovider className=com.google.android.gms.common.app.GmsFileProvider}
+12-25 18:49:59.432   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.appstate className=com.google.android.gms.appstate.provider.AppStateContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.auth.accountstate className=com.google.android.gms.auth.account.be.accountstate.AccountStateContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.auth.confirm className=com.google.android.gms.auth.account.be.accountstate.CredentialStateContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.auth.accounts className=com.google.android.gms.auth.account.be.legacy.AccountContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.auth.proximity.multidevice.settings.provider className=com.google.android.gms.auth.proximity.multidevice.SettingsContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.chromesync className=com.google.android.gms.chromesync.sync.SyncContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.download className=com.google.android.gms.common.download.provider.DownloadsProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.common.stats.net.contentprovider className=com.google.android.gms.common.stats.net.contentprovider.NetworkUsageContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms className=com.google.android.gms.app.search.GmsSearchIndexablesProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.drive.sync className=com.google.android.gms.drive.metadata.sync.syncadapter.StubContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.fitness className=com.google.android.gms.fitness.sync.FitnessContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.fonts className=com.google.android.gms.fonts.provider.FontsProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.games.background className=com.google.android.gms.games.chimera.GamesContentProviderProxy}
+12-25 18:49:59.433   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.games className=com.google.android.gms.games.provider.NotificationStubContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.icing.indexapi className=com.google.android.gms.icing.indexapi.IndexApiContentProvider}
+12-25 18:49:59.433   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.icing.proxy.sms className=com.google.android.gms.icing.proxy.SmsContentProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.icing.proxy.apps className=com.google.android.gms.icing.proxy.AppsContentProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.icing.proxy className=com.google.android.gms.icing.proxy.InternalIcingCorporaProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.instantapps.provider.api className=com.google.android.gms.instantapps.routing.InstantAppsContentProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.location.preferences className=com.google.android.gms.location.preferences.LocationPreferencesContentProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.location.internal className=com.google.android.location.internal.LocationContentProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.location.reporting className=com.google.android.location.reporting.service.utils.ReportingContentProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.matchstick.dataprovider className=com.google.android.gms.matchstick.data.DatabaseProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.matchstick.appdataprovider className=com.google.android.gms.matchstick.data.AppDataProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.lighter.data className=com.google.android.gms.matchstick.data.LighterContentProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.nearby.fastpair className=com.google.android.gms.nearby.discovery.fastpair.slice.FastPairSliceProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.update.phone className=com.google.android.gms.update.OtaSuggestionSummaryProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.people className=com.google.android.gms.people.service.PeopleContentProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.people.gal.provider className=com.google.android.gms.people.service.galprovider.PeopleGalProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.plus;com.google.android.gms.plus.action className=com.google.android.gms.plus.provider.PlusProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.reminders className=com.google.android.gms.reminders.provider.RemindersProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.security.provider className=com.google.android.gms.security.provider.SecurityProvider}
+12-25 18:49:59.434   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.subscribedfeeds className=com.google.android.gms.subscribedfeeds.GmsSubscribedFeedsProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.thunderbird.config className=com.google.android.gms.thunderbird.config.EmergencyConfigContentProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.thunderbird.settings className=com.google.android.gms.thunderbird.settings.ThunderbirdSettingsContentProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Skipping ContentProviderInfo{name=com.google.android.gms.trustagent.framework.model.be.provider className=com.google.android.gms.trustagent.framework.model.be.ModelContentProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.wallet className=com.google.android.gms.wallet.setupwizard.PaymentsSetupWizardSuggestionStateProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.chimera.container.sharedmoduleprovider className=com.google.android.gms.chimera.container.SharedModuleProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.gms.lifecycle-process className=android.arch.lifecycle.ProcessLifecycleOwnerInitializer}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.apps.nexuslauncher.appssearch className=com.google.android.apps.nexuslauncher.search.AppSearchProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.apps.nexuslauncher.settings className=com.android.launcher3.LauncherProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.apps.nexuslauncher className=com.android.quickstep.LauncherSearchIndexablesProvider}
+12-25 18:49:59.435   479   505 V ActivityManager: Installing ContentProviderInfo{name=com.google.android.apps.nexuslauncher.overview.fileprovider className=androidx.core.content.FileProvider}
+12-25 18:49:59.436   479   505 I ActivityManager: Posting BOOT_COMPLETED user #0
+12-25 18:49:59.438   479   607 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating battery stats
+12-25 18:49:59.438   479   607 W ActivityManager: Slow operation: 69ms so far, now at startProcess: building log message
+12-25 18:49:59.438   479   607 I ActivityManager: Start proc 1364:com.android.ims.rcsservice/1001 for added application com.android.ims.rcsservice
+12-25 18:49:59.438   479   607 W ActivityManager: Slow operation: 69ms so far, now at startProcess: starting to update pids map
+12-25 18:49:59.439   479   607 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating pids map
+12-25 18:49:59.441   479   506 W ActivityManager: Slow operation: 70ms so far, now at startProcess: asking zygote to start proc
+12-25 18:49:59.490   479   506 W ActivityManager: Slow operation: 120ms so far, now at startProcess: returned from zygote!
+12-25 18:49:59.491   479   505 W ActivityManager: UserLifecycleEvent 6 received without an active userJourneySession.
+12-25 18:49:59.564   479   506 W ActivityManager: Slow operation: 164ms so far, now at startProcess: done updating battery stats
+12-25 18:49:59.564   479   506 W ActivityManager: Slow operation: 194ms so far, now at startProcess: building log message
+12-25 18:49:59.564   479   506 I ActivityManager: Start proc 1398:com.android.emulator.multidisplay/1000 for added application com.android.emulator.multidisplay
+12-25 18:49:59.564   479   506 W ActivityManager: Slow operation: 194ms so far, now at startProcess: starting to update pids map
+12-25 18:49:59.564   479   506 W ActivityManager: Slow operation: 194ms so far, now at startProcess: done updating pids map
+12-25 18:49:59.564   479   506 W ActivityManager: Slow operation: 124ms so far, now at startProcess: asking zygote to start proc
+12-25 18:49:59.582   479   506 W ActivityManager: Slow operation: 141ms so far, now at startProcess: returned from zygote!
+12-25 18:49:59.629   479  1416 W ActivityManager: Slow operation: 55ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+12-25 18:49:59.631   479   506 W ActivityManager: Slow operation: 190ms so far, now at startProcess: done updating battery stats
+12-25 18:49:59.631   479   506 W ActivityManager: Slow operation: 190ms so far, now at startProcess: building log message
+12-25 18:49:59.631   479   506 I ActivityManager: Start proc 1431:com.google.process.gservices/u0a122 for content provider {com.google.android.gsf/com.google.android.gsf.gservices.GservicesProvider}
+12-25 18:49:59.631   479   506 W ActivityManager: Slow operation: 190ms so far, now at startProcess: starting to update pids map
+12-25 18:49:59.631   479   506 W ActivityManager: Slow operation: 190ms so far, now at startProcess: done updating pids map
+12-25 18:49:59.631   479   506 W ActivityManager: Slow operation: 64ms so far, now at startProcess: asking zygote to start proc
+12-25 18:49:59.671   479   506 W ActivityManager: Slow operation: 104ms so far, now at startProcess: returned from zygote!
+12-25 18:49:59.671   479   506 W ActivityManager: Slow operation: 104ms so far, now at startProcess: done updating battery stats
+12-25 18:49:59.671   479   506 W ActivityManager: Slow operation: 104ms so far, now at startProcess: building log message
+12-25 18:49:59.671   479   506 I ActivityManager: Start proc 1460:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-25 18:49:59.671   479   506 W ActivityManager: Slow operation: 104ms so far, now at startProcess: starting to update pids map
+12-25 18:49:59.671   479   506 W ActivityManager: Slow operation: 104ms so far, now at startProcess: done updating pids map
+12-25 18:49:59.671   479   506 W ActivityManager: Slow operation: 103ms so far, now at startProcess: asking zygote to start proc
+12-25 18:49:59.794   479   506 W ActivityManager: Slow operation: 225ms so far, now at startProcess: returned from zygote!
+12-25 18:49:59.794   479   506 W ActivityManager: Slow operation: 225ms so far, now at startProcess: done updating battery stats
+12-25 18:49:59.794   479   506 W ActivityManager: Slow operation: 225ms so far, now at startProcess: building log message
+12-25 18:49:59.794   479   506 I ActivityManager: Start proc 1473:com.google.android.setupwizard/u0a115 for service {com.google.android.setupwizard/com.google.android.setupwizard.logging.ClearcutLogsUploaderService}
+12-25 18:49:59.794   479   506 W ActivityManager: Slow operation: 225ms so far, now at startProcess: starting to update pids map
+12-25 18:49:59.794   479   506 W ActivityManager: Slow operation: 225ms so far, now at startProcess: done updating pids map
+12-25 18:49:59.936   479   967 W ActivityManager: Slow operation: 94ms so far, now at getContentProviderImpl: after resolveContentProvider
+12-25 18:49:59.936   479   967 W ActivityManager: Slow operation: 94ms so far, now at getContentProviderImpl: got app info for user
+12-25 18:49:59.936   479   967 W ActivityManager: Slow operation: 94ms so far, now at getContentProviderImpl: before checkContentProviderPermission
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 95ms so far, now at getContentProviderImpl: after checkContentProviderPermission
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 95ms so far, now at getContentProviderImpl: before getProviderByClass
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 95ms so far, now at getContentProviderImpl: after getProviderByClass
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 95ms so far, now at getContentProviderImpl: before getApplicationInfo
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 95ms so far, now at getContentProviderImpl: after getApplicationInfo
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 96ms so far, now at getContentProviderImpl: now have ContentProviderRecord
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 96ms so far, now at getContentProviderImpl: before set stopped state
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 96ms so far, now at getContentProviderImpl: after set stopped state
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 96ms so far, now at getContentProviderImpl: looking for process record
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 96ms so far, now at getContentProviderImpl: scheduling install
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 96ms so far, now at getContentProviderImpl: updating data structures
+12-25 18:49:59.937   479   967 W ActivityManager: Slow operation: 96ms so far, now at getContentProviderImpl: done!
+12-25 18:50:00.009   479   506 W ActivityManager: Slow operation: 62ms so far, now at startProcess: returned from zygote!
+12-25 18:50:00.009   479   506 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating battery stats
+12-25 18:50:00.009   479   506 W ActivityManager: Slow operation: 62ms so far, now at startProcess: building log message
+12-25 18:50:00.009   479   506 I ActivityManager: Start proc 1544:com.google.android.apps.youtube.music/u0a139 for service {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.mediabrowser.MusicBrowserService}
+12-25 18:50:00.009   479   506 W ActivityManager: Slow operation: 62ms so far, now at startProcess: starting to update pids map
+12-25 18:50:00.009   479   506 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating pids map
+12-25 18:50:00.009   479   506 W ActivityManager: Slow operation: 55ms so far, now at startProcess: asking zygote to start proc
+12-25 18:50:00.012   479   506 W ActivityManager: Slow operation: 59ms so far, now at startProcess: returned from zygote!
+12-25 18:50:00.012   479   506 W ActivityManager: Slow operation: 59ms so far, now at startProcess: done updating battery stats
+12-25 18:50:00.012   479   506 W ActivityManager: Slow operation: 59ms so far, now at startProcess: building log message
+12-25 18:50:00.012   479   506 I ActivityManager: Start proc 1552:com.google.android.googlequicksearchbox:search/u0a123 for service {com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.mediabrowser.PodcastsMediaBrowserService}
+12-25 18:50:00.012   479   506 W ActivityManager: Slow operation: 59ms so far, now at startProcess: starting to update pids map
+12-25 18:50:00.012   479   506 W ActivityManager: Slow operation: 59ms so far, now at startProcess: done updating pids map
+12-25 18:50:00.012   479   506 W ActivityManager: Slow operation: 58ms so far, now at startProcess: asking zygote to start proc
+12-25 18:50:00.062   479   506 W ActivityManager: Slow operation: 108ms so far, now at startProcess: returned from zygote!
+12-25 18:50:00.062   479   506 W ActivityManager: Slow operation: 108ms so far, now at startProcess: done updating battery stats
+12-25 18:50:00.062   479   506 W ActivityManager: Slow operation: 108ms so far, now at startProcess: building log message
+12-25 18:50:00.062   479   506 I ActivityManager: Start proc 1585:com.google.android.youtube/u0a147 for service {com.google.android.youtube/com.google.android.apps.youtube.app.extensions.mediabrowser.impl.MainAppMediaBrowserService}
+12-25 18:50:00.062   479   506 W ActivityManager: Slow operation: 108ms so far, now at startProcess: starting to update pids map
+12-25 18:50:00.062   479   506 W ActivityManager: Slow operation: 108ms so far, now at startProcess: done updating pids map
+12-25 18:50:00.598   479   506 W ActivityManager: Slow operation: 116ms so far, now at startProcess: returned from zygote!
+12-25 18:50:00.623   479   506 W ActivityManager: Slow operation: 141ms so far, now at startProcess: done updating battery stats
+12-25 18:50:00.623   479   506 W ActivityManager: Slow operation: 141ms so far, now at startProcess: building log message
+12-25 18:50:00.623   479   506 I ActivityManager: Start proc 1657:com.google.process.gapps/u0a122 for content provider {com.google.android.gsf/com.google.android.gsf.settings.GoogleSettingsProvider}
+12-25 18:50:00.623   479   506 W ActivityManager: Slow operation: 141ms so far, now at startProcess: starting to update pids map
+12-25 18:50:00.623   479   506 W ActivityManager: Slow operation: 141ms so far, now at startProcess: done updating pids map
+12-25 18:50:00.623   479   506 W ActivityManager: Slow operation: 131ms so far, now at startProcess: asking zygote to start proc
+12-25 18:50:00.679   479   506 W ActivityManager: Slow operation: 188ms so far, now at startProcess: returned from zygote!
+12-25 18:50:00.703   479   506 W ActivityManager: Slow operation: 212ms so far, now at startProcess: done updating battery stats
+12-25 18:50:00.704   479   506 W ActivityManager: Slow operation: 212ms so far, now at startProcess: building log message
+12-25 18:50:00.704   479   506 I ActivityManager: Start proc 1695:com.google.android.deskclock/u0a128 for broadcast {com.google.android.deskclock/com.android.deskclock.AlarmInitReceiver}
+12-25 18:50:00.704   479   506 W ActivityManager: Slow operation: 212ms so far, now at startProcess: starting to update pids map
+12-25 18:50:00.704   479   506 W ActivityManager: Slow operation: 212ms so far, now at startProcess: done updating pids map
+12-25 18:50:00.958   479   506 W ActivityManager: Slow operation: 88ms so far, now at startProcess: returned from zygote!
+12-25 18:50:00.958   479   506 W ActivityManager: Slow operation: 88ms so far, now at startProcess: done updating battery stats
+12-25 18:50:00.958   479   506 W ActivityManager: Slow operation: 88ms so far, now at startProcess: building log message
+12-25 18:50:00.958   479   506 I ActivityManager: Start proc 1740:com.google.android.syncadapters.contacts/u0a141 for content provider {com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-25 18:50:00.958   479   506 W ActivityManager: Slow operation: 88ms so far, now at startProcess: starting to update pids map
+12-25 18:50:00.958   479   506 W ActivityManager: Slow operation: 88ms so far, now at startProcess: done updating pids map
+12-25 18:50:01.121   479   506 I ActivityManager: Start proc 1794:com.android.printspooler/u0a110 for service {com.android.printspooler/com.android.printspooler.model.PrintSpoolerService}
+12-25 18:50:01.364   479   506 I ActivityManager: Start proc 1896:com.google.android.gm/u0a135 for content provider {com.google.android.gm/com.android.exchange.provider.ExchangeDirectoryProvider}
+12-25 18:50:02.012   479   479 W ActivityManager: Unable to start service Intent { act=android.service.contentsuggestions.ContentSuggestionsService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentSuggestionsService } U=0: not found
+12-25 18:50:02.319   479  1793 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:02.322   479  1793 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:02.322   479  1793 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:02.322   479  1793 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:02.322   479  1793 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:02.367   479   479 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:02.367   479   479 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:02.708   479   506 I ActivityManager: Start proc 1996:uz.uyzo.namoz/u0a167 for broadcast {uz.uyzo.namoz/uz.uyzo.namoz.BootReceiver}
+12-25 18:50:02.987   479   728 W ActivityManager: Slow operation: 92ms so far, now at startProcess: done updating battery stats
+12-25 18:50:02.987   479   728 W ActivityManager: Slow operation: 92ms so far, now at startProcess: building log message
+12-25 18:50:02.987   479   728 I ActivityManager: Start proc 2029:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+12-25 18:50:02.987   479   728 W ActivityManager: Slow operation: 92ms so far, now at startProcess: starting to update pids map
+12-25 18:50:02.987   479   728 W ActivityManager: Slow operation: 92ms so far, now at startProcess: done updating pids map
+12-25 18:50:03.021   479   506 W ActivityManager: Slow operation: 125ms so far, now at startProcess: returned from zygote!
+12-25 18:50:03.946   479  1773 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:03.947   479  1773 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:03.957   479   479 W ActivityManager: Unable to start service Intent { act=android.service.appprediction.AppPredictionService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService } U=0: not found
+12-25 18:50:04.606   479  1425 W ActivityManager: Slow operation: 68ms so far, now at getContentProviderImpl: after updateLruProcess
+12-25 18:50:04.606   479  1425 W ActivityManager: Slow operation: 68ms so far, now at getContentProviderImpl: before updateOomAdj
+12-25 18:50:04.606   479  1425 W ActivityManager: Slow operation: 68ms so far, now at getContentProviderImpl: after updateOomAdj
+12-25 18:50:04.606   479  1425 W ActivityManager: Slow operation: 68ms so far, now at getContentProviderImpl: done!
+12-25 18:50:05.086   479  1428 W ActivityManager: Unable to start service Intent { cmp=com.google.android.gm/com.android.email.service.AttachmentService } U=0: not found
+12-25 18:50:05.589  1996  1996 I NamozAlarm: rearm after android.intent.action.LOCKED_BOOT_COMPLETED
+12-25 18:50:05.707  1996  1996 I NamozAlarm: armed 8 exact=true
+12-25 18:50:05.715   479   506 I ActivityManager: Start proc 2266:com.google.android.apps.messaging/u0a144 for broadcast {com.google.android.apps.messaging/com.google.android.apps.messaging.shared.receiver.DefaultSmsSubscriptionChangeReceiver}
+12-25 18:50:05.881   479  1773 W ActivityManager: Slow operation: 71ms so far, now at attachApplicationLocked: before bindApplication
+12-25 18:50:05.883   479  1773 W ActivityManager: Slow operation: 73ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-25 18:50:05.883   479  1773 W ActivityManager: Slow operation: 74ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-25 18:50:05.883   479  1773 W ActivityManager: Slow operation: 74ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-25 18:50:05.884   479  1773 W ActivityManager: Slow operation: 74ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-25 18:50:05.884   479  1773 W ActivityManager: Slow operation: 74ms so far, now at attachApplicationLocked: after sendPendingBroadcastsLocked
+12-25 18:50:06.307   479  1045 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:06.707   479  1140 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:06.766   479  1045 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:06.918   479   506 I ActivityManager: Start proc 2399:android.process.media/u0a80 for content provider {com.android.providers.downloads/com.android.providers.downloads.DownloadProvider}
+12-25 18:50:07.016   479   506 I ActivityManager: Start proc 2419:com.google.android.ims/u0a114 for service {com.google.android.ims/com.google.android.ims.services.RcsService}
+12-25 18:50:07.468   479   506 I ActivityManager: Start proc 2467:com.android.camera2/u0a133 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+12-25 18:50:07.610   479   506 I ActivityManager: Start proc 2496:com.android.contacts/u0a120 for broadcast {com.android.contacts/com.android.contacts.interactions.OnBootOrUpgradeReceiver}
+12-25 18:50:07.700   479   506 I ActivityManager: Start proc 2530:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+12-25 18:50:07.702   479  1793 W ActivityManager: Unable to start service Intent { act=com.google.android.ims.SIM_LOADED cmp=com.google.android.ims/eew (has extras) } U=0: not found
+12-25 18:50:07.704   479  1793 W ActivityManager: Receiver with filter android.content.IntentFilter@a6fbc42 already registered for pid 2419, callerPackage is com.google.android.ims
+12-25 18:50:07.777   479   506 I ActivityManager: Start proc 2561:com.android.managedprovisioning/u0a91 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.BootReminder}
+12-25 18:50:07.920   479   506 I ActivityManager: Start proc 2591:com.android.providers.calendar/u0a84 for broadcast {com.android.providers.calendar/com.android.providers.calendar.CalendarReceiver}
+12-25 18:50:08.095   479   506 I ActivityManager: Start proc 2628:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+12-25 18:50:08.155   479  1790 I ActivityManager: Killing 1695:com.google.android.deskclock/u0a128 (adj 985): empty #17
+12-25 18:50:08.207   479   506 I ActivityManager: Start proc 2659:com.android.traceur/u0a104 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+12-25 18:50:08.274   479  1439 I ActivityManager: Killing 1460:com.android.keychain/1000 (adj 975): empty #17
+12-25 18:50:08.276   479  1439 I ActivityManager: Killing 1585:com.google.android.youtube/u0a147 (adj 985): empty #17
+12-25 18:50:08.288   479   506 I ActivityManager: Start proc 2682:com.google.android.apps.docs/u0a138 for broadcast {com.google.android.apps.docs/com.google.android.libraries.internal.growth.growthkit.inject.GrowthKitBootCompletedBroadcastReceiver}
+12-25 18:50:08.636   479  1045 I ActivityManager: Killing 1473:com.google.android.setupwizard/u0a115 (adj 985): empty #17
+12-25 18:50:08.640   479   506 I ActivityManager: Start proc 2770:com.google.android.apps.maps/u0a134 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.navigation.service.detection.StartDetectionReceiver}
+12-25 18:50:08.924   479  1045 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:08.937   479  1045 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:08.979   479  1439 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:08.986   479  1416 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:08.989   479  1439 I ActivityManager: Killing 1996:uz.uyzo.namoz/u0a167 (adj 975): empty #17
+12-25 18:50:09.001   479   506 I ActivityManager: Start proc 2830:com.google.android.apps.messaging:rcs/u0a144 for broadcast {com.google.android.apps.messaging/com.google.android.ims.receiver.AutoStartReceiver}
+12-25 18:50:09.141   479   506 I ActivityManager: Start proc 2867:com.google.android.apps.photos/u0a136 for broadcast {com.google.android.apps.photos/com.google.android.apps.photos.backup.freestorage.full.PixelOfferReceiver}
+12-25 18:50:09.177   479   728 I ActivityManager: Killing 2029:com.android.localtransport/1000 (adj 975): empty #17
+12-25 18:50:09.286   479   506 I ActivityManager: Start proc 2901:com.google.android.apps.wallpaper/u0a151 for broadcast {com.google.android.apps.wallpaper/com.android.wallpaper.module.RotationWallpaperUpdateReceiver}
+12-25 18:50:09.326   479   728 I ActivityManager: Killing 1544:com.google.android.apps.youtube.music/u0a139 (adj 985): empty #17
+12-25 18:50:09.396   479  1140 I ActivityManager: Killing 1794:com.android.printspooler/u0a110 (adj 975): empty #17
+12-25 18:50:09.439   479   506 I ActivityManager: Start proc 2935:com.google.android.apps.youtube.music/u0a139 for broadcast {com.google.android.apps.youtube.music/com.google.android.libraries.youtube.mdx.background.MdxBackgroundScanBootReceiver}
+12-25 18:50:09.654   479   506 I ActivityManager: Start proc 3022:com.google.android.calendar/u0a146 for broadcast {com.google.android.calendar/com.google.android.apps.calendar.sync.SyncOnUnlockReceiver}
+12-25 18:50:09.665   479  1793 I ActivityManager: Killing 2467:com.android.camera2/u0a133 (adj 975): empty #17
+12-25 18:50:09.961   479  1793 I ActivityManager: Killing 1150:com.google.android.cellbroadcastreceiver/u0a164 (adj 985): empty #17
+12-25 18:50:09.966   479   506 I ActivityManager: Start proc 3087:com.google.android.configupdater/u0a117 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-25 18:50:10.045   479  2930 I ActivityManager: Killing 2496:com.android.contacts/u0a120 (adj 985): empty #17
+12-25 18:50:10.051   479   506 I ActivityManager: Start proc 3134:com.google.android.deskclock/u0a128 for broadcast {com.google.android.deskclock/com.android.deskclock.AlarmInitReceiver}
+12-25 18:50:10.118   479  1793 I ActivityManager: Killing 1220:com.android.dialer/u0a118 (adj 985): empty #17
+12-25 18:50:10.243   479   506 I ActivityManager: Start proc 3179:com.android.chrome/u0a132 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-25 18:50:10.312   479  1428 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-25 18:50:10.314   479  1428 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@c5b260d
+12-25 18:50:10.316   479   506 I ActivityManager: Start proc 3203:com.google.android.onetimeinitializer/u0a149 for broadcast {com.google.android.onetimeinitializer/com.google.android.onetimeinitializer.OneTimeInitializerReceiver}
+12-25 18:50:10.385   479   506 I ActivityManager: Start proc 3228:com.google.android.packageinstaller/u0a90 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.TemporaryFileManager}
+12-25 18:50:10.429   479   506 I ActivityManager: Start proc 3257:com.google.android.partnersetup/u0a116 for broadcast {com.google.android.partnersetup/com.google.android.partnersetup.GooglePartnerSetup}
+12-25 18:50:10.475   479  2657 I ActivityManager: Killing 2530:com.android.dynsystem/1000 (adj 975): empty #17
+12-25 18:50:10.501   479  2657 I ActivityManager: Killing 2561:com.android.managedprovisioning/u0a91 (adj 975): empty #17
+12-25 18:50:10.600   479   506 I ActivityManager: Start proc 3294:com.google.android.permissioncontroller/u0a159 for broadcast {com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.LocationAccessCheck$SetupPeriodicBackgroundLocationAccessCheck}
+12-25 18:50:10.679   479  1415 I ActivityManager: Killing 867:com.android.settings/1000 (adj 975): empty #17
+12-25 18:50:10.686   479   506 I ActivityManager: Start proc 3324:com.google.android.projection.gearhead:shared/u0a119 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.FzeroReceiver}
+12-25 18:50:10.689   479   499 W ActivityManager: setHasOverlayUi called on unknown pid: 867
+12-25 18:50:10.895   479   506 I ActivityManager: Start proc 3379:com.google.android.gms.ui/u0a122 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-25 18:50:10.910   479   809 I ActivityManager: Killing 2628:com.android.shell/2000 (adj 975): empty #17
+12-25 18:50:11.075   479   506 I ActivityManager: Start proc 3419:com.google.android.projection.gearhead:car/u0a119 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.frx.FrxReceiver}
+12-25 18:50:11.254   479   506 I ActivityManager: Start proc 3460:com.google.android.gms.unstable/u0a122 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-25 18:50:11.312   479  2930 I ActivityManager: Killing 2659:com.android.traceur/u0a104 (adj 985): empty #17
+12-25 18:50:11.329   479  1789 I ActivityManager: Killing 2682:com.google.android.apps.docs/u0a138 (adj 985): empty #17
+12-25 18:50:11.380   479   506 I ActivityManager: Start proc 3496:com.google.android.videos/u0a140 for broadcast {com.google.android.videos/androidx.work.impl.background.systemalarm.RescheduleReceiver}
+12-25 18:50:11.768   479   493 W ActivityManager: Unable to start service Intent { act=com.android.vending.contentfilters.IContentFiltersService.BIND pkg=com.android.vending } U=0: not found
+12-25 18:50:11.986   479   506 I ActivityManager: Start proc 3619:com.google.android.youtube/u0a147 for broadcast {com.google.android.youtube/com.google.android.libraries.youtube.mdx.background.MdxBackgroundScanBootReceiver}
+12-25 18:50:12.059   479  1790 I ActivityManager: Killing 2770:com.google.android.apps.maps/u0a134 (adj 945): empty #17
+12-25 18:50:12.320   479  1790 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:12.323   479  1790 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:12.482   479  1439 I ActivityManager: Killing 2830:com.google.android.apps.messaging:rcs/u0a144 (adj 985): empty #17
+12-25 18:50:12.489   479   506 I ActivityManager: Start proc 3744:uz.uyzo.namoz/u0a167 for broadcast {uz.uyzo.namoz/uz.uyzo.namoz.BootReceiver}
+12-25 18:50:13.586  3744  3744 I NamozAlarm: rearm after android.intent.action.BOOT_COMPLETED
+12-25 18:50:13.654  3744  3744 I NamozAlarm: armed 8 exact=true
+12-25 18:50:13.655   479   903 I ActivityManager: Finished processing BOOT_COMPLETED for u0
+12-25 18:50:13.662   479   506 I ActivityManager: Start proc 3815:com.google.android.cellbroadcastreceiver/u0a164 for broadcast {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver}
+12-25 18:50:13.714   479   903 I ActivityManager: Killing 2901:com.google.android.apps.wallpaper/u0a151 (adj 985): empty #17
+12-25 18:50:13.737   479   506 I ActivityManager: Start proc 3837:com.android.dialer/u0a118 for broadcast {com.android.dialer/com.android.voicemail.impl.scheduling.TaskReceiver}
+12-25 18:50:13.845   479  1045 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:13.845   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:13.846   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.net.conn.NETWORK_CONDITIONS_MEASURED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:13.852   479   506 I ActivityManager: Start proc 3875:com.android.externalstorage/u0a86 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+12-25 18:50:13.923   479  2688 I ActivityManager: Killing 2935:com.google.android.apps.youtube.music/u0a139 (adj 985): empty #17
+12-25 18:50:13.976   479  2657 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.net.conn.NETWORK_CONDITIONS_MEASURED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:13.995   479  2657 W BroadcastQueue: Background execution not allowed: receiving Intent { act=com.google.android.location.internal.server.ACTION_RESTARTED flg=0x10 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentInternalReceiver
+12-25 18:50:14.012   479   568 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:14.012   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:14.012   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:14.012   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:14.012   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:14.013   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:14.013   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:14.013   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:14.101   479   506 I ActivityManager: Start proc 3910:com.google.android.apps.maps/u0a134 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.ugc.ataplace.AtAPlaceService}
+12-25 18:50:14.301   479  2688 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:14.304   479  2688 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:14.587   479  1428 I ActivityManager: Killing 3022:com.google.android.calendar/u0a146 (adj 985): empty #17
+12-25 18:50:14.678   479  1428 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:14.696   479  1428 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:14.712   479  2930 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:14.730   479   506 I ActivityManager: Start proc 3965:com.google.android.apps.docs/u0a138 for broadcast {com.google.android.apps.docs/com.google.firebase.iid.FirebaseInstanceIdReceiver}
+12-25 18:50:14.938   479  1428 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:15.098   479  2688 I ActivityManager: Killing 3087:com.google.android.configupdater/u0a117 (adj 985): empty #17
+12-25 18:50:15.099   479   506 I ActivityManager: Start proc 4041:com.google.android.calendar/u0a146 for broadcast {com.google.android.calendar/com.google.android.apps.calendar.config.phenotypesupport.broadcast.PhenotypeBroadcastReceiver}
+12-25 18:50:15.302   479  1416 I ActivityManager: Killing 3134:com.google.android.deskclock/u0a128 (adj 985): empty #17
+12-25 18:50:15.392   479  1045 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:15.392   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:15.461   479  1045 W ActivityManager: Unable to start service Intent { act=com.google.android.c2dm.intent.REGISTRATION pkg=com.google.android.apps.maps } U=0: not found
+12-25 18:50:15.889   479  1789 I ActivityManager: Killing 3179:com.android.chrome/u0a132 (adj 975): empty #17
+12-25 18:50:16.809   479  1416 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:16.811   479  1416 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:18.227   479  1140 I ActivityManager: Killing 3203:com.google.android.onetimeinitializer/u0a149 (adj 975): empty #17
+12-25 18:50:18.441   479  2688 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:18.648   479   494 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=2266 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:50:18.860   479  2688 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-25 18:50:18.861   479  1793 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@ca5b614
+12-25 18:50:19.192   479   506 I ActivityManager: Start proc 4137:com.google.android.apps.pixelmigrate/u0a112 for broadcast {com.google.android.apps.pixelmigrate/com.google.android.apps.pixelmigrate.component.PhenotypeUpdateReceiver}
+12-25 18:50:19.605   479   506 I ActivityManager: Start proc 4185:com.google.android.apps.restore/u0a121 for broadcast {com.google.android.apps.restore/com.google.android.apps.pixelmigrate.component.PhenotypeUpdateReceiver}
+12-25 18:50:19.719   479   506 I ActivityManager: Start proc 4217:com.google.android.configupdater/u0a117 for broadcast {com.google.android.configupdater/com.google.android.configupdater.PhenotypeBroadcastReceiver}
+12-25 18:50:19.936   479  1439 I ActivityManager: Killing 3228:com.google.android.packageinstaller/u0a90 (adj 985): empty #17
+12-25 18:50:23.836   479   493 I ActivityManager: Killing 1740:com.google.android.syncadapters.contacts/u0a141 (adj 985): empty #17
+12-25 18:50:26.277   479   967 I ActivityManager: Killing 3379:com.google.android.gms.ui/u0a122 (adj 985): empty #17
+12-25 18:50:31.609   479  1791 I ActivityManager: Killing 3496:com.google.android.videos/u0a140 (adj 975): empty #17
+12-25 18:50:34.930   479   728 I ActivityManager: Killing 3744:uz.uyzo.namoz/u0a167 (adj 985): empty #17
+12-25 18:50:36.559   479   493 I ActivityManager: Killing 3619:com.google.android.youtube/u0a147 (adj 985): empty #17
+12-25 18:50:40.474   479  2657 I ActivityManager: Killing 1310:android.process.acore/u0a79 (adj 985): empty #17
+12-25 18:50:40.474   479  2657 I ActivityManager: Killing 3875:com.android.externalstorage/u0a86 (adj 985): empty #18
+12-25 18:50:45.060   479  1789 I ActivityManager: Killing 3910:com.google.android.apps.maps/u0a134 (adj 985): empty #17
+12-25 18:50:45.904   479   728 I ActivityManager: Killing 2591:com.android.providers.calendar/u0a84 (adj 975): empty #17
+12-25 18:51:03.846   479   506 I ActivityManager: Start proc 4383:com.google.android.apps.youtube.music/u0a139 for service {com.google.android.apps.youtube.music/androidx.work.impl.background.systemjob.SystemJobService}
+12-25 18:51:04.084   479  1790 I ActivityManager: Killing 3815:com.google.android.cellbroadcastreceiver/u0a164 (adj 975): empty #17
+12-25 18:51:05.218   479  3772 I ActivityManager: Killing 1265:com.google.android.apps.wellbeing/u0a113 (adj 985): empty #17
+12-25 18:51:10.211   479   506 I ActivityManager: Start proc 4552:com.google.android.apps.wallpaper/u0a151 for broadcast {com.google.android.apps.wallpaper/com.android.wallpaper.module.DailyLoggingAlarmReceiver}
+12-25 18:51:10.290   479   506 I ActivityManager: Start proc 4582:android.process.acore/u0a79 for content provider {com.android.providers.contacts/com.android.providers.contacts.ContactsProvider2}
+12-25 18:51:10.324   479  1793 I ActivityManager: Killing 3460:com.google.android.gms.unstable/u0a122 (adj 985): empty #17
+12-25 18:51:10.578   479   506 I ActivityManager: Start proc 4632:com.google.android.gms.unstable/u0a122 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-25 18:51:11.385   479   506 I ActivityManager: Start proc 4695:com.android.providers.calendar/u0a84 for content provider {com.android.providers.calendar/com.android.providers.calendar.CalendarProvider2}
+12-25 18:51:32.804   479  1415 I ActivityManager: Killing 3257:com.google.android.partnersetup/u0a116 (adj 985): empty #17
+12-25 18:51:33.190   479   554 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-25 18:51:43.200   479   809 I ActivityManager: Killing 4137:com.google.android.apps.pixelmigrate/u0a112 (adj 985): empty #17
+12-25 18:51:43.200   479   809 I ActivityManager: Killing 2266:com.google.android.apps.messaging/u0a144 (adj 985): empty #18
+12-25 18:51:53.222   479  1428 I ActivityManager: Killing 1896:com.google.android.gm/u0a135 (adj 985): empty #17
+12-25 18:52:15.458   479   506 I ActivityManager: Start proc 4780:com.google.android.apps.messaging/u0a144 for service {com.google.android.apps.messaging/com.google.android.apps.messaging.shared.datamodel.action.execution.ActionJobService}
+12-25 18:52:15.549   479  4734 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=4780 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:52:21.569   479  1789 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=4780 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:52:26.731   479  1789 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=4780 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:52:53.270   479  4734 I ActivityManager: Killing 3324:com.google.android.projection.gearhead:shared/u0a119 (adj 985): empty #17
+12-25 18:54:15.566   479  1790 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=4780 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:54:15.568   479  1790 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=4780 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:54:29.219   479  3661 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=4780 uid=10144 pkg=com.google.android.apps.messaging startFg?=false
+12-25 18:54:56.698   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:54:56.698   479   505 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
