@@ -1,0 +1,8 @@
+сервер: проверок 30 не прошло 0
+партия 1: Place 3 of 4 | Place 4 of 4 | Clean face! You win раундов 6
+партия 2: Clean face! You win | Place 3 of 4 | Place 2 of 4 раундов 9
+партия 3: Place 2 of 4 | Place 3 of 4 | Place 4 of 4 раундов 6
+один замолчал: Place 3 of 4 | Place 4 of 4 | Place 2 of 4 раундов 7
+один ушёл: Place 2 of 4 | Clean face! You win раундов 6
+всего проверок 52 всё в порядке
+[[3,0,1,2],true] [[3,0,1,2],true] совпало Aturn Bturn Apress Bsplat Bpress Asplat
