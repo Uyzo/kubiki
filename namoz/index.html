@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Время намаза</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--ad:0px;--bg:#f2f5f7;--card:#fff;--ink:#15202b;--mut:#5b6875;--line:#e0e6ea;--acc:#0b6b61;--accs:#dcefec;--warn:#fff3d9;--warnk:#6b4a00;
+ --st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+:root[data-dark]{color-scheme:dark;--bg:#0e141a;--card:#18212a;--ink:#eaf0f4;--mut:#9aa8b4;--line:#28333d;--acc:#58c7b8;--accs:#17383a;--warn:#3a2f14;--warnk:#ffdf9a}
+:root:not([data-dark]){color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 Inter,Roboto,"Noto Sans","Noto Sans Arabic",system-ui,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+main{position:absolute;inset:0;bottom:calc(60px + var(--ad) + var(--sb));overflow-y:auto;overscroll-behavior:contain}
+.tab{max-width:560px;margin:0 auto;padding:calc(var(--st) + 14px) 16px 24px}
+#t-today{padding:0 0 20px}
+nav{position:fixed;inset-inline:0;bottom:0;height:calc(60px + var(--ad) + var(--sb));padding-bottom:calc(var(--ad) + var(--sb));background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:112px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:12px}
+nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+nav button.on{color:var(--acc);font-weight:600}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* небо: цвет по времени суток */
+#sky{color:#fff;padding:calc(var(--st) + 12px) 18px 0;background:linear-gradient(var(--s1),var(--s2));overflow:hidden}
+#sky>*{max-width:560px;margin-inline:auto}
+#sky .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#city{display:flex;align-items:center;gap:6px;font-weight:600;font-size:18px;min-height:44px;min-width:0}
+#city span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#shareB{min-width:44px;min-height:44px;display:grid;place-items:center}
+#next{margin:8px 0 0;font-size:17px;opacity:.95}
+#ntime{font-size:64px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#left{font-size:19px;font-variant-numeric:tabular-nums}
+#arc{display:block;width:100%;height:auto;margin-top:6px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.day{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 6px}
+.day button{min-width:44px;min-height:44px;border-radius:12px;display:grid;place-items:center;color:var(--acc)}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.day div{text-align:center;min-width:0}.day b{display:block;font-size:17px}.day small{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:16px;padding:4px 0;margin:0 0 14px}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 8px 4px 16px}
+[dir=rtl] .row{padding:4px 16px 4px 8px}
+.row+.row{border-top:1px solid var(--line)}
+.row .n{flex:1;min-width:0;font-size:18px}.row .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.row.past .n,.row.past .v{color:var(--mut)}.row.now{background:var(--accs)}.row.now .n{font-weight:700}
+.row .b{width:44px;height:44px;display:grid;place-items:center;color:var(--mut);border-radius:12px}.row .b.on{color:var(--acc)}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:transparent}.b.on .tick{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.warn{background:var(--warn);color:var(--warnk);border-radius:16px;padding:12px 14px;margin:0 0 12px;display:flex;gap:12px;align-items:center}.warn p{margin:0;flex:1;font-size:15px}
+.btn{background:var(--acc);color:var(--card);font-weight:600;border-radius:12px;min-height:46px;padding:10px 16px}
+.btn.sec{background:var(--accs);color:var(--acc)}.warn .btn{min-height:44px;padding:8px 14px}.btn[disabled]{opacity:.5}
+.ram{display:flex;gap:10px;padding:12px 16px}.ram div{flex:1}.ram small{color:var(--mut);display:block;font-size:14px}.ram b{font-size:22px;font-variant-numeric:tabular-nums}
+h1{font-size:24px;margin:0 0 12px;text-wrap:balance}h2{font-size:15px;color:var(--mut);margin:20px 4px 8px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--card);font-weight:600;color:var(--mut);font-size:11.5px;padding:8px 1px;overflow-wrap:anywhere;line-height:1.15}
+td{padding:7px 1px;text-align:center;border-top:1px solid var(--line)}td:first-child{color:var(--mut);white-space:nowrap}tr.on td{background:var(--accs);color:var(--ink);font-weight:700}tr.fri td:first-child{color:var(--acc);font-weight:700}
+#dial{display:block;width:min(78vw,320px);margin:10px auto;touch-action:none}
+.big{font-size:34px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}.cent{text-align:center}.mut{color:var(--mut);font-size:15px}
+#tap{display:grid;place-items:center;width:min(70vw,290px);aspect-ratio:1;border-radius:50%;margin:14px auto;background:var(--card);border:10px solid var(--accs);position:relative;touch-action:manipulation}
+#tap:active{background:var(--accs)}#tap b{font-size:76px;line-height:1;font-variant-numeric:tabular-nums}
+.ar{font-size:30px;font-family:"Noto Naskh Arabic","Noto Sans Arabic",serif}
+.set .row{min-height:52px;font-size:16px;padding-inline:16px 12px}.set .row .n{font-size:16px}.set small{display:block;color:var(--mut);font-size:14px}
+select,input[type=search],input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;max-width:58%}
+.step{display:flex;align-items:center;gap:4px}.step button{width:44px;height:44px;border-radius:10px;background:var(--bg);font-size:22px}.step b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
+#sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + var(--ad))}
+#sheet .in{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0;flex:1}
+#sheet input{max-width:none;width:100%;margin:8px 0}#list{overflow-y:auto;flex:1;margin-top:8px}
+#list button{display:block;width:100%;text-align:start;padding:12px 8px;border-bottom:1px solid var(--line);min-height:52px}#list small{color:var(--mut)}
+#toast{position:fixed;inset-inline:16px;bottom:calc(76px + var(--ad) + var(--sb));margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;z-index:20;text-align:center}
+#adtest{position:fixed;inset-inline:0;bottom:0;height:50px;background:#c8ccd0;color:#333;display:grid;place-items:center;z-index:30}
+@media (prefers-reduced-motion:no-preference){#sky{transition:background .6s}#needle{transition:transform .12s linear}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M12 4v2M4 13h2M18 13h2M6.3 7.3l1.4 1.4M17.7 7.3l-1.4 1.4M4 20h16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="i-qib" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-bead" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="17.5" cy="8" r="2"/><circle cx="18" cy="14" r="2"/><circle cx="6.5" cy="8" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="17" r="2"/><path d="M12 19v3"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></symbol>
+<symbol id="i-bello" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 9-5.2M18 11v5l1.5 2H8M10 21h4M4 4l16 16"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11v8h12v-8"/></symbol>
+</defs></svg>
+<main id="main">
+ <section class="tab" id="t-today">
+  <div id="sky">
+   <div class="top"><button id="city"><svg class="i"><use href="#i-pin"/></svg><span id="cityN"></span></button><button id="shareB" data-t-aria aria-label="Поделиться расписанием"><svg class="i"><use href="#i-share"/></svg></button></div>
+   <div id="next"></div><div id="ntime"></div><div id="left"></div>
+   <svg id="arc" viewBox="0 0 360 96" aria-hidden="true"></svg>
+  </div>
+  <div class="wrap">
+   <div class="day"><button id="dPrev" data-t-aria aria-label="Предыдущий день"><svg class="i flip"><use href="#i-l"/></svg></button><div><b id="dG"></b><small id="dH"></small></div><button id="dNext" data-t-aria aria-label="Следующий день"><svg class="i flip"><use href="#i-r"/></svg></button></div>
+   <div id="warns"></div><div id="ram"></div>
+   <div class="card" id="rows"></div>
+   <div id="soon"></div>
+   <p class="mut cent" id="src"></p>
+  </div>
+ </section>
+ <section class="tab" id="t-month" hidden></section>
+ <section class="tab" id="t-qibla" hidden>
+  <h1 data-t>Кибла</h1>
+  <svg id="dial" viewBox="0 0 320 320" role="img" data-t-aria aria-label="Кибла"></svg>
+  <div class="big" id="qdeg"></div><p class="cent" id="qmsg"></p><p class="cent mut" id="qkm"></p><p class="cent mut" id="qhint"></p>
+ </section>
+ <section class="tab" id="t-zikr" hidden>
+  <h1 data-t>Зикр</h1>
+  <div class="cent"><div class="ar" id="zA" lang="ar" dir="rtl"></div><div id="zT" class="mut"></div></div>
+  <button id="tap"><b id="zN">0</b></button>
+  <div class="cent"><p class="mut" id="zS"></p><button class="btn sec" id="zR" data-t>Сбросить</button></div>
+ </section>
+ <section class="tab set" id="t-more" hidden></section>
+</main>
+<nav id="nav">
+ <button data-tab="today"><svg class="i"><use href="#i-sun"/></svg><span data-t>Сегодня</span></button>
+ <button data-tab="month"><svg class="i"><use href="#i-cal"/></svg><span data-t>Месяц</span></button>
+ <button data-tab="qibla"><svg class="i"><use href="#i-qib"/></svg><span data-t>Кибла</span></button>
+ <button data-tab="zikr"><svg class="i"><use href="#i-bead"/></svg><span data-t>Зикр</span></button>
+ <button data-tab="more"><svg class="i"><use href="#i-more"/></svg><span data-t>Настройки</span></button>
+</nav>
+<div id="sheet" hidden></div><div id="toast" role="status" hidden></div>
+<script src="i18n.js"></script>
+<script src="vendor/adhan.js"></script>
+<script src="calc.js"></script>
+<script src="monet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
