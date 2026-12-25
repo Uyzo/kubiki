@@ -227,7 +227,7 @@ declare uid uuid := public._pet_uid(); sl int;
 begin
   select slot into sl from public.pet_members where pet = p_pet and player = uid;
   if sl is null then raise exception 'forbidden'; end if;
-  if (select count(*) from public.pet_notes where pet = p_pet and slot = sl and at > now() - interval '1 hour') >= 80 then raise exception 'too_many'; end if;
+  if (select count(*) from public.pet_notes where pet = p_pet and slot = sl and at > now() - interval '1 hour') >= 40 then raise exception 'too_many'; end if;
   if p_kind = 'touch' then
     if jsonb_typeof(p_body) <> 'number' or (p_body #>> '{}')::float not between 0 and 20 then raise exception 'bad_input'; end if;
   elsif p_kind = 'draw' then
@@ -236,7 +236,7 @@ begin
     if exists (select 1 from jsonb_array_elements(p_body) e, jsonb_array_elements(e) v where jsonb_typeof(v) <> 'number') then raise exception 'bad_input'; end if;
   else raise exception 'bad_input'; end if;
   insert into public.pet_notes (pet, slot, kind, body) values (p_pet, sl, p_kind, p_body);
-  delete from public.pet_notes where pet = p_pet and id <= (select id from public.pet_notes where pet = p_pet order by id desc offset 40 limit 1);
+  delete from public.pet_notes where pet = p_pet and id <= (select id from public.pet_notes where pet = p_pet order by id desc offset 90 limit 1);
   return public._pet_view(p_pet, uid);
 end $$;
 

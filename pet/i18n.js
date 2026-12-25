@@ -28,8 +28,9 @@
     return 'en';
   }
   const lang = pick(); let dict = {};
+  const RU = { 'Например: уровень 12 слишком сложный': 'Например: игра «Ягоды» слишком сложная' }; // fb.js общий с другими играми
   function T(key, vars) {
-    let s = lang === 'ru' ? key : (dict[key] != null ? dict[key] : key);
+    let s = lang === 'ru' ? RU[key] || key : (dict[key] != null ? dict[key] : key);
     if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? vars[k] : m);
     return s;
   }
