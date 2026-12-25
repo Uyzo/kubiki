@@ -7,11 +7,12 @@ const PICS = ['de', 'ar', 'ja', 'ta', 'uz', 'hy', 'th', 'fr'], lines = [];
 function audit() {
   const W = innerWidth, H = innerHeight, bad = window.BAD = window.BAD || {};
   document.querySelectorAll('button,.pill,.order,.tag,.say,.stamp b,h2,.msg,.tip,.gain,.lg,.box,.day span,.tb li,p').forEach(e => {
-    const b = e.getBoundingClientRect(); if (!b.width || e.closest('[hidden]')) return; for (let x = e; x; x = x.parentElement) if (x.getAnimations && x.getAnimations().some(a => a.playState === 'running' && a.effect.getTiming().iterations !== Infinity)) return; // ещё движется const t = (e.className || e.tagName) + '«' + e.textContent.trim().slice(0, 46) + '»';
+    const b = e.getBoundingClientRect(); if (!b.width || e.closest('[hidden]')) return; for (let x = e; x; x = x.parentElement) if (x.getAnimations && x.getAnimations().some(a => a.playState === 'running' && a.effect.getTiming().iterations !== Infinity)) return; const t = (e.className || e.tagName) + '«' + e.textContent.trim().slice(0, 46) + '»';
     const box = e.closest('.items,.stack,.tb,.box'), scroll = box && box !== e && box.scrollHeight > box.clientHeight + 1;
     if (b.right > W + 1 || b.left < -1) bad['за край: ' + t] = 1; if (!scroll && b.bottom > H + 6 && !e.matches('.box *')) bad['ниже экрана: ' + t] = 1;
     if (!e.matches('.day,.x,.dome,.card,.box,.crowd button') && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' && !e.querySelector('.stamp'))) bad['шире кнопки: ' + t] = 1;
     if (e.matches('button:not(.day):not(.x):not(.dome):not(.card):not(#hero)') && e.scrollHeight > e.clientHeight + 3) bad['выше кнопки: ' + t] = 1;
+    if (e.matches('.pk')) { const c = [...e.querySelectorAll('span,b,small,em')].map(x => x.getBoundingClientRect()), pr = e.querySelector('em'); if (pr) { const q = pr.getBoundingClientRect(); e.querySelectorAll('b,small').forEach(x => { const r = document.createRange(); r.selectNodeContents(x); const k = r.getBoundingClientRect(); if (k.right > q.left + 1 && k.left < q.right - 1) bad['текст на цене: ' + t] = 1 }) } }
   });
 }
 (async () => {
