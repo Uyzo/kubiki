@@ -65,7 +65,7 @@
         say = []; say[e.who] = { h: T('LIE!'), lie: 1 }; mood[e.who] = 'angry'; mood[e.on] = 'worry'; msg = e.who ? T('{p} calls the lie', { p: nm(e.who) }) : T('You call the lie'); S.play('lie'); S.buzz(40); draw(); await sleep(950); if (id !== run) return;
         shown = { cards: e.cards, order: e.order }; mood[e.who] = e.lie ? 'happy' : 'shock'; mood[e.on] = e.lie ? 'shock' : 'happy';
         msg = e.lie ? T('{p} lied with {n}', { p: nm(e.on), n: e.fakes }) : e.who ? T('It was true! {p} pays', { p: nm(e.who) }) : T('It was true! You pay'); draw(); S.play(e.lie ? 'liar' : 'truth');
-        const st = document.createElement('div'); st.className = 'stamp'; st.innerHTML = `<b class="${e.lie ? '' : 'ok'}">${e.lie ? T('LIAR!') : T('TRUE!')}</b>`; $('game').querySelector('.table').append(st);
+        const st = document.createElement('div'); st.className = 'stamp'; st.innerHTML = `<b class="${e.lie ? '' : 'ok'}">${e.lie ? T('LIAR!') : T('TRUE!')}</b>`; $('order').append(st);
         await sleep(1900);
       } else if (e.t === 'peek') {
         say = []; say[e.who] = { h: A.icon('peek') }; mood[e.who] = 'think'; msg = e.who ? T('{p} peeked under the cards', { p: nm(e.who) }) : T('Only you see this'); draw();
