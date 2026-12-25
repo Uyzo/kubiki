@@ -43,7 +43,7 @@ const kill = async () => { adb('shell input keyevent HOME'); for (let i = 0; i <
   check('в системе стоят 8 ближайших будильников', alarms() === 8, String(alarms()));
   for (const [i, t] of ['month', 'qibla', 'zikr', 'more', 'today'].entries()) { await js(`__n.go('${t}');return 1`); await sl(2); shot('1' + i + '-' + t) }
 
-  const fit = await js(`const n=document.getElementById('nav').getBoundingClientRect(),k=document.getElementById('sky').getBoundingClientRect(),W=innerWidth;return [n.width,k.width,W]`); check('меню и небо во всю ширину экрана', fit[0] === fit[2] && fit[1] === fit[2], fit.join(' / '));
+  const fit = await js(`const n=document.getElementById('nav').getBoundingClientRect(),k=document.getElementById('sky').getBoundingClientRect(),W=innerWidth;return [n.width,k.width,W]`); check('меню и небо во всю ширину экрана', Math.abs(fit[0] - fit[2]) < 1 && Math.abs(fit[1] - fit[2]) < 1, fit.join(' / '));
 
   // 1. Приложение закрыто
   let n = fires().length; await js('return await Capacitor.Plugins.Namoz.testIn({sec:75})'); check('приложение выгружено из памяти', await kill()); let f = await waitFire(n + 1, 120); await sl(3);

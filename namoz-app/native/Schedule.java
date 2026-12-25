@@ -50,7 +50,8 @@ final class Schedule {
     }
 
     private static PendingIntent pending(Context c, int slot, long at, String kind) {
-        Intent i = new Intent(c, AlarmReceiver.class).setAction(ACTION).putExtra("at", at).putExtra("kind", kind);
+        Intent i = new Intent(c, AlarmReceiver.class).setAction(ACTION).putExtra("at", at).putExtra("kind", kind)
+            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND); // вне общей очереди: сразу после включения телефона она забита, и напоминание опаздывало на минуту
         return PendingIntent.getBroadcast(c, 100 + slot, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
