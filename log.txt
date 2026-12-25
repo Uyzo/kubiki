@@ -1,0 +1,556 @@
+--------- beginning of system
+12-25 18:49:38.535   484   484 I ActivityManager: Memory class: 192
+12-25 18:49:39.735   484   518 I ActivityManager: Connection with lmkd established
+12-25 18:49:39.978   484   516 D ActivityManager: Freezer enabled
+12-25 18:49:39.978   484   516 D ActivityManager: freezer override set to false
+12-25 18:49:41.173   484   484 I ActivityManager: System now ready
+12-25 18:49:41.198   484   484 W ActivityManager: Too early to start/bind service in system_server: Phase=550 ComponentInfo{com.android.server.telecom/com.android.server.telecom.components.TelecomService}
+12-25 18:49:41.199   484   484 W ActivityManager: Too early to start/bind service in system_server: Phase=550 ComponentInfo{com.android.server.telecom/com.android.server.telecom.components.TelecomService}
+12-25 18:49:41.264   484   517 I ActivityManager: Start proc 671:com.android.systemui/u0a157 for service {com.android.systemui/com.android.systemui.wallpapers.ImageWallpaper}
+12-25 18:49:41.330   484   517 I ActivityManager: Start proc 689:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+--------- beginning of main
+12-25 18:49:41.562   484   484 W AlarmManager: Unrecognized alarm listener com.android.server.stats.StatsCompanionService$PullingAlarmListener@1f67352
+12-25 18:49:41.562   484   484 W AlarmManager: Unrecognized alarm listener com.android.server.stats.StatsCompanionService$PeriodicAlarmListener@7e4623
+12-25 18:49:41.620   484   517 I ActivityManager: Start proc 744:com.android.networkstack.process/1073 for service {com.google.android.networkstack/com.android.server.NetworkStackService}
+12-25 18:49:41.622   484   722 I ActivityManager: Process WebViewLoader-x86_64 (pid 689) has died: psvc PER 
+12-25 18:49:41.662   484   484 I ActivityManager: Current user:0
+12-25 18:49:41.692   484   517 I ActivityManager: Start proc 760:com.google.android.permissioncontroller/u0a164 for service {com.google.android.permissioncontroller/com.android.permissioncontroller.role.service.RoleControllerServiceImpl}
+12-25 18:49:42.262   484   517 I ActivityManager: Start proc 843:com.google.android.bluetooth/1002 for service {com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+12-25 18:49:42.292   484   499 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:42.295   484   499 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:42.295   484   499 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:42.295   484   499 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:42.450   671   671 W AlarmManager: Unrecognized alarm listener com.android.systemui.keyguard.KeyguardSliceProvider$$ExternalSyntheticLambda0@e93e7d4
+12-25 18:49:42.497   484   667 W ActivityManager: Slow operation: 171ms so far, now at startProcess: done updating battery stats
+12-25 18:49:42.497   484   667 W ActivityManager: Slow operation: 171ms so far, now at startProcess: building log message
+12-25 18:49:42.497   484   667 I ActivityManager: Start proc 856:com.android.se/1068 for added application com.android.se
+12-25 18:49:42.497   484   667 W ActivityManager: Slow operation: 171ms so far, now at startProcess: starting to update pids map
+12-25 18:49:42.497   484   667 W ActivityManager: Slow operation: 172ms so far, now at startProcess: done updating pids map
+12-25 18:49:42.503   484   517 W ActivityManager: Slow operation: 160ms so far, now at startProcess: asking zygote to start proc
+12-25 18:49:42.508   484   517 W ActivityManager: Slow operation: 167ms so far, now at startProcess: returned from zygote!
+12-25 18:49:42.508   484   517 W ActivityManager: Slow operation: 167ms so far, now at startProcess: done updating battery stats
+12-25 18:49:42.508   484   517 W ActivityManager: Slow operation: 167ms so far, now at startProcess: building log message
+12-25 18:49:42.508   484   517 I ActivityManager: Start proc 881:com.android.phone/1001 for added application com.android.phone
+12-25 18:49:42.508   484   517 W ActivityManager: Slow operation: 167ms so far, now at startProcess: starting to update pids map
+12-25 18:49:42.508   484   517 W ActivityManager: Slow operation: 167ms so far, now at startProcess: done updating pids map
+12-25 18:49:42.512   484   517 I ActivityManager: Start proc 882:com.android.settings/1000 for top-activity {com.android.settings/com.android.settings.FallbackHome}
+12-25 18:49:42.533   484   517 I ActivityManager: Start proc 884:com.google.android.ext.services/u0a161 for service {com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl}
+12-25 18:49:42.571   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@2dc9876
+12-25 18:49:42.571   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@fa50e77
+12-25 18:49:42.571   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@ab99ae4
+12-25 18:49:42.571   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@e909b4d
+12-25 18:49:42.576   484   484 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener } U=0: not found
+12-25 18:49:42.576   484   484 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationListenerService } U=0: not found
+12-25 18:49:42.576   484   484 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationAssistantService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.common.notification.service.AiAiNotificationAssistantService } U=0: not found
+12-25 18:49:43.268   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.bluetooth.adapter.action.STATE_CHANGED flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:49:43.268   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.bluetooth.adapter.action.STATE_CHANGED flg=0x4000010 (has extras) } to com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.gmscorecompatstub.StubWirelessUuidRegistrationReceiver
+12-25 18:49:43.374   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.bluetooth.adapter.action.STATE_CHANGED flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:49:43.374   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.bluetooth.adapter.action.STATE_CHANGED flg=0x4000010 (has extras) } to com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.gmscorecompatstub.StubWirelessUuidRegistrationReceiver
+12-25 18:49:43.533   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:43.534   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:43.534   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-25 18:49:43.534   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-25 18:49:43.534   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:43.534   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:43.539   484   517 I ActivityManager: Start proc 1051:com.google.android.cellbroadcastreceiver/u0a162 for broadcast {com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver}
+12-25 18:49:43.729   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:43.729   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-25 18:49:43.729   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:43.912   484   517 I ActivityManager: Start proc 1074:com.google.android.dialer/u0a110 for broadcast {com.google.android.dialer/com.android.dialer.app.calllog.LegacyVoicemailNotificationReceiver_Receiver}
+12-25 18:49:43.996   484   517 I ActivityManager: Start proc 1091:com.google.android.gms.persistent/u0a119 for broadcast {com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}
+12-25 18:49:44.017   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.017   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-25 18:49:44.017   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.192   484   722 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.phenotype.service.START pkg=com.google.android.gms } U=0: not found
+12-25 18:49:44.193   484   722 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@56232fb
+12-25 18:49:44.252   484   722 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:44.271   484  1122 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:44.283   484   499 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:44.287   484   499 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:44.299   484   499 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:44.306   484   499 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.307   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-25 18:49:44.307   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.308   484   653 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:44.308   484   499 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.308   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-25 18:49:44.308   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.340   484   499 W ActivityManager: Unable to start service Intent { act=com.google.android.chimera.BoundService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService } U=0: not found
+12-25 18:49:44.341   484   653 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@b507f54
+12-25 18:49:44.357   484   499 W ActivityManager: Unable to start service Intent { act=com.google.android.chimera.BoundService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService } U=0: not found
+12-25 18:49:44.357   484   499 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@8ec1b9f
+12-25 18:49:44.360   484   653 W ActivityManager: Unable to start service Intent { act=com.google.android.chimera.BoundService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService } U=0: not found
+12-25 18:49:44.361   484   722 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@6df734a
+12-25 18:49:44.370   484   499 W ActivityManager: Unable to start service Intent { act=com.google.android.chimera.BoundService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentApiService } U=0: not found
+12-25 18:49:44.371   484   499 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@4192a8f
+12-25 18:49:44.385   484   499 W ActivityManager: Unable to start service Intent { act=com.google.android.chimera.BoundService.START dat=chimera-action: cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService } U=0: not found
+12-25 18:49:44.389   484   499 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@490f308
+12-25 18:49:44.725   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.725   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-25 18:49:44.726   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to ProcessRecord{de9c517 671:com.android.systemui/u0a157} (pid=671, uid=10157) requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.904   484   653 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:44.904   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.ACCESS_FINE_LOCATION due to sender android (uid 1001)
+12-25 18:49:44.907   484   516 W BroadcastQueue: Permission Denial: receiving Intent { act=android.intent.action.SERVICE_STATE flg=0x1000010 (has extras) } to com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver requires android.permission.READ_PHONE_STATE due to sender android (uid 1001)
+12-25 18:49:45.045   484   499 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:45.251   484   653 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:45.665   484   500 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:45.976   484   517 I ActivityManager: Start proc 1153:android.process.acore/u0a70 for content provider {com.android.providers.blockednumber/com.android.providers.blockednumber.BlockedNumberProvider}
+12-25 18:49:46.317   484   517 I ActivityManager: Start proc 1185:com.google.android.ims/u0a114 for service {com.google.android.ims/com.google.android.ims.services.CarrierServicesImsService}
+12-25 18:49:46.328   484   499 W ActivityManager: Unable to start service Intent { cmp=com.google.android.dialer/com.google.apps.tiktok.concurrent.AndroidFuturesService (has extras) } U=0: not found
+12-25 18:49:46.431   484   516 W BroadcastQueue: Target SDK mismatch: receiver ActivityInfo{510b7bd com.google.android.gms.gcm.ServiceAutoStarter} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=484, uid=1000) to com.google.android.gms/.gcm.ServiceAutoStarter
+12-25 18:49:46.600   484   517 I ActivityManager: Start proc 1226:com.google.android.apps.nexuslauncher/u0a154 for service {com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService}
+12-25 18:49:46.662   484   935 W ActivityManager: Slow operation: 51ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-25 18:49:47.033   484   500 E ActivityManager: Sending non-protected broadcast com.android.systemui.STARTED from system 671:com.android.systemui/u0a157 pkg com.android.systemui
+12-25 18:49:47.033   484   500 E ActivityManager: java.lang.Throwable
+12-25 18:49:47.033   484   500 E ActivityManager: 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:13644)
+12-25 18:49:47.033   484   500 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14366)
+12-25 18:49:47.033   484   500 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:13662)
+12-25 18:49:47.033   484   500 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:14540)
+12-25 18:49:47.033   484   500 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2296)
+12-25 18:49:47.033   484   500 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+12-25 18:49:47.033   484   500 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-25 18:49:47.033   484   500 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-25 18:49:48.350   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:49:49.714   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:49:49.714   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:49:49.715   484  1295 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:49.715   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@7802a94
+12-25 18:49:49.715   484  1295 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:49.716   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@e2af283
+12-25 18:49:49.716   484  1295 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:49.716   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@6425c39
+12-25 18:49:49.716   484  1295 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:49.716   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@843988a
+12-25 18:49:50.693   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:49:50.734   484  1122 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:50.756   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@a423b5f
+12-25 18:49:51.207   484   499 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.phenotype.service.START pkg=com.google.android.gms } U=0: not found
+12-25 18:49:51.217   484   935 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@9058d60
+12-25 18:49:52.126   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.137   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@a0d5a
+12-25 18:49:52.137   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.181   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@af7b468
+12-25 18:49:52.337   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:49:52.345   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:49:52.348   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.349   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.373   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.388   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@5a1ccac
+12-25 18:49:52.388   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@b48bd75
+12-25 18:49:52.388   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@530810a
+12-25 18:49:52.398   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.406   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@eb50798
+12-25 18:49:52.448   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.448   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@a4931b0
+12-25 18:49:52.642   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.642   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.645   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@31894f
+12-25 18:49:52.645   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@f07b8dc
+12-25 18:49:52.665   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:49:52.665   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:49:52.666   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.666   484  1356 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.667   484  1295 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.667   484  1295 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.667   484  1295 W ActivityManager: Unable to start service Intent { act=android.service.smartspace.SmartspaceService cmp=com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiSmartspaceService } U=0: not found
+12-25 18:49:52.668   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@97d4c6a
+12-25 18:49:52.668   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@b9e055b
+12-25 18:49:52.668   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@74c31f8
+12-25 18:49:52.668   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@7b06d1
+12-25 18:49:52.668   484   484 W ActivityManager: Unbind failed: could not find connection for android.app.LoadedApk$ServiceDispatcher$InnerConnection@71bc536
+12-25 18:49:53.001   484   508 I ActivityManager: About to commit checkpoint
+12-25 18:49:53.036   484   508 I ActivityManager: User 0 state changed from BOOTING to RUNNING_LOCKED
+12-25 18:49:53.036   484   508 W ActivityManager: UserLifecycleEvent 4 received without an active userJourneySession.
+12-25 18:49:53.044   484   508 W ActivityManager: UserLifecycleEvent 5 received without an active userJourneySession.
+12-25 18:49:53.044   484   508 D ActivityManager: Started unlocking user 0
+12-25 18:49:53.044   484   508 D ActivityManager: Unlocking user 0 progress 0
+12-25 18:49:53.044   484   508 D ActivityManager: Unlocking user 0 progress 5
+12-25 18:49:53.051   484   517 I ActivityManager: Start proc 1369:com.google.android.apps.wellbeing/u0a113 for on-hold
+12-25 18:49:53.095   484   517 I ActivityManager: Start proc 1384:com.google.android.inputmethod.latin/u0a134 for service {com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME}
+12-25 18:49:53.328   484   505 I ActivityManager: User 0 state changed from RUNNING_LOCKED to RUNNING_UNLOCKING
+12-25 18:49:53.330   484   505 D ActivityManager: Unlocking user 0 progress 20
+12-25 18:49:53.412   484   517 I ActivityManager: Start proc 1415:com.google.android.providers.media.module/u0a158 for service {com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+12-25 18:49:53.419   484   517 I ActivityManager: Start proc 1416:com.google.android.as/u0a116 for service {com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiContentCaptureService}
+12-25 18:49:53.433   484   517 I ActivityManager: Start proc 1422:com.google.android.googlequicksearchbox:interactor/u0a120 for service {com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService}
+12-25 18:49:53.533   484  1382 W ActivityManager: Slow operation: 59ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-25 18:49:53.533   484  1382 W ActivityManager: Slow operation: 59ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-25 18:49:53.545   484  1382 W ActivityManager: Slow operation: 71ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-25 18:49:53.546   484  1382 W ActivityManager: Slow operation: 73ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-25 18:49:53.549   484   516 W ActivityManager: UserLifecycleEvent 5 received without an active userJourneySession.
+12-25 18:49:53.549   484   516 W ActivityManager: UserLifecycleEvent 6 received without an active userJourneySession.
+12-25 18:49:53.550   484   516 I ActivityManager: User 0 state changed from RUNNING_UNLOCKING to RUNNING_UNLOCKED
+12-25 18:49:53.596   484   517 I ActivityManager: Start proc 1466:com.android.emulator.multidisplay/1000 for added application com.android.emulator.multidisplay
+12-25 18:49:53.626   484   516 I ActivityManager: Posting BOOT_COMPLETED user #0
+12-25 18:49:53.716   484   517 W ActivityManager: Slow operation: 76ms so far, now at startProcess: returned from zygote!
+12-25 18:49:53.716   484   517 W ActivityManager: Slow operation: 76ms so far, now at startProcess: done updating battery stats
+12-25 18:49:53.716   484   517 W ActivityManager: Slow operation: 76ms so far, now at startProcess: building log message
+12-25 18:49:53.716   484   517 I ActivityManager: Start proc 1472:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-25 18:49:53.716   484   517 W ActivityManager: Slow operation: 76ms so far, now at startProcess: starting to update pids map
+12-25 18:49:53.716   484   517 W ActivityManager: Slow operation: 77ms so far, now at startProcess: done updating pids map
+12-25 18:49:53.758   484   517 W ActivityManager: Slow operation: 62ms so far, now at startProcess: returned from zygote!
+12-25 18:49:53.762   484   517 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating battery stats
+12-25 18:49:53.762   484   517 W ActivityManager: Slow operation: 67ms so far, now at startProcess: building log message
+12-25 18:49:53.762   484   517 I ActivityManager: Start proc 1484:com.google.android.gms/u0a119 for service {com.google.android.gms/com.google.android.gms.nearby.sharing.SharingTileService}
+12-25 18:49:53.762   484   517 W ActivityManager: Slow operation: 67ms so far, now at startProcess: starting to update pids map
+12-25 18:49:53.762   484   517 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating pids map
+12-25 18:49:53.774   484   517 I ActivityManager: Start proc 1488:com.google.process.gservices/u0a119 for content provider {com.google.android.gsf/com.google.android.gsf.gservices.GservicesProvider}
+12-25 18:49:53.787   484   667 W ActivityManager: Receiver with filter android.content.IntentFilter@53976a7 already registered for pid 1384, callerPackage is com.google.android.inputmethod.latin
+12-25 18:49:53.878   484   517 W ActivityManager: Slow operation: 64ms so far, now at startProcess: asking zygote to start proc
+12-25 18:49:53.886   484   517 W ActivityManager: Slow operation: 72ms so far, now at startProcess: returned from zygote!
+12-25 18:49:53.886   484   484 W ActivityManager: Slow operation: 72ms so far, now at startProcess: done starting proc!
+12-25 18:49:53.919   484   517 W ActivityManager: Slow operation: 105ms so far, now at startProcess: done updating battery stats
+12-25 18:49:53.919   484   517 W ActivityManager: Slow operation: 105ms so far, now at startProcess: building log message
+12-25 18:49:53.919   484   517 I ActivityManager: Start proc 1542:com.google.android.setupwizard/u0a117 for service {com.google.android.setupwizard/com.google.android.setupwizard.logging.ClearcutLogsUploaderService}
+12-25 18:49:53.919   484   517 W ActivityManager: Slow operation: 105ms so far, now at startProcess: starting to update pids map
+12-25 18:49:53.919   484   517 W ActivityManager: Slow operation: 105ms so far, now at startProcess: done updating pids map
+12-25 18:49:53.930   484  1347 W ActivityManager: Receiver with filter android.content.IntentFilter@16f8ba6 already registered for pid 1422, callerPackage is com.google.android.googlequicksearchbox
+12-25 18:49:53.967   484   517 I ActivityManager: Start proc 1544:com.google.android.contacts/u0a121 for content provider {com.google.android.contacts/com.google.android.apps.contacts.othercontacts.OtherContactsProvider}
+12-25 18:49:54.170   484   517 I ActivityManager: Start proc 1603:com.google.android.gm/u0a145 for content provider {com.google.android.gm/com.android.exchange.provider.ExchangeDirectoryProvider}
+12-25 18:49:54.298   484   517 I ActivityManager: Start proc 1645:com.google.android.googlequicksearchbox:search/u0a120 for service {com.google.android.googlequicksearchbox/com.google.android.apps.gsa.nowoverlayservice.DrawerOverlayService}
+12-25 18:49:54.496   484   517 I ActivityManager: Start proc 1664:com.google.process.gapps/u0a119 for content provider {com.google.android.gsf/com.google.android.gsf.settings.GoogleSettingsProvider}
+12-25 18:49:54.550   484   517 I ActivityManager: Start proc 1688:com.google.android.apps.wallpaper/u0a152 for content provider {com.google.android.apps.wallpaper/com.google.android.apps.wallpaper.provider.RecentWallpapersProvider}
+12-25 18:49:54.617   484   517 I ActivityManager: Start proc 1709:com.google.android.apps.messaging/u0a112 for content provider {com.google.android.apps.messaging/com.google.android.apps.messaging.shared.datamodel.provider.sharedstorage.SharedStorageProvider}
+12-25 18:49:54.862   484   516 W BroadcastQueue: Association not allowed: broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from null (pid=-1, uid=-1) to com.google.android.as through BroadcastFilter{5869209 10116/u0 ReceiverList{6ef79d1 1416 com.google.android.as/10116/u0 remote:3ce90f8}}
+12-25 18:49:55.203   484   517 I ActivityManager: Start proc 1817:com.google.android.apps.youtube.music/u0a125 for service {com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.mediabrowser.MusicBrowserService}
+12-25 18:49:55.223   484   517 I ActivityManager: Start proc 1818:com.google.android.youtube/u0a143 for service {com.google.android.youtube/com.google.android.apps.youtube.app.extensions.mediabrowser.impl.MainAppMediaBrowserService}
+12-25 18:49:55.467  1091  1091 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360029086 windowMillis: -1 intervalMillis: 0]
+12-25 18:49:55.650  1091  1091 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360029269 windowMillis: -1 intervalMillis: 0]
+12-25 18:49:56.372  1091  1091 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360029990 windowMillis: -1 intervalMillis: 0]
+12-25 18:49:56.372  1091  1091 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360029991 windowMillis: -1 intervalMillis: 0]
+12-25 18:49:56.373  1091  1091 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360029991 windowMillis: -1 intervalMillis: 0]
+12-25 18:49:56.744   484   500 W ActivityManager: Unable to start service Intent { cmp=com.google.android.as/acl } U=0: not found
+12-25 18:49:57.509   484   517 W ActivityManager: Slow operation: 57ms so far, now at startProcess: done updating battery stats
+12-25 18:49:57.510   484   517 W ActivityManager: Slow operation: 57ms so far, now at startProcess: building log message
+12-25 18:49:57.510   484   517 I ActivityManager: Start proc 2146:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+12-25 18:49:57.510   484   517 W ActivityManager: Slow operation: 57ms so far, now at startProcess: starting to update pids map
+12-25 18:49:57.510   484   517 W ActivityManager: Slow operation: 58ms so far, now at startProcess: done updating pids map
+12-25 18:49:58.448   484   516 W BroadcastQueue: Exported Denial: sending Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) }, action: android.net.conn.CONNECTIVITY_CHANGE from null (uid=-1) due to receiver ProcessRecord{fa1c51 1818:com.google.android.youtube/u0a143} (uid 10143) not specifying RECEIVER_EXPORTED
+12-25 18:49:58.658   484   516 I ActivityManager: reportOnUserCompletedEvent(0): stored=10, eligible=111
+12-25 18:49:58.693   484   667 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:49:58.770   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:49:58.881   484   935 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10113; uidState: BTOP; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<broadcast:1000:android.intent.action.LOCKED_BOOT_COMPLETED,reason:,reasonCode:LOCKED_BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-25 18:49:58.896   484   660 W ActivityManager: Receiver with filter android.content.IntentFilter@c7b4dcc already registered for pid 1185, callerPackage is com.google.android.ims
+12-25 18:49:59.443   484   517 I ActivityManager: Start proc 2374:com.google.android.deskclock/u0a135 for broadcast {com.google.android.deskclock/com.android.deskclock.AlarmInitReceiver}
+12-25 18:49:59.481  1091  1146 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360033099 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:00.246   484   517 I ActivityManager: Start proc 2452:com.android.printspooler/u0a91 for service {com.android.printspooler/com.android.printspooler.model.PrintSpoolerService}
+12-25 18:50:00.565   484   517 I ActivityManager: Start proc 2485:com.android.chrome/u0a126 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-25 18:50:01.331   484   517 I ActivityManager: Start proc 2602:com.google.android.as.oss/u0a115 for service {com.google.android.as.oss/com.google.android.apps.miphone.astrea.grpc.AstreaGrpcService}
+12-25 18:50:02.288   484   517 I ActivityManager: Start proc 2711:com.android.externalstorage/u0a73 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+12-25 18:50:02.514   484  2729 W AlarmManager: Window length 1383505805528183808ms too long; limiting to 1 day
+12-25 18:50:02.742   484   499 W ActivityManager: Slow operation: 446ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-25 18:50:02.743   484   499 W ActivityManager: Slow operation: 448ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-25 18:50:02.743   484   499 W ActivityManager: Slow operation: 448ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-25 18:50:02.743   484   499 W ActivityManager: Slow operation: 448ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-25 18:50:02.752   484   499 W ActivityManager: Slow operation: 457ms so far, now at attachApplicationLocked: after sendPendingBroadcastsLocked
+12-25 18:50:03.368   484   517 I ActivityManager: Start proc 2782:com.google.android.projection.gearhead:car/u0a108 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.gmscorecompatstub.StubWirelessUuidRegistrationReceiver}
+12-25 18:50:03.380   484   517 I ActivityManager: Start proc 2786:android.process.media/u0a76 for broadcast {com.android.providers.downloads/com.android.providers.downloads.DownloadReceiver}
+12-25 18:50:04.137   484   517 I ActivityManager: Start proc 2873:com.google.android.apps.photos/u0a138 for broadcast {com.google.android.apps.photos/com.google.android.apps.photos.sdcard.envcache.ExternalStorageStateChangeBroadcastReceiver}
+12-25 18:50:04.200   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:50:04.200   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:50:04.287   484   517 I ActivityManager: Start proc 2903:uz.uyzo.namoz/u0a174 for broadcast {uz.uyzo.namoz/uz.uyzo.namoz.BootReceiver}
+12-25 18:50:04.659  1091  1131 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 46812]
+12-25 18:50:04.842   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:50:04.861   484  2737 W ActivityManager: Service lookup failed: association not allowed between packages com.google.android.as.oss and com.google.android.gms
+12-25 18:50:04.895   671   671 W AlarmManager: Unrecognized alarm listener com.google.android.systemui.smartspace.KeyguardZenAlarmViewController$showNextAlarm$1@13f96a3
+12-25 18:50:05.221   484  2745 W AlarmManager: Window length 1383505805528183552ms too long; limiting to 1 day
+12-25 18:50:05.241   484  2746 W AlarmManager: Alarms must either supply a PendingIntent or an AlarmReceiver
+12-25 18:50:05.300  2903  2903 I NamozAlarm: rearm after android.intent.action.LOCKED_BOOT_COMPLETED
+12-25 18:50:05.422  2903  2903 I NamozAlarm: armed 8 exact=true
+12-25 18:50:05.424   484  2746 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.LOCKED_BOOT_COMPLETED dispatchLatency:10 completeLatency:12388 dispatchRealLatency:10 completeRealLatency:12388 receiversSize:11 userId:0 userType:android.os.usertype.full.SYSTEM
+12-25 18:50:05.434   484   517 I ActivityManager: Start proc 2987:com.android.traceur/u0a102 for broadcast {com.android.traceur/com.android.traceur.Receiver}
+12-25 18:50:05.631   484  2729 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-25 18:50:05.674   484  2733 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@cafe814
+12-25 18:50:05.718  1091  2846 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360039337 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:05.726  1091  1091 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360039344 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:05.956  1091  1091 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360039574 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:06.178   484  2735 W BroadcastQueue: Target SDK mismatch: receiver ActivityInfo{e0f7dc1 com.google.android.apps.photos.actionqueue.impl.SystemReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=484, uid=1000) to com.google.android.apps.photos/.actionqueue.impl.SystemReceiver
+12-25 18:50:06.178   484   516 W BroadcastQueue: Target SDK mismatch: receiver ActivityInfo{ffec4a7 com.google.android.apps.photos.jobqueue.JobServiceBroadcastReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=484, uid=1000) to com.google.android.apps.photos/.jobqueue.JobServiceBroadcastReceiver
+12-25 18:50:06.178   484   516 W BroadcastQueue: Target SDK mismatch: receiver ActivityInfo{f8ecd54 com.google.android.gms.gcm.ServiceAutoStarter} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=484, uid=1000) to com.google.android.gms/.gcm.ServiceAutoStarter
+12-25 18:50:06.179   484   516 W BroadcastQueue: Target SDK mismatch: receiver ActivityInfo{55534fd com.google.android.apps.photos.actionqueue.impl.SystemReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=484, uid=1000) to com.google.android.apps.photos/.actionqueue.impl.SystemReceiver
+12-25 18:50:06.179   484   516 W BroadcastQueue: Target SDK mismatch: receiver ActivityInfo{41ad5f2 com.google.android.apps.photos.jobqueue.JobServiceBroadcastReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=484, uid=1000) to com.google.android.apps.photos/.jobqueue.JobServiceBroadcastReceiver
+12-25 18:50:06.179   484   516 W BroadcastQueue: Target SDK mismatch: receiver ActivityInfo{7c90443 com.google.android.gms.gcm.ServiceAutoStarter} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=484, uid=1000) to com.google.android.gms/.gcm.ServiceAutoStarter
+12-25 18:50:06.693   484   517 I ActivityManager: Start proc 3105:com.google.android.settings.intelligence/u0a107 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.contextualcards.impl.JobBootBroadcastReceiver}
+12-25 18:50:06.836   484   653 W BroadcastQueue: Background execution not allowed: receiving Intent { act=com.google.android.location.internal.server.ACTION_RESTARTED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentInternalReceiver
+12-25 18:50:06.839   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:06.839   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:06.839   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:06.839   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:06.839   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:06.839   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:06.839   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:06.839   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:07.141   484   517 I ActivityManager: Start proc 3162:com.android.camera2/u0a140 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
+12-25 18:50:07.388   484   517 I ActivityManager: Start proc 3186:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+12-25 18:50:07.468   484   517 I ActivityManager: Start proc 3206:com.android.dynsystem:dynsystem/1000 for service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+12-25 18:50:07.476   484   517 I ActivityManager: Start proc 3210:com.android.imsserviceentitlement/u0a106 for broadcast {com.android.imsserviceentitlement/com.android.imsserviceentitlement.fcm.FcmRegistrationReceiver}
+12-25 18:50:07.581   484  2729 I ActivityManager: com.android.managedprovisioning is exempt from freezer
+12-25 18:50:07.588   484   517 I ActivityManager: Start proc 3240:com.android.managedprovisioning/u0a80 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.BootReminder}
+12-25 18:50:07.836   484   517 I ActivityManager: Start proc 3263:com.android.providers.calendar/u0a83 for broadcast {com.android.providers.calendar/com.android.providers.calendar.CalendarReceiver}
+12-25 18:50:08.023   484   517 I ActivityManager: Start proc 3286:com.android.remoteprovisioner/u0a150 for broadcast {com.android.remoteprovisioner/com.android.remoteprovisioner.BootReceiver}
+12-25 18:50:08.303   484   499 I ActivityManager: com.android.shell is exempt from freezer
+12-25 18:50:08.314   484   517 I ActivityManager: Start proc 3314:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+12-25 18:50:08.459   484   517 I ActivityManager: Start proc 3330:com.google.android.apps.docs/u0a133 for broadcast {com.google.android.apps.docs/com.google.android.libraries.internal.growth.growthkit.inject.GrowthKitBootCompletedBroadcastReceiver}
+12-25 18:50:08.776   484   517 I ActivityManager: Start proc 3396:com.google.android.apps.maps/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.geofence.RestartDetectionBroadcastReceiver}
+12-25 18:50:08.960   484  2727 W ActivityManager: Slow operation: 75ms so far, now at attachApplicationLocked: after sendPendingBroadcastsLocked
+12-25 18:50:09.743   484  1881 W ActivityManager: Unable to start service Intent { cmp=com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.service.impl.GearheadCarStartupService } U=0: not found
+12-25 18:50:09.744   484  1881 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@3569d6d
+12-25 18:50:10.012   484   517 I ActivityManager: Start proc 3449:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:10.619   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:10.619   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:12.739   484   517 I ActivityManager: Start proc 3518:com.google.android.gms.unstable/u0a119 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-25 18:50:12.785   484   517 I ActivityManager: Start proc 3530:com.google.android.calendar/u0a122 for broadcast {com.google.android.calendar/com.google.android.apps.calendar.sync.SyncOnUnlockReceiver}
+12-25 18:50:13.427   484  1347 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10120; uidState: BTOP; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null]
+12-25 18:50:13.553   484   517 I ActivityManager: Start proc 3615:com.google.android.configupdater/u0a105 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-25 18:50:14.238   484  2733 E ActivityManager: Cannot find package for uid: 1013
+12-25 18:50:14.373   484   539 I ActivityManager: Killing 1603:com.google.android.gm/u0a145 (adj 0): change com.google.android.gm
+12-25 18:50:14.423   484   516 W ActivityManager: ProcessRecord{c311669 0:com.google.android.gm/u0a145} is attached to a previous process 1603
+12-25 18:50:14.457   484  2735 W ActivityManager: ProcessRecord{c311669 0:com.google.android.gm/u0a145} is attached to a previous process 1603
+12-25 18:50:14.471  1091  2257 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 578090]
+12-25 18:50:14.663  1091  2257 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 578282]
+12-25 18:50:14.758   484  2746 V ActivityManager: Got obituary of 1603:com.google.android.gm
+12-25 18:50:14.760   484   517 W ActivityManager: Slow operation: 337ms so far, now at startProcess: asking zygote to start proc
+12-25 18:50:14.768   484   517 W ActivityManager: Slow operation: 344ms so far, now at startProcess: returned from zygote!
+12-25 18:50:14.770   484   517 W ActivityManager: Slow operation: 347ms so far, now at startProcess: done updating battery stats
+12-25 18:50:14.770   484   517 W ActivityManager: Slow operation: 347ms so far, now at startProcess: building log message
+12-25 18:50:14.770   484   517 I ActivityManager: Start proc 3721:com.google.android.gm/u0a145 for broadcast {com.google.android.gm/com.google.android.libraries.internal.growth.growthkit.tiktok.GrowthKitBootCompletedListener_Receiver}
+12-25 18:50:14.770   484   517 W ActivityManager: Slow operation: 347ms so far, now at startProcess: starting to update pids map
+12-25 18:50:14.770   484   517 W ActivityManager: Slow operation: 347ms so far, now at startProcess: done updating pids map
+12-25 18:50:14.887  1091  2257 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 578506]
+12-25 18:50:16.625   484   517 I ActivityManager: Start proc 3833:com.google.android.onetimeinitializer/u0a109 for broadcast {com.google.android.onetimeinitializer/com.google.android.onetimeinitializer.OneTimeInitializerReceiver}
+12-25 18:50:16.687   484   500 I ActivityManager: com.google.android.packageinstaller is exempt from freezer
+12-25 18:50:16.713   484   517 I ActivityManager: Start proc 3853:com.google.android.packageinstaller/u0a78 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.TemporaryFileManager}
+12-25 18:50:16.787   484   517 I ActivityManager: Start proc 3870:com.google.android.partnersetup/u0a104 for broadcast {com.google.android.partnersetup/com.google.android.partnersetup.GooglePartnerSetup}
+12-25 18:50:17.124   484   539 I ActivityManager: Killing 760:com.google.android.permissioncontroller/u0a164 (adj 0): change com.google.android.permissioncontroller
+12-25 18:50:17.126   484   539 W ActivityManager: Scheduling restart of crashed service com.google.android.permissioncontroller/com.android.permissioncontroller.role.service.RoleControllerServiceImpl in 10000ms for connection
+12-25 18:50:17.126   484   539 W ActivityManager: Scheduling restart of crashed service com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl in 29999ms for connection
+12-25 18:50:17.127   484   516 W ActivityManager: ProcessRecord{1691cf6 0:com.google.android.permissioncontroller/u0a164} is attached to a previous process 760
+12-25 18:50:17.190   484   722 V ActivityManager: Got obituary of 760:com.google.android.permissioncontroller
+12-25 18:50:17.192   484   517 W ActivityManager: Slow operation: 65ms so far, now at startProcess: asking zygote to start proc
+12-25 18:50:17.199   484   517 W ActivityManager: Slow operation: 71ms so far, now at startProcess: returned from zygote!
+12-25 18:50:17.199   484   517 W ActivityManager: Slow operation: 71ms so far, now at startProcess: done updating battery stats
+12-25 18:50:17.199   484   517 W ActivityManager: Slow operation: 72ms so far, now at startProcess: building log message
+12-25 18:50:17.199   484   517 I ActivityManager: Start proc 3909:com.google.android.permissioncontroller/u0a164 for broadcast {com.google.android.permissioncontroller/com.android.permissioncontroller.safetycenter.service.SafetyCenterBackgroundRefreshJobService$SetupSafetyCenterBackgroundRefreshReceiver}
+12-25 18:50:17.199   484   517 W ActivityManager: Slow operation: 72ms so far, now at startProcess: starting to update pids map
+12-25 18:50:17.199   484   517 W ActivityManager: Slow operation: 72ms so far, now at startProcess: done updating pids map
+12-25 18:50:17.366   484   517 I ActivityManager: Start proc 3946:com.google.android.projection.gearhead:shared/u0a108 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.components.app.fzero.FzeroReceiver}
+12-25 18:50:17.510   484   539 I ActivityManager: Killing 3105:com.google.android.settings.intelligence/u0a107 (adj 0): change com.google.android.settings.intelligence
+12-25 18:50:17.531   484  2739 V ActivityManager: Got obituary of 3105:com.google.android.settings.intelligence
+12-25 18:50:17.551   484   517 I ActivityManager: Start proc 3972:com.google.android.settings.intelligence/u0a107 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.batterywidget.impl.BatteryWidgetBootBroadcastReceiver}
+12-25 18:50:18.000  2903  2903 I NamozAlarm: rearm after android.intent.action.BOOT_COMPLETED
+12-25 18:50:18.098  2903  2903 I NamozAlarm: armed 8 exact=true
+12-25 18:50:18.104   484  1485 I ActivityManager: Finished processing BOOT_COMPLETED for u0
+12-25 18:50:18.104   484  1485 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.BOOT_COMPLETED dispatchLatency:11667 completeLatency:24347 dispatchRealLatency:11667 completeRealLatency:24347 receiversSize:159 userId:0 userType:android.os.usertype.full.SYSTEM
+12-25 18:50:19.195   484   517 I ActivityManager: Start proc 4052:com.android.emergency/u0a156 for content provider {com.android.emergency/com.android.emergency.EmergencySearchIndexablesProvider}
+12-25 18:50:19.293   484   517 I ActivityManager: Start proc 4073:com.google.android.gms.ui/u0a119 for content provider {com.google.android.gms/com.google.android.gms.app.search.GmsSearchIndexablesProvider}
+12-25 18:50:19.313   484   517 I ActivityManager: Start proc 4074:com.google.android.marvin.talkback/u0a144 for content provider {com.google.android.marvin.talkback/com.google.android.accessibility.talkback.preference.search.TalkBackSearchIndexablesProvider}
+12-25 18:50:25.686  1484  3671 I AlarmManager: set [name: ApiService type: 2 triggerAtMillis: 120000 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:25.752  1091  4200 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 76438]
+12-25 18:50:26.590  1484  4188 I AlarmManager: setExactAndAllowWhileIdle [name: RemindersNSREFRESH_TIME_REMINDERS_ALARM type: 0 triggerAtMillis: 1798243200000]
+12-25 18:50:28.083   484  2746 W ActivityManager: Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE pkg=com.android.vending } U=0: not found
+12-25 18:50:28.947   484  1881 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:28.947   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:28.981   484   935 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:28.982   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:29.323   484   935 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10134; uidState: IMPB; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:BOOT_COMPLETED; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null]
+12-25 18:50:29.340   484   935 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService
+12-25 18:50:29.397   484  2673 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:29.399   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:29.447   484   935 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 3449) has died: fg  RCVR
+12-25 18:50:29.498   484   517 I ActivityManager: Start proc 4332:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:29.717   484   499 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4332) has died: fg  RCVR
+12-25 18:50:29.737   484   517 I ActivityManager: Start proc 4351:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:29.805   484   660 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4351) has died: fg  RCVR
+12-25 18:50:29.815   484   517 I ActivityManager: Start proc 4368:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:29.861   484   660 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4368) has died: fg  RCVR
+12-25 18:50:29.891   484   517 I ActivityManager: Start proc 4385:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:29.946   484   499 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4385) has died: fg  RCVR
+12-25 18:50:29.989   484   517 I ActivityManager: Start proc 4405:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:30.105   484   935 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4405) has died: fg  RCVR
+12-25 18:50:30.145   484   517 I ActivityManager: Start proc 4422:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:30.287   484   935 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4422) has died: fg  RCVR
+12-25 18:50:30.309   484   517 I ActivityManager: Start proc 4440:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:30.394   484   499 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4440) has died: fg  RCVR
+12-25 18:50:30.422   484   517 I ActivityManager: Start proc 4458:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:30.523   484   935 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4458) has died: fg  RCVR
+12-25 18:50:30.585   484   517 I ActivityManager: Start proc 4476:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:30.693   484  2739 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4476) has died: fg  RCVR
+12-25 18:50:30.711   484   517 I ActivityManager: Start proc 4494:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:30.796   484   935 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4494) has died: fg  RCVR
+12-25 18:50:30.806   484   517 I ActivityManager: Start proc 4511:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:30.888   484  2739 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4511) has died: fg  RCVR
+12-25 18:50:30.929   484   517 I ActivityManager: Start proc 4529:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:31.058   484   935 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4529) has died: fg  RCVR
+12-25 18:50:31.676   484   517 I ActivityManager: Start proc 4547:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:31.768   484   660 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4547) has died: fg  RCVR
+12-25 18:50:31.825   484   517 I ActivityManager: Start proc 4565:com.google.android.googlequicksearchbox/u0a120 for broadcast {com.google.android.googlequicksearchbox/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+12-25 18:50:31.911   484   935 W ActivityManager: Receiver with filter android.content.IntentFilter@e10f53b already registered for pid 4565, callerPackage is com.google.android.googlequicksearchbox
+12-25 18:50:32.162   484   517 I ActivityManager: Start proc 4595:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:32.305   484   660 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4595) has died: fg  RCVR
+12-25 18:50:32.346   484   517 I ActivityManager: Start proc 4613:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:32.423   484  2739 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4613) has died: fg  RCVR
+12-25 18:50:32.470   484   517 I ActivityManager: Start proc 4634:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:32.555   484   499 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4634) has died: fg  RCVR
+12-25 18:50:32.925   484   517 I ActivityManager: Start proc 4652:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:33.283   484   667 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4652) has died: fg  RCVR
+12-25 18:50:36.417   484   539 I ActivityManager: Killing 3972:com.google.android.settings.intelligence/u0a107 (adj 0): change com.google.android.settings.intelligence
+12-25 18:50:36.420   484   539 W ActivityManager: Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 10000ms for connection
+12-25 18:50:36.420   484   539 W ActivityManager: Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 30000ms for connection
+12-25 18:50:36.420   484   539 W ActivityManager: Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 50000ms for connection
+12-25 18:50:36.476   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 29945ms for mem-pressure-event
+12-25 18:50:36.476   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 69945ms for mem-pressure-event
+12-25 18:50:36.476   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.appsearchindexing.impl.AppSearchIndexUpdateJobService in 109945ms for mem-pressure-event
+12-25 18:50:36.519   484  1881 V ActivityManager: Got obituary of 3972:com.google.android.settings.intelligence
+12-25 18:50:36.546   484   517 I ActivityManager: Start proc 4726:com.google.android.settings.intelligence/u0a107 for service {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.ComputeNewInferencesJobService}
+12-25 18:50:36.751   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 9669ms for mem-pressure-event
+12-25 18:50:36.751   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 29669ms for mem-pressure-event
+12-25 18:50:37.200   484   722 W BroadcastQueue: Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=1091, uid=10119) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-25 18:50:37.201   484   516 W BroadcastQueue: Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=1091, uid=10119) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-25 18:50:39.677  1091  1146 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 103297]
+12-25 18:50:39.690   484  2742 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:39.691   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:39.696   484   517 I ActivityManager: Start proc 4844:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:39.793   484  1347 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4844) has died: fg  RCVR
+12-25 18:50:39.939   484  1295 I ActivityManager: Process com.google.android.gms.ui (pid 4073) has died: cch+75 CEM 
+12-25 18:50:39.946   484  2746 I ActivityManager: Process com.google.android.gms (pid 1484) has died: fg  BTOP
+12-25 18:50:39.949   484  2746 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 30000ms for connection
+12-25 18:50:39.949   484  2746 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 70000ms for connection
+12-25 18:50:39.949   484  2746 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 110000ms for connection
+12-25 18:50:39.949   484  2746 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 150000ms for start-requested
+12-25 18:50:39.949   484  2746 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 190000ms for start-requested
+12-25 18:50:39.949   484  2746 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.wallet.service.PaymentService in 229999ms for connection
+12-25 18:50:39.949   484  2746 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.icing.service.AppIndexingService in 269999ms for connection
+12-25 18:50:39.972   484  1881 I ActivityManager: Process com.google.android.gms.persistent (pid 1091) has died: fg  BTOP
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 269958ms for connection
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 309958ms for connection
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 349958ms for connection
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService in 389958ms for start-requested
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 429958ms for start-requested
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 469958ms for start-requested
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 509958ms for start-requested
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 549958ms for start-requested
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 589958ms for start-requested
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.reporting.service.ReportingAndroidService in 629958ms for connection
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 669958ms for connection
+12-25 18:50:39.990   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 709958ms for connection
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 749958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 789958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureNotificationInternalService in 829958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 869958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 909958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 949958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 989958ms for connection
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 1029958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 1069958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 1109958ms for start-requested
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 1149958ms for connection
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 1189958ms for connection
+12-25 18:50:39.991   484  1881 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.messages.service.NearbyMessagesService in 1229958ms for start-requested
+12-25 18:50:40.019   484   517 I ActivityManager: Start proc 4879:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:40.025   484   517 I ActivityManager: Start proc 4880:com.google.android.gms.persistent/u0a119 for content provider {com.google.android.gms/com.google.android.gms.chimera.container.GmsModuleProvider}
+12-25 18:50:40.062   484   516 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 9886ms for other
+12-25 18:50:40.062   484   516 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 29886ms for other
+12-25 18:50:40.062   484   516 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 49886ms for other
+12-25 18:50:40.062   484   516 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 69886ms for other
+12-25 18:50:40.062   484   516 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 89886ms for other
+12-25 18:50:40.062   484   516 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.wallet.service.PaymentService in 109886ms for other
+12-25 18:50:40.082   484   653 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4879) has died: fg  RCVR
+12-25 18:50:40.094   484   517 I ActivityManager: Start proc 4914:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:40.140   484   653 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 4914) has died: fg  RCVR
+12-25 18:50:40.239   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 9710ms for mem-pressure-event
+12-25 18:50:40.239   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 29710ms for mem-pressure-event
+12-25 18:50:40.239   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 49710ms for mem-pressure-event
+12-25 18:50:40.239   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 69710ms for mem-pressure-event
+12-25 18:50:40.239   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 89710ms for mem-pressure-event
+12-25 18:50:40.239   484   515 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.wallet.service.PaymentService in 109710ms for mem-pressure-event
+12-25 18:50:40.457  4880  4880 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360074076 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:40.467  4880  4880 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360074085 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:40.481  4880  4880 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360074100 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:40.484  4880  4880 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360074102 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:40.485  4880  4880 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360074103 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:40.546   484  2729 W AlarmManager: Window length 1383505805528178176ms too long; limiting to 1 day
+12-25 18:50:40.573  4880  4880 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360074192 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:40.601  4880  4973 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360074219 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:40.604  4880  4963 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 81274]
+12-25 18:50:40.653   484   499 W AlarmManager: Alarms must either supply a PendingIntent or an AlarmReceiver
+12-25 18:50:40.781   484   517 I ActivityManager: Start proc 5013:com.google.android.gms/u0a119 for service {com.google.android.gms/com.google.android.gms.icing.service.IndexService}
+12-25 18:50:40.816  4880  4963 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360074432 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:41.168   484   653 W BroadcastQueue: Background execution not allowed: receiving Intent { act=com.google.android.chimera.MODULE_CONFIGURATION_CHANGED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentInternalReceiver
+12-25 18:50:41.292   484  2729 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-25 18:50:41.292   484  2729 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@3e6e3e4
+12-25 18:50:42.904  4880  4951 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 606522]
+12-25 18:50:42.972  4880  4951 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 606591]
+12-25 18:50:42.975  4880  4951 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 606593]
+12-25 18:50:44.967  5013  5112 I AlarmManager: set [name: ApiService type: 2 triggerAtMillis: 120000 windowMillis: -1 intervalMillis: 0]
+12-25 18:50:45.109  4880  4980 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 92830]
+12-25 18:50:45.891  5013  5110 I AlarmManager: setExactAndAllowWhileIdle [name: RemindersNSREFRESH_TIME_REMINDERS_ALARM type: 0 triggerAtMillis: 1798243200000]
+12-25 18:50:49.693   484   517 I ActivityManager: Start proc 5314:com.google.android.apps.messaging:rcs/u0a112 for service {com.google.android.apps.messaging/com.google.android.ims.binding.SystemBindingService}
+12-25 18:50:53.362   484  2080 W BroadcastQueue: Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=1091, uid=10119) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-25 18:50:54.055   484  2744 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:54.058   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:54.061   484   516 W BroadcastQueue: Skipping deliver [background] BroadcastRecord{e9f77a5 u0 com.google.android.location.ALARM_WAKEUP_ACTIVITY_DETECTION} to ReceiverList{c50b565 1091 com.google.android.gms.persistent/10119/u0 remote:acfee5c}: process gone or crashing
+12-25 18:50:54.090   484  2746 W BroadcastQueue: Failure [background] sending broadcast result of Intent { flg=0x10 (has extras) }
+12-25 18:50:54.090   484  2746 W BroadcastQueue: android.os.DeadObjectException
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at android.os.BinderProxy.transactNative(Native Method)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at android.content.IIntentReceiver$Stub$Proxy.performReceive(IIntentReceiver.java:142)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at com.android.server.am.BroadcastQueue.performReceiveLocked(BroadcastQueue.java:684)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at com.android.server.am.BroadcastQueue.processNextBroadcastLocked(BroadcastQueue.java:1359)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at com.android.server.am.ActivityManagerService.finishReceiver(ActivityManagerService.java:14656)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2329)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-25 18:50:54.090   484  2746 W BroadcastQueue: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-25 18:50:54.103   484  2746 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:50:54.104   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:50:54.112   484   517 I ActivityManager: Start proc 5367:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:54.261   484  1295 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5367) has died: fg  RCVR
+12-25 18:50:54.303   484   517 I ActivityManager: Start proc 5387:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:54.397   484  2744 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5387) has died: fg  RCVR
+12-25 18:50:54.460   484   517 I ActivityManager: Start proc 5405:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:54.615   484   935 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5405) has died: fg  RCVR
+12-25 18:50:54.636   484   517 I ActivityManager: Start proc 5427:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:54.702   484  2725 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5427) has died: fg  RCVR
+12-25 18:50:54.714   484   517 I ActivityManager: Start proc 5443:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:54.777   484   935 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5443) has died: fg  RCVR
+12-25 18:50:56.774   484  2729 W BroadcastQueue: Background execution not allowed: receiving Intent { act=com.google.android.chimera.MODULE_CONFIGURATION_CHANGED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentInternalReceiver
+12-25 18:50:56.778   484  1382 W BroadcastQueue: Background execution not allowed: receiving Intent { act=com.google.android.location.internal.server.ACTION_RESTARTED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentInternalReceiver
+12-25 18:50:57.244   484   517 I ActivityManager: Start proc 5523:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:57.313   484  2725 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5523) has died: fg  RCVR
+12-25 18:50:57.330   484   517 I ActivityManager: Start proc 5542:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:57.392   484  2734 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5542) has died: fg  RCVR
+12-25 18:50:57.402   484   517 I ActivityManager: Start proc 5560:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:50:57.450   484  2725 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5560) has died: fg  RCVR
+12-25 18:51:00.973   484   517 I ActivityManager: Start proc 5579:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:01.073   484  1295 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5579) has died: fg  RCVR
+12-25 18:51:01.094   484   517 I ActivityManager: Start proc 5597:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:01.167   484  1295 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5597) has died: fg  RCVR
+12-25 18:51:01.998   484  2735 W BroadcastQueue: Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=4880, uid=10119) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-25 18:51:02.661   484   517 I ActivityManager: Start proc 5647:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:02.715   484  2279 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5647) has died: fg  RCVR
+12-25 18:51:02.730   484   517 I ActivityManager: Start proc 5667:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:02.771  4880  5642 I AlarmManager: set [name: SystemMemoryCache type: 2 triggerAtMillis: 315360096390 windowMillis: -1 intervalMillis: 0]
+12-25 18:51:02.799   484  2735 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5667) has died: fg  RCVR
+12-25 18:51:02.811   484   517 I ActivityManager: Start proc 5686:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:02.875   484  2735 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5686) has died: fg  RCVR
+12-25 18:51:02.902   484   517 I ActivityManager: Start proc 5707:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:02.956   484  2279 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5707) has died: fg  RCVR
+12-25 18:51:04.455   484   935 W BroadcastQueue: Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=4880, uid=10119) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-25 18:51:05.193   484  2279 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-25 18:51:05.194   484   516 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-25 18:51:06.928   484   517 I ActivityManager: Start proc 5777:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:07.049   484  1347 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5777) has died: fg  RCVR
+12-25 18:51:07.068   484   517 I ActivityManager: Start proc 5795:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:07.133   484  1347 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5795) has died: fg  RCVR
+12-25 18:51:09.728   484  1347 W BroadcastQueue: Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=4880, uid=10119) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-25 18:51:15.650   484   517 I ActivityManager: Start proc 5834:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:15.747   484  2725 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5834) has died: fg  RCVR
+12-25 18:51:15.755   484   517 I ActivityManager: Start proc 5851:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:15.796   484  2725 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5851) has died: fg  RCVR
+12-25 18:51:15.808   484   517 I ActivityManager: Start proc 5868:com.google.android.apps.maps:server_recovery_process/u0a142 for broadcast {com.google.android.apps.maps/com.google.android.apps.gmm.plugins.serverrecovery.PhenotypeServerRecoveryHandlerImpl}
+12-25 18:51:15.846   484  2725 I ActivityManager: Process com.google.android.apps.maps:server_recovery_process (pid 5868) has died: fg  RCVR
+12-25 18:51:17.009   484  2737 W BroadcastQueue: Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=4880, uid=10119) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-25 18:51:42.415  4880  5191 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 164237]
+12-25 18:51:42.948  5013  6002 I AlarmManager: setExactAndAllowWhileIdle [name: RemindersNSREFRESH_TIME_REMINDERS_ALARM type: 0 triggerAtMillis: 1798243200000]
+12-25 18:51:57.440   484   572 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-25 18:52:10.320  2903  2903 I NamozAlarm: fire test late=27ms
+12-25 18:52:10.363  2903  2903 I NamozAlarm: armed 8 exact=true

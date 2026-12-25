@@ -1,0 +1,5 @@
+amed Install
+Success
+clock будильник на 2026-12-25T18:52:10.293Z
+загрузился 2026-12-25T18:49:54.754Z часы Fri Dec 25 18:49:54 UTC 2026
+сработал: 12-25 18:52:10.320  2903  2903 I NamozAlarm: fire test late=27ms
