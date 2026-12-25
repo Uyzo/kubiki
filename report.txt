@@ -1,0 +1,5 @@
+amed Install
+Success
+plain будильник на 2026-12-25T18:51:59.928Z
+загрузился 2026-12-25T18:49:35.555Z часы Fri Dec 25 18:49:35 UTC 2026
+сработал: 12-25 18:51:59.946  2934  2934 I NamozAlarm: fire test late=18ms
