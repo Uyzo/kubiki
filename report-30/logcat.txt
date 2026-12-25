@@ -1,0 +1,38 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-25 20:15:12.456  1224  1224 I NamozAlarm: rearm after android.intent.action.TIMEZONE_CHANGED
+12-25 20:15:12.806  1224  1224 I NamozAlarm: armed 8 exact=true
+12-25 20:15:16.407  1224  1224 I NamozAlarm: rearm after android.intent.action.LOCKED_BOOT_COMPLETED
+12-25 20:15:16.598  1224  1224 I NamozAlarm: armed 8 exact=true
+12-25 20:15:24.789  1295  3215 I Ads     : Parental control value is stale. Refreshing.
+12-25 20:15:24.789  1295  3215 W Ads     : Play store is not installed or the service for parental controls is not available.
+12-25 20:15:24.789  1295  3215 I Ads     : Initialized AdMob in container 20.18.17 (040800-311416286)
+12-25 20:15:26.542  3640  3640 I NamozAlarm: rearm after android.intent.action.BOOT_COMPLETED
+12-25 20:15:26.623  3640  3640 I NamozAlarm: armed 8 exact=true
+12-25 20:19:03.173  4345  4345 I NamozAlarm: fire test late=92ms
+12-25 20:19:03.222  4345  4345 I NamozAlarm: armed 8 exact=true
+12-25 20:19:06.267  4345  4345 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read property 'style' of null
+12-25 20:19:06.267  4345  4345 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read property 'style' of null
+12-25 20:19:07.674  4345  4452 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.027  4345  4345 I NamozAlarm: fire fajr late=98760027ms
+12-27 04:48:00.056  4345  4345 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.063  4345  4345 I NamozAlarm: fire dhuhr late=76800063ms
+12-27 04:48:00.067  4345  4345 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.069  4345  4345 I NamozAlarm: fire asr late=66540069ms
+12-27 04:48:00.076  4345  4345 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.079  4345  4345 I NamozAlarm: fire maghrib late=60360079ms
+12-27 04:48:00.086  4345  4345 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.092  4345  4345 I NamozAlarm: fire isha late=55500092ms
+12-27 04:48:00.110  4345  4345 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.111  4345  4345 I NamozAlarm: fire fajr late=12360111ms
+12-27 04:48:00.119  4345  4345 I NamozAlarm: armed 8 exact=true
+12-27 04:48:01.179  4345  4345 I NamozAlarm: rearm after android.intent.action.TIME_SET
+12-27 04:48:01.194  4345  4345 I NamozAlarm: armed 8 exact=true
+12-27 04:48:03.310  4799  4799 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read property 'style' of null
+12-27 04:48:03.311  4799  4799 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read property 'style' of null
+12-27 04:48:04.980  4799  4890 I NamozAlarm: armed 8 exact=true
+12-27 10:14:00.013  4799  4799 I NamozAlarm: fire dhuhr late=9900013ms
+12-27 10:14:00.046  4799  4799 I NamozAlarm: armed 8 exact=true
+12-27 10:14:00.125  4799  4799 I NamozAlarm: rearm after android.intent.action.TIME_SET
+12-27 10:14:00.145  4799  4799 I NamozAlarm: armed 8 exact=true

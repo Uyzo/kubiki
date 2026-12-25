@@ -1,0 +1,41 @@
+--------- beginning of main
+12-25 20:15:32.882  2459  2459 I NamozAlarm: rearm after android.intent.action.LOCKED_BOOT_COMPLETED
+12-25 20:15:33.393  2459  2459 I NamozAlarm: armed 8 exact=true
+12-25 20:15:33.397  2459  2459 I NamozAlarm: rearm after android.intent.action.BOOT_COMPLETED
+12-25 20:15:33.909  2459  2459 I NamozAlarm: armed 8 exact=true
+12-25 20:15:34.926  1439  2530 I Ads     : Parental control value is stale. Refreshing.
+12-25 20:15:34.926  1439  2530 W Ads     : Play store is not installed or the service for parental controls is not available.
+12-25 20:15:34.926  1439  2530 I Ads     : Initialized AdMob in container 25.26.35 (260800-{{cl}})
+12-25 20:19:15.071  2459  2459 I NamozAlarm: fire test late=7ms
+12-25 20:19:15.101  2459  2459 I NamozAlarm: armed 8 exact=true
+12-25 20:19:24.093  2459  3945 I NamozAlarm: armed 8 exact=true
+12-25 20:19:36.135  3988  4043 I NamozAlarm: armed 8 exact=false
+12-25 20:19:41.072  3988  4043 I NamozAlarm: armed 8 exact=false
+12-25 20:21:52.546  4354  4354 I NamozAlarm: fire test late=56479ms
+12-25 20:21:52.633  4354  4354 I NamozAlarm: armed 8 exact=false
+12-25 20:21:57.695  4354  4437 I NamozAlarm: armed 8 exact=false
+12-25 20:22:05.305  4354  4354 I NamozAlarm: rearm after android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
+12-25 20:22:05.313  4354  4354 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.005  4354  4354 I NamozAlarm: rearm after android.intent.action.TIME_SET
+12-27 04:48:00.037  4354  4354 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.040  4354  4354 I NamozAlarm: fire fajr late=98760040ms
+12-27 04:48:00.136  4354  4354 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.156  4354  4354 I NamozAlarm: fire dhuhr late=76800156ms
+12-27 04:48:00.174  4354  4354 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.175  4354  4354 I NamozAlarm: fire asr late=66540175ms
+12-27 04:48:00.215  4354  4354 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.227  4354  4354 I NamozAlarm: fire maghrib late=60360227ms
+12-27 04:48:00.256  4354  4354 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.284  4354  4354 I NamozAlarm: fire isha late=55500284ms
+12-27 04:48:00.308  4354  4354 I NamozAlarm: armed 8 exact=true
+12-27 04:48:00.312  4354  4354 I NamozAlarm: fire fajr late=12360312ms
+12-27 04:48:00.346  4354  4354 I NamozAlarm: armed 8 exact=true
+12-27 04:48:02.498  4664  4664 I NamozAlarm: rearm after android.intent.action.LOCKED_BOOT_COMPLETED
+12-27 04:48:02.659  4664  4664 I NamozAlarm: armed 8 exact=true
+12-27 04:48:03.281  4664  4664 I NamozAlarm: rearm after android.intent.action.BOOT_COMPLETED
+12-27 04:48:03.312  4664  4664 I NamozAlarm: armed 8 exact=true
+12-27 04:48:04.799  4664  4721 I NamozAlarm: armed 8 exact=true
+12-27 10:14:00.005  4664  4664 I NamozAlarm: rearm after android.intent.action.TIME_SET
+12-27 10:14:00.027  4664  4664 I NamozAlarm: armed 8 exact=true
+12-27 10:14:00.031  4664  4664 I NamozAlarm: fire dhuhr late=9900031ms
+12-27 10:14:00.046  4664  4664 I NamozAlarm: armed 8 exact=true

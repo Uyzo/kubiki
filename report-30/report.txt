@@ -1,0 +1,23 @@
+Android API 30 11
+Performing Streamed Install
+Success
+язык: en webview: Chrome/83.0.4103.106
+до разрешения: {"notif":true,"exact":true,"battery":true,"next":0}
+без точного времени: {"notif":true,"exact":true,"battery":true,"next":1798248120000}
+✓ уведомления и точное время разрешены — {"notif":true,"exact":true,"battery":true,"next":1798248120000}
+✓ ближайшее напоминание в телефоне совпадает с экраном — 2026-12-26T01:22:00.000Z fajr
+✓ в системе стоят 8 ближайших будильников — 8
+✓ меню и небо во всю ширину экрана — 412.19049072265625 / 412.19049072265625 / 412
+✓ приложение выгружено из памяти
+✓ напоминание при закрытом приложении — 4 мс, Reminders are working | This is how a prayer reminder will look
+сон: Unable to go deep idle; stopped at INACTIVE
+✓ напоминание в глубоком сне — 72 мс
+часы переведены: Sun Dec 27 17:02:22 +05 2026
+✓ Магриб в срок после перевода часов — 3 мс, Maghrib, 5:03 PM | It is time to pray · Toshkent
+после загрузки: 12-25 20:15:12.806  1224  1224 I NamozAlarm: armed 8 exact=true / 12-25 20:15:16.407  1224  1224 I NamozAlarm: rearm after android.intent.action.LOCKED_BOOT_COMPLETED / 12-25 20:15:16.598  1224  1224 I NamozAlarm: armed 8 exact=true | часы Fri Dec 25 20:15:25 UTC 2026
+✓ после перезагрузки будильники встали сами — будильников 9
+✓ напоминание после перезагрузки, приложение не открывали — 92 мс, Reminders are working | This is how a prayer reminder will look
+✓ баннер стоит под меню и ничего не закрывает — место под баннер 72px
+✓ за 5 минут до намаза баннера нет — 0px
+✓ падений нет
+Итог: 13 пройдено, 0 не пройдено
