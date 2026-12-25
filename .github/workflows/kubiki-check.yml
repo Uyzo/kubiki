@@ -1,0 +1,32 @@
+# Проверка «Кубиков» касаниями в Chromium на разных экранах и языках. Снимки — в ветке kubiki-e2e.
+name: Проверка «Кубиков»
+on:
+  push:
+    branches: [kubiki-play]
+    paths: ['index.html', 'i18n.js', 'monet.js', 'lang/**', 'tests/**', '.github/workflows/kubiki-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1 && npx playwright install --with-deps chromium
+      - name: Проверка
+        id: t
+        run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          set -o pipefail
+          NODE_PATH=/tmp/pw/node_modules node tests/e2e.js /tmp/out 2>&1 | tee /tmp/log.txt
+      - name: Снимки в ветку kubiki-e2e
+        if: always()
+        run: |
+          cd /tmp/out && cp /tmp/log.txt . && git init -q -b kubiki-e2e && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Снимки проверки «Кубиков»"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" kubiki-e2e

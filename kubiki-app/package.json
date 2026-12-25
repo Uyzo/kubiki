@@ -1,0 +1,21 @@
+{
+  "name": "kubiki-app",
+  "private": true,
+  "description": "«Кубики» для Android: игра из корня репозитория в обёртке Capacitor с AdMob и покупками Google Play",
+  "scripts": {
+    "web": "node scripts/copy-web.js",
+    "android:add": "npm run web && npx cap add android && node scripts/patch-android.js",
+    "android:sync": "npm run web && npx cap sync android && node scripts/patch-android.js"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^9.1.1",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/share": "^9.0.3",
+    "@capgo/native-purchases": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

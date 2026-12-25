@@ -1,0 +1,6 @@
+{
+  "appId": "uz.uyzo.kubiki",
+  "appName": "Кубики",
+  "webDir": "www",
+  "android": { "backgroundColor": "#f4efe6" }
+}
