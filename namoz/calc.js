@@ -22,6 +22,7 @@
     bd: { name: 'Islamic Foundation (Bangladesh)', f: 18, i: 18, adj: { fajr: 2, maghrib: 2 } },
     isna: { name: 'ISNA (North America)', f: 15, i: 15 },
     moon: { name: 'Moonsighting Committee', lib: 'MoonsightingCommittee' },
+    uk: { name: 'London Unified Timetable', lib: 'MoonsightingCommittee' },
     tehran: { name: 'Tehran', f: 17.7, i: 14, m: 4.5 },
     dubai: { name: 'Dubai', f: 18.2, i: 18.2, adj: { sunrise: -3, dhuhr: 3, asr: 3, maghrib: 3 } },
     kuwait: { name: 'Kuwait', f: 18, i: 17.5 },
@@ -43,10 +44,10 @@
     JO: 'jordan S', AE: 'dubai S', KW: 'kuwait S', QA: 'qatar S', BH: 'makkah S', OM: 'jordan S',
     PK: 'karachi H', AF: 'karachi H', IN: 'karachi H', BD: 'bd H', NP: 'karachi H', LK: 'karachi S', MM: 'karachi H', CN: 'mwl H',
     MY: 'jakim S', BN: 'jakim S', ID: 'kemenag S', SG: 'muis S', TH: 'mwl S', PH: 'mwl S',
-    MA: 'morocco S', EH: 'morocco S', DZ: 'algeria S', TN: 'tunisia S', US: 'isna S', CA: 'isna S', GB: 'moon S', IE: 'moon S', FR: 'uoif S', DE: 'tr S', AT: 'tr S'
+    MA: 'morocco S', EH: 'morocco S', DZ: 'algeria S', TN: 'tunisia S', US: 'isna S', CA: 'isna S', GB: 'uk S', IE: 'moon S', FR: 'uoif S', DE: 'tr S', AT: 'tr S'
   };
   // Страны, чьё расписание сверено с официальным или общепринятым в этой стране (подробности в SVERKA.md)
-  const CHECKED = { UZ: 1, KZ: 1, TJ: 1, RU: 1, TR: 1, SA: 1, EG: 1, PK: 1, MY: 1, ID: 1, MA: 1, DZ: 1, AE: 1, KW: 1, BD: 1 };
+  const CHECKED = { UZ: 1, KZ: 1, TJ: 1, RU: 1, TR: 1, SA: 1, EG: 1, PK: 1, MY: 1, ID: 1, MA: 1, DZ: 1, AE: 1, KW: 1, BD: 1, IR: 1, IN: 1, GB: 1, DE: 1 };
   const forCountry = cc => { const [method, m] = (COUNTRY[cc] || 'mwl S').split(' '); return { method, madhab: m === 'H' ? 'hanafi' : 'shafi' }; };
 
   const fmtCache = {};
@@ -73,28 +74,59 @@
     const m = Math.floor((24 * l) / 709); return { y: 30 * n + j - 30, m, d: l - Math.floor((709 * m) / 24) };
   }
 
+  // Дата → минуты между двумя соседними точками, по дню года (точки — число месяца и месяц)
+  const doy = (m, d) => Math.round((Date.UTC(2027, m - 1, d) - Date.UTC(2027, 0, 1)) / 864e5);
+  function lerp(xs, ys, x) {
+    if (x <= xs[0]) return ys[0];
+    for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i - 1] + (ys[i] - ys[i - 1]) * (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+    return ys[ys.length - 1];
+  }
+  // Лондон: на сколько минут единое расписание отличается от Moonsighting Committee (утренний, ночной); восход на 3 минуты раньше
+  const UK_X = [0, 14, 31, 45, 59, 73, 90, 104, 120, 134, 151, 160, 170, 181, 195, 212, 226, 243, 257, 273, 287, 304, 318, 334, 348, 365];
+  const UK_F = [1, 0, -2, -3, -5, -6, 1, 5, 3, 0, -4, -6, -3, -1, 0, 2, 4, 4, 0, 3, 1, -3, -5, -5, -3, 1];
+  const UK_I = [4, 7, 10, 8, 7, 5, 6, 6, 6, 4, 5, 6, 2, -3, -2, -1, 1, 2, 3, 3, 4, 5, 6, 6, 3, 4];
+  // Diyanet севернее 45°: летом сумерки укорачивают. Минуты от утреннего до восхода и от вечернего до ночного
+  // по календарям Diyanet на 2027 год для Мюнхена, Кёльна и Стокгольма; между широтами — по прямой.
+  const TR_X = [[3, 25], [4, 5], [4, 15], [4, 25], [5, 5], [5, 15], [5, 25], [6, 5], [6, 15], [6, 25], [7, 5], [7, 15], [7, 25], [8, 5], [8, 15], [8, 25], [9, 5], [9, 15], [9, 25]].map(a => doy(a[0], a[1]));
+  const TR_LAT = [48.14, 50.94, 59.33];
+  const TR_F = [
+    [100, 103, 109, 117, 117, 106, 99, 96, 97, 100, 101, 105, 112, 122, 119, 111, 105, 101, 98],
+    [106, 112, 119, 120, 108, 97, 90, 86, 84, 83, 85, 88, 95, 104, 114, 122, 113, 108, 104],
+    [138, 144, 125, 107, 96, 86, 77, 70, 65, 65, 68, 74, 83, 93, 103, 116, 132, 143, 135]];
+  const TR_I = [
+    [87, 90, 94, 100, 108, 104, 96, 91, 88, 86, 84, 85, 91, 102, 103, 96, 91, 87, 85],
+    [92, 96, 102, 108, 98, 88, 80, 76, 74, 74, 75, 78, 84, 93, 105, 105, 98, 94, 91],
+    [119, 123, 109, 95, 86, 76, 69, 62, 58, 58, 61, 66, 73, 82, 91, 106, 126, 122, 116]];
+  const north = (T, lat, x) => lerp(TR_LAT, T.map(y => lerp(TR_X, y, x)), lat);
+
   // Время намазов на день. place: {lat, lon}; o: {method, madhab, tune:{fajr:±мин…}, fa, ia, hijri}
   // Результат — моменты времени в мс (UTC), округлённые до минуты.
   function times(place, d, o) {
-    const M = METHODS[o.method] || METHODS.mwl;
+    const M = METHODS[o.method] || METHODS.mwl, trNorth = o.method === 'tr' && place.lat > 45;
     let p;
     if (M.lib) p = A.CalculationMethod[M.lib]();
     else {
       let iv = M.iv || 0;
       if (M.ramadanIv && hijri(d, o.hijri).m === 9) iv = M.ramadanIv;
       const c = o.method === 'custom';
-      p = new A.CalculationParameters('Other', c ? +(o.fa || 18) : M.f, c ? +(o.ia || 17) : M.i, iv, M.m);
+      p = new A.CalculationParameters('Other', c ? +(o.fa || 18) : M.f, c ? +(o.ia || 17) : trNorth ? 16 : M.i, iv, M.m);
       Object.assign(p.methodAdjustments, M.adj || {});
       if (M.up) p.rounding = A.Rounding.Up;
       // Севернее 48° летом сумерки не кончаются: берём долю ночи по углу (угол/60)
-      p.highLatitudeRule = Math.abs(place.lat) > 48 ? A.HighLatitudeRule.TwilightAngle : A.HighLatitudeRule.MiddleOfTheNight;
+      p.highLatitudeRule = Math.abs(place.lat) > 48 && !trNorth ? A.HighLatitudeRule.TwilightAngle : A.HighLatitudeRule.MiddleOfTheNight;
     }
     p.madhab = o.madhab === 'hanafi' ? A.Madhab.Hanafi : A.Madhab.Shafi;
-    for (const n of NAMES) p.adjustments[n] = (o.tune && +o.tune[n]) || 0;
-    // за 65° зимой нет восхода, летом заката: берём ближайшую широту, где они есть круглый год
-    const lat = Math.max(-65, Math.min(65, place.lat));
+    // за 65° зимой нет восхода, летом заката: берём ближайшую широту, где они есть круглый год (у Diyanet — 62°)
+    const lat = Math.max(-65, Math.min(trNorth ? 62 : 65, place.lat));
     const t = new A.PrayerTimes(new A.Coordinates(lat, place.lon), new Date(d[0], d[1] - 1, d[2]), p);
     const r = {}; for (const n of NAMES) r[n] = t[n].getTime();
+    const x = doy(d[1], d[2]), min = v => Math.round(v) * 6e4;
+    if (o.method === 'uk') { r.fajr += min(lerp(UK_X, UK_F, x)); r.sunrise -= min(3); r.isha += min(lerp(UK_X, UK_I, x)); }
+    if (trNorth && x >= TR_X[0] && x <= TR_X[TR_X.length - 1]) {
+      r.fajr = Math.max(r.fajr, r.sunrise - min(north(TR_F, lat, x)));
+      r.isha = Math.min(r.isha, r.maghrib + min(north(TR_I, lat, x)));
+    }
+    for (const n of NAMES) r[n] += min((o.tune && +o.tune[n]) || 0);
     return r;
   }
 
