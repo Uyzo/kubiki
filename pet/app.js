@@ -104,7 +104,7 @@
   }
   const PAL = ['#2b2140', '#ff4f64', '#ff9d2e', '#ffd21f', '#35b56a', '#2f9bff', '#9a6bff', '#ff8fc0'];
   function frame(c) { // рамка на стене: последний рисунок второго (или свой, если питомец один)
-    const R = Art.ROOMS[c.st.room] || Art.ROOMS.cozy, [x, y, s] = R.note, n = (c.notes || []).filter(q => q.kind === 'draw'), d = n.find(q => q.slot !== c.me) || n[0]; if (!d) return '';
+    const R = Art.ROOMS[c.st.room] || Art.ROOMS.cozy, [x0, y, s] = R.note, vis = Math.min(400, app.clientWidth / Math.max(app.clientWidth / 400, app.clientHeight / 700)), x = Math.round(Math.min(Math.max(x0, 200 - vis / 2 + 15), 200 + vis / 2 - 15 - s)), n = (c.notes || []).filter(q => q.kind === 'draw'), d = n.find(q => q.slot !== c.me) || n[0]; if (!d) return '';
     return (R.sign ? `<path d="M${x + s / 2} ${y + s}V486" stroke="#9a6440" stroke-width="11" stroke-linecap="round"/>` : `<path d="M${x + s * .3} ${y - 6}L${x + s / 2} ${y - 24}L${x + s * .7} ${y - 6}" stroke="#ffffffaa" stroke-width="3" fill="none"/>`) +
       `<g class="note"><rect x="${x - 8}" y="${y - 8}" width="${s + 16}" height="${s + 16}" rx="13" fill="#9a6440"/><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="7" fill="#fff"/>${strokes(d.body, x, y, s)}</g>`;
   }
@@ -119,7 +119,7 @@
     const c = cur(); if (!c) return joining ? null : start(); const s = c.st = Core.settle(c.st, now()); const st = Core.stage(s), t = part(), L = Core.leaves(s);
     const nt = frame(c); set('room', s.room + t + nt, () => { $('.rm').innerHTML = Art.room(s.room, t).replace(/<\/svg>$/, nt + '</svg>'); const g = $('.rm .note'); if (g) { g.style.cursor = 'pointer'; g.addEventListener('click', () => mail()) } });
     const o = petOpt(c, faceNow ? { mood: faceNow } : {}); if (washing) o.dirty = Math.max(0, .8 - washing.v / 100); set('pet', JSON.stringify([o.kind, o.coat, o.stage, o.mood, o.l, o.r, Math.round(o.dirty * 5)]), () => showPet(o));
-    scene.classList.toggle('asleep', s.sleep); set('zz', s.sleep, () => { document.querySelectorAll('.zzz').forEach(z => z.remove()); if (s.sleep) [0, .9, 1.8].forEach((d, i) => { const z = el(`<div class="zzz" style="left:${56 + i * 5}%;top:${46 - i * 3}%;animation-delay:${d}s">z</div>`); scene.append(z) }) });
+    scene.classList.toggle('asleep', s.sleep); scene.classList.toggle('night', t === 'night'); scene.classList.toggle('dusk', t === 'dusk'); set('zz', s.sleep, () => { document.querySelectorAll('.zzz').forEach(z => z.remove()); if (s.sleep) [0, .9, 1.8].forEach((d, i) => { const z = el(`<div class="zzz" style="left:${56 + i * 5}%;top:${46 - i * 3}%;animation-delay:${d}s">z</div>`); scene.append(z) }) });
     place();
     set('who', [s.name, s.kind, s.wear.coat, st, s.xp, all().length].join(), () => { $('.who').innerHTML = `<span class="face">${Art.face(s.kind, s.wear.coat)}</span><span><b>${esc(s.name)}</b><span class="bar"><i style="width:${Core.progress(s) * 100}%"></i></span></span>`; $('.who').setAttribute('aria-label', T('Мои питомцы')) });
     set('coins', P.coins, () => { $('.coins').innerHTML = `${ic('coin')}<b>${P.coins}</b><span class="pl">${ic('plus')}</span>`; $('.coins').setAttribute('aria-label', T('Монеты')) });
@@ -136,7 +136,7 @@
     widgetPush(c);
   }
   function place() { // питомец стоит на полу комнаты; когда открыт магазин, поднимается выше
-    const W = app.clientWidth, H = app.clientHeight, k = Math.max(W / 400, H / 700); const w = lift ? Math.min(W * .62, H * .34) : Math.min(W * .98, 400 * k, H * .56); petbox.style.width = petbox.style.height = w + 'px'; petbox.style.bottom = (lift ? lift + 2 : Math.max(112, (700 - 590) * k)) + 'px';
+    const W = app.clientWidth, H = app.clientHeight, k = Math.max(W / 400, H / 700); const w = lift ? Math.min(W * .62, H * .34) : Math.min(W * .98, 400 * k, H * .56); petbox.style.width = petbox.style.height = w + 'px'; petbox.style.bottom = (lift ? lift + 2 : Math.max(112, 98 * k)) + 'px';
     const cr = cur(), z = cr ? Art.SIZE[Core.stage(cr.st)] : 1; sayE.style.top = (H - parseFloat(petbox.style.bottom) - w * z * .95 - 14) + 'px';
   }
   let sayT = 0; function say(h, ms) { if (washing && ms !== 1) return; sayE.innerHTML = h; sayE.hidden = false; clearTimeout(sayT); if (ms !== 1) sayT = setTimeout(() => sayE.hidden = true, ms || 3500) }
@@ -220,14 +220,14 @@
     if (t) tab = t; let tried = null; const c0 = cur(), was = { coat: Art.coatOf(c0.st.kind, c0.st.wear.coat), room: c0.st.room };
     const paint = (kind, v) => { const q = cur(); setState(q.id, Object.assign({}, q.st, kind === 'room' ? { room: v } : { wear: Object.assign({}, q.st.wear, { coat: v }) })); draw() }, undo = () => { if (tried) { paint(tried[0], was[tried[0]]); tried = null } };
     const s = sheet(T('Магазин'), `<div class="tabs" role="tablist">${TABS.map(x => `<button role="tab" data-t="${x[0]}" aria-selected="${x[0] === tab}">${T(x[1])}</button>`).join('')}</div><div class="scr"></div>`, { half: 1, onclose: undo, extra: `<button class="pill" style="background:#fff2cf;box-shadow:none" data-c>${ic('coin')}<b>${P.coins}</b></button>` });
-    $('[data-c]', s).onclick = () => petals(); s.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { undo(); tab = b.dataset.t; s.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-selected', x === b)); fill() });
+    $('[data-c]', s).onclick = () => coinShop(); s.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { undo(); tab = b.dataset.t; s.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-selected', x === b)); fill() });
     const box = $('.scr', s);
     function fill() {
       const kind = cur().st.kind, room = tab === 'room', cost = k => room ? Art.ROOMS[k].cost : Art.KINDS[kind].coats[k], list = Object.keys(room ? Art.ROOMS : Art.KINDS[kind].coats).sort((a, b) => cost(a) - cost(b)), id = k => kind + '-' + k, own = k => room ? P.rooms.includes(k) : P.coats.includes(id(k)), on = k => was[tab] === k;
-      box.innerHTML = `<div class="grid w3">` + list.map(k => { const t_ = tried && tried[1] === k; return `<button class="it ${on(k) || t_ ? 'on' : ''}" data-k="${k}">${room ? Art.room(k, 'day') : Art.still(kind, k)}<span class="pr">${on(k) ? T('Выбрано') : own(k) ? T('Моё') : t_ ? `<b style="color:var(--leafd)">${T('Купить')}</b> ${cost(k)}` : price(cost(k))}</span></button>` }).join('') + '</div>';
+      box.innerHTML = `<div class="grid w3">` + list.map(k => { const t_ = tried && tried[1] === k; return `<button class="it ${on(k) || t_ ? 'on' : ''}" data-k="${k}">${room ? `<img class="still rmt" src="${Art.roomSrc(k, 'day')}" alt="">` : Art.still(kind, k)}<span class="pr">${on(k) ? T('Выбрано') : own(k) ? T('Моё') : t_ ? `<b style="color:var(--leafd)">${T('Купить')}</b> ${cost(k)}` : price(cost(k))}</span></button>` }).join('') + '</div>';
       box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
         const k = b.dataset.k; if (own(k)) { tried = null; was[tab] = k; paint(tab, k); setKey(tab, k); Sfx('pop', 3); anim('hop'); fill(); return }
-        if (tried && tried[1] === k) { if (P.coins < cost(k)) { toast(T('Не хватает монет')); petals(); return } (room ? P.rooms : P.coats).push(room ? k : id(k)); coins(-cost(k), 1); tried = null; was[tab] = k; log('item'); setKey(tab, k); confetti(); Sfx('bloom'); face('joy', 1500); $('[data-c] b', s).textContent = P.coins; fill(); return }
+        if (tried && tried[1] === k) { if (P.coins < cost(k)) { toast(T('Не хватает монет')); coinShop(); return } (room ? P.rooms : P.coats).push(room ? k : id(k)); coins(-cost(k), 1); tried = null; was[tab] = k; log('item'); setKey(tab, k); confetti(); Sfx('bloom'); face('joy', 1500); $('[data-c] b', s).textContent = P.coins; fill(); return }
         tried = [tab, k]; paint(tab, k); Sfx('pop', 1); fill(); // первое нажатие — примерка, второе — покупка
       });
     }
@@ -235,11 +235,11 @@
   }
   function grant(p) { if (p.kind === 'coins') coins(p.coins) }
   async function buy(id, then) { const p = Monet.PRODUCTS.find(x => x.id === id); if (await Monet.buy(id)) { grant(p); log('buy'); confetti(); Sfx('bloom'); toast(T('Спасибо! Уже у тебя.')); then && then() } }
-  function petals() {
+  function coinShop() {
     const g = P.gift !== today(), ad = Monet.canReward() && adsLeft() > 0; const s = sheet(T('Монеты'), `<p>${T('На них покупают окрасы, комнаты и вкусности. Играть можно и совсем без покупок.')}</p><div class="scr"><button class="row" data-gift ${g ? '' : 'disabled style="opacity:.6"'}>${ic('heart')}<span>${T('Подарок дня')}<small>${g ? T('Забери прямо сейчас') : T('Приходи завтра')}</small></span><em>${ic('coin')}+25</em></button>` +
       (ad ? `<button class="row" data-ad>${ic('ad')}<span>${T('Посмотреть рекламу')}<small>${T('Осталось сегодня: {n}', { n: adsLeft() })}</small></span><em>${ic('coin')}+40</em></button>` : '') +
       `<button class="row" data-w>${ic('heart')}<span>${T('Желания дня')}<small>${T('Три простых дела')}</small></span><em>${ic('coin')}+60</em></button><button class="row" data-p>${ic('play')}<span>${T('Мини-игры')}<small>${T('Чем лучше результат, тем больше')}</small></span><em>${ic('coin')}+40</em></button>` + (Monet.canBuy() ? Monet.PRODUCTS.filter(p => p.kind === 'coins').map(p => `<button class="row" data-b="${p.id}" style="background:#fff2cf">${ic('coin')}<span>${p.coins}</span><b class="btn pk" style="min-height:42px;padding:4px 14px">${esc(Monet.price(p))}</b></button>`).join('') : '') + '</div>');
-    $('[data-gift]', s).onclick = () => { if (P.gift === today()) return; P.gift = today(); coins(25); petals() }; const a = $('[data-ad]', s); if (a) a.onclick = async () => { a.disabled = true; if (await reward()) coins(40); petals() }; $('[data-w]', s).onclick = wishSheet; $('[data-p]', s).onclick = play; s.querySelectorAll('[data-b]').forEach(b => b.onclick = () => buy(b.dataset.b));
+    $('[data-gift]', s).onclick = () => { if (P.gift === today()) return; P.gift = today(); coins(25); coinShop() }; const a = $('[data-ad]', s); if (a) a.onclick = async () => { a.disabled = true; if (await reward()) coins(40); coinShop() }; $('[data-w]', s).onclick = wishSheet; $('[data-p]', s).onclick = play; s.querySelectorAll('[data-b]').forEach(b => b.onclick = () => buy(b.dataset.b));
   }
   function wishSheet() { const w = wishes(), c = cur(); sheet(T('Желания дня'), w.list.map(k => `<div class="row ${w.done[k] ? 'done' : ''}">${k.startsWith('feed:') ? Art.food(k.slice(5)).replace('<svg ', '<svg class="fd" ') : ic({ wash: 'wash', pat: 'heart', draw: 'draw', sleep: 'sleep' }[k] || 'play')}<span>${T(WISH[k])}</span><em>${w.done[k] ? ic('ok') : ic('coin') + '+20'}</em></div>`).join('') + `<p>${T('Завтра {name} захочет чего-то нового.', { name: esc(c.st.name) })}</p>`) }
   function flowersInfo() { const c = cur(), s = c.st; sheet(T('Сердца: {n}', { n: s.flowers }), `<div style="width:130px;margin:0 auto">${Art.heart(1, 1)}</div><p style="text-align:center">${c.mate ? T('Каждая половинка сердца — один хозяин. Когда за день позаботились оба, сердце становится целым.') : T('Первая забота зажигает левую половинку, три разных дела за день — правую. Горят обе — сердце целое.')}</p><p style="text-align:center">${T('Пропустить день не страшно: сердца не сгорают, а {name} никуда не убежит.', { name: esc(s.name) })}</p>`) }
@@ -296,7 +296,7 @@
   }
   function enterCode() { const s = sheet(T('Код приглашения'), `<input class="inp" maxlength="10" autocapitalize="characters" autocomplete="off" style="text-align:center;letter-spacing:.12em"><button class="btn go">${T('Дальше')}</button>`); $('.btn', s).onclick = () => { const v = $('input', s).value.trim(); if (v.length < 8) return; close(); joinScreen(v) } }
   function garden() {
-    const c = cur(), rd = Core.ready(c.st), s = sheet(T('Сад'), `<div class="scr"><div class="garden">${P.garden.map(g => `<div>${Art.still(g.kind, (g.wear || {}).coat)}${esc(g.name)}<small>${ic('heart')}${g.flowers}</small></div>`).join('') || `<p style="color:#134a35;align-self:center;padding:0 20px">${T('Здесь будут жить твои взрослые питомцы.')}</p>`}</div>` +
+    const c = cur(), rd = Core.ready(c.st), s = sheet(T('Сад'), `<div class="scr"><div class="garden">${P.garden.map(g => `<div>${Art.still(g.kind, (g.wear || {}).coat)}${esc(g.name)}<small>${ic('heart')}${g.flowers}</small></div>`).join('') || `<p style="color:#fff;text-shadow:0 1px 5px #000c;font-weight:800;align-self:center;padding:0 20px">${T('Здесь будут жить твои взрослые питомцы.')}</p>`}</div>` +
       (rd ? `<p>${T('{name} уже взрослый питомец и может поселиться в саду. Тогда можно взять нового питомца.', { name: esc(c.st.name) })}</p><button class="btn go" data-g>${T('Поселить в саду')}</button>` : `<p>${T('Когда {name} вырастет полностью, здесь будет новый дом.', { name: esc(c.st.name) })}</p><div class="bar" style="width:100%;height:12px;margin:0"><i style="width:${Math.min(100, c.st.xp / Core.XP[4] * 100)}%"></i></div>`) + `</div>`);
     const g = $('[data-g]', s); if (g) g.onclick = async () => { const q = cur(); g.disabled = true; if (q.cloud) { try { await rpc('pet_leave', { p_pet: q.id }) } catch (_) { g.disabled = false; return toast(T('Нет связи, попробуй ещё раз')) } cloud = cloud.filter(x => x.id !== q.id); put('pet.cloud', cloud) } else P.pets = P.pets.filter(p => p.id !== q.id); P.garden.push({ kind: q.st.kind, name: q.st.name, flowers: q.st.flowers, wear: q.st.wear, born: q.st.born, with: q.mate ? q.mate.nick : '' }); P.cur = null; coins(200, 1); log('garden'); sig = {}; if (cur()) { draw(); garden() } else { close(); start() } };
   }
@@ -355,7 +355,7 @@
   // ---------- кнопки ----------
   care.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (washing && i !== 1) { washing.sp.remove(); washing.foam.forEach(f => f.remove()); washing = null; hush() } [feed, wash, play, sleep][i]() };
   app.addEventListener('click', e => { const b = e.target.closest('.sb'); if (b) ({ wish: wishSheet, garden, mail, shop: () => shop() })[b.dataset.a](); });
-  $('.who').onclick = pets; $('.coins').onclick = petals; $('.set').onclick = settings;
+  $('.who').onclick = pets; $('.coins').onclick = coinShop; $('.set').onclick = settings;
   let idle = 0; setInterval(() => { const c = cur(); if (!c || document.hidden) return; draw(); checkGrow(); if (!sheetE && !starting && !washing && sayE.hidden && ++idle % 3 === 0) { const n = Core.need(c.st); if (c.st.sleep) return; if (n) say({ food: T('Хочу кушать!'), clean: T('Меня бы помыть…'), rest: T('Глазки слипаются…'), joy: T('Поиграем?') }[n]) } }, 9000);
 
   // ---------- виджет и напоминания (Android) ----------
@@ -386,5 +386,5 @@
     Monet.init(); log('open'); sync(1); setInterval(() => { if (!document.hidden && cur()) log('ping') }, 60000);
     if (!P.pets.length && !P.t) rpc('pet_load').then(d => { if (d && d.v && !P.pets.length && !cur()) { P = Object.assign(fresh(), d); put(KEY, P); if (cur() && starting) { starting.remove(); starting = null; draw() } } }).catch(() => {});
   })();
-  window.__pet = { get P() { return P }, get cloud() { return cloud }, cur, draw, sync, doAct, setState, shop, play, mail, garden, runGame, petals, invite, drawSheet, start, settings, close, strokes };
+  window.__pet = { get P() { return P }, get cloud() { return cloud }, cur, draw, sync, doAct, setState, shop, play, mail, garden, runGame, coinShop, invite, drawSheet, start, settings, close, strokes };
 })();

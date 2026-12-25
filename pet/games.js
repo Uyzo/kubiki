@@ -6,7 +6,7 @@
   const img = svg => new Promise(r => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 320; c.getContext('2d').drawImage(i, 0, 0, 320, 320); r(c) }; i.onerror = () => r(null); i.src = svg[0] !== '<' ? svg : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg width="320" height="320" ')) });
 
   function shell(host, onQuit, right) {
-    const g = el(`<div class="game"><canvas></canvas><div class="hud"><button class="rnd" aria-label="✕">${Art.icon('x')}</button><div class="grow"></div>${right || ''}<div class="pill sc">${Art.icon('flower')}<b>0</b></div></div></div>`);
+    const g = el(`<div class="game"><canvas></canvas><div class="hud"><button class="rnd" aria-label="✕">${Art.icon('x')}</button><div class="grow"></div>${right || ''}<div class="pill sc">${Art.icon('coin')}<b>0</b></div></div></div>`);
     g.querySelector('.rnd').onclick = onQuit; host.append(g); return g;
   }
   function canvas(g) {
@@ -19,16 +19,15 @@
     const g = shell(host, finish, `<div class="pill lv">${'♥'.repeat(3)}</div><div class="pill tm">40</div>`), cv = canvas(g), { c, x } = cv, sc = g.querySelector('.sc b'), lv = g.querySelector('.lv'), tm = g.querySelector('.tm');
     lv.style.color = '#ff4f7b';
     const good = await Promise.all(['berry', 'pear', 'donut', 'ice'].map(f => img(Art.food(f)))), bad = await img('<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#5b3f8f" stroke-width="6" stroke-linecap="round">' + [0, 45, 90, 135].map(a => `<path d="M32 6V58" transform="rotate(${a} 32 32)"/>`).join('') + '</g><circle cx="32" cy="32" r="18" fill="#7d5bc0"/><circle cx="26" cy="30" r="3.500" fill="#fff"/><circle cx="38" cy="30" r="3.500" fill="#fff"/><path d="M26 41C29 37 35 37 38 41" stroke="#fff" stroke-width="3" fill="none"/></svg>'), pet = await img(o.pet);
-    let px = c.W / 2, tx = px, items = [], last = performance.now(), sp = 0, tilt = 0, pop = [];
+    const bg = new Image(); bg.src = root.Art.roomSrc ? Art.roomSrc('garden', 'day') : ''; let px = c.W / 2, tx = px, items = [], last = performance.now(), sp = 0, tilt = 0, pop = [];
     g.addEventListener('pointermove', e => { tx = e.clientX - g.getBoundingClientRect().left }); g.addEventListener('pointerdown', e => { tx = e.clientX - g.getBoundingClientRect().left });
     (function loop(now) {
       if (done) return; const dt = Math.min(.05, (now - last) / 1000); last = now; left -= dt; if (left <= 0) return finish(); tm.textContent = Math.ceil(left);
-      const W = c.W, H = c.H, t = 40 - left, S = Math.min(130, W * .32), gy = H - 96; sp -= dt;
+      const W = c.W, H = c.H, t = 40 - left, S = Math.min(170, W * .42), gy = H - 96; sp -= dt;
       if (sp <= 0) { sp = Math.max(.34, .85 - t * .014); const b = Math.random() < .16 + t * .004; items.push({ x: 30 + Math.random() * (W - 60), y: -40, v: 170 + t * 6 + Math.random() * 60, b, i: b ? bad : good[Math.random() * 4 | 0], r: Math.random() * 6, a: 0 }) }
       const dx = tx - px; px += dx * Math.min(1, dt * 14); tilt += (Math.max(-.3, Math.min(.3, dx * .006)) - tilt) * .2;
-      const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#79c9ff'); gr.addColorStop(1, '#e2f6ff'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
-      x.fillStyle = '#fff'; x.globalAlpha = .8; for (const [a, b, s] of [[.2, .2, 1], [.75, .32, 1.3], [.4, .5, .8]]) { x.beginPath(); const X = ((a * W + t * 8 * s) % (W + 120)) - 60, Y = b * H; x.arc(X, Y, 22 * s, 0, 7); x.arc(X + 24 * s, Y + 4, 18 * s, 0, 7); x.arc(X - 24 * s, Y + 6, 16 * s, 0, 7); x.fill() } x.globalAlpha = 1;
-      x.fillStyle = '#5cc26a'; x.beginPath(); x.ellipse(W / 2, H + 60, W * .9, 170, 0, 0, 7); x.fill();
+      if (bg.naturalWidth) { const k = Math.max(W / bg.naturalWidth, H / bg.naturalHeight), w = bg.naturalWidth * k, h = bg.naturalHeight * k; x.drawImage(bg, (W - w) / 2, H - h, w, h) } else { x.fillStyle = '#bfe3c8'; x.fillRect(0, 0, W, H) }
+      x.fillStyle = '#1a0e0655'; x.beginPath(); x.ellipse(px, gy + S * .06, S * .36, S * .08, 0, 0, 7); x.fill();
       for (const f of items) { f.y += f.v * dt; f.a += dt * 1.4; x.save(); x.translate(f.x, f.y); x.rotate(Math.sin(f.a + f.r) * .35); if (f.i) x.drawImage(f.i, -25, -25, 50, 50); x.restore();
         if (!f.x0 && f.y > gy - S * .62 && f.y < gy && Math.abs(f.x - px) < S * .42) { f.x0 = 1; if (f.b) { lives--; lv.textContent = '♥'.repeat(Math.max(0, lives)); root.Sfx && Sfx('no'); g.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], 160); if (lives <= 0) return setTimeout(finish, 250) } else { score++; sc.textContent = score; root.Sfx && Sfx('pop', score % 8); pop.push({ x: f.x, y: f.y, t: 0 }) } } }
       items = items.filter(f => !f.x0 && f.y < H + 60);
@@ -51,7 +50,7 @@
       if (py - cam < H * .42) cam = py - H * .42; const h = Math.max(0, Math.round(-(cam) / 40)); if (h > best) { best = h; sc.textContent = best }
       while (top > cam - 120) { top -= Math.min(150, 92 + -top / 260); add(top) } pads = pads.filter(p => p.y < cam + H + 60 && !(p.dead && p.y < cam - 9e9)); if (py > cam + H + S) return finish();
       const k = Math.min(1, -cam / 9000), mix = (a, b) => a.map((v, i) => Math.round(v + (b[i] - v) * k)); const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, `rgb(${mix([108, 200, 255], [26, 20, 78])})`); gr.addColorStop(1, `rgb(${mix([222, 246, 255], [110, 80, 170])})`); x.fillStyle = gr; x.fillRect(0, 0, W, H);
-      x.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { const X = i * 97 % W, Y = ((i * 211 - cam * .25) % (H + 40) + H + 40) % (H + 40) - 20; if (k > .25) { x.globalAlpha = (k - .25) * 1.2; x.beginPath(); x.arc(X, Y, 1.6 + i % 3 * .6, 0, 7); x.fill() } else if (i % 6 === 0) { x.globalAlpha = .75; x.beginPath(); x.ellipse(X, Y, 44, 17, 0, 0, 7); x.arc(X - 12, Y - 10, 17, 0, 7); x.arc(X + 14, Y - 13, 20, 0, 7); x.fill() } } x.globalAlpha = 1;
+      x.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { const X = i * 97 % W, Y = ((i * 211 - cam * .25) % (H + 40) + H + 40) % (H + 40) - 20; if (k > .25) { x.globalAlpha = (k - .25) * 1.2; x.beginPath(); x.arc(X, Y, 1.6 + i % 3 * .6, 0, 7); x.fill() } else if (i % 6 === 0) { x.globalAlpha = .28; x.beginPath(); x.ellipse(X, Y, 44, 17, 0, 0, 7); x.arc(X - 12, Y - 10, 17, 0, 7); x.arc(X + 14, Y - 13, 20, 0, 7); x.fill() } } x.globalAlpha = 1;
       for (const p of pads) { if (p.dead) p.y += 420 * dt; const Y = p.y - cam; x.save(); x.translate(p.x, Y); const w = p.w / 2; x.globalAlpha = p.b ? .72 : 1; x.fillStyle = p.b ? '#c9d3e8' : p.m ? '#ffd9e6' : '#fff'; x.beginPath(); x.ellipse(0, 9, w, 11, 0, 0, 7); x.arc(-w * .42, 3, w * .3, 0, 7); x.arc(w * .1, -1, w * .36, 0, 7); x.arc(w * .52, 5, w * .24, 0, 7); x.fill(); x.globalAlpha = 1; x.restore() }
       if (pet) { x.save(); x.translate(px, py - cam); x.rotate(Math.max(-.25, Math.min(.25, (tx - px) * .004))); x.scale(1 + sq * .16, 1 - sq * .2); x.drawImage(pet, -S * .7, -S * 1.33, S * 1.4, S * 1.4); x.restore() }
       requestAnimationFrame(loop);
