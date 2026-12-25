@@ -19,6 +19,7 @@
     makkah: { name: 'Umm al-Qura (Makkah)', f: 18.5, i: 0, iv: 90, ramadanIv: 120 },
     egypt: { name: 'Egyptian Authority of Survey', f: 19.5, i: 17.5 },
     karachi: { name: 'Karachi', f: 18, i: 18 },
+    bd: { name: 'Islamic Foundation (Bangladesh)', f: 18, i: 18, adj: { fajr: 2, maghrib: 2 } },
     isna: { name: 'ISNA (North America)', f: 15, i: 15 },
     moon: { name: 'Moonsighting Committee', lib: 'MoonsightingCommittee' },
     tehran: { name: 'Tehran', f: 17.7, i: 14, m: 4.5 },
@@ -32,7 +33,7 @@
     algeria: { name: 'Algérie', f: 18, i: 17, adj: { maghrib: 3 } },
     tunisia: { name: 'Tunisie', f: 18, i: 18 },
     jordan: { name: 'Jordan', f: 18, i: 18, adj: { maghrib: 5 } },
-    uoif: { name: 'UOIF (France, 12°)', f: 12, i: 12 },
+    uoif: { name: 'Musulmans de France (12°)', f: 12, i: 12 },
     custom: { name: '', f: 18, i: 17 }
   };
   // Страна → метод и мазхаб для аср (H — ханафитский: тень вдвое длиннее). Остальные: mwl, S.
@@ -40,12 +41,12 @@
     UZ: 'uz H', KZ: 'kz H', TJ: 'tj H', KG: 'mwl H', TM: 'mwl H', RU: 'ru S', TR: 'tr S', AZ: 'tehran S', IR: 'tehran S',
     SA: 'makkah S', YE: 'makkah S', EG: 'egypt S', SD: 'egypt S', LY: 'egypt S', SY: 'egypt S', LB: 'egypt S', PS: 'egypt S', IQ: 'egypt S',
     JO: 'jordan S', AE: 'dubai S', KW: 'kuwait S', QA: 'qatar S', BH: 'makkah S', OM: 'jordan S',
-    PK: 'karachi H', AF: 'karachi H', IN: 'karachi H', BD: 'karachi H', NP: 'karachi H', LK: 'karachi S', MM: 'karachi H', CN: 'mwl H',
+    PK: 'karachi H', AF: 'karachi H', IN: 'karachi H', BD: 'bd H', NP: 'karachi H', LK: 'karachi S', MM: 'karachi H', CN: 'mwl H',
     MY: 'jakim S', BN: 'jakim S', ID: 'kemenag S', SG: 'muis S', TH: 'mwl S', PH: 'mwl S',
-    MA: 'morocco S', EH: 'morocco S', DZ: 'algeria S', TN: 'tunisia S', US: 'isna S', CA: 'isna S', GB: 'moon S', IE: 'moon S'
+    MA: 'morocco S', EH: 'morocco S', DZ: 'algeria S', TN: 'tunisia S', US: 'isna S', CA: 'isna S', GB: 'moon S', IE: 'moon S', FR: 'uoif S', DE: 'tr S', AT: 'tr S'
   };
   // Страны, чьё расписание сверено с официальным или общепринятым в этой стране (подробности в SVERKA.md)
-  const CHECKED = { UZ: 1, KZ: 1, TJ: 1, RU: 1, TR: 1, SA: 1, EG: 1, PK: 1, MY: 1, ID: 1, MA: 1 };
+  const CHECKED = { UZ: 1, KZ: 1, TJ: 1, RU: 1, TR: 1, SA: 1, EG: 1, PK: 1, MY: 1, ID: 1, MA: 1, DZ: 1, AE: 1, KW: 1, BD: 1 };
   const forCountry = cc => { const [method, m] = (COUNTRY[cc] || 'mwl S').split(' '); return { method, madhab: m === 'H' ? 'hanafi' : 'shafi' }; };
 
   const fmtCache = {};
