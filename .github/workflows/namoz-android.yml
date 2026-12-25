@@ -1,6 +1,6 @@
 # Сборка «Времени намаза» под Android и проверка напоминаний на эмуляторе.
 # APK и AAB — в «Artifacts» внизу страницы запуска; отчёт и снимки экрана — в ветке namoz-ci.
-name: Время намаза, Android
+name: Next Salah, Android
 on:
   push:
     branches: [namoz]

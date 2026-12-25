@@ -166,7 +166,7 @@
       CT = D.rows.split('\n').map(l => { const a = l.split(';'); return { n: a[0], ru: a[1], ar: a[2], q: fold(a.slice(0, 4).join('|')), lat: +a[4], lon: +a[5], cc: D.cc[a[6]], tz: D.tz[a[7]] } }); res(CT) }; document.head.appendChild(s) });
   }
   const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u0306\u0308-\u036f\u0640\u064b-\u065f'’‘ʻʼ`-]/g, '').normalize('NFC').replace(/ё/g, 'е').replace(/ı/g, 'i');
-  const CYR = { ru: 1, uk: 1, bg: 1, kk: 1, ky: 1, tg: 1, tt: 1, sr: 1 };
+  const CYR = { ru: 1, kk: 1, ky: 1, tg: 1, tt: 1 };
   const show = c => (I.lang === 'ar' && c.ar) || (CYR[I.lang] && c.ru) || c.n;
   let rn = null; const country = cc => { try { rn = rn || new Intl.DisplayNames([I.lang, 'en'], { type: 'region' }); return rn.of(cc) } catch (_) { return cc } };
   function choose(c) { S.place = { name: show(c), n: c.n, lat: c.lat, lon: c.lon, cc: c.cc, tz: c.tz }; $('sheet').hidden = true; shift = mShift = 0; changed(); go(tab); ask() }

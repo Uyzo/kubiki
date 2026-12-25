@@ -1,6 +1,6 @@
-// Правки Android-проекта после `cap add android`: свой плагин, разрешения, приёмники, AdMob, версия, иконка, названия на языках.
+// Правки Android-проекта после `cap add android`: свой плагин, разрешения, приёмники, AdMob, версия, иконка, название.
 'use strict';
-const fs = require('fs'), path = require('path'), vm = require('vm');
+const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), app = path.join(root, 'android', 'app'), main = path.join(app, 'src', 'main'), res = path.join(main, 'res');
 const rd = f => fs.readFileSync(f, 'utf8'), wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s) };
 
@@ -65,12 +65,7 @@ const st = path.join(res, 'values', 'styles.xml'); wr(st, rd(st).replace(/<style
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>`));
 
-// 5. Название под иконкой на языке телефона (словари приложения, ключ «Время намаза»); по умолчанию английское
-const langDir = path.join(root, '..', 'namoz', 'lang'), names = { ru: 'Время намаза', en: 'Prayer Times' };
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, "\\'").replace(/"/g, '\\"');
-const xml = n => `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">${esc(n)}</string>\n    <string name="title_activity_main">${esc(n)}</string>\n</resources>\n`;
-for (const f of fs.readdirSync(langDir)) if (f.endsWith('.js')) { let d = null; vm.runInNewContext(rd(path.join(langDir, f)), { I18N: { add: x => d = x } }); if (d['Время намаза']) names[f.slice(0, -3)] = d['Время намаза'] }
-const sf = path.join(res, 'values', 'strings.xml'); wr(sf, rd(sf).replace(/(<string name="(?:app_name|title_activity_main)">)[^<]*(<\/string>)/g, `$1${esc(names.en)}$2`));
-const QUAL = { 'zh-CN': ['zh'], id: ['in'], fil: ['fil'] };
-for (const [c, n] of Object.entries(names)) for (const q of QUAL[c] || [c]) wr(path.join(res, 'values-' + q, 'strings.xml'), xml(n));
-console.log('Android готов: версия', name, '(' + code + '), AdMob', ADMOB, ', названий', Object.keys(names).length);
+// 5. Название под иконкой одно на всех языках: brand.json
+const brand = JSON.parse(rd(path.join(root, 'brand.json'))).name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, "\\'");
+const sf = path.join(res, 'values', 'strings.xml'); wr(sf, rd(sf).replace(/(<string name="(?:app_name|title_activity_main)">)[^<]*(<\/string>)/g, `$1${brand}$2`));
+console.log('Android готов:', brand, 'версия', name, '(' + code + '), AdMob', ADMOB);

@@ -22,11 +22,12 @@ async function js(code) { // выполнить код внутри прилож
 }
 const start = async () => { adb(`shell am start -n ${PKG}/.MainActivity`); await sl(8) };
 const fires = () => adb('logcat -d -s NamozAlarm:I', 1).split('\n').filter(x => /fire /.test(x));
-async function waitFire(n, sec) { for (let i = 0; i < sec; i += 3) { const f = fires(); if (f.length >= n) return f[n - 1]; await sl(3) } return '' }
+async function waitFire(n, sec, kind) { for (let i = 0; i < sec; i += 3) { const f = fires().slice(n - 1).filter(x => !kind || x.includes('fire ' + kind)); if (f.length) return f[0]; await sl(3) } return '' }
 const late = f => +(/late=(-?\d+)/.exec(f) || [0, NaN])[1];
 const note = () => { const d = adb('shell dumpsys notification --noredact', 1); const i = d.indexOf('pkg=' + PKG); return i < 0 ? '' : (/android\.title=String \((.*?)\)/.exec(d.slice(i)) || ['', '?'])[1] + ' | ' + (/android\.text=String \((.*?)\)/.exec(d.slice(i)) || ['', '?'])[1] };
 const alarms = () => { const d = adb('shell dumpsys alarm', 1); const p = d.split('\n'); let n = 0; for (const l of p) if (/^\s+(RTC_WAKEUP|RTC) #\d+: Alarm\{.*uz\.uyzo\.namoz/.test(l)) n++; return n };
-const kill = () => { adb('shell input keyevent HOME'); adb(`shell am kill ${PKG}`); return !adb(`shell pidof ${PKG}`, 1) };
+// Система выгружает только приложение, ушедшее в фон, поэтому пробуем несколько раз; force-stop не годится: он по правилам Android снимает и будильники
+const kill = async () => { adb('shell input keyevent HOME'); for (let i = 0; i < 12; i++) { await sl(2); adb(`shell am kill ${PKG}`); if (!adb(`shell pidof ${PKG}`, 1)) return true } return false };
 
 (async () => {
   const api = +adb('shell getprop ro.build.version.sdk'); log('Android API', api, adb('shell getprop ro.build.version.release'));
@@ -43,19 +44,20 @@ const kill = () => { adb('shell input keyevent HOME'); adb(`shell am kill ${PKG}
   for (const [i, t] of ['month', 'qibla', 'zikr', 'more', 'today'].entries()) { await js(`__n.go('${t}');return 1`); await sl(2); shot('1' + i + '-' + t) }
 
   // 1. Приложение закрыто
-  let n = fires().length; await js('return await Capacitor.Plugins.Namoz.testIn({sec:45})'); check('приложение выгружено из памяти', kill()); let f = await waitFire(n + 1, 120); await sl(3);
+  let n = fires().length; await js('return await Capacitor.Plugins.Namoz.testIn({sec:75})'); check('приложение выгружено из памяти', await kill()); let f = await waitFire(n + 1, 120); await sl(3);
   check('напоминание при закрытом приложении', Math.abs(late(f)) < 2000 && note(), late(f) + ' мс, ' + note()); adb('shell cmd statusbar expand-notifications'); await sl(3); shot('20-notification'); adb('shell cmd statusbar collapse');
   // 2. Глубокий сон (Doze), экран выключен
-  await start(); n = fires().length; await js('return await Capacitor.Plugins.Namoz.testIn({sec:60})'); kill(); adb('shell dumpsys battery unplug'); adb('shell input keyevent 223'); log('сон:', adb('shell dumpsys deviceidle force-idle').split('\n').pop());
+  await start(); n = fires().length; await js('return await Capacitor.Plugins.Namoz.testIn({sec:90})'); await kill(); adb('shell dumpsys battery unplug'); adb('shell input keyevent 223'); log('сон:', adb('shell dumpsys deviceidle force-idle').split('\n').pop());
   f = await waitFire(n + 1, 200); check('напоминание в глубоком сне', Math.abs(late(f)) < 2000, late(f) + ' мс'); adb('shell dumpsys deviceidle unforce'); adb('shell dumpsys battery reset'); adb('shell input keyevent 224'); adb('shell wm dismiss-keyguard');
   // 3. Настоящее время намаза: ставим часы за 40 секунд до Магриба
-  await start(); const mg = await js(`const C=__n.C,d=C.addDays(C.ymd(Date.now(),'Asia/Tashkent'),1);return __n.day(d).maghrib`); kill(); n = fires().length;
-  adb(`shell date -u @${Math.floor(mg / 1000) - 40}`); await sl(2); log('часы переведены:', adb('shell date')); f = await waitFire(n + 1, 120); await sl(3); check('Магриб в срок после перевода часов', /maghrib/.test(f) && Math.abs(late(f)) < 2000, late(f) + ' мс, ' + note()); adb('shell cmd statusbar expand-notifications'); await sl(3); shot('21-maghrib'); adb('shell cmd statusbar collapse');
+  await start(); const mg = await js(`const C=__n.C,d=C.addDays(C.ymd(Date.now(),'Asia/Tashkent'),1);return __n.day(d).maghrib`); await kill(); n = fires().length;
+  adb(`shell date -u @${Math.floor(mg / 1000) - 40}`); await sl(2); log('часы переведены:', adb('shell date')); f = await waitFire(n + 1, 120, 'maghrib'); await sl(3); check('Магриб в срок после перевода часов', /maghrib/.test(f) && Math.abs(late(f)) < 2000, late(f) + ' мс, ' + note()); adb('shell cmd statusbar expand-notifications'); await sl(3); shot('21-maghrib'); adb('shell cmd statusbar collapse');
   // 4. Перезагрузка: приложение не открываем
+  adb('root', 1); await sl(3); adb(`shell date -u @${Math.floor(Date.now() / 1000)}`); await sl(3); // после перезагрузки эмулятор вернётся к настоящему времени
   await start(); await js('return await Capacitor.Plugins.Namoz.testIn({sec:260})'); await sl(1); adb('shell sync'); adb('reboot'); adb('wait-for-device'); for (let i = 0; i < 80 && adb('shell getprop sys.boot_completed', 1) !== '1'; i++) await sl(3); await sl(15);
-  const re = adb('logcat -d -s NamozAlarm:I', 1); check('после перезагрузки будильники встали сами', /rearm after .*BOOT/.test(re) && alarms() >= 8, 'будильников ' + alarms()); f = await waitFire(1, 260); check('напоминание после перезагрузки, приложение не открывали', Math.abs(late(f)) < 3000, late(f) + ' мс, ' + note());
+  const re = adb('logcat -d -s NamozAlarm:I', 1); check('после перезагрузки будильники встали сами', /rearm after .*BOOT/.test(re) && alarms() >= 8, 'будильников ' + alarms()); f = await waitFire(1, 300, 'test'); check('напоминание после перезагрузки, приложение не открывали', Math.abs(late(f)) < 3000, late(f) + ' мс, ' + note());
   // 5. Точное время запрещено: приходит, но может опоздать
-  if (api >= 31) { adb('root', 1); await sl(3); await start(); adb(`shell appops set ${PKG} SCHEDULE_EXACT_ALARM deny`); await sl(4); await start(); n = fires().length; const s = await js('return await Capacitor.Plugins.Namoz.testIn({sec:45})'); kill(); f = await waitFire(n + 1, 400); check('без разрешения на точное время напоминание тоже приходит', !!f, late(f) + ' мс'); await start(); await sl(2); shot('22-warning'); adb(`shell appops set ${PKG} SCHEDULE_EXACT_ALARM allow`); await sl(2) }
+  if (api >= 31) { adb('root', 1); await sl(3); await start(); adb(`shell appops set ${PKG} SCHEDULE_EXACT_ALARM deny`); await sl(4); await start(); n = fires().length; await js('return await Capacitor.Plugins.Namoz.testIn({sec:75})'); await kill(); f = await waitFire(n + 1, 400); check('без разрешения на точное время напоминание тоже приходит', !!f, late(f) + ' мс'); await start(); await sl(2); shot('22-warning'); adb(`shell appops set ${PKG} SCHEDULE_EXACT_ALARM allow`); await sl(2) }
   // 6. Реклама: тестовый баннер вне времени намаза и его исчезновение рядом с намазом
   await start(); const free = await js(`const S=__n.S;S.born=Date.now()-3*864e5;localStorage.setItem('namoz.v1',JSON.stringify(S));const C=__n.C,x=__n.day(C.addDays(C.ymd(Date.now(),'Asia/Tashkent'),1));return [x.sunrise+72e5,x.asr]`);
   adb('root', 1); await sl(3); adb(`shell date -u @${Math.floor(free[0] / 1000)}`); await sl(2); adb(`shell am force-stop ${PKG}`); await start(); await sl(25); const ad = await js(`return getComputedStyle(document.documentElement).getPropertyValue('--ad')`); shot('30-ad'); check('баннер стоит под меню и ничего не закрывает', parseInt(ad) > 40, 'место под баннер ' + ad);
