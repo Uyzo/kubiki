@@ -1,11 +1,14 @@
 # Сборка «Кубики: Выход» под Android: APK для установки на телефон и AAB для Google Play.
-# Файлы появляются в «Artifacts» внизу страницы запуска. Подпись для магазина добавим отдельно.
+# Файлы появляются в «Artifacts» внизу страницы запуска и в ветке vyhod-builds.
+# AAB здесь без подписи: подписывается загрузочным ключом вне GitHub (ключа в репозитории нет).
 name: Сборка «Выхода» под Android
 on:
   push:
     branches: [vyhod-play]
     paths: ['vyhod/**', 'vyhod-app/**', 'fb.js', '.github/workflows/vyhod-android.yml']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -26,6 +29,8 @@ jobs:
       - run: npm run android:add
         env:
           VERSION_CODE: ${{ github.run_number }}
+      - name: Версии Android SDK
+        run: grep -E 'minSdk|compileSdk|targetSdk' android/variables.gradle
       - run: ./gradlew assembleDebug bundleRelease --no-daemon
         working-directory: vyhod-app/android
       - uses: actions/upload-artifact@v4
@@ -34,3 +39,12 @@ jobs:
           path: |
             vyhod-app/android/app/build/outputs/apk/debug/*.apk
             vyhod-app/android/app/build/outputs/bundle/release/*.aab
+      - name: Сборка в ветку vyhod-builds (без подписи и без секретов)
+        working-directory: .
+        run: |
+          mkdir -p /tmp/out && cp vyhod-app/android/app/build/outputs/bundle/release/app-release.aab /tmp/out/vyhod-unsigned.aab
+          cp vyhod-app/android/app/build/outputs/apk/debug/app-debug.apk /tmp/out/vyhod-debug.apk
+          echo "versionCode ${{ github.run_number }} · ${{ github.sha }}" > /tmp/out/VERSION.txt
+          cd /tmp/out && git init -q -b vyhod-builds && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Сборка ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vyhod-builds
