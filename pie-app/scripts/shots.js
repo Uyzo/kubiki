@@ -1,5 +1,5 @@
 // Скриншоты для Google Play на всех языках: node scripts/shots.js [коды…] → shots/<код>/1-5.png, 1080×1920
-// Нужен Playwright с Chromium и сервер, раздающий корень репозитория (python3 -m http.server 8000). Партия одна и та же: зерно подобрано.
+// Нужен Playwright с Chromium и сервер, раздающий корень репозитория (python3 -m http.server 8000). Партия одна и та же: зерно подобрано. Кадры пересняты 25 декабря.
 'use strict';
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..', '..');
 const BASE = process.env.SHOTS_URL || 'http://localhost:8000/pie/index.html', SEED = 265, sleep = ms => new Promise(r => setTimeout(r, ms));
