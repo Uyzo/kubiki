@@ -4,7 +4,7 @@ name: Next Salah, Android
 on:
   push:
     branches: [namoz]
-    paths: ['namoz/**', 'namoz-app/**', '.github/workflows/namoz-android.yml']
+    paths: ['namoz/**', 'namoz-app/**', '!namoz-app/store/**', '.github/workflows/namoz-android.yml']
   workflow_dispatch:
 permissions:
   contents: write

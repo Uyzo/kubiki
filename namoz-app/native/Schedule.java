@@ -62,19 +62,23 @@ final class Schedule {
         long now = System.currentTimeMillis(), test = prefs(c).getLong("test", 0);
         boolean exact = exact(c);
         int slot = 0;
-        if (test > now) set(am, exact, test, pending(c, AHEAD, test, "test")); else am.cancel(pending(c, AHEAD, 0, "test"));
+        if (test > now) set(c, am, exact, true, test, pending(c, AHEAD, test, "test")); else am.cancel(pending(c, AHEAD, 0, "test"));
         for (int i = 0; ev != null && i < ev.length() && slot < AHEAD; i++) {
             JSONArray e = ev.optJSONArray(i);
             if (e == null || e.optLong(0) <= now) continue;
-            set(am, exact, e.optLong(0), pending(c, slot++, e.optLong(0), e.optString(1)));
+            set(c, am, exact, slot == 0, e.optLong(0), pending(c, slot, e.optLong(0), e.optString(1)));
+            slot++;
         }
         Log.i(TAG, "armed " + slot + " exact=" + exact);
         for (; slot < AHEAD; slot++) am.cancel(pending(c, slot, 0, ""));
     }
 
-    private static void set(AlarmManager am, boolean exact, long at, PendingIntent p) {
+    // Android 8–11 откладывает будильники приложений, которые давно не открывали, вплоть до суток (проверено на Android 11 после перезагрузки).
+    // Ближайшее напоминание там ставим как настоящий будильник: его система не откладывает. С Android 12 хватает разрешения на точное время.
+    private static void set(Context c, AlarmManager am, boolean exact, boolean nearest, long at, PendingIntent p) {
         try {
-            if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
+            if (nearest && Build.VERSION.SDK_INT < 31) am.setAlarmClock(new AlarmManager.AlarmClockInfo(at, PendingIntent.getActivity(c, 2, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)), p);
+            else if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
             else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
         } catch (SecurityException e) { am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p); }
     }
