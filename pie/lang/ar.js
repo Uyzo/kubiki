@@ -131,5 +131,6 @@ I18N.add("ar", {
 "Clean face! You win":"وجه نظيف! أنت الفائز",
 "Play again":"العب مجددًا",
 "Revenge!":"الثأر!",
-"Home":"الرئيسية"
+"Home":"الرئيسية",
+"Tap your character to pick a face before you serve. Friends will see it.":"اضغط على شخصيتك واختر وجهًا قبل التقديم. سيراه أصدقاؤك.","Friends":"الأصدقاء","Try again later":"حاول لاحقًا","No connection":"لا يوجد اتصال","Play with friends":"العب مع الأصدقاء","Your name":"اسمك","New table":"طاولة جديدة","Table code":"رمز الطاولة","Join":"انضم","There is no such table":"لا توجد طاولة كهذه","This table is full":"الطاولة ممتلئة","The match has already begun":"بدأت المباراة بالفعل","The table is closed":"أُغلقت الطاولة","Empty seats go to bots.":"البوتات تملأ المقاعد الفارغة.","Invite friends":"ادعُ أصدقاءك","Sit down at my Pie or Lie table! Code: {c}":"تعال إلى طاولتي في Pie or Lie! الرمز: {c}","Waiting for friends…":"في انتظار الأصدقاء…","The host will start the match":"صاحب الطاولة يبدأ المباراة","A bot will play for you.":"سيلعب بوت بدلًا منك.","Back to the table":"العودة إلى الطاولة"
 });

@@ -131,5 +131,6 @@ I18N.add("vi", {
 "Clean face! You win":"Mặt sạch bong! Bạn thắng",
 "Play again":"Chơi lại",
 "Revenge!":"Phục thù!",
-"Home":"Trang chủ"
+"Home":"Trang chủ",
+"Tap your character to pick a face before you serve. Friends will see it.":"Chạm vào nhân vật để chọn nét mặt trước khi ra bài. Bạn bè sẽ thấy.","Friends":"Bạn bè","Try again later":"Thử lại sau nhé","No connection":"Mất kết nối","Play with friends":"Chơi với bạn bè","Your name":"Tên của bạn","New table":"Bàn mới","Table code":"Mã bàn","Join":"Vào bàn","There is no such table":"Không có bàn này","This table is full":"Bàn đã đủ người","The match has already begun":"Ván đã bắt đầu","The table is closed":"Bàn đã đóng","Empty seats go to bots.":"Bot ngồi vào chỗ trống.","Invite friends":"Mời bạn bè","Sit down at my Pie or Lie table! Code: {c}":"Vào bàn Pie or Lie của mình nhé! Mã: {c}","Waiting for friends…":"Đang chờ bạn bè…","The host will start the match":"Chủ bàn sẽ bắt đầu","A bot will play for you.":"Bot sẽ chơi thay bạn.","Back to the table":"Về lại bàn"
 });

@@ -131,5 +131,6 @@ I18N.add("ro", {
 "Clean face! You win":"Față curată! Ai câștigat",
 "Play again":"Încă o partidă",
 "Revenge!":"Revanșă!",
-"Home":"Acasă"
+"Home":"Acasă",
+"Tap your character to pick a face before you serve. Friends will see it.":"Atinge personajul și alege o față înainte să servești. Prietenii o vor vedea.","Friends":"Prieteni","Try again later":"Încearcă mai târziu","No connection":"Fără conexiune","Play with friends":"Joacă cu prietenii","Your name":"Numele tău","New table":"Masă nouă","Table code":"Codul mesei","Join":"Intră","There is no such table":"Nu există masa asta","This table is full":"Masa e plină","The match has already begun":"Partida a început deja","The table is closed":"Masa s-a închis","Empty seats go to bots.":"Boții ocupă locurile goale.","Invite friends":"Invită prieteni","Sit down at my Pie or Lie table! Code: {c}":"Hai la masa mea din Pie or Lie! Cod: {c}","Waiting for friends…":"Așteptăm prietenii…","The host will start the match":"Gazda începe partida","A bot will play for you.":"Un bot va juca în locul tău.","Back to the table":"Înapoi la masă"
 });

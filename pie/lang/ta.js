@@ -131,5 +131,6 @@ I18N.add("ta", {
 "Clean face! You win":"முகம் சுத்தம்! நீ வென்றாய்",
 "Play again":"மீண்டும் விளையாடு",
 "Revenge!":"பழிக்குப் பழி!",
-"Home":"முகப்பு"
+"Home":"முகப்பு",
+"Tap your character to pick a face before you serve. Friends will see it.":"பரிமாறும் முன் உன் பாத்திரத்தைத் தட்டி முகபாவம் தேர்ந்தெடு. நண்பர்கள் பார்ப்பார்கள்.","Friends":"நண்பர்கள்","Try again later":"பிறகு முயற்சி செய்","No connection":"இணைப்பு இல்லை","Play with friends":"நண்பர்களுடன் ஆடு","Your name":"உன் பெயர்","New table":"புதிய மேசை","Table code":"மேசை குறியீடு","Join":"சேர்","There is no such table":"அப்படி மேசை இல்லை","This table is full":"மேசை நிரம்பிவிட்டது","The match has already begun":"ஆட்டம் ஏற்கனவே தொடங்கியது","The table is closed":"மேசை மூடப்பட்டது","Empty seats go to bots.":"காலி இடங்களில் பாட்கள் அமரும்.","Invite friends":"நண்பர்களை அழை","Sit down at my Pie or Lie table! Code: {c}":"என் Pie or Lie மேசைக்கு வா! குறியீடு: {c}","Waiting for friends…":"நண்பர்களுக்காகக் காத்திருப்பு…","The host will start the match":"ஹோஸ்ட் ஆட்டத்தைத் தொடங்குவார்","A bot will play for you.":"உனக்குப் பதில் பாட் ஆடும்.","Back to the table":"மேசைக்குத் திரும்பு"
 });

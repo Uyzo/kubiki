@@ -131,5 +131,6 @@ I18N.add("fa", {
 "Clean face! You win":"صورت تمیز! بردی",
 "Play again":"یک دست دیگه",
 "Revenge!":"انتقام!",
-"Home":"خانه"
+"Home":"خانه",
+"Tap your character to pick a face before you serve. Friends will see it.":"قبل از سرو، روی شخصیتت بزن و یه قیافه انتخاب کن. دوستات می‌بیننش.","Friends":"دوستان","Try again later":"بعداً امتحان کن","No connection":"اتصال نیست","Play with friends":"بازی با دوستان","Your name":"اسمت","New table":"میز جدید","Table code":"کد میز","Join":"بشین","There is no such table":"چنین میزی نیست","This table is full":"این میز پره","The match has already begun":"بازی شروع شده","The table is closed":"میز بسته شد","Empty seats go to bots.":"جای خالی رو ربات‌ها پر می‌کنن.","Invite friends":"دعوت از دوستان","Sit down at my Pie or Lie table! Code: {c}":"بیا سر میز من تو Pie or Lie! کد: {c}","Waiting for friends…":"منتظر دوستان…","The host will start the match":"صاحب میز بازی رو شروع می‌کنه","A bot will play for you.":"ربات جای تو بازی می‌کنه.","Back to the table":"برگشت به میز"
 });

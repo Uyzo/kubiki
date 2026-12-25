@@ -131,5 +131,6 @@ I18N.add("zh-CN", {
 "Clean face! You win":"脸蛋干净！你赢了",
 "Play again":"再来一局",
 "Revenge!":"我要翻盘！",
-"Home":"主页"
+"Home":"主页",
+"Tap your character to pick a face before you serve. Friends will see it.":"出牌前点一下你的角色，选个表情，朋友会看到。","Friends":"好友","Try again later":"稍后再试","No connection":"没有网络","Play with friends":"和朋友玩","Your name":"你的名字","New table":"新开一桌","Table code":"桌号","Join":"加入","There is no such table":"没有这一桌","This table is full":"这桌坐满了","The match has already begun":"这局已经开始了","The table is closed":"这桌已关闭","Empty seats go to bots.":"空位由电脑补上。","Invite friends":"邀请朋友","Sit down at my Pie or Lie table! Code: {c}":"来我的 Pie or Lie 牌桌！桌号：{c}","Waiting for friends…":"等朋友来…","The host will start the match":"由桌主开始","A bot will play for you.":"电脑会替你玩。","Back to the table":"回到牌桌"
 });

@@ -131,5 +131,6 @@ I18N.add("th", {
 "Clean face! You win":"หน้าใสไร้พาย! ชนะแล้ว",
 "Play again":"เล่นอีกตา",
 "Revenge!":"ขอแก้มือ!",
-"Home":"หน้าหลัก"
+"Home":"หน้าหลัก",
+"Tap your character to pick a face before you serve. Friends will see it.":"แตะตัวละครเพื่อเลือกสีหน้าก่อนเสิร์ฟ เพื่อนจะเห็นด้วย","Friends":"เพื่อน","Try again later":"ลองใหม่ภายหลัง","No connection":"ไม่มีการเชื่อมต่อ","Play with friends":"เล่นกับเพื่อน","Your name":"ชื่อของคุณ","New table":"เปิดโต๊ะใหม่","Table code":"รหัสโต๊ะ","Join":"เข้าร่วม","There is no such table":"ไม่มีโต๊ะนี้","This table is full":"โต๊ะเต็มแล้ว","The match has already begun":"เกมเริ่มไปแล้ว","The table is closed":"โต๊ะปิดแล้ว","Empty seats go to bots.":"บอทจะนั่งที่ว่าง","Invite friends":"ชวนเพื่อน","Sit down at my Pie or Lie table! Code: {c}":"มานั่งโต๊ะ Pie or Lie ของฉันสิ! รหัส: {c}","Waiting for friends…":"กำลังรอเพื่อน…","The host will start the match":"เจ้าของโต๊ะจะเริ่มเกม","A bot will play for you.":"บอทจะเล่นแทนคุณ","Back to the table":"กลับไปที่โต๊ะ"
 });

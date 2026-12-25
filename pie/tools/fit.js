@@ -7,7 +7,7 @@ const PICS = ['de', 'ar', 'ja', 'ta', 'uz', 'hy', 'th', 'fr'], lines = [];
 function audit() {
   const W = innerWidth, H = innerHeight, bad = window.BAD = window.BAD || {};
   document.querySelectorAll('button,.pill,.order,.tag,.say,.stamp b,h2,.msg,.tip,.gain,.lg,.box,.day span,.tb li,p').forEach(e => {
-    const b = e.getBoundingClientRect(); if (!b.width || e.closest('[hidden]')) return; const t = (e.className || e.tagName) + '«' + e.textContent.trim().slice(0, 46) + '»';
+    const b = e.getBoundingClientRect(); if (!b.width || e.closest('[hidden]')) return; for (let x = e; x; x = x.parentElement) if (x.getAnimations && x.getAnimations().some(a => a.playState === 'running' && a.effect.getTiming().iterations !== Infinity)) return; // ещё движется const t = (e.className || e.tagName) + '«' + e.textContent.trim().slice(0, 46) + '»';
     const box = e.closest('.items,.stack,.tb,.box'), scroll = box && box !== e && box.scrollHeight > box.clientHeight + 1;
     if (b.right > W + 1 || b.left < -1) bad['за край: ' + t] = 1; if (!scroll && b.bottom > H + 6 && !e.matches('.box *')) bad['ниже экрана: ' + t] = 1;
     if (!e.matches('.day,.x,.dome,.card,.box,.crowd button') && (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline' && !e.querySelector('.stamp'))) bad['шире кнопки: ' + t] = 1;

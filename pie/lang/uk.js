@@ -131,5 +131,6 @@ I18N.add("uk", {
 "Clean face! You win":"Чисте обличчя! Перемога",
 "Play again":"Ще партію",
 "Revenge!":"Реванш!",
-"Home":"На головну"
+"Home":"На головну",
+"Tap your character to pick a face before you serve. Friends will see it.":"Торкнись героя й вибери обличчя перед подачею. Друзі його побачать.","Friends":"Друзі","Try again later":"Спробуй пізніше","No connection":"Немає зв’язку","Play with friends":"Гра з друзями","Your name":"Твоє ім’я","New table":"Новий стіл","Table code":"Код столу","Join":"Сісти","There is no such table":"Такого столу немає","This table is full":"За столом немає місць","The match has already begun":"Партія вже йде","The table is closed":"Стіл закрито","Empty seats go to bots.":"Порожні місця займуть боти.","Invite friends":"Покликати друзів","Sit down at my Pie or Lie table! Code: {c}":"Сідай за мій стіл у Pie or Lie! Код: {c}","Waiting for friends…":"Чекаємо на друзів…","The host will start the match":"Партію почне господар столу","A bot will play for you.":"За тебе дограє бот.","Back to the table":"Назад до столу"
 });

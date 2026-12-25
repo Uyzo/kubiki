@@ -131,5 +131,6 @@ I18N.add("ur", {
 "Clean face! You win":"صاف چہرہ! جیت تمہاری",
 "Play again":"پھر سے کھیلو",
 "Revenge!":"بدلہ!",
-"Home":"ہوم"
+"Home":"ہوم",
+"Tap your character to pick a face before you serve. Friends will see it.":"پیش کرنے سے پہلے اپنے کردار کو چھو کر چہرہ چنو۔ دوست اسے دیکھیں گے۔","Friends":"دوست","Try again later":"بعد میں کوشش کرو","No connection":"رابطہ نہیں","Play with friends":"دوستوں کے ساتھ کھیلو","Your name":"تمہارا نام","New table":"نئی میز","Table code":"میز کا کوڈ","Join":"شامل ہو","There is no such table":"ایسی کوئی میز نہیں","This table is full":"میز بھر چکی ہے","The match has already begun":"کھیل شروع ہو چکا ہے","The table is closed":"میز بند ہو گئی","Empty seats go to bots.":"خالی جگہوں پر بوٹ بیٹھیں گے۔","Invite friends":"دوستوں کو بلاؤ","Sit down at my Pie or Lie table! Code: {c}":"میری Pie or Lie میز پر آؤ! کوڈ: {c}","Waiting for friends…":"دوستوں کا انتظار…","The host will start the match":"کھیل میزبان شروع کرے گا","A bot will play for you.":"تمہاری جگہ بوٹ کھیلے گا۔","Back to the table":"میز پر واپس"
 });

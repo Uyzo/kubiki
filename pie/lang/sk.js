@@ -131,5 +131,6 @@ I18N.add("sk", {
 "Clean face! You win":"Čistá tvár! Vyhrávaš",
 "Play again":"Hrať znova",
 "Revenge!":"Odveta!",
-"Home":"Domov"
+"Home":"Domov",
+"Tap your character to pick a face before you serve. Friends will see it.":"Pred podaním ťukni na postavu a vyber výraz. Priatelia ho uvidia.","Friends":"Priatelia","Try again later":"Skús to neskôr","No connection":"Bez pripojenia","Play with friends":"Hra s priateľmi","Your name":"Tvoje meno","New table":"Nový stôl","Table code":"Kód stola","Join":"Prisadnúť","There is no such table":"Taký stôl nie je","This table is full":"Stôl je plný","The match has already begun":"Partia už beží","The table is closed":"Stôl je zatvorený","Empty seats go to bots.":"Voľné miesta obsadia boti.","Invite friends":"Pozvať priateľov","Sit down at my Pie or Lie table! Code: {c}":"Prisadni k môjmu stolu v Pie or Lie! Kód: {c}","Waiting for friends…":"Čakáme na priateľov…","The host will start the match":"Partiu spustí hostiteľ","A bot will play for you.":"Zahrá za teba bot.","Back to the table":"Späť k stolu"
 });

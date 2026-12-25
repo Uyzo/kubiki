@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [pie-play]
-    paths: ['pie/**', '.github/workflows/pie-shots.yml']
+    paths: ['pie/**', 'supabase/006_pie.sql', '.github/workflows/pie-shots.yml']
 concurrency: { group: pie-shots, cancel-in-progress: true }
 permissions:
   contents: write
@@ -34,3 +34,24 @@ jobs:
           git init -q -b pie-shots && git add .
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Снимки Pie or Lie"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pie-shots
+  # стол с друзьями: своя пустая база внутри этой проверки, боевая не участвует
+  friends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          sudo systemctl start postgresql && sudo -u postgres psql -c "create role t superuser login password 't'" -c "create database pie owner t" -c "create database pie2 owner t"
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1 pg jsdom && npx playwright install --with-deps chromium
+      - run: PGURL=postgres://t:t@127.0.0.1/pie NODE_PATH=/tmp/pw/node_modules node pie/tests/check-friends.js 2>&1 | tee /tmp/log.txt
+      - run: |
+          PGURL=postgres://t:t@127.0.0.1/pie2 NODE_PATH=/tmp/pw/node_modules node pie/tools/friends-server.js 8100 &
+          sleep 4; NODE_PATH=/tmp/pw/node_modules node pie/tools/friends-shots.js 2>&1 | tee -a /tmp/log.txt
+      - if: always()
+        run: |
+          mkdir -p pie/shots; cp /tmp/log.txt pie/shots/log.txt; echo "${{ github.sha }}" > pie/shots/sha.txt; cd pie/shots
+          git init -q -b pie-friends-shots && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Стол с друзьями"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pie-friends-shots

@@ -131,5 +131,6 @@ I18N.add("ko", {
 "Clean face! You win":"얼굴 멀쩡! 승리!",
 "Play again":"한 판 더",
 "Revenge!":"복수전!",
-"Home":"홈"
+"Home":"홈",
+"Tap your character to pick a face before you serve. Friends will see it.":"내기 전에 캐릭터를 눌러 표정을 고르세요. 친구에게 보여요.","Friends":"친구","Try again later":"나중에 다시 시도하세요","No connection":"연결 안 됨","Play with friends":"친구와 플레이","Your name":"이름","New table":"새 테이블","Table code":"테이블 코드","Join":"참가","There is no such table":"없는 테이블이에요","This table is full":"자리가 다 찼어요","The match has already begun":"이미 시작했어요","The table is closed":"테이블이 닫혔어요","Empty seats go to bots.":"빈자리는 봇이 채워요.","Invite friends":"친구 초대","Sit down at my Pie or Lie table! Code: {c}":"내 Pie or Lie 테이블로 와! 코드: {c}","Waiting for friends…":"친구를 기다리는 중…","The host will start the match":"방장이 시작해요","A bot will play for you.":"봇이 대신 플레이해요.","Back to the table":"테이블로 돌아가기"
 });

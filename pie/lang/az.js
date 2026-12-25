@@ -131,5 +131,6 @@ I18N.add("az", {
 "Clean face! You win":"Üzün təmizdir! Qalibsən",
 "Play again":"Yenə oyna",
 "Revenge!":"Revanş!",
-"Home":"Ana səhifə"
+"Home":"Ana səhifə",
+"Tap your character to pick a face before you serve. Friends will see it.":"Verməzdən əvvəl qəhrəmanına toxun və üz seç. Dostların görəcək.","Friends":"Dostlar","Try again later":"Sonra yenə yoxla","No connection":"Bağlantı yoxdur","Play with friends":"Dostlarla oyna","Your name":"Adın","New table":"Yeni masa","Table code":"Masa kodu","Join":"Otur","There is no such table":"Belə masa yoxdur","This table is full":"Masa doludur","The match has already begun":"Oyun artıq başlayıb","The table is closed":"Masa bağlandı","Empty seats go to bots.":"Boş yerlərə botlar oturur.","Invite friends":"Dostları çağır","Sit down at my Pie or Lie table! Code: {c}":"Pie or Lie masama otur! Kod: {c}","Waiting for friends…":"Dostları gözləyirik…","The host will start the match":"Oyunu masanın sahibi başladacaq","A bot will play for you.":"Yerinə bot oynayacaq.","Back to the table":"Masaya qayıt"
 });

@@ -131,5 +131,6 @@ I18N.add("sr", {
 "Clean face! You win":"Чисто лице! Победа",
 "Play again":"Играј поново",
 "Revenge!":"Реванш!",
-"Home":"Почетна"
+"Home":"Почетна",
+"Tap your character to pick a face before you serve. Friends will see it.":"Додирни лика и изабери фацу пре сервирања. Пријатељи ће је видети.","Friends":"Пријатељи","Try again later":"Пробај касније","No connection":"Нема везе","Play with friends":"Играј с пријатељима","Your name":"Твоје име","New table":"Нови сто","Table code":"Код стола","Join":"Седи","There is no such table":"Нема таквог стола","This table is full":"Сто је пун","The match has already begun":"Партија већ траје","The table is closed":"Сто је затворен","Empty seats go to bots.":"Празна места заузимају ботови.","Invite friends":"Позови пријатеље","Sit down at my Pie or Lie table! Code: {c}":"Седи за мој сто у Pie or Lie! Код: {c}","Waiting for friends…":"Чекамо пријатеље…","The host will start the match":"Партију почиње домаћин","A bot will play for you.":"Бот ће играти уместо тебе.","Back to the table":"Назад за сто"
 });

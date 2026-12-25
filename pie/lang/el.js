@@ -131,5 +131,6 @@ I18N.add("el", {
 "Clean face! You win":"Καθαρή φάτσα! Κέρδισες",
 "Play again":"Παίξε ξανά",
 "Revenge!":"Ρεβάνς!",
-"Home":"Αρχική"
+"Home":"Αρχική",
+"Tap your character to pick a face before you serve. Friends will see it.":"Πάτα τον χαρακτήρα σου και διάλεξε ύφος πριν σερβίρεις. Οι φίλοι θα το δουν.","Friends":"Φίλοι","Try again later":"Δοκίμασε αργότερα","No connection":"Χωρίς σύνδεση","Play with friends":"Παιχνίδι με φίλους","Your name":"Το όνομά σου","New table":"Νέο τραπέζι","Table code":"Κωδικός τραπεζιού","Join":"Κάθισε","There is no such table":"Δεν υπάρχει τέτοιο τραπέζι","This table is full":"Το τραπέζι είναι γεμάτο","The match has already begun":"Η παρτίδα έχει αρχίσει","The table is closed":"Το τραπέζι έκλεισε","Empty seats go to bots.":"Οι κενές θέσεις πάνε σε bots.","Invite friends":"Κάλεσε φίλους","Sit down at my Pie or Lie table! Code: {c}":"Κάθισε στο τραπέζι μου στο Pie or Lie! Κωδικός: {c}","Waiting for friends…":"Περιμένουμε φίλους…","The host will start the match":"Την παρτίδα ξεκινά ο οικοδεσπότης","A bot will play for you.":"Ένα bot θα παίξει για σένα.","Back to the table":"Πίσω στο τραπέζι"
 });

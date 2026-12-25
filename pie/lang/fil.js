@@ -131,5 +131,6 @@ I18N.add("fil", {
 "Clean face! You win":"Malinis ang mukha! Panalo ka",
 "Play again":"Maglaro ulit",
 "Revenge!":"Resbak!",
-"Home":"Home"
+"Home":"Home",
+"Tap your character to pick a face before you serve. Friends will see it.":"I-tap ang karakter mo at pumili ng mukha bago maghain. Makikita ito ng tropa.","Friends":"Tropa","Try again later":"Subukan mamaya","No connection":"Walang koneksyon","Play with friends":"Maglaro kasama ang tropa","Your name":"Pangalan mo","New table":"Bagong mesa","Table code":"Code ng mesa","Join":"Sumali","There is no such table":"Walang ganyang mesa","This table is full":"Puno na ang mesa","The match has already begun":"Nagsimula na ang laro","The table is closed":"Sarado na ang mesa","Empty seats go to bots.":"Mga bot sa bakanteng upuan.","Invite friends":"Yayain ang tropa","Sit down at my Pie or Lie table! Code: {c}":"Upo ka sa mesa ko sa Pie or Lie! Code: {c}","Waiting for friends…":"Hinihintay ang tropa…","The host will start the match":"Ang host ang magsisimula","A bot will play for you.":"Bot ang maglalaro para sa iyo.","Back to the table":"Bumalik sa mesa"
 });

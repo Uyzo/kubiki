@@ -131,5 +131,6 @@ I18N.add("bg", {
 "Clean face! You win":"Чисто лице! Печелиш",
 "Play again":"Още една игра",
 "Revenge!":"Реванш!",
-"Home":"Начало"
+"Home":"Начало",
+"Tap your character to pick a face before you serve. Friends will see it.":"Докосни героя и избери физиономия преди сервиране. Приятелите ще я видят.","Friends":"Приятели","Try again later":"Опитай по-късно","No connection":"Няма връзка","Play with friends":"Игра с приятели","Your name":"Твоето име","New table":"Нова маса","Table code":"Код на масата","Join":"Сядам","There is no such table":"Няма такава маса","This table is full":"Масата е пълна","The match has already begun":"Играта вече тече","The table is closed":"Масата е затворена","Empty seats go to bots.":"Празните места заемат ботове.","Invite friends":"Покани приятели","Sit down at my Pie or Lie table! Code: {c}":"Сядай на моята маса в Pie or Lie! Код: {c}","Waiting for friends…":"Чакаме приятели…","The host will start the match":"Домакинът започва играта","A bot will play for you.":"Вместо теб ще играе бот.","Back to the table":"Обратно на масата"
 });

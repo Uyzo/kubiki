@@ -131,5 +131,6 @@ I18N.add("kk", {
 "Clean face! You win":"Бетің таза! Жеңдің",
 "Play again":"Тағы ойнау",
 "Revenge!":"Қарымта!",
-"Home":"Басты бет"
+"Home":"Басты бет",
+"Tap your character to pick a face before you serve. Friends will see it.":"Ұсынар алдында кейіпкерді түртіп, бет-әлпет таңда. Достарың көреді.","Friends":"Достар","Try again later":"Кейінірек көр","No connection":"Байланыс жоқ","Play with friends":"Достармен ойнау","Your name":"Атың","New table":"Жаңа үстел","Table code":"Үстел коды","Join":"Отыру","There is no such table":"Мұндай үстел жоқ","This table is full":"Үстел толы","The match has already begun":"Ойын басталып кетті","The table is closed":"Үстел жабылды","Empty seats go to bots.":"Бос орынға боттар отырады.","Invite friends":"Достарды шақыру","Sit down at my Pie or Lie table! Code: {c}":"Pie or Lie ойынында үстеліме отыр! Код: {c}","Waiting for friends…":"Достарды күтеміз…","The host will start the match":"Ойынды үстел иесі бастайды","A bot will play for you.":"Сенің орныңа бот ойнайды.","Back to the table":"Үстелге қайту"
 });

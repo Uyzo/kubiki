@@ -131,5 +131,6 @@ I18N.add("et", {
 "Clean face! You win":"Puhas nägu! Sina võitsid",
 "Play again":"Mängi uuesti",
 "Revenge!":"Revanš!",
-"Home":"Avaleht"
+"Home":"Avaleht",
+"Tap your character to pick a face before you serve. Friends will see it.":"Puuduta enne serveerimist oma tegelast ja vali nägu. Sõbrad näevad seda.","Friends":"Sõbrad","Try again later":"Proovi hiljem","No connection":"Ühendus puudub","Play with friends":"Mängi sõpradega","Your name":"Sinu nimi","New table":"Uus laud","Table code":"Laua kood","Join":"Istu lauda","There is no such table":"Sellist lauda pole","This table is full":"Laud on täis","The match has already begun":"Mäng juba käib","The table is closed":"Laud on suletud","Empty seats go to bots.":"Tühjad kohad saavad botid.","Invite friends":"Kutsu sõpru","Sit down at my Pie or Lie table! Code: {c}":"Istu minu Pie or Lie lauda! Kood: {c}","Waiting for friends…":"Ootame sõpru…","The host will start the match":"Mängu alustab laua looja","A bot will play for you.":"Bot mängib sinu eest.","Back to the table":"Tagasi lauda"
 });

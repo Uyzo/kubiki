@@ -131,5 +131,6 @@ I18N.add("hu", {
 "Clean face! You win":"Tiszta arc! Nyertél",
 "Play again":"Új játszma",
 "Revenge!":"Visszavágó!",
-"Home":"Főoldal"
+"Home":"Főoldal",
+"Tap your character to pick a face before you serve. Friends will see it.":"Tálalás előtt koppints a figurádra, és válassz arcot. A barátaid látják.","Friends":"Barátok","Try again later":"Próbáld később","No connection":"Nincs kapcsolat","Play with friends":"Játék barátokkal","Your name":"A neved","New table":"Új asztal","Table code":"Asztalkód","Join":"Leülök","There is no such table":"Nincs ilyen asztal","This table is full":"Az asztal megtelt","The match has already begun":"A játszma már megy","The table is closed":"Az asztal bezárt","Empty seats go to bots.":"Az üres helyekre botok ülnek.","Invite friends":"Barátok meghívása","Sit down at my Pie or Lie table! Code: {c}":"Ülj az asztalomhoz a Pie or Lie-ban! Kód: {c}","Waiting for friends…":"Várjuk a barátokat…","The host will start the match":"A játszmát a házigazda indítja","A bot will play for you.":"Egy bot játszik helyetted.","Back to the table":"Vissza az asztalhoz"
 });

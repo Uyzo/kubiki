@@ -131,5 +131,6 @@ I18N.add("he", {
 "Clean face! You win":"פרצוף נקי! ניצחת",
 "Play again":"עוד משחק",
 "Revenge!":"נקמה!",
-"Home":"למסך הבית"
+"Home":"למסך הבית",
+"Tap your character to pick a face before you serve. Friends will see it.":"לחיצה על הדמות בוחרת פרצוף לפני ההגשה. החברים יראו אותו.","Friends":"חברים","Try again later":"נסו שוב מאוחר יותר","No connection":"אין חיבור","Play with friends":"משחק עם חברים","Your name":"השם שלך","New table":"שולחן חדש","Table code":"קוד השולחן","Join":"להצטרף","There is no such table":"אין שולחן כזה","This table is full":"השולחן מלא","The match has already begun":"המשחק כבר התחיל","The table is closed":"השולחן נסגר","Empty seats go to bots.":"בוטים תופסים מקומות ריקים.","Invite friends":"להזמין חברים","Sit down at my Pie or Lie table! Code: {c}":"בואו לשולחן שלי ב־Pie or Lie! קוד: {c}","Waiting for friends…":"מחכים לחברים…","The host will start the match":"המשחק יתחיל על ידי בעל השולחן","A bot will play for you.":"בוט ישחק במקומך.","Back to the table":"חזרה לשולחן"
 });

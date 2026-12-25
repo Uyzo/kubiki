@@ -131,5 +131,6 @@ I18N.add("sw", {
 "Clean face! You win":"Uso safi! Umeshinda",
 "Play again":"Cheza tena",
 "Revenge!":"Kisasi!",
-"Home":"Mwanzo"
+"Home":"Mwanzo",
+"Tap your character to pick a face before you serve. Friends will see it.":"Gusa mhusika wako uchague sura kabla ya kuandaa. Marafiki wataiona.","Friends":"Marafiki","Try again later":"Jaribu tena baadaye","No connection":"Hakuna mtandao","Play with friends":"Cheza na marafiki","Your name":"Jina lako","New table":"Meza mpya","Table code":"Msimbo wa meza","Join":"Jiunge","There is no such table":"Hakuna meza hiyo","This table is full":"Meza imejaa","The match has already begun":"Mchezo umeshaanza","The table is closed":"Meza imefungwa","Empty seats go to bots.":"Bot hukaa kwenye nafasi tupu.","Invite friends":"Alika marafiki","Sit down at my Pie or Lie table! Code: {c}":"Njoo kwenye meza yangu ya Pie or Lie! Msimbo: {c}","Waiting for friends…":"Tunasubiri marafiki…","The host will start the match":"Mwenyeji ataanza mchezo","A bot will play for you.":"Bot itacheza badala yako.","Back to the table":"Rudi mezani"
 });

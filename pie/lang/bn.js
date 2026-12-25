@@ -131,5 +131,6 @@ I18N.add("bn", {
 "Clean face! You win":"পরিষ্কার মুখ! তুমি জিতলে",
 "Play again":"আবার খেলো",
 "Revenge!":"প্রতিশোধ!",
-"Home":"হোম"
+"Home":"হোম",
+"Tap your character to pick a face before you serve. Friends will see it.":"পরিবেশনের আগে চরিত্রে ট্যাপ করে মুখ বাছো। বন্ধুরা দেখতে পাবে।","Friends":"বন্ধুরা","Try again later":"পরে চেষ্টা করো","No connection":"সংযোগ নেই","Play with friends":"বন্ধুদের সাথে খেলো","Your name":"তোমার নাম","New table":"নতুন টেবিল","Table code":"টেবিলের কোড","Join":"যোগ দাও","There is no such table":"এমন টেবিল নেই","This table is full":"টেবিল ভরে গেছে","The match has already begun":"খেলা শুরু হয়ে গেছে","The table is closed":"টেবিল বন্ধ হয়েছে","Empty seats go to bots.":"খালি জায়গায় বট বসবে।","Invite friends":"বন্ধুদের ডাকো","Sit down at my Pie or Lie table! Code: {c}":"আমার Pie or Lie টেবিলে এসো! কোড: {c}","Waiting for friends…":"বন্ধুদের অপেক্ষায়…","The host will start the match":"হোস্ট খেলা শুরু করবে","A bot will play for you.":"তোমার হয়ে বট খেলবে।","Back to the table":"টেবিলে ফেরো"
 });

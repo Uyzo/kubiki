@@ -131,5 +131,6 @@ I18N.add("hi", {
 "Clean face! You win":"साफ़ चेहरा! जीत तुम्हारी",
 "Play again":"फिर से खेलो",
 "Revenge!":"बदला!",
-"Home":"होम"
+"Home":"होम",
+"Tap your character to pick a face before you serve. Friends will see it.":"परोसने से पहले अपने किरदार पर टैप करके चेहरा चुनो। दोस्त उसे देखेंगे।","Friends":"दोस्त","Try again later":"बाद में कोशिश करो","No connection":"कनेक्शन नहीं है","Play with friends":"दोस्तों के साथ खेलो","Your name":"तुम्हारा नाम","New table":"नई टेबल","Table code":"टेबल कोड","Join":"जुड़ो","There is no such table":"ऐसी कोई टेबल नहीं","This table is full":"टेबल भर गई है","The match has already begun":"मैच शुरू हो चुका है","The table is closed":"टेबल बंद हो गई","Empty seats go to bots.":"खाली जगह बॉट लेंगे।","Invite friends":"दोस्तों को बुलाओ","Sit down at my Pie or Lie table! Code: {c}":"मेरी Pie or Lie टेबल पर आओ! कोड: {c}","Waiting for friends…":"दोस्तों का इंतज़ार…","The host will start the match":"मैच होस्ट शुरू करेगा","A bot will play for you.":"तुम्हारी जगह बॉट खेलेगा।","Back to the table":"टेबल पर वापस"
 });

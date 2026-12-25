@@ -174,3 +174,16 @@ button.pill{border:0;box-shadow:none;min-height:44px;font-size:17px}
 @media (min-height:740px){.pile{height:104px}.pile .card{width:70px;height:98px;border-radius:14px}.pile .card .ic{width:48px;height:48px}.order{font-size:27px;padding:8px 20px 8px 12px}.order .ic{width:54px;height:54px}.order small{font-size:14px}.msg{font-size:17px}.table{gap:14px}}
 @media (min-height:740px){.crowd .hero,.crowd>.hero:nth-child(3){height:min(52%,165px)}.crowd button{height:min(84%,245px)}.crowd .hero{margin:0 -12px}.crowd button .hero{margin:0}.crowd::before{height:38%}}
 .hd{position:relative}.day span{width:max-content}
+.top .pill#lv{padding:0 14px}
+.vio{background:#b98bff}
+.tm{position:absolute;left:0;top:-4px;height:6px;width:100%;background:var(--sun);transform-origin:0 50%;animation:tm 30s linear forwards}[dir=rtl] .tm{transform-origin:100% 50%}
+@keyframes tm{to{transform:scaleX(0)}}
+.me{position:relative}
+button.mine{border:0;background:none;box-shadow:none;padding:0;min-height:0;display:block}button.mine:active{box-shadow:none!important}
+button.mine::after{content:"";position:absolute;top:0;inset-inline-end:-2px;width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--sun) radial-gradient(circle at 30% 38%,var(--ink) 1.5px,transparent 2px),var(--sun)}
+.fl{display:grid;gap:4px;text-align:start;font-weight:700;font-size:14px}.fl input{font:700 18px Rubik,system-ui,sans-serif;min-height:48px;border:3px solid var(--ink);border-radius:14px;padding:0 12px;background:#fff;color:var(--ink);width:100%;user-select:text;-webkit-user-select:text}
+.fl .cd{text-transform:uppercase;letter-spacing:.2em;direction:ltr;text-align:center}
+.code{font-size:38px;font-weight:900;letter-spacing:.14em;text-align:center;direction:ltr;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 0 6px .14em;user-select:text;-webkit-user-select:text}
+.lob{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.lob>div{display:grid;justify-items:center;gap:4px;font-size:13px;text-align:center}.lob .hero{width:100%;height:74px}.lob b:not(.bot){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lob .bt span{width:58px;height:70px;border:3px dashed var(--mute);border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:900;color:var(--mute)}
+.wide .stack{grid-auto-rows:max-content}.pk{height:auto}
+.tabs button{line-height:1.1;overflow-wrap:anywhere;padding:0 2px}.tabs .lng{font-size:12px;letter-spacing:-.02em}.it small,.it b{max-width:100%;overflow-wrap:anywhere}.it{overflow:hidden}

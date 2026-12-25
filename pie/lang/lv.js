@@ -131,5 +131,6 @@ I18N.add("lv", {
 "Clean face! You win":"Tīra seja! Tu uzvarēji",
 "Play again":"Spēlēt vēlreiz",
 "Revenge!":"Revanšs!",
-"Home":"Sākums"
+"Home":"Sākums",
+"Tap your character to pick a face before you serve. Friends will see it.":"Pirms pasniegšanas pieskaries varonim un izvēlies seju. Draugi to redzēs.","Friends":"Draugi","Try again later":"Mēģini vēlāk","No connection":"Nav savienojuma","Play with friends":"Spēlē ar draugiem","Your name":"Tavs vārds","New table":"Jauns galds","Table code":"Galda kods","Join":"Piesēst","There is no such table":"Tāda galda nav","This table is full":"Galds ir pilns","The match has already begun":"Partija jau sākusies","The table is closed":"Galds ir slēgts","Empty seats go to bots.":"Tukšās vietas ieņem boti.","Invite friends":"Uzaicināt draugus","Sit down at my Pie or Lie table! Code: {c}":"Sēdies pie mana Pie or Lie galda! Kods: {c}","Waiting for friends…":"Gaidām draugus…","The host will start the match":"Partiju sāks saimnieks","A bot will play for you.":"Tavā vietā spēlēs bots.","Back to the table":"Atpakaļ pie galda"
 });

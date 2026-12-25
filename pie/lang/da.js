@@ -131,5 +131,6 @@ I18N.add("da", {
 "Clean face! You win":"Rent ansigt! Du vinder",
 "Play again":"Spil igen",
 "Revenge!":"Revanche!",
-"Home":"Hjem"
+"Home":"Hjem",
+"Tap your character to pick a face before you serve. Friends will see it.":"Tryk på din figur og vælg et ansigt, før du serverer. Vennerne ser det.","Friends":"Venner","Try again later":"Prøv igen senere","No connection":"Ingen forbindelse","Play with friends":"Spil med venner","Your name":"Dit navn","New table":"Nyt bord","Table code":"Bordkode","Join":"Sæt dig","There is no such table":"Det bord findes ikke","This table is full":"Bordet er fuldt","The match has already begun":"Spillet er i gang","The table is closed":"Bordet er lukket","Empty seats go to bots.":"Bots tager de tomme pladser.","Invite friends":"Inviter venner","Sit down at my Pie or Lie table! Code: {c}":"Sæt dig ved mit bord i Pie or Lie! Kode: {c}","Waiting for friends…":"Venter på venner…","The host will start the match":"Værten starter spillet","A bot will play for you.":"En bot spiller for dig.","Back to the table":"Tilbage til bordet"
 });

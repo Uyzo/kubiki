@@ -131,5 +131,6 @@ I18N.add("te", {
 "Clean face! You win":"ముఖం క్లీన్! నువ్వే గెలిచావు",
 "Play again":"మళ్లీ ఆడు",
 "Revenge!":"పగ తీర్చుకో!",
-"Home":"హోమ్"
+"Home":"హోమ్",
+"Tap your character to pick a face before you serve. Friends will see it.":"వడ్డించే ముందు నీ పాత్రను తాకి ముఖం ఎంచుకో. స్నేహితులు చూస్తారు.","Friends":"స్నేహితులు","Try again later":"తర్వాత ప్రయత్నించు","No connection":"కనెక్షన్ లేదు","Play with friends":"స్నేహితులతో ఆడు","Your name":"నీ పేరు","New table":"కొత్త టేబుల్","Table code":"టేబుల్ కోడ్","Join":"చేరు","There is no such table":"అలాంటి టేబుల్ లేదు","This table is full":"టేబుల్ నిండిపోయింది","The match has already begun":"ఆట ఇప్పటికే మొదలైంది","The table is closed":"టేబుల్ మూసేశారు","Empty seats go to bots.":"ఖాళీ సీట్లలో బాట్‌లు కూర్చుంటాయి.","Invite friends":"స్నేహితులను పిలువు","Sit down at my Pie or Lie table! Code: {c}":"నా Pie or Lie టేబుల్‌కి రా! కోడ్: {c}","Waiting for friends…":"స్నేహితుల కోసం వేచి ఉన్నాం…","The host will start the match":"హోస్ట్ ఆట మొదలుపెడతారు","A bot will play for you.":"నీ బదులు బాట్ ఆడుతుంది.","Back to the table":"టేబుల్‌కి తిరిగి"
 });

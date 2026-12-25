@@ -131,5 +131,6 @@ I18N.add("ja", {
 "Clean face! You win":"顔はきれいなまま！ 勝利！",
 "Play again":"もう1回",
 "Revenge!":"リベンジ！",
-"Home":"ホーム"
+"Home":"ホーム",
+"Tap your character to pick a face before you serve. Friends will see it.":"出す前にキャラをタップして表情を選ぼう。友だちに見えるよ。","Friends":"友だち","Try again later":"あとで試してね","No connection":"接続なし","Play with friends":"友だちと遊ぶ","Your name":"名前","New table":"新しいテーブル","Table code":"テーブルコード","Join":"参加","There is no such table":"そのテーブルはないよ","This table is full":"満席です","The match has already begun":"もう始まっています","The table is closed":"テーブルは閉じました","Empty seats go to bots.":"空席にはBOTが入ります。","Invite friends":"友だちを呼ぶ","Sit down at my Pie or Lie table! Code: {c}":"Pie or Lieのテーブルにおいで！コード：{c}","Waiting for friends…":"友だちを待っています…","The host will start the match":"ホストが開始します","A bot will play for you.":"BOTが代わりにプレイします。","Back to the table":"テーブルに戻る"
 });

@@ -131,5 +131,6 @@ I18N.add("it", {
 "Clean face! You win":"Faccia pulita! Hai vinto",
 "Play again":"Gioca ancora",
 "Revenge!":"Rivincita!",
-"Home":"Home"
+"Home":"Home",
+"Tap your character to pick a face before you serve. Friends will see it.":"Tocca il personaggio e scegli una faccia prima di servire. Gli amici la vedranno.","Friends":"Amici","Try again later":"Riprova più tardi","No connection":"Nessuna connessione","Play with friends":"Gioca con gli amici","Your name":"Il tuo nome","New table":"Nuovo tavolo","Table code":"Codice del tavolo","Join":"Siediti","There is no such table":"Questo tavolo non esiste","This table is full":"Il tavolo è pieno","The match has already begun":"La partita è già iniziata","The table is closed":"Il tavolo è chiuso","Empty seats go to bots.":"I bot occupano i posti vuoti.","Invite friends":"Invita amici","Sit down at my Pie or Lie table! Code: {c}":"Siediti al mio tavolo di Pie or Lie! Codice: {c}","Waiting for friends…":"Aspettiamo gli amici…","The host will start the match":"Chi ha creato il tavolo avvia la partita","A bot will play for you.":"Un bot giocherà per te.","Back to the table":"Torna al tavolo"
 });

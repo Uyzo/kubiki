@@ -131,5 +131,6 @@ I18N.add("hy", {
 "Clean face! You win":"Մաքո՜ւր դեմք։ Դու հաղթեցիր",
 "Play again":"Նորից խաղալ",
 "Revenge!":"Ռևա՜նշ",
-"Home":"Գլխավոր"
+"Home":"Գլխավոր",
+"Tap your character to pick a face before you serve. Friends will see it.":"Մատուցելուց առաջ հպվիր հերոսին և ընտրիր դեմք։ Ընկերները կտեսնեն։","Friends":"Ընկերներ","Try again later":"Փորձիր ավելի ուշ","No connection":"Կապ չկա","Play with friends":"Խաղա ընկերների հետ","Your name":"Քո անունը","New table":"Նոր սեղան","Table code":"Սեղանի կոդը","Join":"Նստել","There is no such table":"Այդպիսի սեղան չկա","This table is full":"Սեղանը լի է","The match has already begun":"Խաղն արդեն սկսվել է","The table is closed":"Սեղանը փակվել է","Empty seats go to bots.":"Ազատ տեղերը կզբաղեցնեն բոտերը։","Invite friends":"Կանչել ընկերներին","Sit down at my Pie or Lie table! Code: {c}":"Նստիր իմ սեղանին Pie or Lie-ում։ Կոդ՝ {c}","Waiting for friends…":"Սպասում ենք ընկերներին…","The host will start the match":"Խաղը կսկսի սեղանի տերը","A bot will play for you.":"Քո փոխարեն կխաղա բոտը։","Back to the table":"Վերադառնալ սեղանին"
 });

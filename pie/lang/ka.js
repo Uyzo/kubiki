@@ -131,5 +131,6 @@ I18N.add("ka", {
 "Clean face! You win":"სუფთა სახე! შენ მოიგე",
 "Play again":"კიდევ ერთხელ",
 "Revenge!":"რევანში!",
-"Home":"მთავარი"
+"Home":"მთავარი",
+"Tap your character to pick a face before you serve. Friends will see it.":"მირთმევამდე შეეხე პერსონაჟს და აირჩიე სახე. მეგობრები დაინახავენ.","Friends":"მეგობრები","Try again later":"სცადე მოგვიანებით","No connection":"კავშირი არ არის","Play with friends":"ითამაშე მეგობრებთან","Your name":"შენი სახელი","New table":"ახალი მაგიდა","Table code":"მაგიდის კოდი","Join":"დაჯდომა","There is no such table":"ასეთი მაგიდა არ არის","This table is full":"მაგიდა სავსეა","The match has already begun":"თამაში უკვე დაიწყო","The table is closed":"მაგიდა დაიხურა","Empty seats go to bots.":"ცარიელ ადგილებს ბოტები იკავებენ.","Invite friends":"დაპატიჟე მეგობრები","Sit down at my Pie or Lie table! Code: {c}":"დაჯექი ჩემს მაგიდასთან Pie or Lie-ში! კოდი: {c}","Waiting for friends…":"ველოდებით მეგობრებს…","The host will start the match":"თამაშს მასპინძელი დაიწყებს","A bot will play for you.":"შენ ნაცვლად ბოტი ითამაშებს.","Back to the table":"მაგიდასთან დაბრუნება"
 });

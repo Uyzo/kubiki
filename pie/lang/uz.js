@@ -131,5 +131,6 @@ I18N.add("uz", {
 "Clean face! You win":"Yuzingiz toza! Yutdingiz",
 "Play again":"Yana oʻynash",
 "Revenge!":"Revansh!",
-"Home":"Bosh sahifa"
+"Home":"Bosh sahifa",
+"Tap your character to pick a face before you serve. Friends will see it.":"Uzatishdan oldin qahramonni bosib, yuzini tanlang. Doʻstlar uni koʻradi.","Friends":"Doʻstlar","Try again later":"Keyinroq urinib koʻring","No connection":"Aloqa yoʻq","Play with friends":"Doʻstlar bilan oʻyin","Your name":"Ismingiz","New table":"Yangi stol","Table code":"Stol kodi","Join":"Oʻtirish","There is no such table":"Bunday stol yoʻq","This table is full":"Stolda joy yoʻq","The match has already begun":"Oʻyin boshlanib boʻlgan","The table is closed":"Stol yopildi","Empty seats go to bots.":"Boʻsh joylarni botlar egallaydi.","Invite friends":"Doʻstlarni chaqirish","Sit down at my Pie or Lie table! Code: {c}":"Pie or Lie stolimga oʻtiring! Kod: {c}","Waiting for friends…":"Doʻstlarni kutyapmiz…","The host will start the match":"Oʻyinni stol egasi boshlaydi","A bot will play for you.":"Oʻrningizga bot oʻynaydi.","Back to the table":"Stolga qaytish"
 });

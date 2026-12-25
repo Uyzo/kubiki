@@ -12,9 +12,9 @@
   const badge = (t, s) => `<svg class="badge" viewBox="0 0 48 52" ${s ? `style="width:${s}px;height:${s * 1.08}px"` : ''}><path d="M4 6l20-4 20 4v22q0 16-20 22Q4 44 4 28z" fill="${TIER[t]}" stroke="#2a1330" stroke-width="4" stroke-linejoin="round"/><path d="M24 12l4 8 9 1-6.5 6 1.5 9-8-4-8 4 1.5-9-6.5-6 9-1z" fill="#fff6e6" stroke="#2a1330" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
   const logo = '<h1 class="logo" aria-label="Pie or Lie"><u>PIE</u> <span>or</span> <i>LIE</i></h1>';
   const I = { gear: '<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="8" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="3"/></svg>' };
-  const site = /(^|\.)github\.io$/.test(root.location.hostname) || Y.native();
-  let last = null, challenge = null;
-  try { const m = /[?&]c=([0-9a-z]+)\.([1-3])\.([1-4])/.exec(root.location.search); if (m) challenge = { seed: parseInt(m[1], 36) >>> 0, level: +m[2], place: +m[3] } } catch (_) {}
+  const N = root.NET, site = /(^|\.)github\.io$/.test(root.location.hostname) || Y.native();
+  let last = null, challenge = null, tb = null, guest = '';
+  try { const m = /[?&]c=([0-9a-z]+)\.([1-3])\.([1-4])/.exec(root.location.search); if (m) challenge = { seed: parseInt(m[1], 36) >>> 0, level: +m[2], place: +m[3] }; const q = /[?&]r=([a-z2-9]{6})/.exec(root.location.search); if (q) guest = q[1] } catch (_) {}
 
   const left = () => { const h = Math.max(1, Math.ceil((M.weekEnd(P.week) - now()) / 36e5)); return h > 48 ? T('{n} days left', { n: Math.floor(h / 24) }) : T('{n} h left', { n: h }) };
   function sheet(html, lock, cls) {
@@ -27,11 +27,12 @@
   function home() {
     const r = M.roll(P, now()); if (r || P.week >= 0) save();
     const ids = Object.keys(A.HERO), k = ids.indexOf(P.hero), at = d => ids[(k + d) % ids.length], me = M.table(P, now()).find(x => x.me), tr = M.trial(P, now());
-    $('home').innerHTML = `<div class="awn"></div><div class="top"><button class="pill" id="coins" aria-label="${T('Shop')}">${COIN}<b>${P.coins}</b></button><button class="x" id="set" aria-label="${T('Settings')}">${I.gear}</button></div>
+    $('home').innerHTML = `<div class="awn"></div><div class="top"><button class="pill" id="coins" aria-label="${T('Shop')}">${COIN}<b>${P.coins}</b></button><button class="pill" id="lv">${T(LV[P.level])}</button><button class="x" id="set" aria-label="${T('Settings')}">${I.gear}</button></div>
 <div class="hd">${logo}${tr && !tr.used ? `<button class="day" id="day" aria-label="${T('Free throw today')}: ${A.THROW[tr.id].name}">${A.thr(tr.id)}<span>${T('Free today')}</span></button>` : ''}</div><div class="crowd">${A.hero(at(1), 'smug')}<button id="hero" aria-label="${T('Character')}">${A.hero(P.hero, 'happy')}</button>${A.hero(at(2), 'worry', '#fff6e6')}</div>
 <div class="stack">${challenge ? `<p class="note">${T('Your friend took place {n} with these cards. Beat that!', { n: challenge.place })}</p>` : ''}<button class="big red" id="play">${challenge ? T('Take the challenge') : T('Play')}</button>
 <button class="lg" id="league">${badge(P.tier)}<span><b>${T(M.LEAGUES[P.tier])}</b><small>${T('Place {n} of {m}', { n: me.place, m: M.SIZE })} · ${left()}</small></span><em>${CUP}${P.cups}</em></button>
-<div class="two"><button class="sun" id="shop">${T('Shop')}</button><button id="lv">${T(LV[P.level])}</button></div></div>`;
+<div class="${N.on() ? 'two' : 'stack'}">${N.on() ? `<button class="vio" id="fr">${T('Friends')}</button>` : ''}<button class="sun" id="shop">${T('Shop')}</button></div></div>`;
+    if ($('fr')) $('fr').onclick = () => friends();
     $('play').onclick = () => play(); $('shop').onclick = $('coins').onclick = () => shop('throw'); $('hero').onclick = () => shop('hero'); $('league').onclick = league; $('set').onclick = settings;
     $('lv').onclick = () => { P.level = P.level % 3 + 1; save(); S.play('tap'); home() };
     if ($('day')) $('day').onclick = () => { P.gift = M.dayKey(now()); P.tryThr = tr.id; save(); S.play('coin'); toast(T('{x} is yours for the next match', { x: A.THROW[tr.id].name })); home() };
@@ -59,7 +60,7 @@
       const kind = tab === 'hero' ? 'hero' : 'throw', list = kind === 'hero' ? M.HERO : M.THROW, cur = kind === 'hero' ? P.hero : P.thr, art = id => kind === 'hero' ? A.hero(id, 'idle') : A.thr(id), nm = id => (kind === 'hero' ? A.HERO : A.THROW)[id].name;
       const item = id => { const own = M.owns(P, kind, id); return `<button class="it ${id === cur ? 'sun' : ''} ${own ? '' : 'no'}" data-i="${id}">${art(id)}<b>${nm(id)}</b><small>${id === cur ? T('In use') : own ? T('Use') : COIN + list[id]}</small></button>` };
       const pack = p => p.once && (p.kind === 'noads' ? P.noads : P.starter) ? '' : `<button class="pk ${p.kind === 'starter' ? 'sun' : ''}" data-p="${p.id}">${p.kind === 'starter' ? A.hero('king', 'happy') + A.thr('cow') : p.kind === 'noads' ? '' : COIN}<span><b>${p.kind === 'coins' ? p.coins : p.kind === 'starter' ? T('Royal starter') : T('No ads')}</b>${p.kind === 'starter' ? `<small>King Cake, Flying Cow, ${p.coins} ${COIN}</small>` : p.kind === 'noads' ? `<small>${T('Removes ads between matches forever')}</small>` : ''}</span><em>${esc(Y.price(p))}</em></button>`;
-      box.innerHTML = `<div class="shh"><h2>${T('Shop')}</h2><span class="pill">${COIN}<b>${P.coins}</b></span></div><div class="tabs" role="tablist">${[['throw', 'Throws'], ['hero', 'Characters'], ['coins', 'Coins']].map(([k, n]) => `<button role="tab" aria-selected="${k === tab}" data-tab="${k}">${T(n)}</button>`).join('')}</div>
+      box.innerHTML = `<div class="shh"><h2>${T('Shop')}</h2><span class="pill">${COIN}<b>${P.coins}</b></span></div><div class="tabs" role="tablist">${[['throw', 'Throws'], ['hero', 'Characters'], ['coins', 'Coins']].map(([k, n]) => `<button role="tab" aria-selected="${k === tab}" data-tab="${k}" class="${T(n).length > 9 ? 'lng' : ''}">${T(n)}</button>`).join('')}</div>
 ${tab === 'coins' ? `<div class="stack">${Y.canReward() ? `<button class="pk" data-ad>${COIN}<span><b>+60</b><small>${T('Watch an ad')}</small></span></button>` : ''}${Y.PRODUCTS.map(pack).join('')}</div><p>${Y.canBuy() ? T('Only looks are for sale. Cups are won, never bought.') : T('Purchases work in the Android app. Here everything opens with coins from matches.')}</p>` : `<div class="items">${Object.keys(list).map(item).join('')}</div>${kind === 'throw' ? `<p>${T('When you catch a liar, everyone sees your throw.')}</p>` : ''}`}${close()}`;
     };
     draw();
@@ -91,9 +92,9 @@ ${tab === 'coins' ? `<div class="stack">${Y.canReward() ? `<button class="pk" da
   }
 
   // состав ботов идёт от зерна партии: у друга по ссылке те же соперники и те же карты
-  function lineup(seed, level) {
+  function lineup(seed, level, used) {
     const r = E.rng(seed ^ 0x51ED270B), ids = Object.keys(A.HERO), thr = Object.keys(A.THROW), out = [];
-    while (out.length < 3) { const h = ids.splice(Math.floor(r() * ids.length), 1)[0], t = thr[Math.floor(r() * thr.length)], i = out.length; if (h === P.hero) continue; out.push({ name: A.HERO[h].name, hero: h, thr: t, bot: true, level: Math.max(1, Math.min(3, level + (i === 2 && level === 1 ? 1 : i === 0 && level === 3 ? -1 : 0))) }) }
+    used = used || [P.hero]; while (out.length < 3) { const h = ids.splice(Math.floor(r() * ids.length), 1)[0], t = thr[Math.floor(r() * thr.length)], i = out.length; if (used.includes(h)) continue; out.push({ name: A.HERO[h].name, hero: h, thr: t, bot: true, level: Math.max(1, Math.min(3, level + (i === 2 && level === 1 ? 1 : i === 0 && level === 3 ? -1 : 0))) }) }
     return out;
   }
   function play(o) {
@@ -101,16 +102,56 @@ ${tab === 'coins' ? `<div class="stack">${Y.canReward() ? `<button class="pk" da
     const thr = P.tryThr || P.thr; last = { seed, level, bots, ch }; challenge = null;
     G.start({ seed, teach: P.games < 2, players: [{ name: T('You'), hero: P.hero, thr }].concat(bots), onEnd: end, onQuit: q => { const v = sheet(`<h2>${T('Leave the match?')}</h2>${P.risk ? `<p>${T('The {n} cups at stake will be lost.', { n: P.risk })}</p>` : ''}<div class="two"><button data-x>${T('Stay')}</button><button class="red" data-q>${T('Leave')}</button></div>`); v.querySelector('[data-q]').onclick = () => { P.risk = 0; save(); q(); home() } } });
   }
+  // стол с друзьями: net.js
+  const person = () => ({ name: P.name || A.HERO[P.hero].name, hero: P.hero, thr: P.tryThr || P.thr });
+  const fail = e => toast(e && /too_many/.test(e.message) ? T('Try again later') : T('No connection'));
+  function friends(code) {
+    const v = sheet(`<h2>${T('Play with friends')}</h2><label class="fl"><span>${T('Your name')}</span><input id="nm" maxlength="14" autocomplete="off" value="${esc(P.name || '')}" placeholder="${esc(A.HERO[P.hero].name)}"></label>
+${code ? '' : `<button class="big red" id="mk">${T('New table')}</button>`}<label class="fl"><span>${T('Table code')}</span><input id="cd" class="cd" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" value="${code || ''}"></label><button class="${code ? 'big red' : 'sun'}" id="jn">${T('Join')}</button>${close()}`);
+    const go = async f => { P.name = $('nm').value.replace(/[<>&"@\\\/]/g, '').trim().slice(0, 14); save(); v.querySelectorAll('button').forEach(b => b.disabled = true); let t; try { t = await f() } catch (e) { fail(e); t = null }
+      if (typeof t === 'number') { toast(t === -1 ? T('There is no such table') : t === -2 ? T('This table is full') : T('The match has already begun')); t = null }
+      if (!t) return v.querySelectorAll('button').forEach(b => b.disabled = false); v.remove(); sit(t) };
+    if ($('mk')) $('mk').onclick = () => go(() => N.create(person(), P.level));
+    $('jn').onclick = () => { const c = N.code($('cd').value); if (c.length < 6) return toast(T('There is no such table')); go(() => N.join(c, person())) };
+  }
+  const link = () => 'https://uyzo.github.io/kubiki/pie/?r=' + tb.id;
+  function sit(t) {
+    tb = t; let seen = t.st.playing ? 0 : t.st.gen; try { if (/github\.io$/.test(root.location.hostname)) root.history.replaceState(null, '', '?r=' + t.id) } catch (_) {}
+    t.onLost = () => { if (tb !== t) return; const was = last && last.room; tb = null; clearUrl(); if (was) G.stop(); $('layer').innerHTML = ''; home(); toast(T('The table is closed')) };
+    t.onChange = st => { if (tb !== t) return; if (st.playing && st.gen !== seen) { seen = st.gen; begin(st) } else if ($('lob')) paint() };
+    if (t.st.playing) { seen = t.st.gen; begin(t.st) } else lobby();
+  }
+  const clearUrl = () => { try { if (/github\.io$/.test(root.location.hostname)) root.history.replaceState(null, '', root.location.pathname) } catch (_) {} };
+  function away() { const t = tb; tb = null; if (last) last.room = 0; clearUrl(); if (t) t.leave() }
+  function lobby() {
+    if (!tb) return; if (last) last.room = 0; $('layer').innerHTML = '';
+    const v = sheet(`<h2>${T('Play with friends')}</h2><div class="code" id="code" aria-label="${T('Table code')}">${tb.id.toUpperCase()}</div><div class="lob" id="lob"></div><p>${T('Empty seats go to bots.')}</p><button class="sun" id="inv">${T('Invite friends')}</button><div id="lgo"></div><button id="lv2">${T('Leave')}</button>`, true);
+    $('inv').onclick = async () => { const t = T('Sit down at my Pie or Lie table! Code: {c}', { c: tb.id.toUpperCase() }), u = link(); try { if (navigator.share) await navigator.share({ text: t, url: u }); else { await navigator.clipboard.writeText(t + ' ' + u); toast(T('Link copied')) } } catch (_) {} };
+    $('lv2').onclick = () => { away(); v.remove(); home() }; paint();
+  }
+  function paint() {
+    const st = tb.st, host = st.me === st.host, n = st.seats.length, bots = [0, 1, 2, 3].map(i => st.seats.find(x => x.seat === i));
+    $('lob').innerHTML = bots.map(x => x ? `<div class="${x.gone ? 'dim' : ''}">${A.hero(A.HERO[x.hero] ? x.hero : 'crumb', 'happy')}<b>${x.seat === st.me ? T('You') : esc(x.name)}</b></div>` : `<div class="bt"><span>+</span><b class="bot">${T('BOT')}</b></div>`).join('');
+    const h = host ? (n > 1 ? 'go' : 'wait') : 'host', g = $('lgo'); if (tb.trouble) g.dataset.k = ''; if (g.dataset.k === h) return; g.dataset.k = h;
+    g.innerHTML = tb.trouble ? `<p>${T('No connection')}</p>` : h === 'go' ? `<button class="big red" id="st">${T('Play')}</button>` : `<p class="hi">${h === 'wait' ? T('Waiting for friends…') : T('The host will start the match')}</p>`;
+    if ($('st')) $('st').onclick = () => { $('st').disabled = true; tb.start().catch(e => { fail(e); g.dataset.k = ''; paint() }) };
+  }
+  function begin(st) {
+    const used = st.seats.map(x => x.hero), bots = lineup(st.seed, st.level, used), ps = [0, 1, 2, 3].map(i => { const x = st.seats.find(q => q.seat === i); return x ? { name: x.name, hero: A.HERO[x.hero] ? x.hero : 'crumb', thr: A.THROW[x.thr] ? x.thr : 'pie', bot: false, level: 2 } : bots.shift() });
+    $('layer').innerHTML = ''; last = { seed: st.seed, level: st.level, bots: [], room: 1 }; challenge = null; S.play('deal');
+    G.start({ seed: st.seed, me: st.me, net: tb.play(), teach: P.games < 2, players: ps, onEnd: end, onQuit: q => { const v = sheet(`<h2>${T('Leave the match?')}</h2><p>${T('A bot will play for you.')}</p><div class="two"><button data-x>${T('Stay')}</button><button class="red" data-q>${T('Leave')}</button></div>`); v.querySelector('[data-q]').onclick = () => { away(); q(); home() } } });
+  }
   function end(r) {
+    const fr = !!(tb && last && last.room); if (fr) tb.done();
     M.roll(P, now()); const f = M.finish(P, r.place, now()); delete P.tryThr; save(); S.play(r.place === 1 ? 'win' : 'lose'); const w = r.place === 1, ch = last.ch;
     const big = A.hero(P.hero, w ? 'happy' : 'worry', w ? '' : '#fff6e6');
     const v = sheet(`<div class="ehero">${big}</div><h2>${w ? T('Clean face! You win') : T('Place {n} of {m}', { n: r.place, m: 4 })}</h2>
 ${ch ? `<p>${r.place < ch.place ? T('You beat your friend!') : r.place === ch.place ? T('Same place as your friend') : T('Your friend did better')}</p>` : ''}
 <div class="gain"><span>${CUP}+${f.gain}</span><span id="gc">${COIN}+${f.coins}</span></div>${f.doubled ? `<p class="hi">${T('The stake paid off: cups doubled!')}</p>` : f.lost ? `<p class="lo">${T('The stake is gone: −{n} cups', { n: f.lost })}</p>` : f.first ? `<p>${T('First win of the day')}</p>` : ''}
-${f.can ? `<button class="stake" id="stake">${T('Double or nothing: stake {n}', { n: f.can })}&nbsp;${CUP}<small>${T('Finish 1st or 2nd in the next match')}</small></button>` : ''}
-${Y.canReward() ? `<button id="ad2">${T('Watch an ad: double coins')}</button>` : ''}<button class="big red" id="again">${w ? T('Play again') : T('Revenge!')}</button><div class="two"><button id="toHome">${T('Home')}</button>${site ? `<button id="dare">${T('Dare a friend')}</button>` : `<button id="toL">${T('League')}</button>`}</div>`, true);
+${f.can && !fr ? `<button class="stake" id="stake">${T('Double or nothing: stake {n}', { n: f.can })}&nbsp;${CUP}<small>${T('Finish 1st or 2nd in the next match')}</small></button>` : ''}
+${Y.canReward() ? `<button id="ad2">${T('Watch an ad: double coins')}</button>` : ''}${fr ? `<button class="big red" id="toT">${T('Back to the table')}</button><div class="two" hidden>` : `<button class="big red" id="again">${w ? T('Play again') : T('Revenge!')}</button><div class="two"><button id="toHome">${T('Home')}</button>${site ? `<button id="dare">${T('Dare a friend')}</button>` : `<button id="toL">${T('League')}</button>`}`}</div>`, true);
     const go = async same => { v.remove(); await Y.afterWin(P.games, P.noads); play({ same }) };
-    $('again').onclick = () => go(!w); $('toHome').onclick = () => { G.stop(); home() }; if ($('toL')) $('toL').onclick = league;
+    if (fr) $('toT').onclick = () => { v.remove(); G.stop(); home(); lobby() }; else { $('again').onclick = () => go(!w); $('toHome').onclick = () => { G.stop(); home() } } if ($('toL')) $('toL').onclick = league;
     if ($('stake')) $('stake').onclick = () => { if (M.stake(P, f)) { save(); S.play('coin'); go(false) } };
     if ($('ad2')) $('ad2').onclick = async () => { if (await Y.rewarded()) { P.coins += f.coins; save(); S.play('coin'); $('gc').innerHTML = COIN + '+' + f.coins * 2; $('ad2').remove() } };
     if ($('dare')) $('dare').onclick = async () => {
@@ -119,5 +160,5 @@ ${Y.canReward() ? `<button id="ad2">${T('Watch an ad: double coins')}</button>` 
     };
   }
   root.APP = { rules, home, play, shop, league, end, weekEnd, get P() { return P }, set P(x) { P = Object.assign(M.fresh(), x) }, get last() { return last }, set last(x) { last = x } };
-  root.LV = LV; home();
+  root.LV = LV; home(); if (guest && N.on()) friends(guest);
 })(window);

@@ -131,5 +131,6 @@ I18N.add("fi", {
 "Clean face! You win":"Puhdas naama! Voitit",
 "Play again":"Pelaa uudelleen",
 "Revenge!":"Revanssi!",
-"Home":"Alkuun"
+"Home":"Alkuun",
+"Tap your character to pick a face before you serve. Friends will see it.":"Napauta hahmoasi ja valitse ilme ennen tarjoilua. Kaverit näkevät sen.","Friends":"Kaverit","Try again later":"Yritä myöhemmin","No connection":"Ei yhteyttä","Play with friends":"Pelaa kavereiden kanssa","Your name":"Nimesi","New table":"Uusi pöytä","Table code":"Pöydän koodi","Join":"Istu pöytään","There is no such table":"Sellaista pöytää ei ole","This table is full":"Pöytä on täynnä","The match has already begun":"Peli on jo alkanut","The table is closed":"Pöytä on suljettu","Empty seats go to bots.":"Botit istuvat tyhjille paikoille.","Invite friends":"Kutsu kavereita","Sit down at my Pie or Lie table! Code: {c}":"Tule pöytääni Pie or Lie -peliin! Koodi: {c}","Waiting for friends…":"Odotetaan kavereita…","The host will start the match":"Isäntä aloittaa pelin","A bot will play for you.":"Botti pelaa puolestasi.","Back to the table":"Takaisin pöytään"
 });

@@ -131,5 +131,6 @@ I18N.add("id", {
 "Clean face! You win":"Muka bersih! Kamu menang",
 "Play again":"Main lagi",
 "Revenge!":"Balas dendam!",
-"Home":"Beranda"
+"Home":"Beranda",
+"Tap your character to pick a face before you serve. Friends will see it.":"Ketuk karaktermu dan pilih raut muka sebelum menyajikan. Teman bisa melihatnya.","Friends":"Teman","Try again later":"Coba lagi nanti","No connection":"Tidak ada koneksi","Play with friends":"Main bareng teman","Your name":"Namamu","New table":"Meja baru","Table code":"Kode meja","Join":"Gabung","There is no such table":"Meja itu tidak ada","This table is full":"Meja sudah penuh","The match has already begun":"Permainan sudah mulai","The table is closed":"Meja ditutup","Empty seats go to bots.":"Kursi kosong diisi bot.","Invite friends":"Undang teman","Sit down at my Pie or Lie table! Code: {c}":"Ayo duduk di meja Pie or Lie-ku! Kode: {c}","Waiting for friends…":"Menunggu teman…","The host will start the match":"Tuan meja yang memulai","A bot will play for you.":"Bot akan main untukmu.","Back to the table":"Kembali ke meja"
 });

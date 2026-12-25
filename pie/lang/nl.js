@@ -131,5 +131,6 @@ I18N.add("nl", {
 "Clean face! You win":"Schoon gezicht! Jij wint",
 "Play again":"Nog een potje",
 "Revenge!":"Revanche!",
-"Home":"Startscherm"
+"Home":"Startscherm",
+"Tap your character to pick a face before you serve. Friends will see it.":"Tik op je personage en kies een gezicht voor je serveert. Vrienden zien het.","Friends":"Vrienden","Try again later":"Probeer het later","No connection":"Geen verbinding","Play with friends":"Spelen met vrienden","Your name":"Je naam","New table":"Nieuwe tafel","Table code":"Tafelcode","Join":"Aanschuiven","There is no such table":"Die tafel bestaat niet","This table is full":"De tafel is vol","The match has already begun":"Het potje is al bezig","The table is closed":"De tafel is gesloten","Empty seats go to bots.":"Bots nemen de lege plaatsen.","Invite friends":"Vrienden uitnodigen","Sit down at my Pie or Lie table! Code: {c}":"Schuif aan bij mijn Pie or Lie tafel! Code: {c}","Waiting for friends…":"Wachten op vrienden…","The host will start the match":"De gastheer start het potje","A bot will play for you.":"Een bot speelt voor je verder.","Back to the table":"Terug naar de tafel"
 });

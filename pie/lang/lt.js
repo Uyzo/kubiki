@@ -131,5 +131,6 @@ I18N.add("lt", {
 "Clean face! You win":"Švarus veidas! Laimėjai",
 "Play again":"Žaisti dar",
 "Revenge!":"Revanšas!",
-"Home":"Pradžia"
+"Home":"Pradžia",
+"Tap your character to pick a face before you serve. Friends will see it.":"Prieš patiekiant paliesk veikėją ir išsirink veidą. Draugai jį matys.","Friends":"Draugai","Try again later":"Bandyk vėliau","No connection":"Nėra ryšio","Play with friends":"Žaisti su draugais","Your name":"Tavo vardas","New table":"Naujas stalas","Table code":"Stalo kodas","Join":"Prisėsti","There is no such table":"Tokio stalo nėra","This table is full":"Stalas pilnas","The match has already begun":"Partija jau vyksta","The table is closed":"Stalas uždarytas","Empty seats go to bots.":"Tuščias vietas užima botai.","Invite friends":"Pakviesti draugus","Sit down at my Pie or Lie table! Code: {c}":"Sėsk prie mano Pie or Lie stalo! Kodas: {c}","Waiting for friends…":"Laukiame draugų…","The host will start the match":"Partiją pradės šeimininkas","A bot will play for you.":"Už tave žais botas.","Back to the table":"Atgal prie stalo"
 });
