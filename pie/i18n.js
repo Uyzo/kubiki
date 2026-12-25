@@ -12,7 +12,7 @@
   };
   const RTL = { ar: 1, he: 1, fa: 1, ur: 1 }, KEY = 'pie.lang', dicts = {};
   // словари, которые уже есть; список дописывает tools/langs.js
-  const READY = /*READY*/['ru']/*END*/;
+  const READY = /*READY*/['ar','az','bg','bn','cs','da','de','el','es','et','fa','fi','fil','fr','he','hi','hr','hu','hy','id','it','ja','ka','kk','ko','ky','lt','lv','mr','ms','nb','nl','pl','pt','ro','ru','sk','sr','sv','sw','ta','te','th','tr','uk','ur','uz','vi','zh-CN','zh-TW']/*END*/;
   const has = c => c === 'en' || READY.includes(c);
   function norm(tag) {
     let c = String(tag || '').toLowerCase().replace('_', '-');

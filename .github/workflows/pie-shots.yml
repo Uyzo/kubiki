@@ -25,7 +25,9 @@ jobs:
         run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
+          (NODE_PATH=/tmp/pw/node_modules node pie/tools/fit.js > /tmp/fit.log 2>&1 || echo ОШИБКИ >> /tmp/fit.log) &
           NODE_PATH=/tmp/pw/node_modules node pie/tools/shots.js 2>&1 | tee /tmp/log.txt; test ${PIPESTATUS[0]} -eq 0 || echo "ЕСТЬ ОШИБКИ" >> /tmp/log.txt
+          wait %2 || true; tail -5 /tmp/fit.log
       - name: Снимки в ветку pie-shots
         run: |
           cp /tmp/log.txt pie/shots/log.txt; echo "${{ github.sha }}" > pie/shots/sha.txt; cd pie/shots
