@@ -1,9 +1,9 @@
-// Twoleaf: три мини-игры. Games.run(id, {pet: svg-строка, foods, onEnd(score)}) рисует игру поверх экрана.
-// catch — лови ягоды, hop — прыжки по листьям, pairs — найди пары. Очки: чем больше, тем лучше.
+// Petwo: три мини-игры. Games.run(id, {pet: svg-строка, foods, onEnd(score)}) рисует игру поверх экрана.
+// catch — лови ягоды, hop — прыжки по облакам, pairs — найди пары. Очки: чем больше, тем лучше.
 (function (root) {
   'use strict';
   const el = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstElementChild };
-  const img = svg => new Promise(r => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 320; c.getContext('2d').drawImage(i, 0, 0, 320, 320); r(c) }; i.onerror = () => r(null); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg width="320" height="320" ')) });
+  const img = svg => new Promise(r => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 320; c.getContext('2d').drawImage(i, 0, 0, 320, 320); r(c) }; i.onerror = () => r(null); i.src = svg[0] !== '<' ? svg : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg width="320" height="320" ')) });
 
   function shell(host, onQuit, right) {
     const g = el(`<div class="game"><canvas></canvas><div class="hud"><button class="rnd" aria-label="✕">${Art.icon('x')}</button><div class="grow"></div>${right || ''}<div class="pill sc">${Art.icon('flower')}<b>0</b></div></div></div>`);
@@ -32,7 +32,7 @@
       for (const f of items) { f.y += f.v * dt; f.a += dt * 1.4; x.save(); x.translate(f.x, f.y); x.rotate(Math.sin(f.a + f.r) * .35); if (f.i) x.drawImage(f.i, -25, -25, 50, 50); x.restore();
         if (!f.x0 && f.y > gy - S * .62 && f.y < gy && Math.abs(f.x - px) < S * .42) { f.x0 = 1; if (f.b) { lives--; lv.textContent = '♥'.repeat(Math.max(0, lives)); root.Sfx && Sfx('no'); g.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], 160); if (lives <= 0) return setTimeout(finish, 250) } else { score++; sc.textContent = score; root.Sfx && Sfx('pop', score % 8); pop.push({ x: f.x, y: f.y, t: 0 }) } } }
       items = items.filter(f => !f.x0 && f.y < H + 60);
-      if (pet) { x.save(); x.translate(px, gy); x.rotate(tilt); x.drawImage(pet, -S / 2, -S * .9 + Math.abs(Math.sin(now / 120)) * -Math.min(8, Math.abs(dx)), S, S); x.restore() }
+      if (pet) { x.save(); x.translate(px, gy); x.rotate(tilt); x.drawImage(pet, -S * .62, -S * 1.12 + Math.abs(Math.sin(now / 120)) * -Math.min(8, Math.abs(dx)), S * 1.24, S * 1.24); x.restore() }
       x.font = '900 22px Nunito,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#ff4f7b'; for (const p of pop) { p.t += dt; x.globalAlpha = Math.max(0, 1 - p.t * 1.6); x.fillText('+1', p.x, p.y - p.t * 60) } x.globalAlpha = 1; pop = pop.filter(p => p.t < .7);
       requestAnimationFrame(loop);
     })(last);
@@ -52,8 +52,8 @@
       while (top > cam - 120) { top -= Math.min(150, 92 + -top / 260); add(top) } pads = pads.filter(p => p.y < cam + H + 60 && !(p.dead && p.y < cam - 9e9)); if (py > cam + H + S) return finish();
       const k = Math.min(1, -cam / 9000), mix = (a, b) => a.map((v, i) => Math.round(v + (b[i] - v) * k)); const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, `rgb(${mix([108, 200, 255], [26, 20, 78])})`); gr.addColorStop(1, `rgb(${mix([222, 246, 255], [110, 80, 170])})`); x.fillStyle = gr; x.fillRect(0, 0, W, H);
       x.fillStyle = '#fff'; for (let i = 0; i < 26; i++) { const X = i * 97 % W, Y = ((i * 211 - cam * .25) % (H + 40) + H + 40) % (H + 40) - 20; if (k > .25) { x.globalAlpha = (k - .25) * 1.2; x.beginPath(); x.arc(X, Y, 1.6 + i % 3 * .6, 0, 7); x.fill() } else if (i % 6 === 0) { x.globalAlpha = .75; x.beginPath(); x.ellipse(X, Y, 44, 17, 0, 0, 7); x.arc(X - 12, Y - 10, 17, 0, 7); x.arc(X + 14, Y - 13, 20, 0, 7); x.fill() } } x.globalAlpha = 1;
-      for (const p of pads) { if (p.dead) p.y += 420 * dt; const Y = p.y - cam; x.save(); x.translate(p.x, Y); x.fillStyle = p.b ? '#ffb03b' : p.m ? '#ff8fb1' : ['#4fc26b', '#3fb38a', '#7ccf4c'][p.c]; x.beginPath(); x.moveTo(-p.w / 2, 0); x.quadraticCurveTo(0, -14, p.w / 2, 0); x.quadraticCurveTo(0, 30, -p.w / 2, 0); x.fill(); x.strokeStyle = '#ffffff99'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(-p.w * .36, 1); x.quadraticCurveTo(0, 6, p.w * .36, 1); x.stroke(); x.restore() }
-      if (pet) { x.save(); x.translate(px, py - cam); x.rotate(Math.max(-.25, Math.min(.25, (tx - px) * .004))); x.scale(1 + sq * .16, 1 - sq * .2); x.drawImage(pet, -S * .62, -S * 1.13, S * 1.24, S * 1.24); x.restore() }
+      for (const p of pads) { if (p.dead) p.y += 420 * dt; const Y = p.y - cam; x.save(); x.translate(p.x, Y); const w = p.w / 2; x.globalAlpha = p.b ? .72 : 1; x.fillStyle = p.b ? '#c9d3e8' : p.m ? '#ffd9e6' : '#fff'; x.beginPath(); x.ellipse(0, 9, w, 11, 0, 0, 7); x.arc(-w * .42, 3, w * .3, 0, 7); x.arc(w * .1, -1, w * .36, 0, 7); x.arc(w * .52, 5, w * .24, 0, 7); x.fill(); x.globalAlpha = 1; x.restore() }
+      if (pet) { x.save(); x.translate(px, py - cam); x.rotate(Math.max(-.25, Math.min(.25, (tx - px) * .004))); x.scale(1 + sq * .16, 1 - sq * .2); x.drawImage(pet, -S * .7, -S * 1.33, S * 1.4, S * 1.4); x.restore() }
       requestAnimationFrame(loop);
     })(last);
   }
@@ -62,7 +62,7 @@
     let done = false, open = [], found = 0, miss = 0; const N = 10; // 20 карточек
     const score = () => Math.max(5, 60 - miss * 2); const finish = () => { if (done) return; done = true; g.remove(); o.onEnd(found === N ? score() : found * 2) };
     const g = shell(host, finish), sc = g.querySelector('.sc b'); g.querySelector('canvas').remove(); g.style.background = 'linear-gradient(#b8a4ff,#ffd0e4)';
-    const faces = Object.keys(Art.FOOD).map(f => Art.food(f)).concat([o.pet, Art.wear('crown')]).slice(0, N), deck = faces.concat(faces).map((s, i) => ({ s, k: i % N })).sort(() => Math.random() - .5);
+    const faces = Object.keys(Art.FOOD).map(f => Art.food(f)).concat([o.still, Art.heart(1, 1)]).slice(0, N), deck = faces.concat(faces).map((s, i) => ({ s, k: i % N })).sort(() => Math.random() - .5);
     const box = el('<div class="cards"></div>'); deck.forEach(d => { const b = document.createElement('button'); b.className = 'cardb h'; b.innerHTML = d.s; b.onclick = () => {
       if (open.length === 2 || !b.classList.contains('h')) return; b.classList.remove('h'); open.push([b, d.k]); root.Sfx && Sfx('pop', d.k % 8);
       if (open.length === 2) { const [p, q] = open; if (p[1] === q[1]) { found++; sc.textContent = found; setTimeout(() => { p[0].classList.add('k'); q[0].classList.add('k'); open = []; root.Sfx && Sfx('coin'); if (found === N) setTimeout(finish, 350) }, 380) } else { miss++; setTimeout(() => { p[0].classList.add('h'); q[0].classList.add('h'); open = [] }, 700) } } }; box.append(b) }); g.append(box);

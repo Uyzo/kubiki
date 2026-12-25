@@ -1,4 +1,4 @@
-// Twoleaf: переводы. Ключ — сама русская строка: T('Привет, {name}!', {name}). Русский — исходный, словаря у него нет.
+// Petwo: переводы. Ключ — сама русская строка: T('Привет, {name}!', {name}). Русский — исходный, словаря у него нет.
 // Словарь языка: lang/<код>.js, подключается сразу после этого файла. Язык: выбор игрока → язык системы → английский.
 // Проверка полноты словарей: node pet-app/tests/check-i18n.js
 (function (root) {
@@ -36,7 +36,7 @@
   }
   function set(code) { try { root.localStorage.setItem(KEY, code) } catch (_) {} root.location.reload() }
   // Название приложения и имя питомца по умолчанию — только здесь (ещё pet-app/capacitor.config.json берёт его при сборке)
-  root.BRAND = 'Twoleaf'; root.PETNAME = 'Leafy';
+  root.BRAND = 'Petwo'; root.PETNAME = { cat: 'Milo', dog: 'Buddy', giraffe: 'Gigi' };
   root.I18N = { lang, LANGS, rtl: !!RTL[lang], T, set, add(d) { dict = d }, norm };
   root.T = T;
   if (root.document) {

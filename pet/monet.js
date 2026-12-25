@@ -1,4 +1,4 @@
-// Twoleaf: реклама за награду и разовые покупки. Рекламы, которая выскакивает сама, в игре нет.
+// Petwo: реклама за награду и разовые покупки. Рекламы, которая выскакивает сама, в игре нет.
 // В приложении для Android работает через плагины Capacitor (@capacitor-community/admob и @capgo/native-purchases).
 // Для проверки на сайте: ?adtest=1 — вместо рекламы 3 секунды заглушки, покупки «проходят» без денег.
 (function (root) {
@@ -9,10 +9,7 @@
   const PRODUCTS = [
     { id: 'pet_coins_500', kind: 'coins', coins: 500, fallback: '$0.99' },
     { id: 'pet_coins_1500', kind: 'coins', coins: 1500, fallback: '$1.99' },
-    { id: 'pet_coins_5000', kind: 'coins', coins: 5000, fallback: '$4.99' },
-    { id: 'pet_set_winter', kind: 'set', set: 'winter', fallback: '$1.99' },
-    { id: 'pet_set_royal', kind: 'set', set: 'royal', fallback: '$1.99' },
-    { id: 'pet_set_space', kind: 'set', set: 'space', fallback: '$2.99' }
+    { id: 'pet_coins_5000', kind: 'coins', coins: 5000, fallback: '$4.99' }
   ];
   const cap = () => root.Capacitor && root.Capacitor.isNativePlatform && root.Capacitor.isNativePlatform() ? root.Capacitor : null;
   const plug = n => { const c = cap(); return c && c.Plugins && c.Plugins[n] };

@@ -1,4 +1,4 @@
--- Twoleaf (питомец на двоих): общие питомцы, приглашения, рисунки, перенос на другой телефон, статистика.
+-- Petwo (питомец на двоих): общие питомцы, приглашения, рисунки, перенос на другой телефон, статистика.
 -- Вставить целиком в Supabase → SQL Editor → Run. Нужны только schema.sql и 002_pult.sql (уже загружены). Можно запускать повторно.
 -- Безопасность: к таблицам нет прямого доступа — только через функции ниже, каждая работает от имени игрока (auth.uid())
 -- и видит только своих питомцев. Правила жизни питомца повторяют pet/core.js (проверка: pet-app/tests/server.js).
@@ -13,7 +13,7 @@ create table if not exists public.pet_pets (
 create table if not exists public.pet_members (
   pet uuid not null references public.pet_pets(id) on delete cascade,
   player uuid not null references public.players(id) on delete cascade,
-  slot int not null check (slot in (0, 1)),       -- 0 — левый лист, 1 — правый
+  slot int not null check (slot in (0, 1)),       -- 0 — левая половинка сердца, 1 — правая
   nick text not null,
   token text not null unique default replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', ''), -- ключ виджета: только чтение
   joined_at timestamptz not null default now(),
@@ -90,11 +90,11 @@ declare now_ms float := public._pet_ms(); tz float; k text; w jsonb := '{}'; b j
 begin
   if s is null or jsonb_typeof(s) <> 'object' or length(s::text) > 6000 then raise exception 'bad_input'; end if;
   tz := public._pet_num(s->'tz', -840, 840, 0);
-  foreach k in array array['head', 'face', 'neck', 'back'] loop
+  foreach k in array array['coat', 'head', 'face', 'neck', 'back'] loop
     if s->'wear'->>k ~ '^[a-z]{1,12}$' then w := w || jsonb_build_object(k, s->'wear'->>k); end if;
   end loop;
-  r := jsonb_build_object('v', 1, 'kind', case when s->>'kind' ~ '^[a-z]{1,12}$' then s->>'kind' else 'mint' end,
-    'name', public._pet_txt(s->>'name', 14, 'Leafy'), 'born', public._pet_num(s->'born', now_ms - 1e11, now_ms, now_ms),
+  r := jsonb_build_object('v', 1, 'kind', case when s->>'kind' ~ '^[a-z]{1,12}$' then s->>'kind' else 'cat' end,
+    'name', public._pet_txt(s->>'name', 14, 'Buddy'), 'born', public._pet_num(s->'born', now_ms - 1e11, now_ms, now_ms),
     'xp', floor(public._pet_num(s->'xp', 0, 100000, 0)), 'flowers', floor(public._pet_num(s->'flowers', 0, 5000, 0)),
     'food', public._pet_num(s->'food', 0, 100, 40), 'joy', public._pet_num(s->'joy', 0, 100, 50), 'clean', public._pet_num(s->'clean', 0, 100, 50), 'rest', public._pet_num(s->'rest', 0, 100, 70),
     't', public._pet_num(s->'t', now_ms - 1e11, now_ms, now_ms), 'sleep', coalesce(s->'sleep' = 'true'::jsonb, false), 'day', public._pet_day(now_ms, tz), 'a', '[]'::jsonb, 'b', '[]'::jsonb,
@@ -209,7 +209,7 @@ begin
   select slot into sl from public.pet_members where pet = p_pet and player = uid;
   if sl is null then raise exception 'forbidden'; end if;
   select state into s from public.pet_pets where id = p_pet for update;
-  if p_key in ('head', 'face', 'neck', 'back') and (jsonb_typeof(p_val) = 'null' or p_val #>> '{}' ~ '^[a-z]{1,12}$') then
+  if p_key in ('coat', 'head', 'face', 'neck', 'back') and (jsonb_typeof(p_val) = 'null' or p_val #>> '{}' ~ '^[a-z]{1,12}$') then
     s := jsonb_set(s, '{wear}', case when jsonb_typeof(p_val) = 'null' then (s->'wear') - p_key else (s->'wear') || jsonb_build_object(p_key, p_val #>> '{}') end);
   elsif p_key = 'room' and p_val #>> '{}' ~ '^[a-z]{1,12}$' then s := s || jsonb_build_object('room', p_val #>> '{}');
   elsif p_key = 'name' then s := s || jsonb_build_object('name', public._pet_txt(p_val #>> '{}', 14, s->>'name'));
@@ -301,7 +301,7 @@ begin
   delete from public.pet_codes where player = src; delete from public.pet_profile where player = src;
   return coalesce(d, '{}');
 end $$;
--- удалить все свои данные в Twoleaf (аккаунт общий с «Кубиками», поэтому сам аккаунт не трогаем)
+-- удалить все свои данные в Petwo (аккаунт общий с «Кубиками», поэтому сам аккаунт не трогаем)
 create or replace function public.pet_forget() returns void language plpgsql security definer set search_path = '' as $$
 declare uid uuid := public._pet_uid(); r record;
 begin
