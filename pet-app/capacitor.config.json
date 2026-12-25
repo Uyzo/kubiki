@@ -1,0 +1,7 @@
+{
+  "appId": "uz.uyzo.petduo",
+  "appName": "Petwo",
+  "webDir": "www",
+  "android": { "backgroundColor": "#ffe9d2" },
+  "plugins": { "LocalNotifications": { "smallIcon": "ic_stat_paw", "iconColor": "#e8274f" } }
+}

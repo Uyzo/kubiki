@@ -1,0 +1,56 @@
+# Кадры животных для «Питомца на двоих»: Blender (пакет bpy) рисует шерсть, готовые анимации кладутся в ветку pet-renders.
+name: Животные для «Питомца на двоих»
+on:
+  push:
+    branches: [pet-play]
+    paths: ['pet-app/blend/render.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: pet-renders, cancel-in-progress: true }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p # каких зверей считать заново, написано в pet-app/blend/render.json; остальные берутся из прошлых кадров
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json
+          L=[('cat',c) for c in('ginger','grey','black','snow')]+[('dog',c) for c in('golden','black','chocolate')]+[('giraffe',c) for c in('classic','dark')]
+          N=dict(idle=48,sleep=30,joy=20,eat=16,sad=30); out=[]
+          for k,c in [q for q in L if q[0] in json.load(open('pet-app/blend/render.json'))]:
+              for n,t in N.items():
+                  s=16 if n!='joy' else 20
+                  out+=[dict(kind=k,coat=c,clip=n,a=a,z=min(t,a+s)) for a in range(0,t,s)]
+          print('m='+json.dumps(dict(include=out)))
+          P
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: "${{ fromJSON(needs.plan.outputs.m) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -q bpy==5.3.1 numba scipy scikit-image pillow && sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6
+      - run: python pets.py ${{ matrix.kind }} ${{ matrix.coat }} ${{ matrix.clip }} ${{ matrix.a }} ${{ matrix.z }} /tmp/f 512 20 | grep -E "^render|Error"
+        working-directory: pet-app/blend
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.kind }}-${{ matrix.coat }}-${{ matrix.clip }}-${{ matrix.a }}", path: /tmp/f, retention-days: 3 }
+  pack:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/f }
+      - run: mkdir -p /tmp/out && cp pet/pets/* /tmp/out/ # остальные звери берутся из игры
+      - run: pip install -q pillow && python pet-app/blend/assemble.py /tmp/f /tmp/out
+      - run: |
+          cd /tmp/out && git init -q -b pet-renders && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Животные ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pet-renders
