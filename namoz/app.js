@@ -64,7 +64,7 @@
     }).join('');
     // Рамадан: сухур и ифтар; за 60 дней до него — отсчёт
     const h = C.hijri(d, S.hijri); let r = '';
-    if (h.m === 9) r = `<div class="card ram"><div><small>${esc(T('Сухур до'))}</small><b>${full(x.fajr)}</b></div><div><small>${esc(T('Ифтар'))}</small><b>${full(x.maghrib)}</b></div></div>`;
+    if (h.m === 9) r = `<div class="card ram"><div><small>${esc(T('Сухур до'))}</small><b><bdi dir="ltr">${full(x.fajr)}</bdi></b></div><div><small>${esc(T('Ифтар'))}</small><b><bdi dir="ltr">${full(x.maghrib)}</bdi></b></div></div>`;
     else if (!shift) for (let i = 1; i <= 60; i++) { const q = C.hijri(C.addDays(d, i), S.hijri); if (q.m === 9 && q.d === 1) { r = `<div class="card ram"><div><small>${esc(T('Дней до Рамадана'))}</small><b>${i}</b></div><div><small>${esc(T('Начало по расчёту'))}</small><b>${esc(I.df({ day: 'numeric', month: 'long' }).format(dateObj(C.addDays(d, i))))}</b></div></div>`; break } }
     $('ram').innerHTML = h.m === 9 ? r : ''; $('soon').innerHTML = h.m === 9 ? '' : r;
     const m = opts().method; $('src').textContent = m === 'custom' ? T('Свой метод') : C.METHODS[m].name;
@@ -91,6 +91,9 @@
       r += `<tr class="${on ? 'on' : ''} ${w === 5 ? 'fri' : ''}"><td>${i} ${esc(wd.format(dateObj(d)))}</td>${ALL.map(k => `<td>${hm(x[k])}</td>`).join('')}</tr>` }
     const h1 = C.hijri([y, m, 1], S.hijri), h2 = C.hijri([y, m, n], S.hijri);
     $('t-month').innerHTML = `<div class="day"><button data-m="-1" aria-label="${esc(T('Предыдущий месяц'))}">${icon('l', 'flip')}</button><div><b>${esc(title.charAt(0).toUpperCase() + title.slice(1))}</b><small>${esc(I.hmonth(h1.m) + (h1.m !== h2.m ? ' – ' + I.hmonth(h2.m) : '') + ' ' + h2.y)}</small></div><button data-m="1" aria-label="${esc(T('Следующий месяц'))}">${icon('r', 'flip')}</button></div><p class="mut cent" style="margin:0 0 8px">${esc(S.place.name)}</p><div class="card"><table><thead><tr><th></th>${ALL.map(k => `<th>${esc(NAME[k])}</th>`).join('')}</tr></thead><tbody>${r}</tbody></table></div>${ram ? `<p class="mut cent">${esc(T('Начало Рамадана объявляет муфтият. Если дата другая, сдвиньте календарь в настройках.'))}</p>` : ''}`;
+    // названия намазов в шапке: одной строкой, уменьшая шрифт; если и так не влезли, пусть переносятся
+    const tb = $('t-month').querySelector('table'), th = [...tb.querySelectorAll('th')], W = tb.parentNode.clientWidth; let fz = 11.5;
+    if (W) { tb.style.width = 'auto'; for (; fz >= 9; fz -= .5) { th.forEach(e => { e.style.whiteSpace = 'nowrap'; e.style.fontSize = fz + 'px' }); if (tb.offsetWidth <= W) break } if (fz < 9) th.forEach(e => { e.style.whiteSpace = ''; e.style.fontSize = '10px' }); tb.style.width = '' }
   }
 
   // ---------- кибла ----------
@@ -228,7 +231,7 @@
   const draw = { today, month, qibla: () => { compass(true); dial() }, zikr, more };
   function go(t) { const ch = t !== tab; tab = t; for (const k in draw) $('t-' + k).hidden = k !== t; document.querySelectorAll('nav button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false') }); if (t !== 'qibla') compass(false); if (ch) $('main').scrollTop = 0; theme(); draw[t](); tick() }
   // Длинные подписи меню («Impostazioni», «Налаштування») чуть уменьшаем, чтобы не обрезались
-  function fitNav() { const b = $('nav'), a = [...b.querySelectorAll('span')]; for (let s = 12; s >= 8.5; s -= .5) { a.forEach(e => { e.style.fontSize = s + 'px' }); if (a.every(e => e.scrollWidth <= e.clientWidth)) break } }
+  function fitNav() { const b = $('nav'), a = [...b.querySelectorAll('span')]; for (let s = 12; s >= 8.5; s -= .5) { a.forEach(e => { e.style.fontSize = s + 'px'; e.style.fontWeight = 600 }); if (a.every(e => e.scrollWidth <= e.clientWidth)) break } a.forEach(e => { e.style.fontWeight = '' }) } // меряем жирным: так выглядит выбранная вкладка
   window.addEventListener('resize', fitNav); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
   $('nav').onclick = e => { const b = e.target.closest('button'); if (b) { shift = mShift = 0; go(b.dataset.tab) } };
   $('city').onclick = () => cityPicker(); $('dPrev').onclick = () => { shift--; today() }; $('dNext').onclick = () => { shift++; today() };

@@ -26,7 +26,7 @@ async function raw(browser, code) {
   await open(t1, false); await snap('today', 'сегодня');
   await p.evaluate(() => __n.go('month')); await snap('month', 'месяц');
   await p.evaluate(() => __n.go('more')); await snap('more', 'настройки');
-  await p.evaluate(() => __n.go('zikr')); await sleep(100); await fit('зикр');
+  await p.evaluate(() => { __n.go('zikr'); __n.S.z.n = 21; __n.S.z.t = 54; __n.go('zikr') }); await snap('zikr', 'зикр');
   await open(t2, false); await snap('ramadan', 'Рамадан');
   await open(t1, true); await p.evaluate(() => { __n.go('qibla'); const d = __n.C.qibla(__n.S.place.lat, __n.S.place.lon).deg; window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { absolute: true, alpha: 360 - d, beta: 0, gamma: 0 })) }); await sleep(300); await snap('qibla', 'кибла');
   await ctx.close(); return out;
@@ -47,7 +47,7 @@ async function frame(page, code, img, cap, bg) {
     for (let code; (code = q.shift());) {
       const { T, ram } = dict(code), r = await raw(browser, code), dir = path.join(OUT, code); fs.mkdirSync(dir, { recursive: true });
       const up = s => s.charAt(0).toLocaleUpperCase(code) + s.slice(1);
-      const F = [[r.today, T('Время намаза'), '#0f5c54,#073438'], [r.ramadan, up(ram), '#2c2d62,#b25c60'], [r.qibla, T('Кибла'), '#0b1430,#22305c'], [r.month, T('Месяц'), '#0f5c54,#073438'], [r.more, T('Расчёт времени'), '#175488,#0b2c4a']];
+      const F = [[r.today, T('Время намаза'), '#0f5c54,#073438'], [r.ramadan, up(ram), '#2c2d62,#b25c60'], [r.qibla, T('Кибла'), '#0b1430,#22305c'], [r.month, T('Месяц'), '#0f5c54,#073438'], [r.zikr, T('Зикр'), '#175488,#0b2c4a']];
       for (let i = 0; i < F.length; i++) fs.writeFileSync(path.join(dir, (i + 1) + '.jpg'), await frame(fp, code, ...F[i])); console.log(code, 'ok');
     } }));
   await browser.close(); fs.writeFileSync(path.join(OUT, 'layout.txt'), (L.join('\n') || 'вёрстка в порядке') + '\n'); console.log(L.join('\n') || 'вёрстка в порядке');
