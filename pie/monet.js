@@ -96,5 +96,6 @@
       return ((r && r.purchases) || []).filter(x => ['PURCHASED', '1'].includes(String(x.purchaseState || ''))).map(x => x.productIdentifier || x.productId);
     } catch (_) { return []; }
   }
-  root.Monet = { PRODUCTS, init, canReward, rewarded, afterWin, canBuy, price, buy, restore, native: () => !!cap(), test };
+  root.Monet = { PRODUCTS, init, canReward, rewarded, afterWin, canBuy, price, buy, restore, native: () => !!cap(), sheet: () => plug('Share') || null,
+    onBack(f) { const a = plug('App'); if (a) a.addListener('backButton', () => { if (!f()) a.exitApp() }) }, test };
 })(this);

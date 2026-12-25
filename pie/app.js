@@ -102,6 +102,10 @@ ${tab === 'coins' ? `<div class="stack">${Y.canReward() ? `<button class="pk" da
     const thr = P.tryThr || P.thr; last = { seed, level, bots, ch }; challenge = null;
     G.start({ seed, teach: P.games < 2, players: [{ name: T('You'), hero: P.hero, thr }].concat(bots), onEnd: end, onQuit: q => { const v = sheet(`<h2>${T('Leave the match?')}</h2>${P.risk ? `<p>${T('The {n} cups at stake will be lost.', { n: P.risk })}</p>` : ''}<div class="two"><button data-x>${T('Stay')}</button><button class="red" data-q>${T('Leave')}</button></div>`); v.querySelector('[data-q]').onclick = () => { P.risk = 0; save(); q(); home() } } });
   }
+  async function share(text, url) { // в приложении — окно Android, на сайте — окно браузера, иначе копия в буфер
+    if (Y.sheet()) return Y.sheet().share({ text, url }); if (navigator.share) return navigator.share({ text, url });
+    await navigator.clipboard.writeText(text + ' ' + url); toast(T('Link copied'));
+  }
   // стол с друзьями: net.js
   const person = () => ({ name: P.name || A.HERO[P.hero].name, hero: P.hero, thr: P.tryThr || P.thr });
   const fail = e => toast(e && /too_many/.test(e.message) ? T('Try again later') : T('No connection'));
@@ -126,7 +130,7 @@ ${code ? '' : `<button class="big red" id="mk">${T('New table')}</button>`}<labe
   function lobby() {
     if (!tb) return; if (last) last.room = 0; $('layer').innerHTML = '';
     const v = sheet(`<h2>${T('Play with friends')}</h2><div class="code" id="code" aria-label="${T('Table code')}">${tb.id.toUpperCase()}</div><div class="lob" id="lob"></div><p>${T('Empty seats go to bots.')}</p><button class="sun" id="inv">${T('Invite friends')}</button><div id="lgo"></div><button id="lv2">${T('Leave')}</button>`, true);
-    $('inv').onclick = async () => { const t = T('Sit down at my Pie or Lie table! Code: {c}', { c: tb.id.toUpperCase() }), u = link(); try { if (navigator.share) await navigator.share({ text: t, url: u }); else { await navigator.clipboard.writeText(t + ' ' + u); toast(T('Link copied')) } } catch (_) {} };
+    $('inv').onclick = async () => { const t = T('Sit down at my Pie or Lie table! Code: {c}', { c: tb.id.toUpperCase() }), u = link(); try { await share(t, u) } catch (_) {} };
     $('lv2').onclick = () => { away(); v.remove(); home() }; paint();
   }
   function paint() {
@@ -156,9 +160,13 @@ ${Y.canReward() ? `<button id="ad2">${T('Watch an ad: double coins')}</button>` 
     if ($('ad2')) $('ad2').onclick = async () => { if (await Y.rewarded()) { P.coins += f.coins; save(); S.play('coin'); $('gc').innerHTML = COIN + '+' + f.coins * 2; $('ad2').remove() } };
     if ($('dare')) $('dare').onclick = async () => {
       const u = 'https://uyzo.github.io/kubiki/pie/?c=' + last.seed.toString(36) + '.' + last.level + '.' + r.place, t = T('I took place {n} in Pie or Lie. Same cards, same table. Can you beat me?', { n: r.place });
-      try { if (navigator.share) await navigator.share({ text: t, url: u }); else { await navigator.clipboard.writeText(t + ' ' + u); toast(T('Link copied')) } } catch (_) {}
+      try { await share(t, u) } catch (_) {}
     };
   }
   root.APP = { rules, home, play, shop, league, end, weekEnd, get P() { return P }, set P(x) { P = Object.assign(M.fresh(), x) }, get last() { return last }, set last(x) { last = x } };
-  root.LV = LV; home(); if (guest && N.on()) friends(guest);
+  root.LV = LV; home();
+  Y.onBack(() => { // верхнее окно закрываем, из партии спрашиваем, с главной выходим
+    const v = [...document.querySelectorAll('#layer .veil')].pop(); if (v) { const x = v.querySelector('[data-x]'); if (x) x.click(); return true }
+    if (!$('game').hidden) { $('quit').click(); return true } return false;
+  }); if (guest && N.on()) friends(guest);
 })(window);

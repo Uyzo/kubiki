@@ -1,0 +1,6 @@
+{
+  "appId": "uz.uyzo.pieorlie",
+  "appName": "Pie or Lie",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0e8c8c" }
+}
