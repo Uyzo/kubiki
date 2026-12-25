@@ -22,7 +22,7 @@ async function js(code) { // выполнить код внутри прилож
 }
 const start = async () => { adb(`shell am start -n ${PKG}/.MainActivity`); await sl(8) };
 const fires = () => adb('logcat -d -s NamozAlarm:I', 1).split('\n').filter(x => /fire /.test(x));
-async function waitFire(n, sec, kind) { for (let i = 0; i < sec; i += 3) { const f = fires().slice(n - 1).filter(x => !kind || x.includes('fire ' + kind)); if (f.length) return f[0]; await sl(3) } return '' }
+async function waitFire(n, sec, kind) { for (let i = 0; i < sec; i += 3) { const f = fires().slice(n - 1).filter(x => !kind || (x.includes('fire ' + kind) && late(x) < 12e5)); if (f.length) return f[0]; await sl(3) } return '' }
 const late = f => +(/late=(-?\d+)/.exec(f) || [0, NaN])[1];
 const note = () => { const d = adb('shell dumpsys notification --noredact', 1); const i = d.indexOf('pkg=' + PKG); return i < 0 ? '' : (/android\.title=String \((.*?)\)/.exec(d.slice(i)) || ['', '?'])[1] + ' | ' + (/android\.text=String \((.*?)\)/.exec(d.slice(i)) || ['', '?'])[1] };
 const alarms = () => { const d = adb('shell dumpsys alarm', 1); const p = d.split('\n'); let n = 0; for (const l of p) if (/^\s+(RTC_WAKEUP|RTC) #\d+: Alarm\{.*uz\.uyzo\.namoz/.test(l)) n++; return n };
