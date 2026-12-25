@@ -20,6 +20,8 @@ m = m.replace('</activity>', `    <intent-filter>
             </intent-filter>
         </activity>`);
 if (!m.includes('POST_NOTIFICATIONS')) m = m.replace('</manifest>', '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n</manifest>');
+// вечернему напоминанию точность до минуты не нужна: без этого разрешения телефон не открывает лишних настроек
+m = m.replace('</manifest>', '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove"/>\n</manifest>'); if (!m.includes('xmlns:tools')) m = m.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ');
 m = m.replace(/(<activity[^>]*android:name="\.MainActivity"[^>]*?)(\s*>)/s, (a, x, y) => x.includes('screenOrientation') ? a : x + '\n            android:screenOrientation="portrait"' + y);
 wr(mf, m);
 // версия и WorkManager
