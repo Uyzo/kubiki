@@ -188,3 +188,4 @@ button.mine::after{content:"";position:absolute;top:0;inset-inline-end:-2px;widt
 .wide .stack{grid-auto-rows:max-content}.pk{height:auto}
 .tabs button{line-height:1.1;overflow-wrap:anywhere;padding:0 2px}.tabs .lng{font-size:12px;letter-spacing:-.02em}.it small{max-width:100%;overflow-wrap:anywhere}.it b{letter-spacing:-.02em}@media (max-width:379px){.it b{font-size:12px}}.it{overflow:hidden}
 .pk span{min-width:0}.pk span b{overflow-wrap:anywhere;hyphens:auto;line-height:1.1}.pk.sun b{font-size:17px}.pk em{flex:none}.pk.sun .hero,.pk.sun .thr{width:40px;height:40px}#lgo button{width:100%}
+[dir=rtl] .mine .say{left:auto;right:0}[dir=rtl] .seat:first-child .say{left:auto;right:0}[dir=rtl] .seat:last-child .say{left:0;right:auto}
