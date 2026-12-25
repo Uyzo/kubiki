@@ -16,11 +16,11 @@ const SIZES = { s: [360, 640], m: [390, 844], w: [820, 760] };
     for (const [n, f] of [['2rules', () => APP.rules()], ['8shop', () => APP.shop('throw')], ['8heroes', () => APP.shop('hero')], ['8coins', () => APP.shop('coins')], ['9league', () => APP.league()], ['9week', () => APP.weekEnd({ place: 3, from: 0, to: 1, coins: 220 })]]) { await p.evaluate(f); await sleep(300); await snap(n); await p.click('[data-x]') }
     await p.click('#play');
     const seen = {}; const t0 = Date.now();
-    while (Date.now() - t0 < 60000 && !await p.$('#again')) {
+    while (Date.now() - t0 < 80000 && !await p.$('#again')) {
       const st = await p.evaluate(() => { const g = GAME.g, w = GAME.want, q = s => !!document.querySelector(s); return { k: w && w.k, last: !!g.last, stamp: q('.stamp'), boom: q('.boom'), pom: q('#pom'), out: g.players[0].out } });
       const key = st.boom ? '6splat' : st.pom ? '5buttons' : st.stamp ? '4reveal' : st.k === 'turn' ? (st.last ? '3turn' : '3first') : null;
       if (key && !seen[key]) { seen[key] = 1; await sleep(st.stamp ? 500 : st.boom ? 350 : 250); await snap(key) }
-      if (st.out || Object.keys(seen).length > 5 || Date.now() - t0 > 35000) await p.evaluate(() => GAME.speed(30));
+      if (st.out || Object.keys(seen).length > 5 || Date.now() - t0 > 55000) await p.evaluate(() => GAME.speed(30));
       if (st.k) { await p.evaluate(() => { const v = PIE.view(GAME.g, 0); GAME.want.k === 'press' ? document.querySelector(`.dome[data-b="${PIE.think(v, Math.random).b}"]`).click() : GAME.give(PIE.think(v, Math.random)) }); }
       await sleep(60);
     }
