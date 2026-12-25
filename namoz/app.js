@@ -16,7 +16,7 @@
   const icon = (n, c) => `<svg class="i ${c || ''}"><use href="#i-${n}"/></svg>`;
 
   // ---------- расчёт ----------
-  const auto = () => C.forCountry(S.place && S.place.cc);
+  const auto = () => C.forPlace(S.place);
   const opts = () => ({ method: S.method || auto().method, madhab: S.madhab || auto().madhab, tune: S.tune, fa: S.fa, ia: S.ia, hijri: S.hijri });
   const day = d => C.times(S.place, d, opts());
   const h24 = () => S.h24 != null ? S.h24 : !/^h1[12]$/.test(new Intl.DateTimeFormat(navigator.language || 'ru', { hour: 'numeric' }).resolvedOptions().hourCycle || 'h23');

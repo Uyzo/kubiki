@@ -14,6 +14,7 @@
     kz: { name: 'ҚМДБ (Қазақстан)', f: 15, i: 15, adj: { sunrise: -3, dhuhr: 3, asr: 3, maghrib: 3 } },
     tj: { name: 'Маркази исломии Тоҷикистон', f: 18, i: 0, iv: 90, adj: { fajr: -2, sunrise: -2, dhuhr: 15, maghrib: 8, isha: 9 } },
     ru: { name: 'ДУМ РФ (Россия)', f: 18, i: 15, adj: { sunrise: -5, dhuhr: 5, maghrib: 5 } },
+    rt: { name: 'ДУМ РТ (Татарстан)', f: 18, i: 15, adj: { asr: 1, maghrib: 1 } },
     tr: { name: 'Diyanet (Türkiye)', f: 18, i: 17, adj: { sunrise: -7, dhuhr: 5, asr: 4, maghrib: 7 } },
     mwl: { name: 'Muslim World League', f: 18, i: 17 },
     makkah: { name: 'Umm al-Qura (Makkah)', f: 18.5, i: 0, iv: 90, ramadanIv: 120 },
@@ -48,6 +49,15 @@
   };
   // Страны, чьё расписание сверено с официальным или общепринятым в этой стране (подробности в SVERKA.md)
   const CHECKED = { UZ: 1, KZ: 1, TJ: 1, RU: 1, TR: 1, SA: 1, EG: 1, PK: 1, MY: 1, ID: 1, MA: 1, DZ: 1, AE: 1, KW: 1, BD: 1, IR: 1, IN: 1, GB: 1, DE: 1 };
+  // Татарстан считает по-своему: смотрим, к какому городу место ближе, к татарстанскому (первый список) или к соседнему
+  const RT = ['55.79,49.12 55.74,52.42 55.64,51.82 54.9,52.32 55.84,48.52 54.54,52.8 55.76,52.04 54.6,52.45 55.37,50.64 55.32,52.07 54.86,53.08 54.43,50.81 54.4,53.25 55.9,52.31 54.97,48.29 56.52,52.99 56.09,49.88 55.73,53.1 55.83,48.72 56.19,50.89 54.94,48.83 54.97,49.03 55.71,51.41 55.4,49.55',
+    '54.33,48.39 56.13,47.25 56.64,47.89 54.21,49.62 56.11,47.48 56.09,54.26 54.48,53.47 56.48,53.8 54.61,53.71 54.11,54.12 55.87,48.36 55.51,47.49 56.45,52.22 56.23,51.06 56.63,47.8 55.91,53.93 54.15,48.39'].map(l => l.split(' ').map(c => c.split(',').map(Number)));
+  function tatarstan(p) {
+    if (p.cc !== 'RU' || p.lat < 53.95 || p.lat > 56.7 || p.lon < 47.2 || p.lon > 54.3) return false;
+    const near = l => Math.min(...l.map(c => Math.hypot(c[0] - p.lat, (c[1] - p.lon) * 0.57)));
+    return near(RT[0]) < near(RT[1]);
+  }
+  const forPlace = p => p && tatarstan(p) ? { method: 'rt', madhab: 'hanafi' } : forCountry(p && p.cc);
   const forCountry = cc => { const [method, m] = (COUNTRY[cc] || 'mwl S').split(' '); return { method, madhab: m === 'H' ? 'hanafi' : 'shafi' }; };
 
   const fmtCache = {};
@@ -97,6 +107,12 @@
     [87, 90, 94, 100, 108, 104, 96, 91, 88, 86, 84, 85, 91, 102, 103, 96, 91, 87, 85],
     [92, 96, 102, 108, 98, 88, 80, 76, 74, 74, 75, 78, 84, 93, 105, 105, 98, 94, 91],
     [119, 123, 109, 95, 86, 76, 69, 62, 58, 58, 61, 66, 73, 82, 91, 106, 126, 122, 116]];
+  // Не гаснут ли сумерки в эту ночь: опускается ли солнце к полуночи на 18° (ms — момент полуночи)
+  function whiteNight(lat, ms) {
+    const n = (ms - Date.UTC(2000, 0, 1, 12)) / 864e5, r = Math.PI / 180, g = (357.529 + 0.98560028 * n) * r;
+    const l = (280.459 + 0.98564736 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * r;
+    return 90 - lat - Math.asin(Math.sin(23.437 * r) * Math.sin(l)) / r < 18;
+  }
   const north = (T, lat, x) => lerp(TR_LAT, T.map(y => lerp(TR_X, y, x)), lat);
 
   // Время намазов на день. place: {lat, lon}; o: {method, madhab, tune:{fajr:±мин…}, fa, ia, hijri}
@@ -113,7 +129,7 @@
       Object.assign(p.methodAdjustments, M.adj || {});
       if (M.up) p.rounding = A.Rounding.Up;
       // Севернее 48° летом сумерки не кончаются: берём долю ночи по углу (угол/60)
-      p.highLatitudeRule = Math.abs(place.lat) > 48 && !trNorth ? A.HighLatitudeRule.TwilightAngle : A.HighLatitudeRule.MiddleOfTheNight;
+      p.highLatitudeRule = Math.abs(place.lat) > 48 && !trNorth && o.method !== 'rt' ? A.HighLatitudeRule.TwilightAngle : A.HighLatitudeRule.MiddleOfTheNight;
     }
     p.madhab = o.madhab === 'hanafi' ? A.Madhab.Hanafi : A.Madhab.Shafi;
     // за 65° зимой нет восхода, летом заката: берём ближайшую широту, где они есть круглый год (у Diyanet — 62°)
@@ -122,6 +138,13 @@
     const r = {}; for (const n of NAMES) r[n] = t[n].getTime();
     const x = doy(d[1], d[2]), min = v => Math.round(v) * 6e4;
     if (o.method === 'uk') { r.fajr += min(lerp(UK_X, UK_F, x)); r.sunrise -= min(3); r.isha += min(lerp(UK_X, UK_I, x)); }
+    if (o.method === 'rt') {
+      // ДУМ РТ: полуденный в 12:00 по Москве; пока сумерки не гаснут (в Казани 5 мая – 8 августа), утренний за 2 часа до восхода, ночной через 90 минут после заката
+      const msk = Date.UTC(d[0], d[1] - 1, d[2], 9); if (msk > r.dhuhr && msk - r.dhuhr < 36e5) r.dhuhr = msk; // вдали от Татарстана не трогаем
+      const noon = (r.sunrise + r.maghrib) / 2;
+      if (whiteNight(lat, noon - 432e5)) r.fajr = r.sunrise - min(120);
+      if (whiteNight(lat, noon + 432e5)) r.isha = r.maghrib + min(90);
+    }
     if (trNorth && x >= TR_X[0] && x <= TR_X[TR_X.length - 1]) {
       r.fajr = Math.max(r.fajr, r.sunrise - min(north(TR_F, lat, x)));
       r.isha = Math.min(r.isha, r.maghrib + min(north(TR_I, lat, x)));
@@ -137,5 +160,5 @@
     const h = Math.sin((b - a) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(dl / 2) ** 2;
     return { deg, km: 12742 * Math.asin(Math.sqrt(h)) };
   }
-  return { NAMES, METHODS, COUNTRY, CHECKED, forCountry, parts, ymd, addDays, hijri, times, qibla };
+  return { NAMES, METHODS, COUNTRY, CHECKED, forCountry, forPlace, parts, ymd, addDays, hijri, times, qibla };
 });
