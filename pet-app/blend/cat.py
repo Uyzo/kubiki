@@ -69,16 +69,19 @@ def warp(p,hs=1.30,bz=.80,bx=.96,hy=-.35):
     q=p.copy(); z=p[...,2]; w=ss(2.45,3.2,z+.25*np.minimum(0,-p[...,1]-.5)*0); zz=np.where(z<3.0,z*bz,3.0*bz+(z-3.0)*(bz*.4+.6)); body=np.stack([p[...,0]*bx,p[...,1],zz],-1); c=V(0,hy,3.1); hd=(p-c)*hs+V(0,hy,3.1*bz-.02); return body*(1-w[...,None])+hd*w[...,None]
 def grow(b,**k):
     f=lambda p:warp(p,**k); hs=k.get('hs',1.30); b.v0=b.v.copy(); b.v=f(b.v); b.hair['P0']=b.hair['P']; b.hair['P']=f(b.hair['P'].astype(float)).astype('f4'); b.whisk=f(b.whisk); b.ec0=b.ec; b.ec=[f(e[None])[0] for e in b.ec]; b.er*=hs; b.rest0=dict(b.rest); b.rest={j:f(np.array(c)[None])[0] for j,c in b.rest.items()}; b.hair['R']=b.hair['R']*1.0; return b
-def lid(b,i,T,Mh,blink,hm):   # веко: полусфера чуть больше глаза, прячется под бровью и опускается
-    n=26; u=uvsphere(V(0,0,0),1.,n=n); k=(u[2][:,2]>-.02); vv=u[2]; keep=k[u[1]].all(1); f=u[1][keep]; Re=b.eR[i]; ang=-2.05*(1-blink)-.10; Rl=Re@rx(ang)  # полюс смотрит вперёд при blink=1
-    P=b.ec[i]+(vv@Rl.T)*b.er*1.06; rng=np.random.default_rng(5+i); c0=b.lidc; edge=np.exp(-np.maximum(vv[:,2],0)/.05); front=(vv[:,1]<0); col=np.clip(mix(np.tile(c0*.6,(len(vv),1)),V(.02,.012,.01),edge),0,1); addmesh(f'lid{i}',T(P),f,pbr(f'lid{i}',attr='col',rough=.6),col)
-    a=rng.normal(size=(2600,3)); a=nrm(a); a=a[a[:,2]>.07]; t=np.linspace(0,1,4); r=b.ec[i]+(a@Rl.T)*b.er*1.06; d=nrm((a+V(0,-1.6,0))@Rl.T); H=r[:,None]+d[:,None]*(.045*t)[None,:,None]; addhair(f'lh{i}',T(H.reshape(-1,3)).reshape(H.shape),np.tile(.005*(1-.7*t),(len(H),1)),np.clip(c0*rng.uniform(.8,1.3,(len(H),1)),0,1),hm)
+def lidcol(b):   # цвет века как у шерсти рядом с глазом, чтобы закрытый глаз не выглядел пятном
+    if getattr(b,'lc',None) is None: P=b.hair['P0']; P=P[:,0] if P.ndim==3 else P; d=np.min([np.linalg.norm(P-e,axis=1) for e in b.ec0],0); r=b.er/1.30; k=(d<r*1.75)&(d>r*1.05); b.lc=np.median(np.asarray(b.hair['col'])[k][:,:3],0)
+    return b.lc
+def lid(b,i,T,Mh,blink,hm,low=0):   # верхнее и нижнее веко: полусферы чуть больше глаза; сомкнутые дают тёмную дугу, как у спящей кошки
+    n=30; u=uvsphere(V(0,0,0),1.,n=n); vv=u[2]; f=u[1][(vv[:,2]>-.02)[u[1]].all(1)]; sg=1-2*i; Rl=b.eR[i]@(rx(2.12-.05*blink) if low else rz(-sg*.10*(1-blink))@rx(-(2.15-1.16*blink)))
+    P=b.ec[i]+(vv@Rl.T)*b.er*(1.045 if low else 1.06); rng=np.random.default_rng(5+i+7*low); c0=np.clip(lidcol(b),1e-4,1); edge=ss(.20 if low else .30,.08,vv[:,2]); col=np.clip(mix(np.tile(c0**.8*.55,(len(vv),1)),V(.022,.013,.011),edge),0,1); addmesh(f'lid{i}{low}',T(P),f,pbr(f'lid{i}{low}',attr='col',rough=.6),col)
+    a=rng.normal(size=(12000,3)); a=nrm(a); a=a[a[:,2]>.17]; t=np.linspace(0,1,4); r=b.ec[i]+(a@Rl.T)*b.er*1.06; d=nrm((a*.5+V(0,-1. if low else 1.,0))@Rl.T); H=r[:,None]+d[:,None]*(.06*t)[None,:,None]; addhair(f'lh{i}{low}',T(H.reshape(-1,3)).reshape(H.shape),np.tile(.0055*(1-.7*t),(len(H),1)),np.clip(c0*(.5+.5*ss(.15,.45,a[:,2]))[:,None]*rng.uniform(.8,1.2,(len(H),1)),0,1),hm)
 def scene(b,pose=None,iris=None,blink=0):
     iris=iris or b.iris
     M=b.mats(pose or {}); v=b.skin(b.v,b.W,M); x,y,z=b.v0.T; col=b.color(b.v0)*.55; rim=ss(.040,.022,b.ed0(b.v0)); col=mix(col,V(.025,.014,.012),rim); col=mix(col,V(.50,.17,.14),(b.nose(b.v0)<1.03)*1.); col=mix(col,V(.70,.36,.30),b.inear(b.v0)*.85); mouth=b.md(b.v0)<.017; col=mix(col,V(.09,.03,.03),mouth*1.)
     addmesh('skin',v,b.fc,pbr('skin',attr='col',rough=.55,sss=.15,spec=.35),np.clip(col,0,1)); h=b.hair; hm=hairmat(); addhair('fur',b.skin(h['P'],h['W'],M),h['R'],h['col'],hm)
     Mh=M[b.joints.index('head')]; T=lambda p:p@Mh[:3,:3].T+Mh[:3,3]; t=np.linspace(0,1,5); addhair('wh',T(b.whisk),np.tile(.0065*(1-.8*t),(len(b.whisk),1)),np.full((len(b.whisk),3),.93),hm)
-    for i in(0,1): lid(b,i,T,Mh[:3,:3],blink,hm); eye(T(b.ec[i]),b.er,Mh[:3,:3]@b.eR[i],iris,(.36,.56),name=f'eye{i}')
+    for i in(0,1): lid(b,i,T,Mh[:3,:3],blink,hm); lid(b,i,T,Mh[:3,:3],blink,hm,1); eye(T(b.ec[i]),b.er,Mh[:3,:3]@b.eR[i],iris,(.36,.56),name=f'eye{i}')
 CAM=((-3,-22,4.4),(0.05,0,2.1)); ORTHO=4.7
 def make(coat='ginger',n=200000): return grow(build(n,coat=coat))
 def idle(u):   # петля 4 с: дыхание, хвост, ухо, наклон головы, моргание

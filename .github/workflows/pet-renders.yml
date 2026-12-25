@@ -3,7 +3,7 @@ name: Животные для «Питомца на двоих»
 on:
   push:
     branches: [pet-play]
-    paths: ['pet-app/blend/**', '.github/workflows/pet-renders.yml']
+    paths: ['pet-app/blend/render.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,13 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     outputs: { m: "${{ steps.p.outputs.m }}" }
     steps:
-      - id: p
+      - uses: actions/checkout@v4
+      - id: p # каких зверей считать заново, написано в pet-app/blend/render.json; остальные берутся из прошлых кадров
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json
           L=[('cat',c) for c in('ginger','grey','black','snow')]+[('dog',c) for c in('golden','black','chocolate')]+[('giraffe',c) for c in('classic','dark')]
           N=dict(idle=48,sleep=30,joy=20,eat=16,sad=30); out=[]
-          for k,c in L:
+          for k,c in [q for q in L if q[0] in json.load(open('pet-app/blend/render.json'))]:
               for n,t in N.items():
                   s=16 if n!='joy' else 20
                   out+=[dict(kind=k,coat=c,clip=n,a=a,z=min(t,a+s)) for a in range(0,t,s)]
@@ -47,6 +48,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: /tmp/f }
+      - run: mkdir -p /tmp/out && (git fetch -q origin pet-renders && git archive FETCH_HEAD | tar x -C /tmp/out || true)
       - run: pip install -q pillow && python pet-app/blend/assemble.py /tmp/f /tmp/out
       - run: |
           cd /tmp/out && git init -q -b pet-renders && git add .

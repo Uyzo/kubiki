@@ -1,6 +1,6 @@
 """Собирает кадры в анимации с прозрачностью: python assemble.py <папка с png/json> <куда>"""
 import sys,glob,os,json,re; from PIL import Image
-src,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True); FPS=dict(idle=12,sleep=8,joy=13,eat=12,sad=8); g={}; tags={}
+src,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True); tags0=json.load(open(out+'/tags.json')) if os.path.exists(out+'/tags.json') else {}; FPS=dict(idle=12,sleep=8,joy=13,eat=12,sad=8); g={}; tags=tags0
 for f in glob.glob(src+'/**/*.png',recursive=True):
     m=re.match(r'(\w+)_(\w+)_(\w+)_(\d+)\.png',os.path.basename(f)); g.setdefault(m.groups()[:3],{})[int(m[4])]=f
 for (k,c,n),fr in sorted(g.items()):
