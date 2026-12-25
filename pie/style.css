@@ -127,3 +127,46 @@ background-image:linear-gradient(rgba(42,19,48,.16) 2px,transparent 2px),linear-
 @media (max-height:600px){.pile{height:62px}.pile .card{height:60px;width:44px}.order{font-size:17px}.order .ic{width:34px;height:34px}.acts button{min-height:48px}.hand .card{height:72px}.hand{min-height:78px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 [dir=rtl] .order{padding:6px 10px 6px 16px}
+
+/* монеты, магазин, лига */
+.coin{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px}
+button.pill{border:0;box-shadow:none;min-height:44px;font-size:17px}
+.logo span{font-size:.5em}
+.crowd button{border:0;background:none;box-shadow:none;padding:0;height:min(118%,220px);z-index:2;position:relative;margin:0 -10px;min-height:0}
+.crowd button:active{box-shadow:none!important}
+.crowd button .hero{height:100%;margin:0}
+.crowd>.hero:nth-child(3){z-index:1;height:min(100%,150px)}
+.note{background:var(--sun);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;text-align:center}
+.lg{display:flex;align-items:center;gap:10px;text-align:start;padding:6px 12px}
+.badge{width:36px;height:39px;flex:none}
+.lg span{flex:1}.lg b{display:block;font-size:17px;line-height:1.15}.lg small{font-weight:600;color:var(--mute);font-size:13px}
+.lg em{font-style:normal;font-size:20px;font-weight:900;white-space:nowrap}
+.day{position:absolute;top:calc(env(safe-area-inset-top) + 76px);inset-inline-end:var(--pad);width:74px;height:74px;min-height:0;border-radius:50%;padding:0;background:var(--sun);display:grid;place-items:center;z-index:5;transform:rotate(8deg)}
+.day .thr{width:42px;height:42px;margin-top:-12px}.day span{position:absolute;bottom:-8px;background:var(--ink);color:#fff;font-size:11px;line-height:1.1;border-radius:8px;padding:3px 6px;max-width:92px}
+.wide{padding:14px;gap:10px;height:min(100%,680px);justify-content:flex-start}
+.wide>button[data-x]{flex:none}
+.shh{display:flex;justify-content:space-between;align-items:center}.shh h2{text-align:start}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:none}
+.tabs button{padding:0 4px;font-size:14px;min-height:44px;box-shadow:none;border-radius:12px;background:#ecdcc8}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:auto;padding-bottom:4px;flex:1;align-content:start}
+.it{padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:1.15}
+.it .hero,.it .thr{width:68px;height:68px}.it small{font-weight:800;color:var(--mute);display:flex;gap:4px;align-items:center;font-size:13px}.it.sun small{color:var(--ink)}
+.it.no{background:#fff}.it b{min-height:2.3em;display:grid;place-items:center}
+.wide .stack{overflow:auto;padding-bottom:4px;flex:1;align-content:start}
+.pk{display:flex;align-items:center;gap:10px;text-align:start;padding:8px 12px;min-height:58px;width:100%}
+.pk>.coin{width:34px;height:34px}.pk .hero,.pk .thr{width:46px;height:46px}.pk span{flex:1}.pk b{display:block;font-size:19px}.pk small{font-weight:600;font-size:13px;line-height:1.2;display:block}.pk em{font-style:normal;background:var(--ink);color:#fff;border-radius:10px;padding:6px 10px;font-weight:800;white-space:nowrap}
+.wide p{font-size:14px;flex:none}
+.lgh{display:flex;gap:12px;align-items:center}.lgh h2{text-align:start}.lgh small{color:var(--mute);font-weight:700}
+.steps{display:flex;justify-content:space-between}.steps .badge{width:28px}.dim{opacity:.35}
+.tb{list-style:none;margin:0;padding:0;overflow:auto;flex:1;display:flex;flex-direction:column;gap:3px;position:relative;border-block:3px solid var(--ink)}
+.tb li{display:flex;align-items:center;gap:8px;padding:4px 8px;font-weight:700;background:#fff}
+.tb li i{font-style:normal;width:24px;text-align:center;font-weight:900}.tb .hero{width:30px;height:32px;flex:none}.tb b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb em{font-style:normal;font-weight:900}.tb .up{background:#d3f0d6}.tb .down{background:#ffd6dc}.tb .me1{background:var(--sun)}
+.sm{font-size:13px!important}
+.ehero{display:flex;justify-content:center;height:130px;flex:none}.ehero .hero{width:auto;height:130px}
+.gain{display:flex;justify-content:center;gap:22px;font-size:26px;font-weight:900}.gain .coin{width:28px;height:28px;margin-inline-end:4px}
+.box p.hi{color:var(--ok);font-weight:800}.box p.lo{color:#c21e44;font-weight:800}
+.stake{background:#b98bff;padding-block:8px;line-height:1.2}.stake small{display:block;font-size:13px;font-weight:600}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 40px);transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:10px 16px;width:max-content;max-width:88vw;text-align:center;animation:pop .22s}
+@media (max-height:680px){.ehero,.ehero .hero{height:96px}#home{gap:8px}.logo{font-size:clamp(44px,15vw,64px)}.big{min-height:58px}}

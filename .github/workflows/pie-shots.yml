@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node pie/tests/check-engine.js 4000
+      - run: node pie/tests/check-engine.js 4000 && node pie/tests/check-meta.js && node pie/tests/check-i18n.js
       - name: Шрифты и Playwright
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk
