@@ -21,8 +21,11 @@ import android.os.Vibrator;
 import android.provider.Settings;
 import android.view.Surface;
 import android.view.View;
+import android.view.Window;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.location.LocationManagerCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
@@ -191,14 +194,22 @@ public class NamozPlugin extends Plugin implements SensorEventListener {
     public void onAccuracyChanged(Sensor s, int a) {}
 
     // ---------- мелочи ----------
-    /** Фон окна за полосами сверху и снизу: верх и низ разного цвета, середину закрывает само приложение. */
+    /**
+     * Полосы сверху и снизу. На WebView старше 140 Capacitor отодвигает приложение от краёв, и там виден фон окна:
+     * красим верх и низ в разные цвета, середину закрывает приложение. SystemBars.setStyle не зовём: он возвращает белый фон.
+     */
     @PluginMethod
     public void bars(PluginCall call) {
         try {
             int a = Color.parseColor(call.getString("top", "#f2f5f7")), b = Color.parseColor(call.getString("bottom", "#ffffff"));
+            boolean darkTop = call.getBoolean("darkTop", false), darkBottom = call.getBoolean("darkBottom", false);
             getActivity().runOnUiThread(() -> {
-                View box = (View) getBridge().getWebView().getParent();
-                box.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { a, a, b, b }));
+                Window w = getActivity().getWindow();
+                View d = w.getDecorView();
+                d.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { a, a, b, b }));
+                WindowInsetsControllerCompat c = WindowCompat.getInsetsController(w, d);
+                c.setAppearanceLightStatusBars(!darkTop);
+                c.setAppearanceLightNavigationBars(!darkBottom);
             });
         } catch (IllegalArgumentException ignored) {}
         call.resolve();

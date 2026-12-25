@@ -214,7 +214,7 @@
     const b = e.target.closest('[data-w]'); if (!b) return; const w = b.dataset.w;
     if (w === 'notif') { st = await N.requestNotif(); if (!st.notif) await N.openApp() } else if (w === 'exact') await N.openExact(); else { S.batt = 1; save(); await N.openBattery() } warns();
   });
-  document.addEventListener('visibilitychange', async () => { if (document.hidden) return compass(false); if (N) { st = await N.status(); warns() } go(tab) });
+  document.addEventListener('visibilitychange', async () => { if (document.hidden) return compass(false); barsKey = ''; if (N) { st = await N.status(); warns() } go(tab) });
 
   // ---------- общее ----------
   let toastT; function toast(s) { const t = $('toast'); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true }, 5000) }
@@ -223,11 +223,11 @@
   function theme() { document.documentElement.toggleAttribute('data-dark', S.theme === 'dark' || (S.theme === 'auto' && mq.matches)); bars() }
   // Полосы сверху и снизу: на старых WebView Android сам отступает от краёв, и там виден фон окна. Красим его в цвет неба и меню.
   let barsKey = ''; function bars() {
-    const b = cap && cap.Plugins.SystemBars; if (!b) return; const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim(), d = document.documentElement.hasAttribute('data-dark');
+    if (!N) return; const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim(), d = document.documentElement.hasAttribute('data-dark');
     const sky = tab === 'today' && $('sheet').hidden, top = (sky && $('sky').style.getPropertyValue('--s1').trim()) || v('--bg'), bottom = $('sheet').hidden ? v('--card') : v('--bg'), k = [top, bottom, sky, d].join(); if (k === barsKey) return; barsKey = k;
-    N.bars({ top, bottom }).catch(() => {}); b.setStyle({ bar: 'StatusBar', style: sky || d ? 'DARK' : 'LIGHT' }).catch(() => {}); b.setStyle({ bar: 'NavigationBar', style: d ? 'DARK' : 'LIGHT' }).catch(() => {});
+    N.bars({ top, bottom, darkTop: !!(sky || d), darkBottom: d }).catch(() => {});
   }
-  mq.addEventListener('change', theme);
+  mq.addEventListener('change', () => { barsKey = ''; theme(); setTimeout(() => { barsKey = ''; bars() }, 500) });
   const draw = { today, month, qibla: () => { compass(true); dial() }, zikr, more };
   function go(t) { const ch = t !== tab; tab = t; for (const k in draw) $('t-' + k).hidden = k !== t; document.querySelectorAll('nav button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false') }); if (t !== 'qibla') compass(false); if (ch) $('main').scrollTop = 0; theme(); draw[t](); tick() }
   // Длинные подписи меню («Impostazioni», «Налаштування») чуть уменьшаем, чтобы не обрезались
