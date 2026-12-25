@@ -1,0 +1,48 @@
+en m 1home тесно: Free today | тесно: 
+en w 1home тесно: Free today | тесно: 
+en s 1home тесно: Free today | тесно: 
+ru s 1home тесно: Бесплатно | тесно: 
+ru m 1home тесно: Бесплатно | тесно: 
+ru w 1home тесно: Бесплатно | тесно: 
+en m 2rules тесно: Free today | тесно: 
+en s 2rules тесно: Free today | тесно: 
+en w 2rules тесно: Free today | тесно: 
+ru s 2rules тесно: Бесплатно | тесно: 
+ru m 2rules тесно: Бесплатно | тесно: 
+ru w 2rules тесно: Бесплатно | тесно: 
+en m 8shop тесно: Free today | тесно: 
+en w 8shop тесно: Free today | тесно: 
+en s 8shop тесно: Free today | тесно: 
+ru s 8shop тесно: Бесплатно | тесно: 
+ru m 8shop тесно: Бесплатно | тесно: 
+ru w 8shop тесно: Бесплатно | тесно: 
+en m 8heroes тесно: Free today | тесно: 
+ru s 8heroes тесно: Бесплатно | тесно: 
+en s 8heroes тесно: Free today | тесно: 
+en w 8heroes тесно: Free today | тесно: 
+ru m 8heroes тесно: Бесплатно | тесно: 
+ru w 8heroes тесно: Бесплатно | тесно: 
+en m 8coins тесно: Free today | тесно: 
+ru s 8coins тесно: Бесплатно | тесно: 
+en s 8coins тесно: Free today | тесно: 
+en w 8coins тесно: Free today | тесно: 
+ru m 8coins тесно: Бесплатно | тесно: 
+ru w 8coins тесно: Бесплатно | тесно: 
+en m 9league тесно: Free today | тесно: 
+ru s 9league тесно: Бесплатно | тесно: 
+en s 9league тесно: Free today | тесно: 
+en w 9league тесно: Free today | тесно: 
+ru m 9league тесно: Бесплатно | тесно: 
+ru w 9league тесно: Бесплатно | тесно: 
+en m 9week тесно: Free today | тесно: 
+ru s 9week тесно: Бесплатно | тесно: 
+en s 9week тесно: Free today | тесно: 
+en w 9week тесно: Free today | тесно: 
+ru m 9week тесно: Бесплатно | тесно: 
+ru w 9week тесно: Бесплатно | тесно: 
+en s 3turn 4reveal 5buttons 6splat
+en m 3turn 4reveal 5buttons 6splat
+ru s 3turn 4reveal 5buttons 6splat
+en w 3turn 4reveal 5buttons 6splat 3first
+ru w 3turn 4reveal 5buttons 6splat 3first
+ru m 3turn 4reveal 5buttons 3first 6splat
