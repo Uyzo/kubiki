@@ -2,6 +2,8 @@ package uz.uyzo.namoz;
 
 import android.Manifest;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.hardware.GeomagneticField;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
@@ -18,6 +20,7 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.Settings;
 import android.view.Surface;
+import android.view.View;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.location.LocationManagerCompat;
 import com.getcapacitor.JSObject;
@@ -188,6 +191,19 @@ public class NamozPlugin extends Plugin implements SensorEventListener {
     public void onAccuracyChanged(Sensor s, int a) {}
 
     // ---------- мелочи ----------
+    /** Фон окна за полосами сверху и снизу: верх и низ разного цвета, середину закрывает само приложение. */
+    @PluginMethod
+    public void bars(PluginCall call) {
+        try {
+            int a = Color.parseColor(call.getString("top", "#f2f5f7")), b = Color.parseColor(call.getString("bottom", "#ffffff"));
+            getActivity().runOnUiThread(() -> {
+                View box = (View) getBridge().getWebView().getParent();
+                box.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { a, a, b, b }));
+            });
+        } catch (IllegalArgumentException ignored) {}
+        call.resolve();
+    }
+
     @PluginMethod
     public void share(PluginCall call) {
         open(call, Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, call.getString("text", "")), null));

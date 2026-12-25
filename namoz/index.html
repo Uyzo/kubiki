@@ -7,7 +7,7 @@
 <title>Время намаза</title>
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--ad:0px;--bg:#f2f5f7;--card:#fff;--ink:#15202b;--mut:#5b6875;--line:#e0e6ea;--acc:#0b6b61;--accs:#dcefec;--warn:#fff3d9;--warnk:#6b4a00;
+:root{--ad:0px;--bg:#f2f5f7;--card:#ffffff;--ink:#15202b;--mut:#5b6875;--line:#e0e6ea;--acc:#0b6b61;--accs:#dcefec;--warn:#fff3d9;--warnk:#6b4a00;
  --st:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sb:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
 :root[data-dark]{color-scheme:dark;--bg:#0e141a;--card:#18212a;--ink:#eaf0f4;--mut:#9aa8b4;--line:#28333d;--acc:#58c7b8;--accs:#17383a;--warn:#3a2f14;--warnk:#ffdf9a}
 :root:not([data-dark]){color-scheme:light}
@@ -18,23 +18,24 @@ button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;padding:0;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
-main{position:absolute;inset:0;bottom:calc(60px + var(--ad) + var(--sb));overflow-y:auto;overscroll-behavior:contain}
+main{position:absolute;top:0;left:0;right:0;bottom:calc(60px + var(--ad) + var(--sb));overflow-y:auto;overscroll-behavior:contain}
 .tab{max-width:560px;margin:0 auto;padding:calc(var(--st) + 14px) 16px 24px}
 #t-today{padding:0 0 20px}
-nav{position:fixed;inset-inline:0;bottom:0;height:calc(60px + var(--ad) + var(--sb));padding-bottom:calc(var(--ad) + var(--sb));background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(60px + var(--ad) + var(--sb));padding-bottom:calc(var(--ad) + var(--sb));background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
 nav button{flex:1;max-width:112px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:12px}
 nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
 nav button.on{color:var(--acc);font-weight:600}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* небо: цвет по времени суток */
 #sky{color:#fff;padding:calc(var(--st) + 12px) 18px 0;background:linear-gradient(var(--s1),var(--s2));overflow:hidden}
-#sky>*{max-width:560px;margin-inline:auto}
+#sky>*{max-width:560px;margin-left:auto;margin-right:auto}
 #sky .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #city{display:flex;align-items:center;gap:6px;font-weight:600;font-size:18px;min-height:44px;min-width:0}
 #city span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #shareB{min-width:44px;min-height:44px;display:grid;place-items:center}
 #next{margin:8px 0 0;font-size:17px;opacity:.95}
 #ntime{font-size:64px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#ntime small{font-size:26px;font-weight:600;letter-spacing:0;margin:0 8px}
 #left{font-size:19px;font-variant-numeric:tabular-nums}
 #arc{display:block;width:100%;height:auto;margin-top:6px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
@@ -60,18 +61,18 @@ th{position:sticky;top:0;background:var(--card);font-weight:600;color:var(--mut)
 td{padding:7px 1px;text-align:center;border-top:1px solid var(--line)}td:first-child{color:var(--mut);white-space:nowrap}tr.on td{background:var(--accs);color:var(--ink);font-weight:700}tr.fri td:first-child{color:var(--acc);font-weight:700}
 #dial{display:block;width:min(78vw,320px);margin:10px auto;touch-action:none}
 .big{font-size:34px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}.cent{text-align:center}.mut{color:var(--mut);font-size:15px}
-#tap{display:grid;place-items:center;width:min(70vw,290px);aspect-ratio:1;border-radius:50%;margin:14px auto;background:var(--card);border:10px solid var(--accs);position:relative;touch-action:manipulation}
+#tap{display:grid;place-items:center;width:min(70vw,290px);height:min(70vw,290px);border-radius:50%;margin:14px auto;background:var(--card);border:10px solid var(--accs);position:relative;touch-action:manipulation}
 #tap:active{background:var(--accs)}#tap b{font-size:76px;line-height:1;font-variant-numeric:tabular-nums}
 .ar{font-size:30px;font-family:"Noto Naskh Arabic","Noto Sans Arabic",serif}
-.set .row{min-height:52px;font-size:16px;padding-inline:16px 12px}.set .row .n{font-size:16px}.set small{display:block;color:var(--mut);font-size:14px}
+.set .row{min-height:52px;font-size:16px;padding-left:14px;padding-right:14px}.set .row .n{font-size:16px}.set small{display:block;color:var(--mut);font-size:14px}
 select,input[type=search],input[type=number]{background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 10px;max-width:58%}
 .step{display:flex;align-items:center;gap:4px}.step button{width:44px;height:44px;border-radius:10px;background:var(--bg);font-size:22px}.step b{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
-#sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + var(--ad))}
+#sheet{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;padding:calc(var(--st) + 10px) 16px calc(var(--sb) + var(--ad))}
 #sheet .in{max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:0;flex:1}
 #sheet input{max-width:none;width:100%;margin:8px 0}#list{overflow-y:auto;flex:1;margin-top:8px}
 #list button{display:block;width:100%;text-align:start;padding:12px 8px;border-bottom:1px solid var(--line);min-height:52px}#list small{color:var(--mut)}
-#toast{position:fixed;inset-inline:16px;bottom:calc(76px + var(--ad) + var(--sb));margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;z-index:20;text-align:center}
-#adtest{position:fixed;inset-inline:0;bottom:0;height:50px;background:#c8ccd0;color:#333;display:grid;place-items:center;z-index:30}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + var(--ad) + var(--sb));margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;z-index:20;text-align:center}
+#adtest{position:fixed;left:0;right:0;bottom:0;height:50px;background:#c8ccd0;color:#333;display:grid;place-items:center;z-index:30}
 @media (prefers-reduced-motion:no-preference){#sky{transition:background .6s}#needle{transition:transform .12s linear}}
 </style>
 </head>

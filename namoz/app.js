@@ -53,8 +53,8 @@
     if (!S.place) return cityPicker(true);
     const t = now(), d0 = C.ymd(t, S.place.tz), d = C.addDays(d0, shift), x = day(d), nx = nextOf(t), x0 = day(d0), ph = SKY[phase(t, x0)];
     $('sky').style.setProperty('--s1', ph[0]); $('sky').style.setProperty('--s2', ph[1]);
-    $('cityN').textContent = S.place.name; $('next').textContent = NAME[nx.n]; $('ntime').textContent = hm(nx.t); $('left').textContent = T('через {t}', { t: left(nx.t - t) });
-    drawArc(x0, t);
+    $('cityN').textContent = S.place.name; $('next').textContent = NAME[nx.n]; $('ntime').textContent = hm(nx.t); if (!h24()) { const a = document.createElement('small'); a.textContent = ampm(nx.t).trim(); $('ntime').appendChild(a) } $('left').textContent = T('через {t}', { t: left(nx.t - t) });
+    drawArc(x0, t); bars();
     $('dG').textContent = shift ? dayLabel(d) : T('Сегодня') + ', ' + I.df({ day: 'numeric', month: 'long' }).format(dateObj(d)); $('dH').textContent = hijriLabel(d);
     const dk = S.done[dkey(d)] || {}, past = d => shift < 0 || (shift === 0 && d <= t);
     $('rows').innerHTML = ALL.map((n, i) => {
@@ -171,9 +171,9 @@
   let rn = null; const country = cc => { try { rn = rn || new Intl.DisplayNames([I.lang, 'en'], { type: 'region' }); return rn.of(cc) } catch (_) { return cc } };
   function choose(c) { S.place = { name: show(c), n: c.n, lat: c.lat, lon: c.lon, cc: c.cc, tz: c.tz }; $('sheet').hidden = true; shift = mShift = 0; changed(); go(tab); ask() }
   async function cityPicker(first) {
-    const sh = $('sheet'); sh.hidden = false;
+    const sh = $('sheet'); sh.hidden = false; bars();
     sh.innerHTML = `<div class="in"><h1>${esc(first ? T('Выберите свой город') : T('Город'))}</h1>${N || navigator.geolocation ? `<button class="btn" id="geo">${esc(T('Определить по местоположению'))}</button><p class="mut" style="margin:8px 0 0">${esc(T('Место определяется примерно, остаётся на телефоне и никуда не отправляется.'))}</p>` : ''}<input type="search" id="q" autocomplete="off" placeholder="${esc(T('Найти город'))}" aria-label="${esc(T('Найти город'))}"><div id="list"></div>${first ? '' : `<button class="btn sec" id="cx" style="margin:10px 0">${esc(T('Закрыть'))}</button>`}</div>`;
-    if ($('cx')) $('cx').onclick = () => { sh.hidden = true };
+    if ($('cx')) $('cx').onclick = () => { sh.hidden = true; bars() };
     const L = await cities(), tz = Intl.DateTimeFormat().resolvedOptions().timeZone, near = L.filter(c => c.tz === tz); let hits = [];
     const home = near.length ? near[0].cc : '', top = near.concat(L.filter(c => c.cc === home && c.tz !== tz)).slice(0, 30);
     const list = () => { const q = fold($('q').value.trim());
@@ -216,7 +216,14 @@
   // ---------- общее ----------
   let toastT; function toast(s) { const t = $('toast'); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true }, 5000) }
   function changed() { save(); theme(); schedule() }
-  const mq = matchMedia('(prefers-color-scheme:dark)'); function theme() { const d = S.theme === 'dark' || (S.theme === 'auto' && mq.matches); document.documentElement.toggleAttribute('data-dark', d); const b = cap && cap.Plugins.SystemBars; if (b) { b.setStyle({ bar: 'StatusBar', style: tab === 'today' || d ? 'DARK' : 'LIGHT' }).catch(() => {}); b.setStyle({ bar: 'NavigationBar', style: d ? 'DARK' : 'LIGHT' }).catch(() => {}) } }
+  const mq = matchMedia('(prefers-color-scheme:dark)');
+  function theme() { document.documentElement.toggleAttribute('data-dark', S.theme === 'dark' || (S.theme === 'auto' && mq.matches)); bars() }
+  // Полосы сверху и снизу: на старых WebView Android сам отступает от краёв, и там виден фон окна. Красим его в цвет неба и меню.
+  let barsKey = ''; function bars() {
+    const b = cap && cap.Plugins.SystemBars; if (!b) return; const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim(), d = document.documentElement.hasAttribute('data-dark');
+    const sky = tab === 'today' && $('sheet').hidden, top = (sky && $('sky').style.getPropertyValue('--s1').trim()) || v('--bg'), bottom = $('sheet').hidden ? v('--card') : v('--bg'), k = [top, bottom, sky, d].join(); if (k === barsKey) return; barsKey = k;
+    N.bars({ top, bottom }).catch(() => {}); b.setStyle({ bar: 'StatusBar', style: sky || d ? 'DARK' : 'LIGHT' }).catch(() => {}); b.setStyle({ bar: 'NavigationBar', style: d ? 'DARK' : 'LIGHT' }).catch(() => {});
+  }
   mq.addEventListener('change', theme);
   const draw = { today, month, qibla: () => { compass(true); dial() }, zikr, more };
   function go(t) { const ch = t !== tab; tab = t; for (const k in draw) $('t-' + k).hidden = k !== t; document.querySelectorAll('nav button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.setAttribute('aria-current', b.dataset.tab === t ? 'page' : 'false') }); if (t !== 'qibla') compass(false); if (ch) $('main').scrollTop = 0; theme(); draw[t](); tick() }
