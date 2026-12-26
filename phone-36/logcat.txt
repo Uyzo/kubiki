@@ -1,0 +1,357 @@
+12-26 16:09:03.839  1288  1319 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.MainActivity}
+12-26 16:09:03.940   636   677 I AppsFilter: interaction: PackageSetting{cc39242 com.android.microdroid.empty_payload/10205} -> PackageSetting{f300ef2 uz.uyzo.petduo/10216} BLOCKED
+12-26 16:09:03.947   636   677 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=uz.uyzo.petduo/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-26 16:09:04.133  1170  1170 D CarrierSvcBindHelper: onPackageAdded: uz.uyzo.petduo
+12-26 16:09:04.140  1170  1430 I SatelliteAppTracker: onPackageAdded : uz.uyzo.petduo
+12-26 16:09:04.153   636   986 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='uz.uyzo.petduo, mAppProcessToken='null'}
+12-26 16:09:04.176   636   960 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package uz.uyzo.petduo isStopped false
+12-26 16:09:04.177   636   694 I ActivityManager: Start proc 2490:uz.uyzo.petduo/u0a216 for top-activity {uz.uyzo.petduo/uz.uyzo.petduo.MainActivity}
+12-26 16:09:04.237  2490  2490 I uz.uyzo.petduo: Late-enabling -Xcheck:jni
+12-26 16:09:04.271  2490  2490 I uz.uyzo.petduo: Using CollectorTypeCMC GC.
+12-26 16:09:04.274  2490  2490 W uz.uyzo.petduo: Unexpected CPU variant for x86: x86_64.
+12-26 16:09:04.274  2490  2490 W uz.uyzo.petduo: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-26 16:09:04.344  1340  1860 W .gms.persistent: Verification of void org.chromium.net.impl.CronetUrlRequest.onSucceeded(long) took 250.835ms (63.79 bytecodes/s) (0B arena alloc)
+12-26 16:09:04.519  1170  1427 D ImsResolver: maybeAddedImsService, packageName: uz.uyzo.petduo
+12-26 16:09:04.519  1170  1427 V ImsResolver: searchForImsServices: package=uz.uyzo.petduo, users=[UserHandle{0}]
+12-26 16:09:04.528  1170  1427 V ImsResolver: searchForImsServices: package=uz.uyzo.petduo, users=[UserHandle{0}]
+12-26 16:09:04.533  1170  1170 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain uz.uyzo.petduo
+12-26 16:09:04.629   523  1713 D NativePermissionController: updatePackagesForUid, UidPackageState{uid: 10216, packageNames: [uz.uyzo.petduo]}
+12-26 16:09:05.013  2490  2490 D nativeloader: Configuring clns-9 for other apk /data/app/~~53QpYyq1FF97H35Xwn6ccA==/uz.uyzo.petduo-pb3eXTUyR3uYchfSdr4elQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~53QpYyq1FF97H35Xwn6ccA==/uz.uyzo.petduo-pb3eXTUyR3uYchfSdr4elQ==/lib/x86_64:/data/app/~~53QpYyq1FF97H35Xwn6ccA==/uz.uyzo.petduo-pb3eXTUyR3uYchfSdr4elQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/uz.uyzo.petduo
+12-26 16:09:05.016  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9af38) locale list changing from [] to [en-US]
+12-26 16:09:05.025  2490  2490 V GraphicsEnvironment: uz.uyzo.petduo is not listed in per-application setting
+12-26 16:09:05.025  2490  2490 V GraphicsEnvironment: uz.uyzo.petduo is not listed in ANGLE allowlist or settings, returning default
+12-26 16:09:05.373  2490  2490 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package uz.uyzo.petduo
+12-26 16:09:05.375  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a90fd8) locale list changing from [] to [en-US]
+12-26 16:09:05.444  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9a2b8) locale list changing from [] to [en-US]
+12-26 16:09:05.498  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9ac18) locale list changing from [] to [en-US]
+12-26 16:09:05.564   636   684 V WindowManager:         {WCT{RemoteToken{6a87c02 Task{8bcd142 #8 type=standard A=10216:uz.uyzo.petduo}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0xf98e960 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-26 16:09:05.664  2490  2490 I uz.uyzo.petduo: hiddenapi: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/appcompat/widget/ViewUtils; (domain=app) using reflection: allowed
+12-26 16:09:05.709  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9b898) locale list changing from [] to [en-US]
+12-26 16:09:05.712  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9c518) locale list changing from [] to [en-US]
+12-26 16:09:05.715  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a97d38) locale list changing from [] to [en-US]
+12-26 16:09:05.716  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9e138) locale list changing from [] to [en-US]
+12-26 16:09:05.717  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9d198) locale list changing from [] to [en-US]
+12-26 16:09:05.717  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9d7d8) locale list changing from [] to [en-US]
+12-26 16:09:05.746  2490  2490 W uz.uyzo.petduo: Failed to find entry 'classes.dex': Entry not found
+12-26 16:09:05.779   636   636 I AppsFilter: interaction: PackageSetting{e36c9be com.android.microdroid.empty_payload/10205} -> PackageSetting{5bffa1f uz.uyzo.petduo/10216} BLOCKED
+12-26 16:09:05.826  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9a5d8) locale list changing from [] to [en-US]
+12-26 16:09:05.847   636   973 D ShortcutService: adding package: uz.uyzo.petduo userId=0
+12-26 16:09:05.878  2490  2490 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-11 (caller=/data/app/~~tZ0HSng1nBC3NqRIn2VRTQ==/com.google.android.webview-hrqvE0E6LeGzxvHMOoTh4g==/WebViewGoogle.apk): ok
+12-26 16:09:05.915  2490  2654 I chromium: [1226/160905.908064:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-26 16:09:05.921  2490  2654 I cr_VariationsUtils: Failed reading seed file "/data/user/0/uz.uyzo.petduo/app_webview/variations_seed_new"
+12-26 16:09:05.921  2490  2654 I chromium: [INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-26 16:09:05.921  2490  2654 I cr_VariationsUtils: Failed reading seed file "/data/user/0/uz.uyzo.petduo/app_webview/variations_seed"
+12-26 16:09:06.080   636   694 I ActivityManager: Start proc 2661:com.google.android.webview:webview_service/u0a166 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-26 16:09:06.295   636   692 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=uz.uyzo.petduo
+12-26 16:09:06.295   636   692 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=uz.uyzo.petduo
+12-26 16:09:06.295   636   692 D LauncherAppsService: onPackageAdded: Skipping - package filtered for user=UserHandle{0}, packageName=uz.uyzo.petduo
+12-26 16:09:06.295   636   692 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=uz.uyzo.petduo
+12-26 16:09:06.297   636   694 I ActivityManager: Start proc 2680:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {uz.uyzo.petduo/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 16:09:06.322  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a93238) locale list changing from [] to [en-US]
+12-26 16:09:06.323  2490  2490 I uz.uyzo.petduo: AssetManager2(0x7aff53a9d4b8) locale list changing from [] to [en-US]
+12-26 16:09:06.609  2680  2680 I cr_WebViewApkApp: version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-26 16:09:06.656   636  2177 D ConnectivityService: requestNetwork for uid/pid:10216/2490 activeRequest: null callbackRequest: 70 [NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC|LP
+12-26 16:09:06.671   636   928 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:06.671   636   928 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:06.671   636   928 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:06.671   636   928 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:06.671   636   928 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:06.700  1635  1635 I AiAiEcho: AppFetcherImplV2 updateApps package:[uz.uyzo.petduo], userId:[0], reason:[package is added.].
+12-26 16:09:06.754  2490  2490 D Capacitor: Starting BridgeActivity
+12-26 16:09:06.781  2490  2490 D Capacitor: Registering plugin instance: CapacitorCookies
+12-26 16:09:06.787  2490  2490 D Capacitor: Registering plugin instance: WebView
+12-26 16:09:06.789  2490  2490 D Capacitor: Registering plugin instance: CapacitorHttp
+12-26 16:09:06.791  2490  2490 D Capacitor: Registering plugin instance: SystemBars
+12-26 16:09:06.792  2490  2490 D Capacitor: Registering plugin instance: PetWidget
+12-26 16:09:06.794  2490  2490 D Capacitor: Registering plugin instance: AdMob
+12-26 16:09:06.808  2490  2490 D Capacitor: Registering plugin instance: App
+12-26 16:09:06.811  2490  2490 D Capacitor: Registering plugin instance: LocalNotifications
+12-26 16:09:06.819  2490  2490 D Capacitor: Registering plugin instance: Share
+12-26 16:09:06.823  2490  2490 D Capacitor: Registering plugin instance: NativePurchases
+12-26 16:09:06.856  2490  2490 W Capacitor: Unable to read file at path public/plugins
+12-26 16:09:06.885  2490  2490 D Capacitor: Loading app at https://localhost
+12-26 16:09:06.927  2490  2739 D vulkan  : searching for layers in '/data/app/~~53QpYyq1FF97H35Xwn6ccA==/uz.uyzo.petduo-pb3eXTUyR3uYchfSdr4elQ==/lib/x86_64'
+12-26 16:09:06.934  2490  2739 D vulkan  : searching for layers in '/data/app/~~53QpYyq1FF97H35Xwn6ccA==/uz.uyzo.petduo-pb3eXTUyR3uYchfSdr4elQ==/base.apk!/lib/x86_64'
+12-26 16:09:06.935  2490  2490 D Capacitor: App started
+12-26 16:09:06.938  2490  2490 D Capacitor/AppPlugin: Firing change: true
+12-26 16:09:06.938  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-26 16:09:06.938  2490  2490 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-26 16:09:06.938  2490  2490 D Capacitor: App resumed
+12-26 16:09:06.980  2490  2739 W chromium: [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-26 16:09:07.021  2490  2674 D Capacitor: Handling local request: https://localhost/
+12-26 16:09:07.144   636  1377 D CoreBackPreview: Window{8de36c9 u0 uz.uyzo.petduo/uz.uyzo.petduo.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4d3195, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 16:09:07.150   636  1377 D CoreBackPreview: Window{8de36c9 u0 uz.uyzo.petduo/uz.uyzo.petduo.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@437b2aa, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-26 16:09:07.187  2680  2728 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-26 16:09:07.187  2680  2728 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-26 16:09:07.187  2680  2728 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-26 16:09:07.248  1635  2514 I AiAiEcho: AppIndexer Package:[uz.uyzo.petduo] UserProfile:[0] Enabled:[true].
+12-26 16:09:07.248  1635  2514 I AiAiEcho: AppFetcherImplV2 updateApps package:[uz.uyzo.petduo], userId:[0], reason:[package is updated.].
+12-26 16:09:07.421  2490  2674 D Capacitor: Handling local request: https://localhost/app.css
+12-26 16:09:07.425  2490  2696 D Capacitor: Handling local request: https://localhost/i18n.js
+12-26 16:09:07.425   636   684 I ActivityTaskManager: Displayed uz.uyzo.petduo/.MainActivity for user 0: +3s515ms
+12-26 16:09:07.426  2490  2695 D Capacitor: Handling local request: https://localhost/fb.js
+12-26 16:09:07.426  2490  2676 D Capacitor: Handling local request: https://localhost/core.js
+12-26 16:09:07.427  2490  2678 D Capacitor: Handling local request: https://localhost/art.js
+12-26 16:09:07.542  2490  2490 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=uz.uyzo.petduo.MainActivity@a3e98d9, of which baseContext=androidx.appcompat.view.ContextThemeWrapper@ea71540, of which baseContext=android.app.ContextImpl@51dbc79
+12-26 16:09:07.612  2490  2676 W uz.uyzo.petduo: Long monitor contention with owner ThreadPoolForeg (2674) at java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get()(MimeMap.java:475) waiters=2 in java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get() for 180ms
+12-26 16:09:07.615  2490  2678 D Capacitor: Handling local request: https://localhost/actor/list.js
+12-26 16:09:07.615  2490  2678 D Capacitor: Handling local request: https://localhost/actor.js
+12-26 16:09:07.615  2490  2678 D Capacitor: Handling local request: https://localhost/life.js
+12-26 16:09:07.616  2490  2678 D Capacitor: Handling local request: https://localhost/monet.js
+12-26 16:09:07.617  2490  2678 D Capacitor: Handling local request: https://localhost/games.js
+12-26 16:09:07.618  2490  2695 D Capacitor: Handling local request: https://localhost/app.js
+12-26 16:09:07.713   636   782 I ImeTracker: uz.uyzo.petduo:53c0b802: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 16:09:07.732  2490  2490 I ImeTracker: uz.uyzo.petduo:53c0b802: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 16:09:07.821  2490  2674 D Capacitor: Handling local request: https://localhost/lang/en.js
+12-26 16:09:07.827  1546  1546 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=uz.uyzo.petduo, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-26 16:09:07.829   636  2257 W PackageConfigPersister: App-specific configuration not found for packageName: uz.uyzo.petduo and userId: 0
+12-26 16:09:07.850  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:09:07.850  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:09:07.854  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543921, pluginId: App, methodName: addListener
+12-26 16:09:07.854  2490  2490 V Capacitor: callback: 19543921, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-26 16:09:07.856  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543922, pluginId: App, methodName: addListener
+12-26 16:09:07.856  2490  2490 V Capacitor: callback: 19543922, pluginId: App, methodName: addListener, methodData: {"eventName":"appUrlOpen"}
+12-26 16:09:07.865  2490  2674 D Capacitor: Handling local request: https://localhost/props/ui.webp
+12-26 16:09:07.874  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:09:07.875  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543923, pluginId: NativePurchases, methodName: getProducts
+12-26 16:09:07.875  2490  2490 V Capacitor: callback: 19543923, pluginId: NativePurchases, methodName: getProducts, methodData: {"productIdentifiers":["pet_coins_500","pet_coins_1500","pet_coins_5000"],"productType":"inapp"}
+12-26 16:09:07.896  2490  2676 D Capacitor: Handling local request: https://localhost/font/nunito-latin-wght-normal.woff2
+12-26 16:09:07.896  2490  2676 D Capacitor: Handling local request: https://localhost/pets/cat-snow.webp
+12-26 16:09:07.896  2490  2695 D Capacitor: Handling local request: https://localhost/pets/cat-ginger.webp
+12-26 16:09:07.896  2490  2696 D Capacitor: Handling local request: https://localhost/rooms/cozy-day.webp
+12-26 16:09:07.897  2490  2674 D Capacitor: Handling local request: https://localhost/pets/cat-grey.webp
+12-26 16:09:07.897  2490  2678 D Capacitor: Handling local request: https://localhost/pets/cat-black.webp
+12-26 16:09:07.950   636   694 I ActivityManager: Start proc 2805:com.google.android.webview:webview_apk/u0a166 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-26 16:09:08.054  2490  2674 D Capacitor: Handling local request: https://localhost/icon-192.png
+12-26 16:09:08.216  1019  1019 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: uz.uyzo.petduo, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-26 16:09:09.220  2805  2869 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:58)
+12-26 16:09:09.347  2490  2804 D Capacitor: Sending plugin error: {"save":false,"callbackId":"19543923","pluginId":"NativePurchases","methodName":"getProducts","success":false,"error":{"message":"Billing is not available on this device.","code":"BILLING_SETUP_FAILED"}}
+12-26 16:09:09.375  2805  2805 E chromium: [1226/160909.374960:ERROR:aw_component_update_service.cc(285)] No directory found for component llkgjffcdpffmhiakmfcdcblohccpfmo
+12-26 16:09:09.450   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{5a34756 com.google.android.googlequicksearchbox/10146} BLOCKED
+12-26 16:09:09.450   636   718 I AppsFilter: interaction: PackageSetting{e36c9be com.android.microdroid.empty_payload/10205} -> PackageSetting{5bffa1f uz.uyzo.petduo/10216} BLOCKED
+12-26 16:09:09.450   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{8c5c3d7 com.google.android.as/10144} BLOCKED
+12-26 16:09:09.450   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{d2a14c4 com.google.android.partnersetup/10139} BLOCKED
+12-26 16:09:09.490   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{bb76892 com.google.android.cellbroadcastreceiver/10193} BLOCKED
+12-26 16:09:09.490   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{1e03263 com.google.android.photopicker/10212} BLOCKED
+12-26 16:09:09.490   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{761ce60 com.google.android.inputmethod.latin/10153} BLOCKED
+12-26 16:09:09.828   636   973 D ShortcutService: changing package: uz.uyzo.petduo userId=0
+12-26 16:09:09.841  1170  1430 I SatelliteAppTracker: onPackageModified : uz.uyzo.petduo
+12-26 16:09:09.842  1170  1430 I SatelliteAppTracker: onPackageModified : uz.uyzo.petduo
+12-26 16:09:10.678   636  1101 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{9add004 com.google.android.documentsui/10103} BLOCKED
+12-26 16:09:10.906  1170  1170 D CarrierSvcBindHelper: onPackageModified: uz.uyzo.petduo
+12-26 16:09:11.326  1170  1427 D ImsResolver: maybeAddedImsService, packageName: uz.uyzo.petduo
+12-26 16:09:11.327  1170  1427 V ImsResolver: searchForImsServices: package=uz.uyzo.petduo, users=[UserHandle{0}]
+12-26 16:09:11.327  1170  1427 V ImsResolver: searchForImsServices: package=uz.uyzo.petduo, users=[UserHandle{0}]
+12-26 16:09:11.346  1635  2514 I AiAiEcho: AppIndexer Package:[uz.uyzo.petduo] UserProfile:[0] Enabled:[true].
+12-26 16:09:11.348  1635  2514 I AiAiEcho: AppFetcherImplV2 updateApps package:[uz.uyzo.petduo], userId:[0], reason:[package is updated.].
+12-26 16:09:11.376  1170  1170 D SatelliteController: packageStateChanged: package:uz.uyzo.petduo DefaultSmsPackageName:com.google.android.apps.messaging
+12-26 16:09:12.085  1170  1170 D CarrierSvcBindHelper: onPackageModified: uz.uyzo.petduo
+12-26 16:09:12.176  1170  1427 D ImsResolver: maybeAddedImsService, packageName: uz.uyzo.petduo
+12-26 16:09:12.176  1170  1427 V ImsResolver: searchForImsServices: package=uz.uyzo.petduo, users=[UserHandle{0}]
+12-26 16:09:12.176  1170  1427 V ImsResolver: searchForImsServices: package=uz.uyzo.petduo, users=[UserHandle{0}]
+12-26 16:09:12.183  2490  2490 E Capacitor/Console: File:  - Line 320 - Msg: [object Object]
+12-26 16:09:12.236  1170  1170 D SatelliteController: packageStateChanged: package:uz.uyzo.petduo DefaultSmsPackageName:com.google.android.apps.messaging
+12-26 16:09:12.240  2490  2987 D ProfileInstaller: Installing profile for uz.uyzo.petduo
+12-26 16:09:13.308  2490  2509 I uz.uyzo.petduo: Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+12-26 16:09:13.670   636   973 D ShortcutService: changing package: uz.uyzo.petduo userId=0
+12-26 16:09:14.052  1483  2365 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package uz.uyzo.petduo [CONTEXT service_id=258 ]
+12-26 16:09:16.194  3139  3139 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:09:16.216  3139  3139 I AndroidRuntime: Using default boot image
+12-26 16:09:16.218  3139  3139 I AndroidRuntime: Leaving lock profiling enabled
+12-26 16:09:16.318  2490  2510 I uz.uyzo.petduo: Background concurrent mark compact GC freed 5987KB AllocSpace bytes, 38(1636KB) LOS objects, 49% free, 4702KB/9404KB, paused 134us,9.416ms total 951.481ms
+12-26 16:09:16.434  3139  3139 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 16:09:16.616  3139  3139 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 16:09:18.758  3139  3139 D AndroidRuntime: Shutting down VM
+12-26 16:09:19.940   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{4df5f57 com.google.android.googlequicksearchbox/10146} BLOCKED
+12-26 16:09:19.940   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{6724a44 com.android.camera2/10154} BLOCKED
+12-26 16:09:19.940   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{717462 com.google.android.rkpdapp/10214} BLOCKED
+12-26 16:09:20.006  2680  2728 I chromium: [INFO:audio_latency.cc(180)] audioHardwareBufferSize = 4360
+12-26 16:09:20.066  2490  2692 D uz.uyzo.petduo: PlayerBase::PlayerBase()
+12-26 16:09:20.199   636  2251 E AppOps  : attributionTag  not declared in manifest of uz.uyzo.petduo
+12-26 16:09:20.200   636  2251 E AppOps  : attributionTag  not declared in manifest of uz.uyzo.petduo
+12-26 16:09:21.169  1801  3334 W chromium: [1226/160921.143676:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-26 16:09:21.169  1801  3334 W chromium: 
+12-26 16:09:22.190  3353  3353 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:09:22.195  3353  3353 I AndroidRuntime: Using default boot image
+12-26 16:09:22.195  3353  3353 I AndroidRuntime: Leaving lock profiling enabled
+12-26 16:09:22.336  3353  3353 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 16:09:22.391  3353  3353 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 16:09:24.066  3353  3353 D AndroidRuntime: Shutting down VM
+12-26 16:09:24.254   636  1116 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{d9298e com.google.android.healthconnect.controller/10207} BLOCKED
+12-26 16:09:25.041  2490  2674 D Capacitor: Handling local request: https://localhost/actor/cat-ginger/index.json
+12-26 16:09:25.092  2490  2674 D Capacitor: Handling local request: https://localhost/props/bowl.webp
+12-26 16:09:25.099  2490  2675 D Capacitor: Handling local request: https://localhost/props/trough.webp
+12-26 16:09:25.099  2490  2678 D Capacitor: Handling local request: https://localhost/props/greens.webp
+12-26 16:09:25.099  2490  2676 D Capacitor: Handling local request: https://localhost/props/life.webp
+12-26 16:09:25.100  2490  2696 D Capacitor: Handling local request: https://localhost/props/bits.webp
+12-26 16:09:25.100  2490  2695 D Capacitor: Handling local request: https://localhost/props/food.webp
+12-26 16:09:25.101  2490  2678 D Capacitor: Handling local request: https://localhost/props/ball.webp
+12-26 16:09:25.270  2490  2674 D Capacitor: Handling local request: https://localhost/actor/cat-ginger/core.bin?v=7add6619
+12-26 16:09:26.244   636   921 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{aebcb02 com.google.android.settings.intelligence/10137} BLOCKED
+12-26 16:09:26.970  1288  1319 D SessionCommitReceiver: Removing unneeded PromiseIcon for package: uz.uyzo.petduo, install reason: 0, alreadyAddedPromiseIcon: false
+12-26 16:09:29.161  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:09:29.243  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543924, pluginId: PetWidget, methodName: save
+12-26 16:09:29.256  2490  2490 V Capacitor: callback: 19543924, pluginId: PetWidget, methodName: save, methodData: {"pics":{"pet":"iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAAAXNSR0IArs4c6QAAIABJREFUeF7svXeYZVd9Lbj2PvnmupVDd1V3qYNaOSAkEAYsgkljsA0eHmAbB2TA4IDT8zc2pTfYYz8bDwZjf2LsRw5WmyQEFiBZEhIo0EJCanUOldONJ8d99rB3Cc\/M+8fv8zzUJercpj+k1u17z1nnnFW\/uBZB8SoQKBAoENihCJAdet7FaRcIFAgUCKAgwOImKBAoENixCBQEuGMvfXHiBQIFAgUBFvdAgUCBwI5FoCDAHXvpixMvECgQKAiwuAcKBAoEdiwCBQHu2EtfnHiBQIFAQYDFPVAgUCCwYxEoCHDHXvrixAsECgQKAizugQKBAoEdi0BBgDv20hcnXiBQIFAQYHEPFAgUCOxYBAoC3LGXvjjxAoECgYIAi3ugQKBAYMciUBDgjr30xYkXCBQIFAT47L4HCL\/tNtpCazgrK\/szyi4lFLHT6bhHH3i4Vcrow6\/5yFeCZ\/cpFkdfIPCjQ6AgwB8dts\/EJ5PVL3\/omnKl\/LdxGh5MkdbAcx70XJx78oTPnfBTQw8t\/ea1jz6aAeDPxAEV31Eg8GxCoCDAZ9PV+n+OlXA+R9p373mhquQfbXc3d3Gk4GCUkBzMj9BdbfGwG8C37T987ET413P33ssKEnx2XuziqH90CBQE+KPD9kfyyXxujpK5OX769v\/ruZWK9dHOxvJ+09KoZaiwuy1oKgXLAvQ32+gsd7jO1PXIDl79mo9+\/bGCAH8kl6T40GcxAgUBPosuniC\/3qufXw2CjTfGtvOXYeSXeJLRRrmGJPCRRD50lSNiDoK+h\/Z8F5xRTnN260\/93Rff8fSpFqnws+iaF4f6o0WgIMAfLb7\/Uz59bm6Ozs3N5fz4PTNBEnzg9LGnXqax3BoeGkK\/3YNODUS+D\/AUQIQ4dBF5IfyuD8fxc9NUjy60F25aO\/Bod24O+f+Ugyo+pEDgxwCBggC3+UXkAGmf+HKlSswbwfj7l06dOejbDmandpNeu4PADWFqFoIggKIyZJmL1PGRhjHCMES\/34dCadTqtV49f\/Dl9wgi3eanXBxegcAzhkBBgM8Y1P+xL3JP3zZsaEO3ICdvfuqR75ZNRSMjA03idHrwbQ\/IOUy9jNAPoOo5GPMQ9RywOEXOGDqdDs\/zHIHnv+XE\/hd9tiDA\/9h1KP7WjycC24IAOedbx3HLLQSHDhEcO8Zv+cG\/z83NiXrVjqxZCUzaS7ePN5TKx5SI\/mRo26TX7dKB+gA2F1eQ+BHSKILTdWEoOjRVhWYQZMxB6gVwezY0TUPfthEGfhyH7stPHXjw\/iIF\/vF8kIuz+o8hsB0IkMzNzZH3vvCFFBPxJb2sPzEwOHCi59vdgb3HXEJ2Xsp22223Ka9\/yUCF89pHo9h\/Let5yNyQiB8FG8urMKiGLIghUuHIj6FRA4pCoelAljtgfoA0iOVPjm6vBz8M8jAMXnlu\/03fLCLA\/9iDUvytH08ELjgBbh69rWKA\/XZJq7004fll0NIqj7NVTdHXGCX35wr+8q8+8VhrJz243Hl4MOX8j8Oe+\/Y0DtTciyjCDE7fQeKHqBhlRI4rGyB5yqBSHZRQaBoFYyFYEgBZhiRJ0Ot0eRAGcMPkZz6+xu649957xVB08SoQKBD4QdJ5wQhQFPfFFUjOfuW9RFF\/nxBFzzJGw9BFnoRcYRzgLDcN477+Zut94y\/97Xt\/2A39cbxynD99LdyHm2EQfMzvez+VBJGiQyE8ZYg8H4HtIo9TKFxBYDsIXQ80V6AQFRQUIkQU1QRFiZGlvmyM2N0eD4MAbpL+0idXs88UBPjjePcU5\/QfReCCEaA4YM7naHr+um9AUV7MOago92UsQZpEYEmM7toGDE6gMoQc2QdNrfLh5svfuSwOmgsGlUnhs\/8lye\/ee5TurmQ8TbI\/YWn8y3EQUI0QlLUS4iCE77hgcQIWZ2BRCr\/vgCUpVKigXAF5+tcWGjGSxIMgvl6vy6MghB1mf3IPGfg\/Dh8+LLrAPxa4PfuvfHEGFxqBC0aAgvwWv3\/pxUOV0j1Zlg5ZpRLRNBVh4CFlMSg4cj9Ea2EJYc8VcVDSbDRODzcm\/s7T08\/VbvjV3i23zMnjfzanxzISFmzuPPLK1lr7fV7Pu5LkDCrhsDQDSHOEvo80SuRvlmSI3QCBHYAzBl3VBAWC5wSEA4ylYDxFkkQIQh++68Fx+ogy5S5n1f6Z8KUv9Z\/NeF3oB6b4\/h8vBC4cAYqthp+79g2lsvYZx+5jaHiYEELkg5vFIQgTqR4HTzJ4nR5ct8eRJ2gYNa43K8eg4isaZ1\/QFP0Yrr05JM\/SqIaf\/prBhkfe4myu\/4XneI0sYpRySAJUuQKaMcRhhCROkCQZkiBC5IRgYQyWMpiaCVWh4GLTNwfSLEbGUsRJLAmQpamIAlnKyWnfD17Uv\/3u1px8Z\/EqECgQuGAEKOp5v\/3aK95kVK2PJ2kMXdeJGNsQPJYGAUiagecZOM9FKRAZC0FIDKdtc8oVbmgaDCXvKnr8AIhy11K\/9Ml9r3y388Pa4nYnRLHWhl+\/wcrL5fd1ljZ\/yem6DUOzkMUireUgOZezfDookjCWBJimKXzPR+olQMYkARqqAU1RhQiM\/BEg3hOnIaI4QBhEoJSi3+uxEPnSpu+86H\/7wr8uFilw8eAXCGwhcMEIUBBA8PorXg7DuIMTQhRFIaqqgog8LqPw+1urXQrJwbMEnEdQaAakTP5OgwgsjUG0BAQZOJRjPEs+YMH7F8saXCcvntu23U5Jfm97tQnDvcVpeb\/r9Hz4YpBZ0SCInQryS1Ikvg+D6Ai9QBKiOGe52UFU5IxLUtQF+cl6KJVD0VmWgtIMYeSBEg1RlKLb7ec9u98Ow+AVv\/\/1+79X3PwFAgUCF5gARQT4np+9\/AApWd8CeJNSRfwCSA6VWMgTjiT0oMi6VowsC5GmLliWQiMKKBckkSD0WyA8gaESXjONJM\/SM0nS\/5s7w85\/e8MbDovEcLu9CD9\/j5FX+J9219pvj9zMIiLKS1KYpoEkiqEKVdMggEEU5HGOfqeLsmbC7fcRi\/9OdSRizCVOoAnMni4jiuhPEKGh54hjH4AKT0hjdezc7TsRsuQN7\/jqXV\/dboAUx1MgcKEQuGARoCDA977xmmakaN\/KwA4QQsVLZmeGWgElOlLfB8ly5CxDlgUIMxsZy4Bc\/JlIEzPQxEUSOsjTGJaq5LoKblCQMIn+3lXTP\/7okVF7OxX9T3\/tg8beK66Y67mbfxC5DDWrRvrdPsrlMoIwhOs4KOkm0jBE3SqjtdZCFsaoyn9el\/N+hGpIRU1QEKAqygYEjDHEcbwVRVocWRoBRIVt+5IAHdvP8jR947u\/eucXn77Zik7whXrqiu\/dNghcMAL84fqbe\/wrt+cUrxT8p2u6HOaguQpVNWUHNI9Fyit2XENEuY04S5CwDCzPxWMPNXah5Ck4S2BQQQU5It\/Oq1UzzfLk88So\/eZf3ze3HVRQJNbzd976jpFdo3++1m6VJ6b3ELft\/tsAi+f7yLNMRrhZnEDlQHejI4UNYtdHFqWoVqtgjCBNUkmChmHImykJIyAn4CITpjFAGQgUeE6IfsfmtuuxnCpve9c\/f\/ljBQFum+evOJALjMAFJ8CVxz734ZJp3qwoGhXrXILClJxCU0rgWQ6SKUAigr4QHD7cwEOUpcjlW3PQxIaaMxkN5lmIaqUEniaI\/B7XNQVQrbsyFvxW8xXvP\/5MzA3K+t7cnFhuFhHWD\/Hl98zNqSOXV19XaVT\/Iae0Vq7VoJs6Ap\/J0RbxRpH2CkFTQVxxECGLxLqbj9QPxSwkAttDpVoFz4A4SeRvyzC3CDCIAP4
+12-26 16:09:29.349  2490  2674 D Capacitor: Handling local request: https://localhost/actor/cat-ginger/sit.bin?v=b320026f
+12-26 16:09:29.678  2490  2729 W uz.uyzo.petduo: Verification of long androidx.work.impl.model.WorkSpec$Companion.calculateNextRunTime(boolean, int, androidx.work.BackoffPolicy, long, long, int, boolean, long, long, long, long) took 105.734ms (955.23 bytecodes/s) (0B arena alloc)
+12-26 16:09:29.914  2490  2490 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+12-26 16:09:29.959  2490  2674 D Capacitor: Handling local request: https://localhost/actor/cat-ginger/eat.bin?v=d3570b4c
+12-26 16:09:29.996   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{c526b6 com.google.android.googlequicksearchbox/10146} BLOCKED
+12-26 16:09:29.996   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{c811fb7 com.google.android.rkpdapp/10214} BLOCKED
+12-26 16:09:29.996   636   718 I AppsFilter: interaction: PackageSetting{5bffa1f uz.uyzo.petduo/10216} -> PackageSetting{92e7324 com.google.android.settings.intelligence/10137} BLOCKED
+12-26 16:09:30.579  2490  2674 D Capacitor: Handling local request: https://localhost/actor/cat-ginger/move.bin?v=1bc13308
+12-26 16:09:30.715  1801  3698 W chromium: [1226/160930.715073:WARNING:url_request_context_config.cc(715)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-26 16:09:30.715  1801  3698 W chromium: 
+12-26 16:09:30.885  2490  2674 D Capacitor: Handling local request: https://localhost/actor/cat-ginger/play.bin?v=7fec059f
+12-26 16:09:31.006   636  1999 D ConnectivityService: requestNetwork for uid/pid:10216/2490 activeRequest: null callbackRequest: 128 [NetworkRequest [ REQUEST id=129, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
+12-26 16:09:31.042   636   928 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=129, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:31.042   636   928 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=129, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:31.042   636   928 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=129, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:31.042   636   928 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=129, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:31.042   636   928 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=129, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10216 RequestorUid: 10216 RequestorPkg: uz.uyzo.petduo UnderlyingNetworks: Null] ]
+12-26 16:09:31.052  2490  2674 D Capacitor: Handling local request: https://localhost/actor/cat-ginger/sleep.bin?v=00db2caa
+12-26 16:09:31.382  2490  2490 D WM-WorkerWrapper: Starting work for uz.uyzo.petduo.PetWorker
+12-26 16:09:31.469  2490  2674 D Capacitor: Handling local request: https://localhost/actor/cat-ginger/rest.bin?v=af2854e1
+12-26 16:09:31.542  2490  2630 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=71904659-31fa-4a46-9f23-3a7bb2ee1fe5, tags={ uz.uyzo.petduo.PetWorker } ]
+12-26 16:09:31.831   636   636 W JobScheduler: Job didn't exist in JobStore: 28cf73c {androidx.work.systemjobscheduler} #u0a216/0 @androidx.work.systemjobscheduler@uz.uyzo.petduo/androidx.work.impl.background.systemjob.SystemJobService
+12-26 16:09:32.066  3717  3717 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:09:32.117  3717  3717 I AndroidRuntime: Using default boot image
+12-26 16:09:32.117  3717  3717 I AndroidRuntime: Leaving lock profiling enabled
+12-26 16:09:32.423  3717  3717 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 16:09:32.590  3717  3717 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 16:09:33.114   636  1308 I AppsFilter: interaction: PackageSetting{f00c89f uz.uyzo.petduo/10216} -> PackageSetting{cd7c23e com.google.android.apps.safetyhub/10135} BLOCKED
+12-26 16:09:34.176  3717  3717 D AndroidRuntime: Shutting down VM
+12-26 16:09:35.851  1288  1319 D LauncherAppsCallbackImpl: onPackageAdded triggered for packageName=uz.uyzo.petduo, user=UserHandle{0}
+12-26 16:09:35.924  1288  1319 D PackageUpdatedTask: Package updated: mOp=ADD packages=[uz.uyzo.petduo], user=UserHandle{0}
+12-26 16:09:36.724  1288  1319 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[uz.uyzo.petduo], user=UserHandle{0}
+12-26 16:09:39.854  3971  3971 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:09:39.885  3971  3971 I AndroidRuntime: Using default boot image
+12-26 16:09:39.885  3971  3971 I AndroidRuntime: Leaving lock profiling enabled
+12-26 16:09:40.217   636   718 I AppsFilter: interaction: PackageSetting{f00c89f uz.uyzo.petduo/10216} -> PackageSetting{2b4c7a7 com.google.android.apps.safetyhub/10135} BLOCKED
+12-26 16:09:40.246   636   718 I AppsFilter: interaction: PackageSetting{e36c9be com.android.microdroid.empty_payload/10205} -> PackageSetting{f00c89f uz.uyzo.petduo/10216} BLOCKED
+12-26 16:09:40.269  3971  3971 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 16:09:40.526  3971  3971 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 16:09:42.222   636   973 D ShortcutService: changing package: uz.uyzo.petduo userId=0
+12-26 16:09:42.397  2490  2831 I CapacitorCookies: Getting cookies at: 'https://firebaselogging.googleapis.com/v0cc/log/batch?format=json_proto3'
+12-26 16:09:43.644  2490  2510 I uz.uyzo.petduo: Background concurrent mark compact GC freed 2078KB AllocSpace bytes, 17(2268KB) LOS objects, 49% free, 5062KB/10124KB, paused 129us,7.173ms total 196.938ms
+12-26 16:09:43.666  1635  2514 I AiAiEcho: AppIndexer Package:[uz.uyzo.petduo] UserProfile:[0] Enabled:[true].
+12-26 16:09:43.666  1635  2514 I AiAiEcho: AppFetcherImplV2 updateApps package:[uz.uyzo.petduo], userId:[0], reason:[package is updated.].
+12-26 16:09:43.767  3971  3971 D AndroidRuntime: Shutting down VM
+12-26 16:09:51.817  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:09:51.881  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:09:51.899  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543925, pluginId: PetWidget, methodName: save
+12-26 16:09:51.936  2490  2490 V Capacitor: callback: 19543925, pluginId: PetWidget, methodName: save, methodData: {"pics":{"pet":"iVBORw0KGgoAAAANSUhEUgAAAUAAAAFACAYAAADNkKWqAAAAAXNSR0IArs4c6QAAIABJREFUeF7svXeYZVd9Lbj2PvnmupVDd1V3qYNaOSAkEAYsgkljsA0eHmAbB2TA4IDT8zc2pTfYYz8bDwZjf2LsRw5WmyQEFiBZEhIo0EJCanUOldONJ8d99rB3Cc\/M+8fv8zzUJercpj+k1u17z1nnnFW\/uBZB8SoQKBAoENihCJAdet7FaRcIFAgUCKAgwOImKBAoENixCBQEuGMvfXHiBQIFAgUBFvdAgUCBwI5FoCDAHXvpixMvECgQKAiwuAcKBAoEdiwCBQHu2EtfnHiBQIFAQYDFPVAgUCCwYxEoCHDHXvrixAsECgQKAizugQKBAoEdi0BBgDv20hcnXiBQIFAQYHEPFAgUCOxYBAoC3LGXvjjxAoECgYIAi3ugQKBAYMciUBDgjr30xYkXCBQIFAT47L4HCL\/tNtpCazgrK\/szyi4lFLHT6bhHH3i4Vcrow6\/5yFeCZ\/cpFkdfIPCjQ6AgwB8dts\/EJ5PVL3\/omnKl\/LdxGh5MkdbAcx70XJx78oTPnfBTQw8t\/ea1jz6aAeDPxAEV31Eg8GxCoCDAZ9PV+n+OlXA+R9p373mhquQfbXc3d3Gk4GCUkBzMj9BdbfGwG8C37T987ET413P33ssKEnx2XuziqH90CBQE+KPD9kfyyXxujpK5OX769v\/ruZWK9dHOxvJ+09KoZaiwuy1oKgXLAvQ32+gsd7jO1PXIDl79mo9+\/bGCAH8kl6T40GcxAgUBPosuniC\/3qufXw2CjTfGtvOXYeSXeJLRRrmGJPCRRD50lSNiDoK+h\/Z8F5xRTnN260\/93Rff8fSpFqnws+iaF4f6o0WgIMAfLb7\/Uz59bm6Ozs3N5fz4PTNBEnzg9LGnXqax3BoeGkK\/3YNODUS+D\/AUQIQ4dBF5IfyuD8fxc9NUjy60F25aO\/Bod24O+f+Ugyo+pEDgxwCBggC3+UXkAGmf+HKlSswbwfj7l06dOejbDmandpNeu4PADWFqFoIggKIyZJmL1PGRhjHCMES\/34dCadTqtV49f\/Dl9wgi3eanXBxegcAzhkBBgM8Y1P+xL3JP3zZsaEO3ICdvfuqR75ZNRSMjA03idHrwbQ\/IOUy9jNAPoOo5GPMQ9RywOEXOGDqdDs\/zHIHnv+XE\/hd9tiDA\/9h1KP7WjycC24IAOedbx3HLLQSHDhEcO8Zv+cG\/z83NiXrVjqxZCUzaS7ePN5TKx5SI\/mRo26TX7dKB+gA2F1eQ+BHSKILTdWEoOjRVhWYQZMxB6gVwezY0TUPfthEGfhyH7stPHXjw\/iIF\/vF8kIuz+o8hsB0IkMzNzZH3vvCFFBPxJb2sPzEwOHCi59vdgb3HXEJ2Xsp22223Ka9\/yUCF89pHo9h\/Let5yNyQiB8FG8urMKiGLIghUuHIj6FRA4pCoelAljtgfoA0iOVPjm6vBz8M8jAMXnlu\/03fLCLA\/9iDUvytH08ELjgBbh69rWKA\/XZJq7004fll0NIqj7NVTdHXGCX35wr+8q8+8VhrJz243Hl4MOX8j8Oe+\/Y0DtTciyjCDE7fQeKHqBhlRI4rGyB5yqBSHZRQaBoFYyFYEgBZhiRJ0Ot0eRAGcMPkZz6+xu649957xVB08SoQKBD4QdJ5wQhQFPfFFUjOfuW9RFF\/nxBFzzJGw9BFnoRcYRzgLDcN477+Zut94y\/97Xt\/2A39cbxynD99LdyHm2EQfMzvez+VBJGiQyE8ZYg8H4HtIo9TKFxBYDsIXQ80V6AQFRQUIkQU1QRFiZGlvmyM2N0eD4MAbpL+0idXs88UBPjjePcU5\/QfReCCEaA4YM7naHr+um9AUV7MOago92UsQZpEYEmM7toGDE6gMoQc2QdNrfLh5svfuSwOmgsGlUnhs\/8lye\/ee5TurmQ8TbI\/YWn8y3EQUI0QlLUS4iCE77hgcQIWZ2BRCr\/vgCUpVKigXAF5+tcWGjGSxIMgvl6vy6MghB1mf3IPGfg\/Dh8+LLrAPxa4PfuvfHEGFxqBC0aAgvwWv3\/pxUOV0j1Zlg5ZpRLRNBVh4CFlMSg4cj9Ea2EJYc8VcVDSbDRODzcm\/s7T08\/VbvjV3i23zMnjfzanxzISFmzuPPLK1lr7fV7Pu5LkDCrhsDQDSHOEvo80SuRvlmSI3QCBHYAzBl3VBAWC5wSEA4ylYDxFkkQIQh++68Fx+ogy5S5n1f6Z8KUv9Z\/NeF3oB6b4\/h8vBC4cAYqthp+79g2lsvYZx+5jaHiYEELkg5vFIQgTqR4HTzJ4nR5ct8eRJ2gYNa43K8eg4isaZ1\/QFP0Yrr05JM\/SqIaf\/prBhkfe4myu\/4XneI0sYpRySAJUuQKaMcRhhCROkCQZkiBC5IRgYQyWMpiaCVWh4GLTNwfSLEbGUsRJLAmQpamIAlnKyWnfD17Uv\/3u1px8Z\/EqECgQuGAEKOp5v\/3aK95kVK2PJ2kMXdeJGNsQPJYGAUiagecZOM9FKRAZC0FIDKdtc8oVbmgaDCXvKnr8AIhy11K\/9Ml9r3y388Pa4nYnRLHWhl+\/wcrL5fd1ljZ\/yem6DUOzkMUireUgOZezfDookjCWBJimKXzPR+olQMYkARqqAU1RhQiM\/BEg3hOnIaI4QBhEoJSi3+uxEPnSpu+86H\/7wr8uFilw8eAXCGwhcMEIUBBA8PorXg7DuIMTQhRFIaqqgog8LqPw+1urXQrJwbMEnEdQaAakTP5OgwgsjUG0BAQZOJRjPEs+YMH7F8saXCcvntu23U5Jfm97tQnDvcVpeb\/r9Hz4YpBZ0SCInQryS1Ikvg+D6Ai9QBKiOGe52UFU5IxLUtQF+cl6KJVD0VmWgtIMYeSBEg1RlKLb7ec9u98Ow+AVv\/\/1+79X3PwFAgUCF5gARQT4np+9\/AApWd8CeJNSRfwCSA6VWMgTjiT0oMi6VowsC5GmLliWQiMKKBckkSD0WyA8gaESXjONJM\/SM0nS\/5s7w85\/e8MbDovEcLu9CD9\/j5FX+J9219pvj9zMIiLKS1KYpoEkiqEKVdMggEEU5HGOfqeLsmbC7fcRi\/9OdSRizCVOoAnMni4jiuhPEKGh54hjH4AKT0hjdezc7TsRsuQN7\/jqXV\/dboAUx1MgcKEQuGARoCDA977xmmakaN\/KwA4QQsVLZmeGWgElOlLfB8ly5CxDlgUIMxsZy4Bc\/JlIEzPQxEUSOsjTGJaq5LoKblCQMIn+3lXTP\/7okVF7OxX9T3\/tg8beK66Y67mbfxC5DDWrRvrdPsrlMoIwhOs4KOkm0jBE3SqjtdZCFsaoyn9el\/N+hGpIRU1QEKAqygYEjDHEcbwVRVocWRoBRIVt+5IAHdvP8jR947u\/eucXn77Zik7whXrqiu\/dNghcMAL84fqbe\/wrt+cUrxT8p2u6HOaguQpVNWUHNI9Fyit2XENEuY04S5CwDCzPxWMPNXah5Ck4S2BQQQU5It\/Oq1UzzfLk88So\/eZf3ze3HVRQJNbzd976jpFdo3++1m6VJ6b3ELft\/tsAi+f7yLNMRrhZnEDlQHejI4UNYtdHFqWoVqtgjCBNUkmChmHImykJIyAn4CITpjFAGQgUeE6IfsfmtuuxnCpve9c\/f\/ljBQFum+evOJALjMAFJ8CVxz734ZJp3qwoGhXrXILClJxCU0rgWQ6SKUAigr4QHD7cwEOUpcjlW3PQxIaaMxkN5lmIaqUEniaI\/B7XNQVQrbsyFvxW8xXvP\/5MzA3K+t7cnFhuFhHWD\/Hl98zNqSOXV19XaVT\/Iae0Vq7VoJs6Ap\/J0RbxRpH2CkFTQVxxECGLxLqbj9QPxSwkAttDpVoFz4A4SeRvyzC3CDCIAP4
+12-26 16:09:51.949  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543926, pluginId: LocalNotifications, methodName: checkPermissions
+12-26 16:09:51.949  2490  2490 V Capacitor: callback: 19543926, pluginId: LocalNotifications, methodName: checkPermissions, methodData: {}
+12-26 16:09:52.072  2490  2490 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+12-26 16:09:52.083  2490  2490 I Capacitor/Console: File:  - Line 323 - Msg: {"display":"granted"}
+12-26 16:09:52.083  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:09:52.131  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543927, pluginId: LocalNotifications, methodName: cancel
+12-26 16:09:52.133  2490  2490 V Capacitor: callback: 19543927, pluginId: LocalNotifications, methodName: cancel, methodData: {"notifications":[{"id":1},{"id":2},{"id":3}]}
+12-26 16:09:52.342  2490  2490 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+12-26 16:09:52.342  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:09:52.410  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543928, pluginId: LocalNotifications, methodName: schedule
+12-26 16:09:52.410  2490  2490 V Capacitor: callback: 19543928, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":2,"title":"Milo 🐾","body":"I miss you. Pop in?","schedule":{"at":"2026-12-27T19:00:00.000Z"},"smallIcon":"ic_stat_paw","isExactNotification":false},{"id":3,"title":"Milo 🐾","body":"I miss you. Pop in?","schedule":{"at":"2026-12-28T19:00:00.000Z"},"smallIcon":"ic_stat_paw","isExactNotification":false}]}
+12-26 16:09:53.105  2490  2490 I Capacitor/Console: File:  - Line 323 - Msg: {"notifications":[{"id":2},{"id":3}]}
+12-26 16:09:54.396  4189  4189 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:09:54.409  4189  4189 I AndroidRuntime: Using default boot image
+12-26 16:09:54.409  4189  4189 I AndroidRuntime: Leaving lock profiling enabled
+12-26 16:09:54.760  4189  4189 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 16:09:55.025  4189  4189 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 16:09:56.669  4189  4189 D AndroidRuntime: Shutting down VM
+12-26 16:09:56.962   636   718 I AppsFilter: interaction: PackageSetting{f00c89f uz.uyzo.petduo/10216} -> PackageSetting{ddc31af com.google.android.youtube/10152} BLOCKED
+12-26 16:09:56.962   636   718 I AppsFilter: interaction: PackageSetting{f00c89f uz.uyzo.petduo/10216} -> PackageSetting{db090ad com.google.android.apps.maps/10160} BLOCKED
+12-26 16:10:00.780  3749  4271 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@a5b2069
+12-26 16:10:00.800  4281  4281 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:10:00.845  4281  4281 I AndroidRuntime: Using default boot image
+12-26 16:10:00.859  4281  4281 I AndroidRuntime: Leaving lock profiling enabled
+12-26 16:10:01.254  4281  4281 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 16:10:01.435  4281  4281 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 16:10:02.518  3749  4271 I cn_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@9574464
+12-26 16:10:03.290  1288  1319 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[uz.uyzo.petduo], user=UserHandle{0}
+12-26 16:10:04.116  4281  4281 D AndroidRuntime: Shutting down VM
+12-26 16:10:05.529  2490  2490 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-26 16:10:05.617  2490  2490 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19543929, pluginId: PetWidget, methodName: pin
+12-26 16:10:05.618  2490  2490 V Capacitor: callback: 19543929, pluginId: PetWidget, methodName: pin, methodData: {}
+12-26 16:10:06.076  2490  2490 I Capacitor/Console: File:  - Line 323 - Msg: {"ok":true}
+12-26 16:10:06.081  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-26 16:10:06.081  2490  2490 D Capacitor/AppPlugin: No listeners found for event pause
+12-26 16:10:06.082  2490  2490 D Capacitor: App paused
+12-26 16:10:06.162  1288  1288 D b/267448330: provider: ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.PetWidget}, paddedSizes: [172.19048x224.0, 172.19048x224.0, 307.8095x135.61905, 307.8095x135.61905], getMinMaxSizes: Rect(172, 135 - 307, 224)
+12-26 16:10:09.886  4413  4413 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 16:10:09.913  4413  4413 I AndroidRuntime: Using default boot image
+12-26 16:10:09.914  4413  4413 I AndroidRuntime: Leaving lock profiling enabled
+12-26 16:10:10.288  4413  4413 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 16:10:10.414  4413  4413 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 16:10:11.540  4413  4413 D AndroidRuntime: Shutting down VM
+12-26 16:10:12.293   636   718 I AppsFilter: interaction: PackageSetting{f00c89f uz.uyzo.petduo/10216} -> PackageSetting{2f3eaae com.google.android.as/10144} BLOCKED
+12-26 16:10:12.353  4370  4412 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using class loader ns clns-12 (caller=/data/app/~~tZ0HSng1nBC3NqRIn2VRTQ==/com.google.android.webview-hrqvE0E6LeGzxvHMOoTh4g==/WebViewGoogle.apk): ok
+12-26 16:10:12.565   636  2250 I AppWidgetServiceImpl: Bound widget 2 to provider ProviderId{user:0, app:10216, cmp:ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.PetWidget}}
+12-26 16:10:12.807  4370  4474 I chromium: [1226/161012.605177:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-26 16:10:12.810  4370  4474 I chromium: [1226/161012.810057:INFO:variations_seed_loader.cc(67)] Failed to open file for reading.: No such file or directory (2)
+12-26 16:10:12.967   636   684 V WindowManager:         {WCT{RemoteToken{6a87c02 Task{8bcd142 #8 type=standard A=10216:uz.uyzo.petduo}}} m=CHANGE f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0xf98e960 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-26 16:10:12.987  2490  2490 D Capacitor/AppPlugin: Firing change: true
+12-26 16:10:12.987  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-26 16:10:12.987  2490  2490 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-26 16:10:12.987  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event resume
+12-26 16:10:12.987  2490  2490 D Capacitor/AppPlugin: No listeners found for event resume
+12-26 16:10:12.987  2490  2490 D Capacitor: App resumed
+12-26 16:10:13.307   636   782 I ImeTracker: uz.uyzo.petduo:fd498282: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 16:10:13.336  1546  1546 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=uz.uyzo.petduo, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-26 16:10:13.360   636  1998 W PackageConfigPersister: App-specific configuration not found for packageName: uz.uyzo.petduo and userId: 0
+12-26 16:10:13.490   636   960 D AppWidgetServiceImpl: Trying to notify widget update for package uz.uyzo.petduo with widget id: 2
+12-26 16:10:13.490  2490  2490 I ImeTracker: uz.uyzo.petduo:fd498282: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 16:10:13.634   636   694 I ActivityManager: Start proc 4491:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.google.android.googlequicksearchbox/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 16:10:13.859  4491  4491 I cr_WebViewApkApp: version=133.0.6943.137 (694313738) minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-26 16:10:14.820  4370  4412 W chbox:googleapp: Long monitor contention with owner main (4370) at void WV.tZ.run()(chromium-TrichromeWebViewGoogle6432.aab-stable-694313738:14) waiters=1 in java.lang.reflect.InvocationHandler WV.oS.getStatics() for 1.931s
+12-26 16:10:15.503  4370  4543 W chromium: [WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+12-26 16:10:15.610  4491  4514 W chromium: [WARNING:runtime_features.cc(560)] Fenced frames cannot be enabled in this configuration. Use --enable-features=FencedFrames instead.
+12-26 16:10:15.610  4491  4514 W chromium: [WARNING:runtime_features.cc(585)] Topics cannot be enabled in this configuration. Use --enable-features=BrowsingTopics in addition.
+12-26 16:10:15.610  4491  4514 W chromium: [WARNING:runtime_features.cc(606)] SharedStorage cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI in addition.
+12-26 16:10:15.765  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-26 16:10:15.766  2490  2490 D Capacitor/AppPlugin: No listeners found for event pause
+12-26 16:10:15.766  2490  2490 D Capacitor: App paused
+12-26 16:10:16.769   636   684 V WindowManager:         {WCT{RemoteToken{6a87c02 Task{8bcd142 #8 type=standard A=10216:uz.uyzo.petduo}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xf98e960 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-26 16:10:17.857   636  2106 D CoreBackPreview: Window{8de36c9 u0 uz.uyzo.petduo/uz.uyzo.petduo.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@67f9e89, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-26 16:10:17.939  2490  2490 D Capacitor/AppPlugin: Firing change: false
+12-26 16:10:17.939  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-26 16:10:17.939  2490  2490 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-26 16:10:17.943  2490  2490 D Capacitor: App stopped
+12-26 16:10:17.944  2490  2490 D Capacitor: Saving instance state!
+12-26 16:10:18.348  1288  1319 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[uz.uyzo.petduo], user=UserHandle{0}
+12-26 16:10:19.382  4370  4615 W chromium: [1226/161019.382769:WARNING:components/cronet/url_request_context_config.cc:769] Unrecognized Cronet experimental option "enable_telemetry" with params "true
+12-26 16:10:19.382  4370  4615 W chromium: 
+12-26 16:10:21.825  1288  1319 D ItemInstallQueue: Adding PendingInstallShortcutInfo to queue. Attached info: ItemInfo(id=-1 type=WIDGET container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@7bc6f targetComponent=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.PetWidget} screen=-1 cell(-1,-1) span(2,2) minSpan(2,2) rank=0 user=UserHandle{0} title=null providerName=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.PetWidget} appWidgetId=2)
+12-26 16:10:22.002  1288  1319 D AddWorkspaceItemsTask: } targetComponent=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.PetWidget} screen=1 cell(0,0) span(2,2) minSpan(2,2) rank=0 user=UserHandle{0} title=null providerName=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.PetWidget} appWidgetId=2)
+12-26 16:10:22.310   636  1101 E AppOps  : attributionTag  not declared in manifest of uz.uyzo.petduo
+12-26 16:10:22.311   636  1101 E AppOps  : attributionTag  not declared in manifest of uz.uyzo.petduo
+12-26 16:10:22.328   636  1962 I AS.AudioService: AudioHardening background playback would be muted for uz.uyzo.petduo (10216), level: partial
+12-26 16:10:23.981   636  2249 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=petduo://j/... flg=0x10000000 xflg=0x4 cmp=uz.uyzo.petduo/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+12-26 16:10:23.992   636  2254 E AppOps  : attributionTag  not declared in manifest of uz.uyzo.petduo
+12-26 16:10:23.993   636  1962 E AppOps  : attributionTag  not declared in manifest of uz.uyzo.petduo
+12-26 16:10:23.994  2490  2490 D Capacitor: App restarted
+12-26 16:10:23.995  2490  2490 D Capacitor: App started
+12-26 16:10:23.996  1017  1100 V WindowManagerShell: Transition requested (#15): android.os.BinderProxy@ba02002 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=uz.uyzo.petduo/.MainActivity } baseActivity=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.MainActivity} topActivity=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.MainActivity} origActivity=null realActivity=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.MainActivity} numActivities=1 lastActiveTime=123914 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7a6d13} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{10e6b50 uz.uyzo.petduo.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 15 }
+12-26 16:10:24.000  1017  1100 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.MainActivity}, wasVisible=false
+12-26 16:10:24.001   636  2250 D CoreBackPreview: Window{8de36c9 u0 uz.uyzo.petduo/uz.uyzo.petduo.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2251ec5, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-26 16:10:24.009  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event appUrlOpen
+12-26 16:10:24.009  2490  2490 D Capacitor/AppPlugin: Firing change: true
+12-26 16:10:24.009  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-26 16:10:24.009  2490  2490 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-26 16:10:24.009  2490  2490 V Capacitor/AppPlugin: Notifying listeners for event resume
+12-26 16:10:24.009  2490  2490 D Capacitor/AppPlugin: No listeners found for event resume
+12-26 16:10:24.009  2490  2490 D Capacitor: App resumed
+12-26 16:10:24.286  2490  2490 I Capacitor/Console: File:  - Line 323 - Msg: {"url":"petduo://j/ABCD2345"}
+12-26 16:10:24.386  2490  2490 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=uz.uyzo.petduo.MainActivity@a3e98d9, of which baseContext=androidx.appcompat.view.ContextThemeWrapper@ea71540, of which baseContext=android.app.ContextImpl@51dbc79
+12-26 16:10:24.547   636   782 I ImeTracker: uz.uyzo.petduo:b108aba4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-26 16:10:24.568  2490  2490 I ImeTracker: uz.uyzo.petduo:b108aba4: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-26 16:10:24.654  1546  1546 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=uz.uyzo.petduo, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=12000000, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-26 16:10:24.667   636  1746 W PackageConfigPersister: App-specific configuration not found for packageName: uz.uyzo.petduo and userId: 0
+12-26 16:10:24.669   636   684 V WindowManager: Sent Transition (#15) createdAt=12-26 16:10:23.957 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=uz.uyzo.petduo/.MainActivity } baseActivity=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.MainActivity} topActivity=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.MainActivity} origActivity=null realActivity=ComponentInfo{uz.uyzo.petduo/uz.uyzo.petduo.MainActivity} numActivities=1 lastActiveTime=123914 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6a87c02 Task{8bcd142 #8 type=standard A=10216:uz.uyzo.petduo}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{655372b uz.uyzo.petduo.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 15 }
+12-26 16:10:24.689   636   684 V WindowManager:         {WCT{RemoteToken{6a87c02 Task{8bcd142 #8 type=standard A=10216:uz.uyzo.petduo}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0xf98e960 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-26 16:10:25.996  2490  2675 D Capacitor: Handling local request: https://localhost/pets/dog-golden.webp
+12-26 16:10:26.002  2490  2674 D Capacitor: Handling local request: https://localhost/rooms/garden-day.webp
+12-26 16:10:27.056   636  1744 E AppOps  : attributionTag  not declared in manifest of uz.uyzo.petduo
+12-26 16:10:27.057   636  1746 E AppOps  : attributionTag  not declared in manifest of uz.uyzo.petduo
+12-26 16:10:29.052   636   718 I AppsFilter: interaction: PackageSetting{f00c89f uz.uyzo.petduo/10216} -> PackageSetting{c7eee4d com.google.android.as/10144} BLOCKED
+12-26 16:10:29.052   636   718 I AppsFilter: interaction: PackageSetting{f00c89f uz.uyzo.petduo/10216} -> PackageSetting{b351d02 com.google.android.photopicker/10212} BLOCKED
