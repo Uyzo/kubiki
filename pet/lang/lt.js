@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Poros",
  "Открой все одинаковые карточки": "Surask visas vienodas korteles",
  "Во что играем?": "Ką žaisime?",
+ "Мячик": "Kamuoliukas",
  "Рекорд": "Rekordas",
  "Новый рекорд!": "Naujas rekordas!",
  "Отлично сыграли!": "Puikiai sužaista!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Ačiū! Žinutė išsiųsta 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Atsiliepimai netrukus veiks – pabandyk kiek vėliau.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Šiandien užteks – ačiū! Tęsime rytoj.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Nepavyko išsiųsti: patikrink internetą ir bandyk dar kartą."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Nepavyko išsiųsti: patikrink internetą ir bandyk dar kartą.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

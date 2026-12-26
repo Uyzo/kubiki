@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Magkapares",
  "Открой все одинаковые карточки": "Hanapin ang lahat ng magkaparehong card",
  "Во что играем?": "Ano'ng lalaruin natin?",
+ "Мячик": "Bola",
  "Рекорд": "Record",
  "Новый рекорд!": "Bagong record!",
  "Отлично сыграли!": "Ang galing mo!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Salamat! Naipadala ang mensahe 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Gagana na ang feedback sa lalong madaling panahon — subukan ulit mamaya.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Tama na para ngayong araw — salamat! Ituloy natin bukas.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Hindi naipadala: tingnan ang internet mo at subukan ulit."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Hindi naipadala: tingnan ang internet mo at subukan ulit.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

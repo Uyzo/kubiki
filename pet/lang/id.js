@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Kartu Kembar",
  "Открой все одинаковые карточки": "Temukan semua kartu yang sama",
  "Во что играем?": "Mau main apa?",
+ "Мячик": "Bola",
  "Рекорд": "Rekor",
  "Новый рекорд!": "Rekor baru!",
  "Отлично сыграли!": "Mainmu keren!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Terima kasih! Pesan terkirim 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Fitur masukan segera aktif — coba sebentar lagi.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Cukup untuk hari ini — terima kasih! Lanjut besok, ya.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Gagal mengirim: cek internetmu dan coba lagi."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Gagal mengirim: cek internetmu dan coba lagi.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Párok",
  "Открой все одинаковые карточки": "Találd meg az összes egyforma kártyát",
  "Во что играем?": "Mit játsszunk?",
+ "Мячик": "Labda",
  "Рекорд": "Rekord",
  "Новый рекорд!": "Új rekord!",
  "Отлично сыграли!": "Szép játék volt!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Köszönöm! Üzenet elküldve 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "A visszajelzés hamarosan működik — próbáld kicsit később.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Mára elég — köszönöm! Holnap folytatjuk.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Nem sikerült elküldeni: ellenőrizd az internetet, és próbáld újra."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Nem sikerült elküldeni: ellenőrizd az internetet, és próbáld újra.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

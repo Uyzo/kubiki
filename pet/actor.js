@@ -1,0 +1,273 @@
+// Petwo: живой зверь в комнате. Кадры — actor/<зверь-окрас>/ (собирает pet-app/scripts/pack-clips.py), поведение — ниже.
+// Клип всегда начинается и кончается в ключевой позе (SIT, STAND, STANDR, WALK, WALKR, EAT, SLEEP), поэтому любые дела — это путь по клипам.
+// Шаги не скользят: сдвиг в каждом кадре задан аниматором (dx, step), поэтому к цели кошка приходит за целое число циклов, а миска стоит там, куда она пришла.
+// Кадры лежат сжатыми в памяти (Blob) и раскодируются на несколько шагов вперёд; готовых картинок хранится немного.
+(function (root) {
+  'use strict';
+  const FPS = 15, STEP = 1000 / FPS, LOOK = 8, NEAR = 26, FADE = 3; // NEAR — отличие от ключевой позы, при котором клип можно оборвать; FADE — длина смягчения стыка в кадрах
+  const PACKS = { 'cat-ginger': 'actor/cat-ginger' };
+  const REACH = 324; // вылет стоящего зверя в стороны от корня
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v, rnd = (a, b) => a + Math.random() * (b - a), ease = t => t * t * (3 - 2 * t);
+  const BUDGET = (navigator.deviceMemory || 4) <= 3 ? 14e6 : (navigator.deviceMemory || 4) >= 6 ? 44e6 : 28e6; // байт на раскодированные кадры
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
+  const pic = src => { const i = new Image(); i.src = src; return i };
+
+  // ---------- набор кадров: индекс, куски файлов, раскодированные картинки ----------
+  let bad = !root.createImageBitmap;
+  function Pack(dir, ok, fail) {
+    const p = this; p.dir = dir; p.ix = null; p.blob = {}; p.map = new Map(); p.bytes = 0; p.fly = 0; p.mark = 0; p.stat = { dec: 0, ms: 0, max: 0, slow: 0, peak: 0 };
+    const get = (u, as) => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r[as]() });
+    const part = (g, n) => get(dir + '/' + g + '.bin?v=' + p.ix.groups[g].v, 'blob').then(b => { p.blob[g] = b }).catch(e => { if (n > 3) throw e; return new Promise(r => setTimeout(r, 1500 * n)).then(() => part(g, n + 1)) });
+    get(dir + '/index.json', 'json').then(ix => { p.ix = ix; const gs = Object.keys(ix.groups); return part(gs[0], 1).then(() => { ok(p); return gs.slice(1).reduce((q, g) => q.then(() => part(g, 1).catch(() => {})), Promise.resolve()) }) }).catch(() => fail());
+  }
+  Pack.prototype = {
+    has(c) { const e = this.ix.clips[c]; return !!e && !!this.blob[e.g] },
+    key(c, i) { return i < 0 ? c + '/s' : c + '/' + this.ix.clips[c].s[i] },
+    get(c, i) { const e = this.map.get(this.key(c, i)); return e && e.img ? e : null },
+    want(c, i) { // начать раскодирование, если ещё не начато; true — картинка есть или уже в работе
+      const k = this.key(c, i), old = this.map.get(k); if (old) { old.mark = this.mark; return true } if (this.fly >= 3 || !this.has(c)) return false;
+      const C = this.ix.clips[c], f = i < 0 ? [C.sh.o, C.sh.l] : C.f[C.s[i]], b = this.blob[C.g].slice(f[0], f[0] + f[1], 'image/webp'), e = { img: null, x: f[2] || 0, y: f[3] || 0, w: 0, h: 0, mark: this.mark, pin: 0 }, t = performance.now(); this.map.set(k, e); this.fly++;
+      const done = img => { this.fly--; e.img = img; e.w = img.width || img.naturalWidth; e.h = img.height || img.naturalHeight; this.bytes += e.w * e.h * 4; const s = this.stat, d = performance.now() - t; s.dec++; s.ms += d; s.max = Math.max(s.max, d); s.peak = Math.max(s.peak, this.bytes); if (d > 60) s.slow++; if (this.wake) this.wake() };
+      const byImg = () => new Promise((r, j) => { const u = URL.createObjectURL(b), im = new Image(); im.onload = () => { URL.revokeObjectURL(u); r(im) }; im.onerror = () => { URL.revokeObjectURL(u); j(new Error('img')) }; im.src = u });
+      (bad ? byImg() : root.createImageBitmap(b).catch(() => { bad = true; return byImg() })).then(done, () => { this.fly--; this.map.delete(k) });
+      return true;
+    },
+    trim() { if (this.bytes <= BUDGET) return; for (const [k, e] of this.map) { if (!e.img || e.pin || e.mark >= this.mark - 1) continue; this.bytes -= e.w * e.h * 4; if (e.img.close) e.img.close(); this.map.delete(k); if (this.bytes <= BUDGET) return } },
+    used(c, i) { const k = this.key(c, i), e = this.map.get(k); if (e) { this.map.delete(k); this.map.set(k, e) } } // свежее — в конец очереди на выброс
+  };
+
+  const low = i => { if (i._l) return i._l; const c = i._l = mk(i.width, i.height), x = c.getContext('2d'); x.drawImage(i, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(110,84,92,.20)'; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'destination-out'; const g = x.createLinearGradient(0, TH * .55, 0, TH); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height); return c }; // ворс в тени вещи, снизу сходит на нет
+  // та же вещь в ночном свете
+  const night = i => { if (i._n) return i._n; const w = i.naturalWidth || i.width, h = i.naturalHeight || i.height, c = i._n = mk(w, h), x = c.getContext('2d'); x.drawImage(i, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(38,34,104,.42)'; x.fillRect(0, 0, w, h); return c };
+  // ---------- миска, мячик, пузыри: картинки ----------
+  let bowlI, ballI, dotI, bubI, mudI, bitI, foodI; const tufts = {}, TW = 26, TH = 24, FOODS = ['berry', 'soup', 'pear', 'melon', 'donut', 'cake', 'ice', 'sushi'];
+  const hash = k => { k = Math.imul(k ^ 0x5bd1e995, 0x27d4eb2d); return ((k ^ (k >>> 15)) >>> 0) / 4294967296 };
+  function tuft(cs) { // ворс ковра или трава: 8 пучков в ряд
+    const id = cs.join(); if (tufts[id]) return tufts[id]; const c = tufts[id] = mk(TW * 8, TH), x = c.getContext('2d'); let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 8; k++) for (let i = 0; i < 9; i++) { const bx = k * TW + 6 + r() * 14, h = 8 + r() * 11, l = (r() - .5) * 9, w = 1.6 + r() * 1.8; x.fillStyle = cs[r() * cs.length | 0]; x.globalAlpha = .75 + r() * .25; x.beginPath(); x.moveTo(bx - w, TH); x.quadraticCurveTo(bx - w * .8 + l * .3, TH - h * .6, bx + l, TH - h); x.quadraticCurveTo(bx + w * .9 + l * .3, TH - h * .5, bx + w, TH); x.fill() } return c;
+  }
+  function art() {
+    if (bowlI) return; bowlI = pic('props/bowl.webp'); bitI = pic('props/bits.webp'); foodI = pic('props/food.webp'); ballI = pic('props/ball.webp');
+    dotI = mk(128, 32); let x = dotI.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(58,38,84,.62)'); g.addColorStop(.55, 'rgba(58,38,84,.34)'); g.addColorStop(1, 'rgba(58,38,84,0)'); x.setTransform(1, 0, 0, .25, 0, 0); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    bubI = mk(96, 96); x = bubI.getContext('2d'); g = x.createRadialGradient(48, 48, 20, 48, 48, 46); g.addColorStop(0, 'rgba(255,255,255,.16)'); g.addColorStop(.72, 'rgba(196,226,255,.42)'); g.addColorStop(.93, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(190,205,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 96, 96); x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 6; x.beginPath(); x.arc(48, 48, 32, 3.5, 4.5); x.stroke(); x.strokeStyle = 'rgba(255,196,226,.55)'; x.lineWidth = 4; x.beginPath(); x.arc(48, 48, 36, .2, 1.3); x.stroke();
+    mudI = mk(384, 320); x = mudI.getContext('2d'); x.lineCap = 'round'; let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; // грязь мазками: лапы и живот
+    for (let i = 0; i < 780; i++) { const q = Math.pow(r(), 1.7), px = r() * 384, py = 300 - q * 118, a = 1.35 + (r() - .5) * .8, l = 5 + r() * 13; x.strokeStyle = ['#6b4527', '#5b3a26', '#7d5636', '#4a3040'][i & 3]; x.globalAlpha = (.62 - q * .5) * (.5 + r() * .5); x.lineWidth = 2 + r() * 5; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke() }
+  }
+
+  // ---------- актёр ----------
+  // on: {ready(), fail(), move(x, top), z(вкл, x, y), sound(имя)}
+  function Actor(host, before, on) {
+    const a = this; a.on = on; a.cv = mk(2, 2); a.cv.className = 'actor'; a.cv.style.display = 'none'; host.insertBefore(a.cv, before); a.cx = a.cv.getContext('2d'); a.buf = null; a.live = false; a.paused = false; a.id = null; a.pack = null; a.key = '';
+    a.W = a.H = a.floor = 0; a.tall = 200; a.st = {}; a.q = []; a.cur = null; a.f = 0; a.acc = 0; a.last = 0; a.x = 0; a.y = 0; a.pose = 'SIT'; a.tail = { pose: 'SIT', x: 0, y: 0 }; a.pr = 0; a.cut = -1; a.dir = 1; a.old = null; a.fade = 0; a.ent = null; a.box = [0, 0, 1, 1]; a.bowl = null; a.ball = null; a.bub = []; a.abort = null; a.hold = false; a.t = 0; a.nap = false; a.zz = false; a.lastWalk = 0; a.stalls = 0; a.steps = 0;
+    a.tick = a.tick.bind(a); a.arm = a.arm.bind(a); document.addEventListener('visibilitychange', () => { if (document.hidden) a.stop(); else { if (a.live && a.gone && performance.now() - a.gone > 90000) a.hello(); a.go_() } });
+  }
+  Actor.has = (kind, coat) => !!PACKS[kind + '-' + coat];
+  Actor.prototype = {
+    // ---------- снаружи ----------
+    show(key, id) { // какой зверь на сцене; новый зверь приходит от края
+      art(); if (this.key !== key) { this.off(); this.key = key; this.id = id; const p = this.pack = new Pack(PACKS[key], () => { if (this.pack !== p) return; p.wake = () => { if (this.pack === p) this.pump() }; this.live = true; this.cv.style.display = ''; this.start(); this.on.ready() }, () => { if (this.pack === p) { this.off(); this.on.fail() } }) } else if (this.id !== id) { this.id = id; if (this.live) this.start() }
+    },
+    off() { this.stop(); if (this.pack) for (const e of this.pack.map.values()) if (e.img && e.img.close) e.img.close(); if (this.pack) this.pack.map.clear(); this.pack = null; this.key = ''; this.id = null; this.live = false; this.cur = null; this.ent = this.old = null; this.q.length = 0; this.bowl = this.ball = null; this.bub.length = 0; this.cv.style.display = 'none'; this.zed(false) },
+    layout(W, H, floor, tall) {
+      const k = Math.min(2.5, root.devicePixelRatio || 1); if (this.W === W && this.floor === floor && this.tall === tall && this.k === k && this.H === H) return; const old = this.W; this.k = k; this.top = Math.round(floor - tall * 1.55); const h = Math.round(tall * 1.55 + 54);
+      if (old && old !== W) { const d = (W - old) / 2; this.x += d; this.tail.x += d; const mv = i => { i.x0 += d; i.x1 += d; if (i.px) i.px = i.px.map(v => v + d) }; if (this.cur) mv(this.cur); this.q.forEach(mv); if (this.bowl) this.bowl.x += d; if (this.ball) { this.ball.x += d; this.ball.p = null } }
+      this.W = W; this.H = H; this.floor = floor; this.tall = tall; this.cv.width = Math.round(W * k); this.cv.height = Math.round(h * k); this.cv.style.top = this.top + 'px'; this.cv.style.width = W + 'px'; this.cv.style.height = h + 'px'; this.cx.imageSmoothingQuality = 'high'; this.moved = true; if (this.ent) { this.compose(0); this.tell() }
+    },
+    set(s) { // {sleep, sad, tired, night, dirty}
+      const o = this.st, tint = o.night !== s.night || Math.abs((o.dirty || 0) - s.dirty) > .04 || o.dusk !== s.dusk; this.st = s; if (!this.live) return; if (tint) { this.paint(); this.moved = true; this.go_() }
+      if (s.sleep && !o.sleep) this.plan(4, () => { this.go('SLEEP') }); else if (!s.sleep && o.sleep) this.plan(3, () => { this.go('SIT'); this.add('happy', { beg: () => { this.on.sound('chirp'); if (this.on.hi) this.on.hi() } }) });
+      else if (!!s.sad !== !!o.sad && !this.pr && !s.sleep) this.plan(0, () => {});
+    },
+    pause(v) { this.paused = v; if (v) this.stop(); else this.go_() },
+    rect() { const r = this.cv.getBoundingClientRect(), b = this.box, s = this.sc(this.y), x = r.left + this.x + (b[0] - 384) * s, y = r.top + this.floor + this.y - this.top + (b[1] - 590) * s; return { left: x, top: y, width: b[2] * s, height: b[3] * s, right: x + b[2] * s, bottom: y + b[3] * s } },
+    hit(cx, cy) { // во что попал палец
+      const r = this.rect(), b = this.ball; if (b) { const q = this.cv.getBoundingClientRect(), R = this.br(); if (Math.hypot(cx - q.left - b.x, cy - (q.top + this.floor + b.y - this.top - R - b.h)) < Math.max(26, R * 1.5)) return 'ball' }
+      if (cx > r.left + r.width * .08 && cx < r.right - r.width * .1 && cy > r.top + r.height * .03 && cy < r.bottom + 6) return 'pet'; return cy > this.cv.getBoundingClientRect().top + this.floor - this.top - 60 ? 'floor' : null;
+    },
+    happy() { if (this.cur && this.cur.c === 'happy' && this.f < 26) return; this.plan(1, () => { this.go('SIT'); this.add('happy') }) },
+    hello() { this.plan(1, () => { this.go('SIT'); this.add('hello', { beg: () => this.on.sound('chirp') }) }) },
+    busy() { return this.pr >= 3 },
+
+    // еда: миска стоит так, чтобы после целого числа шагов морда была ровно над ней
+    feed(o) { // o: {bite(), done()}; ответ — куда лететь угощению (координаты экрана)
+      if (!this.live) return null; const at = () => { const q = this.cv.getBoundingClientRect(), b = this.bowl; return { x: q.left + b.x, y: q.top + this.floor + b.y - this.top - 20 * this.sc(b.y) * 2 } };
+      if (this.bowl && !this.bowl.out && this.cur && (this.cur.c === 'eat' || this.cur.c === 'eatin')) { let n = 0; for (const i of this.q) if (i.c === 'eat') n++; const b = this.bowl; b.loops = n + 2; b.eaten = 0; b.ft = 0; b.food = o.food; const c0 = this.cur, at0 = { x0: c0.x1, x1: c0.x1, y0: c0.y1, y1: c0.y1 }, i0 = this.q.findIndex(i => i.c !== 'eat' && i.c !== 'eatin'); this.q.splice(i0 < 0 ? this.q.length : i0, 0, this.item('eat', at0), this.item('eat', at0)); this.eats(); if (o.bite) o.bite(); if (o.done) this.fed = o.done; return at() } // добавка
+      const ok = this.plan(3, () => {
+        const s = this.sc(0), BX = 147 - 384, l = this.lim((180 / 2 - BX) * s + 3); // миска 180 точек шириной должна поместиться целиком
+        this.go('STAND'); const t = this.near(l[0], l[0], l[1]); if (t != null) this.walk(t, 0); this.go('STAND'); const x = this.tail.x, n = 3 + (Math.random() < .4);
+        this.bowl = { x: x + BX * s, y: 3 * s, lvl: 0, want: 0, a: 0, t: 0, loops: n, eaten: 0, out: 0, food: o.food, ft: -.42 }; this.fed = o.done; this.go('EAT');
+        for (let i = 0; i < n; i++) this.add('eat', i ? {} : { beg: () => { if (o.bite) o.bite() } }); this.eats();
+        this.add('eatout', { end: () => { const f = this.fed; this.fed = null; if (f) f() } }); const h = this.near(this.home(), l[0], l[1], 1);
+        if (h != null) this.walk(h, 0, { beg: () => this.clear() }); const q = this.q.length; this.go('SIT'); if (h == null) this.q[q].beg = () => this.clear(); this.add('happy', { beg: () => { if (o.glad) o.glad() } });
+      }, () => { const f = this.fed; this.fed = null; this.clear(); if (f) f() }); return ok ? at() : null;
+    },
+    eats() { const all = [this.cur].concat(this.q); for (const i of all) if (i && i.c === 'eat') i.on = f => { const b = this.bowl; if (!b) return; if (f % 8 === 3) this.on.sound('munch'); if (f > 2) { b.eaten += 1 / (24 * .88); if (b.ft < 1.4) return; b.want = Math.max(0, 4 * (1 - b.eaten / Math.max(1, b.loops))) } } },
+    clear() { if (this.bowl) this.bowl.out = 1 },
+
+    // мячик: вкатывается, кошка бьёт лапой, потом прыгает; удары — на кадрах, где лапа дальше всего
+    play(o) {
+      if (!this.live) return false; o = o || {}; let done = 0; const fin = () => { if (!done) { done = 1; if (o.done) o.done() } };
+      return this.plan(o.pr == null ? 3 : o.pr, () => {
+        const l = this.lim(376 * this.sc(0)), t = this.near(this.home(), l[0], l[1]), X0 = this.tail.x; if (t != null && (X0 < l[0] || X0 > l[1])) this.walk(t, 0); this.go('SIT');
+        const X = this.tail.x, s = this.sc(0), R = this.br(), bat = this.clip('bat'), pn = this.clip('pounce'), H = bat.hit || [15, 26], G = pn.hit || [22, 28], at = v => X + (v - 384) * s, y = 3 * s, wait = 10, C = (pn.ball || [81])[0], B1 = at(194), B2 = at(153), Q = at(C - 4);
+        this.add('idle', { n: wait, beg: () => { const b = this.ball; if (!b) this.ball = { x: -R * 1.6, y, h: 0, a: 0, p: null, sp: 0 }; this.ball.front = 1; this.roll([this.ball.x, B1], y, (wait + H[0] - 3) / FPS, 0) } });
+        this.add('bat', { on: f => {
+          if (f === H[0]) { this.on.sound('pop'); this.roll([B1, B2 - 5 * s, B2], y, (H[1] - H[0] - 2) / FPS, 14 * s) }
+          if (f === H[1]) { this.on.sound('pop'); this.ball.front = 0; this.roll([B2, Q - 26 * s, Q], y + 12 * s, 1.5, 46 * s) } } });
+        this.go('STAND'); this.add('pounce', { on: f => { if (f === G[0]) { this.on.sound('hop'); fin(); this.ball.sq = 1 } if (f === G[1]) { this.on.sound('pop'); this.roll([Q, Math.min(Q - R, this.W * .09)], -this.tall * .2, 1.7, 20 * s) } } });
+        this.go('SIT'); this.add('happy');
+      }, () => { fin(); const b = this.ball; if (b) { b.front = 0; this.roll([b.x, this.W * .09], -this.tall * .2, 1.4, 0) } });
+    },
+    // мытьё: пока трут губкой — сидит; потом сама умывается в пузырях
+    soap(on) { this.hold = on; if (on) this.plan(3, () => { this.go('SIT') }); else if (this.pr === 3) this.pr = 0 },
+    rub() { if (this.hold && this.cur && this.cur.c === 'idle' && !this.q.length) { this.cutNow(); this.reset(); this.add('happy') } },
+    wash(o) { this.hold = false; return this.plan(3, () => { this.go('SIT'); this.add('wash', { beg: () => { this.foam = 1; this.on.sound('splash') }, on: f => { if (f % 4 === 0 && f < 46) this.bubble() }, end: o && o.done }); this.add('happy') }) },
+    bubble() { if (this.bub.length > 22) return; const r = this.box, s = this.sc(this.y); this.bub.push({ x: this.x + (r[0] - 384 + rnd(.12, .8) * r[2]) * s, y: this.floor + this.y + (r[1] - 590 + rnd(.35, .9) * r[3]) * s, r: this.tall * rnd(.035, .1), v: rnd(24, 46), w: rnd(0, 6), t: 0, l: rnd(1.6, 2.8) }) },
+    stroll(x) { // позвали пальцем: подходит ближе, а если уже рядом — смотрит
+      if (this.pr || this.st.sleep || this.st.sad) return; this.plan(1, () => { this.go('SIT'); const l = this.lim(), t = this.near(x, l[0], l[1], 1); if (t == null) return void this.add('look'); this.lastWalk = performance.now(); this.walk(t, 0); this.go('SIT') });
+    },
+
+    // ---------- размеры и пути ----------
+    home() { return Math.min(this.W * .54, this.lim()[1] - this.sc(0) * (this.len('go') + this.len('stop'))) }, br() { return 33 * this.tall / this.pack.ix.tall },
+    sc(y) { return this.tall / this.pack.ix.tall * (1 + clamp(y / this.tall * .42, -.08, .05)) }, // дальше — чуть меньше
+    clip(c) { return this.pack.ix.clips[c] },
+    len(c) { const C = this.clip(c); return !C ? 0 : C.dx ? C.dx[C.dx.length - 1] : (C.step || 0) * C.n }, // путь клипа в точках кадра
+    lim(l) { const m = REACH * this.sc(0) + 3; return [Math.max(m, l || 0), this.W - m] }, // где зверь может стоять целиком на экране
+    item(c, o) {
+      const C = this.clip(c), T = this.tail, i = Object.assign({ c, n: C.n, x0: T.x, x1: T.x, y0: T.y, y1: T.y, rate: 1, pose: C.to, px: null, beg: null, on: null, end: null }, o);
+      if (C.dx || C.step) { const dir = /R$/.test(C.from) ? 1 : -1, p = i.px = [i.x0]; for (let k = 0; k < i.n; k++) p.push(p[k] + dir * (C.dx ? C.dx[k + 1] - C.dx[k] : C.step) * this.sc(i.y0 + (i.y1 - i.y0) * k / i.n)); i.x1 = p[i.n] } return i;
+    },
+    add(c, o) { if (!this.clip(c)) return; const i = this.item(c, o || {}); this.q.push(i); this.tail.pose = i.pose; this.tail.x = i.x1; this.tail.y = i.y1; return i },
+    go(pose) { // кратчайший путь до позы по переходам
+      const cl = this.pack.ix.clips, from = this.tail.pose; if (from === pose) return; const seen = { [from]: [] }, line = [from];
+      while (line.length) { const p = line.shift(); if (p === pose) break; for (const c in cl) if (cl[c].from === p && cl[c].to !== p && !seen[cl[c].to]) { seen[cl[c].to] = seen[p].concat(c); line.push(cl[c].to) } }
+      (seen[pose] || []).forEach(c => this.add(c));
+    },
+    spots(lo, hi, y) { // куда можно прийти целым числом шагов: [x, циклов]
+      const T = this.tail, s = this.sc(((y || 0) + T.y) / 2), r = []; for (const d of [-1, 1]) for (let n = 0; n < 9; n++) { const x = T.x + d * s * (this.len('go') + this.len('stop') + n * this.len('walk2')); if (x >= lo - .5 && x <= hi + .5) r.push([x, n]) } return r;
+    },
+    near(goal, lo, hi, far) { // лучшая точка у цели; null — отсюда лучше не ходить; far — охотнее идти подальше
+      const x = this.tail.x, ok = x >= lo && x <= hi, r = this.spots(lo, hi).map(q => [Math.abs(q[0] - goal) - (q[1] && far ? this.tall * .3 : 0), q[0]]).sort((a, b) => a[0] - b[0])[0]; return r && (!ok || r[0] < Math.abs(x - goal) - this.tall * .08) ? r[1] : null;
+    },
+    walk(x, y, o) { // встать, шагнуть, целое число циклов, остановиться; возвращает, куда пришли
+      const right = x > this.tail.x, r = right ? 'r' : '', on = this.tail.pose === (right ? 'WALKR' : 'WALK'); if (!on) this.go(right ? 'STANDR' : 'STAND'); const x0 = this.tail.x, y0 = this.tail.y, a = on ? 0 : this.len('go'), b = this.len('stop'), c = this.len('walk2'), n = Math.max(0, Math.round((Math.abs(x - x0) / this.sc((y0 + y) / 2) - a - b) / c)), all = a + b + n * c; let at = 0;
+      const leg = (k, l) => { this.add(k + r, Object.assign({ y0: y0 + (y - y0) * at / all, y1: y0 + (y - y0) * (at + l) / all }, at ? null : o)); at += l }; if (!on) leg('go', a); for (let i = 0; i < n; i++) leg('walk2', c); leg('stop', b); return this.tail.x;
+    },
+    rest() { this.add(Math.random() < .5 ? 'idle' : 'idle2') },
+
+    // ---------- решения ----------
+    start() { // выход на сцену
+      this.q.length = 0; this.bowl = null; this.bub.length = 0; this.ball = null; this.cur = null; this.old = null; this.pr = 0; this.hold = false; this.nap = false; this.fed = null; this.abort = null; this.tail = { pose: 'SIT', x: this.home(), y: 0 }; this.x = this.home(); this.y = 0;
+      if (this.st.sleep) { this.pose = this.tail.pose = 'SLEEP'; this.go_(); return }
+      const s = this.sc(0), to = Math.random() < .5 ? this.home() : this.lim()[1], n = Math.ceil((this.W - to + (REACH - 60) * s) / (this.len('walk2') * s)); this.pose = this.tail.pose = 'WALK'; this.tail.x = this.x = to + (n * this.len('walk2') + this.len('stop')) * s; this.pr = 1;
+      this.walk(to, 0); const q = this.q, seen = v => v - REACH * s < this.W + 3; while (q[0].c === 'walk2' && !seen(q[0].px[q[0].n])) q.shift(); if (q[0].px) { q[0].f0 = Math.max(0, q[0].px.findIndex(seen)); this.x = q[0].px[q[0].f0] } this.go('SIT'); this.add('hello', { beg: () => { this.on.sound('chirp'); if (this.on.hi) this.on.hi() } }); this.lastWalk = performance.now(); this.go_();
+    },
+    plan(pr, fn, abort) { // новое дело вместо нынешнего, если оно не важнее
+      if (!this.live || this.pr > pr) return false; const ab = this.abort; this.abort = null; if (ab) ab(); if (this.nap && pr) this.nap = false; this.cutNow(); this.reset(); this.pr = pr; this.abort = abort || null; fn(); if (this.pr && !this.q.length) this.pr = 0; this.pump(); this.go_(); return true;
+    },
+    reset() { this.q.length = 0; const c = this.cur, T = this.tail; if (c) { T.pose = c.pose; T.x = c.x1; T.y = c.y1 } else { T.pose = this.pose; T.x = this.x; T.y = this.y } },
+    cutNow() { // прервать длинный клип: доиграть или отмотать назад до ближайшего спокойного кадра — что быстрее
+      const c = this.cur; this.cut = -1; this.dir = 1; if (!c) return; const C = this.clip(c.c), nr = C.near, end = c.n - 1; if (!nr || C.from !== C.to || c.px) { if (!c.px) c.rate = Math.max(c.rate, 1.2); return }
+      let g = this.f, h = c.on ? -1 : this.f; while (g < end && nr[g] > NEAR) g++; while (h > 0 && nr[h] > NEAR) h--; if (h >= 0 && this.f - h < g - this.f) { this.dir = -1; g = h } this.cut = g; if (Math.abs(g - this.f) > 4) c.rate = 1.35;
+    },
+    think() { // дел нет: живём сами
+      const s = this.st, T = this.tail, now = performance.now(); this.abort = null; if (this.hold) { this.go('SIT'); this.add('idle'); return } this.pr = 0;
+      if (s.sleep) { this.go('SLEEP'); this.add('sleep'); return }
+      if (T.pose === 'SLEEP') { if (this.nap && s.tired && now < this.napT) { this.add('sleep'); return } this.nap = false; this.go('SIT'); return }
+      if (T.pose !== 'SIT') { this.go('SIT'); return }
+      if (s.sad) { this.add('sad'); if (Math.random() < .4) this.add('idle'); return }
+      this.rest(); const r = Math.random(), far = now - this.lastWalk > 13000;
+      if (s.tired && r < .3) { this.nap = true; this.napT = now + rnd(20, 40) * 1000; this.go('SLEEP'); this.add('sleep') } else if (r < .3) this.add('look'); else if (r < .48) this.add('wash');
+      else if (r < .84 && far) { const l = this.lim(), P = this.spots(l[0], l[1]), Q = P.filter(p => p[1]), k = Q.length ? Q : P; if (k.length) { this.lastWalk = now; this.walk(k[Math.random() * k.length | 0][0], 0); this.go('SIT') } }
+      else if (r > .95 && this.ball) this.play({ pr: 0 });
+    },
+
+    // ---------- кадры ----------
+    next() { // что покажем после нынешнего кадра
+      const c = this.cur; if (c && (this.dir < 0 ? this.f > this.cut : this.f + 1 < c.n && !(this.cut >= 0 && this.f >= this.cut))) return c; if (!this.q.length) this.think(); let i = this.q[0]; if (i && !this.pack.has(i.c)) { // кусок ещё качается — ждём, сидя спокойно
+        if (this.pack.has('idle') && this.clip(i.c).from === 'SIT') { i = this.item('idle', { x0: i.x0, x1: i.x0, y0: i.y0, y1: i.y0, n: 20 }); this.q.unshift(i) } } return i;
+    },
+    ahead(fn) { // ближайшие кадры по порядку
+      let i = this.cur, f = this.f, k = 0; if (i && this.dir < 0) { for (let n = 0; n < LOOK && f > this.cut; n++) if (!fn(i.c, --f)) return; i = null } let n = LOOK, end = i ? (this.cut >= 0 ? Math.min(i.n - 1, this.cut) : i.n - 1) : -1; for (;;) { while (i && f < end && n) { f++; n--; if (!fn(i.c, f)) return } if (!n) return; i = this.q[k++]; if (!i) return; f = (i.f0 || 0) - 1; end = i.n - 1; if (this.clip(i.c).sh && !fn(i.c, -1)) return }
+    },
+    pump() { const p = this.pack; if (!p || !p.ix || !this.live) return; if (!this.q.length && (!this.cur || this.f > this.cur.n - LOOK)) this.think(); p.mark++; if (this.cur) { const e = p.map.get(p.key(this.cur.c, -1)); if (e) e.mark = p.mark } this.ahead((c, f) => p.want(c, f)); p.trim() },
+    advance() { // следующий кадр; false — картинка ещё не готова
+      const p = this.pack, i = this.next(); if (!i) return false; const same = i === this.cur, f = same ? this.f + this.dir : i.f0 || 0; if (!p.get(i.c, f)) { this.stalls++; this.pump(); return false } this.steps++;
+      if (!same) {
+        const o = this.cur, C = this.clip(i.c), part = o && (this.cut >= 0 || o.n < this.clip(o.c).n); this.q.shift(); this.cur = i; this.f = f; this.dir = 1; if (o && !(o.c === i.c && !part) && (part || this.clip(o.c).soft[1] || C.soft[0])) { if (this.old) this.old.pin = 0; this.old = this.ent; this.fade = FADE } this.cut = -1;
+        if (o && o.end) o.end(); if (!this.q.length && i.pr0 !== 1 && this.pr && !this.hold) i.pr0 = 1; if (i.beg) i.beg(); this.pose = i.pose;
+      } else this.f = f;
+      const c = this.cur; this.x = c.px ? c.px[this.f] : c.x0; this.y = c.y0 + (c.y1 - c.y0) * this.f / c.n; if (c.on && this.dir > 0) c.on(this.f); if (c.pr0 && !this.q.length && this.f >= Math.min(c.n - 1, 8)) { this.pr = 0; this.abort = null }
+      const was = this.ent; this.ent = p.get(c.c, this.f) || was; p.used(c.c, this.f); if (this.fade > 0 && --this.fade === 0) { if (this.old) this.old.pin = 0; this.old = null } if (was && was !== this.old) was.pin = 0; if (this.old) this.old.pin = 1; this.ent.pin = 1; const nt = this.st.night ? 1 : 0; this.nt = this.nt == null ? nt : this.nt + clamp(nt - this.nt, -.03, .03); this.paint(); this.pump(); this.tell(); this.zed(c.c === 'sleep'); return true;
+    },
+    head() { const c = this.cur, h = c && this.clip(c.c).h, p = h ? h[Math.min(this.f, h.length - 1)] : [-114, this.box[1]], s = this.sc(this.y); return [this.x + p[0] * s, this.floor + this.y + (p[1] - 590) * s] }, // макушка
+    tell() { const h = this.head(); this.on.move(h[0], h[1]) },
+    skin(x, y) { // ближайшая точка на сидящем звере — чтобы пена ложилась на шерсть, а не в воздух
+      const s = this.sc(this.y), t = v => clamp(v, 0, 1); let X = (x - this.x) / s + 384, Y = (y - this.floor - this.y) / s + 590; if (Y < 300) Y = 300 + Math.random() * 70; Y = Math.min(Y, 560); X = clamp(X, 250, 350 + 140 * t((Y - 290) / 180)); return [this.x + (X - 384) * s, this.floor + this.y + (Y - 590) * s];
+    },
+    zed(v) { if (v === this.zz) return; this.zz = v; const s = v ? this.sc(this.y) : 1; this.on.z(v, this.x - 118 * s, this.floor + this.y + (this.box[1] - 590) * s) },
+    paint() { // кадр в запасной холст: смягчение стыка, грязь, ночной свет
+      const e = this.ent; if (!e || !e.img) return; if (!this.buf) { this.buf = mk(768, 640); this.bx = this.buf.getContext('2d') } const x = this.bx, d = this.st.dirty || 0; x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, 768, 640);
+      if (this.old && this.old.img && this.fade) { const t = 1 - this.fade / FADE; x.globalAlpha = 1 - t; x.drawImage(this.old.img, this.old.x, this.old.y); x.globalCompositeOperation = 'lighter'; x.globalAlpha = t; x.drawImage(e.img, e.x, e.y); const o = this.old, X = Math.min(o.x, e.x), Y = Math.min(o.y, e.y); this.see = [X, Y, Math.max(o.x + o.w, e.x + e.w) - X, Math.max(o.y + o.h, e.y + e.h) - Y] } else { x.drawImage(e.img, e.x, e.y); this.see = [e.x, e.y, e.w, e.h] }
+      this.box = [e.x, e.y, e.w, e.h]; x.globalCompositeOperation = 'source-atop'; const v = this.see; this.sink(x); if (d > .3) { x.globalAlpha = clamp((d - .2) * 1.1, 0, .9); x.drawImage(mudI, 0, 0, 768, 640) }
+      const N = this.nt || 0, wash = (c, al) => { if (al > .01) { x.globalAlpha = al; x.fillStyle = c; x.fillRect(v[0], v[1], v[2], v[3]) } }; wash(this.st.dusk ? 'rgb(255,128,70)' : 'rgb(255,196,120)', (this.st.dusk ? .10 : .07) * (1 - N)); wash('rgb(38,34,104)', .30 * N); this.fresh = true;
+    },
+
+    sink(x) { // низ лап прикрыт ворсом ковра: пучки стоят на месте, шагает только зверь
+      const T = this.st.tuft, c = this.cur, C = c && this.clip(c.c), g = C && C.g_ && C.g_[C.s[this.f]]; if (!T || !g) return; const I = tuft(T), s = this.sc(this.y), W = this.x / s - 384, gap = 9, a = this.box[0], b = a + this.box[2]; x.globalAlpha = 1;
+      for (let k = Math.ceil((W + a - 12) / gap); k * gap < W + b + 12; k++) { const bx = k * gap - W, i = Math.max(0, Math.min(63, bx / 12 | 0)), v = g.charCodeAt(i) - 40; if (v < 8) continue; const h = hash(k); x.drawImage(I, (h * 8 | 0) * TW, 0, TW, TH, bx - TW / 2, 560 + v - 17 + (h * 37 % 1) * 8, TW, TH) }
+    },
+    fringe(x, X, Y, w, s, k) { // тот же ворс перед миской и мячиком
+      const T = this.st.tuft; if (!T) return; const I = this.nt > .5 ? night(low(tuft(T))) : low(tuft(T)), g = 9 * s; for (let i = Math.ceil((X - w) * k / g); i * g < (X + w) * k; i++) { const h = hash(i), u = (i * g / k - X) / w; x.drawImage(I, (h * 8 | 0) * TW, 0, TW, TH, i * g - TW * s / 2, Y * k - (11 - h * 6) * s - u * u * 8 * s, TW * s, TH * s * .75) }
+    },
+
+    // ---------- показ ----------
+    go_() { if (this.live && !this.run && !this.paused && !document.hidden) { this.run = true; this.last = 0; this.gone = 0; this.pump(); requestAnimationFrame(this.tick) } },
+    stop() { this.run = false; this.gone = performance.now(); clearTimeout(this.to) },
+    arm() { if (this.run) requestAnimationFrame(this.tick) },
+    tick(now) {
+      if (!this.run) return; const dt = this.last ? Math.min(100, Math.max(0, now - this.last)) : 0; this.last = now; this.t += dt; if (!this.W) { requestAnimationFrame(this.tick); return }
+      if (!this.cur) { if (!this.advance()) { this.compose(0); requestAnimationFrame(this.tick); return } this.acc = 0 } else { this.acc += dt * this.cur.rate; while (this.acc >= STEP) { if (!this.advance()) { this.acc = STEP; break } this.acc -= STEP } }
+      const things = this.props(dt / 1000), c = this.cur, mv = !!c.px; if (this.fresh || things || mv || this.moved) { this.compose(mv ? Math.min(1, this.acc / STEP) : 0); this.fresh = this.moved = false }
+      if (mv || things) requestAnimationFrame(this.tick); else this.to = setTimeout(this.arm, Math.max(0, (STEP - this.acc) / this.cur.rate - 9)); // стоит на месте — не рисуем чаще, чем меняются кадры
+    },
+    roll(xs, y, T, hop) { const b = this.ball; if (!b) return; let L = 0; for (let i = 1; i < xs.length; i++) L += Math.abs(xs[i] - xs[i - 1]); b.p = { xs, L, y0: b.y, y1: y, T: Math.max(.1, T), t: 0, hop }; this.go_() },
+    props(dt) { // миска, мячик, пузыри; true — что-то движется
+      let on = false; const b = this.bowl, B = this.ball;
+      if (b) { b.t += dt; const a0 = b.a, l0 = b.lvl; b.a = clamp(b.a + (b.out ? -dt * 2.2 : dt * 6), 0, 1); if (b.ft < 1.4) { b.ft += dt; b.want = Math.max(b.lvl, 4 * clamp((b.ft - .22) / .75, 0, 1)); on = true } b.lvl += clamp(b.want - b.lvl, -dt * 2, dt * 8); if (b.a !== a0 || b.lvl !== l0 || b.t < .5) on = true; if (b.out && b.a <= 0) { this.bowl = null; on = true } }
+      if (B && B.sq > 0) { B.sq -= dt * 2.4; on = true }
+      if (B && B.p) { on = true; const p = B.p; p.t += dt; const t = Math.min(1, p.t / p.T), k = 1 - (1 - t) * (1 - t); let d = k * p.L, i = 1, x = p.xs[0]; for (; i < p.xs.length; i++) { const s = p.xs[i] - p.xs[i - 1], l = Math.abs(s); if (d <= l || i === p.xs.length - 1) { x = p.xs[i - 1] + Math.sign(s) * Math.min(d, l); break } d -= l }
+        B.sp = x - B.x; B.a += (x - B.x) / this.br(); B.x = x; B.y = p.y0 + (p.y1 - p.y0) * ease(t); B.h = 0; if (p.hop) { let q = p.t / Math.min(p.T * .5, .55), h = p.hop; if (q < 1) B.h = 4 * h * q * (1 - q); else { q = (q - 1) / .6; if (q < 1) B.h = 4 * h * .3 * q * (1 - q) } } if (t >= 1) { B.p = null; B.h = 0; B.sp = 0 } }
+      for (let i = this.bub.length; i--;) { const u = this.bub[i]; u.t += dt; u.y -= u.v * dt; u.x += Math.sin(u.t * 2.6 + u.w) * 14 * dt; on = true; if (u.t > u.l) this.bub.splice(i, 1) } return on;
+    },
+    compose(fr) {
+      const x = this.cx, k = this.k, c = this.cur; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, this.cv.width, this.cv.height); if (!this.pack) return;
+      const s = this.sc(this.y) * k, ox = this.x * k - 384 * s, fl = (this.floor + this.y - this.top) * k, oy = fl - 590 * s, b = this.bowl, B = this.ball, Y0 = this.floor - this.top;
+      const shade = (X, Y, w, h, a) => { x.globalAlpha = a; x.drawImage(dotI, (X - w / 2) * k, (Y0 + Y - h / 2) * k, w * k, h * k); x.globalAlpha = 1 };
+      if (c) { const C = this.clip(c.c), e = C.sh && this.pack.get(c.c, -1); if (e) { this.shE = e; this.shC = C.sh; this.shF = Math.min(this.f, C.n - 1) } const q = this.shC, E = this.shE; if (E && E.img) { const m = this.shF; for (const al of [1, .5]) { x.globalAlpha = al; x.drawImage(E.img, m % q.cols * q.w, (m / q.cols | 0) * q.h, q.w, q.h, ox + q.x * s, oy + q.y * s, q.w * q.k * s, q.h * q.k * s) } x.globalAlpha = 1 } }
+      if (b) shade(b.x + 5, b.y - 4 * s / k, 190 * s / k, 46 * s / k, b.a * .9); if (B) shade(B.x + 3, B.y, this.br() * 2.5 * (1 + B.h / 90), this.br() * .8, .95 / (1 + B.h / 22));
+      if (B && !B.front) this.drawBall(x, k); if (b) this.drawBowl(x, k, 0);
+      if (this.ent && this.see) { const v = this.see, g = fr && c && c.px ? (c.px[this.f + 1] - c.px[this.f]) * fr * k : 0; // шаг: тело едет плавно, лапы стоят на полу до следующего кадра (сдвиг книзу сходит на нет)
+        if (!g) x.drawImage(this.buf, v[0], v[1], v[2], v[3], ox + v[0] * s, oy + v[1] * s, v[2] * s, v[3] * s); else { const cy = Math.round(oy + 430 * s), sy = (cy - oy) / s; x.drawImage(this.buf, v[0], v[1], v[2], sy - v[1], ox + v[0] * s + g, oy + v[1] * s, v[2] * s, cy - oy - v[1] * s); x.setTransform(1, 0, -g / (fl - cy), 1, g * fl / (fl - cy), 0); x.drawImage(this.buf, v[0], sy, v[2], v[1] + v[3] - sy, ox + v[0] * s, cy, v[2] * s, (v[1] + v[3] - sy) * s); x.setTransform(1, 0, 0, 1, 0, 0) } }
+      if (b) this.drawBowl(x, k, 1); if (B && B.front) this.drawBall(x, k);
+      for (const u of this.bub) { x.globalAlpha = Math.min(1, u.t * 4, (u.l - u.t) * 3); const r = u.r * (1 + .06 * Math.sin(u.t * 7 + u.w)); x.drawImage(bubI, (u.x - r) * k, (u.y - this.top - r) * k, r * 2 * k, r * 2 * k) } x.globalAlpha = 1;
+    },
+    lit(x) { const N = this.nt || 0; return (i, ...a) => { x.drawImage(i, ...a); if (N > .02) { const g = x.globalAlpha; x.globalAlpha = g * N; x.drawImage(night(i), ...a); x.globalAlpha = g } } }, // вещь днём и ночью
+    drawBowl(x, k, front) {
+      const draw = this.lit(x), b = this.bowl; if (!bowlI.naturalWidth) return; const s = this.sc(b.y) * k * .5, w = 360 * s, h = 200 * s, t = Math.min(1, b.t / .42), up = t >= 1 ? 0 : t < .6 ? 1 - (t / .6) * (t / .6) : .10 * Math.sin((t - .6) / .4 * Math.PI), X = b.x * k - w / 2, Y0 = this.floor + b.y - this.top, Y = Y0 * k - 183 * s - up * 46 * k, l = clamp(b.lvl, 0, 4), F = b.ft; x.globalAlpha = b.a;
+      if (front) {
+        draw(bowlI, 1800, 0, 360, 200, X, Y, w, h); if (!up && b.a === 1) this.fringe(x, b.x, Y0 + 1, 62 * s * 2 / k * .98, s * 2, k);
+        if (F > -.3 && F < 1.25 && bitI.naturalWidth) { // деревянный совок: подлетел, наклонился, ушёл
+          const i = ease(clamp((F + .3) / .3, 0, 1)), o = ease(clamp((F - .86) / .35, 0, 1)), tilt = ease(clamp((F - .02) / .16, 0, 1)) * (1 - ease(clamp((F - .8) / .15, 0, 1))), S = 236 * s; x.globalAlpha = b.a * Math.min(i * 2, 1) * (1 - o); x.setTransform(1, 0, 0, 1, b.x * k + 16 * s + (1 - i + o) * 60 * s, Y - 22 * s - (1 - i + o) * 70 * s); x.rotate(.35 - tilt * .85 + Math.sin(F * 34) * .03 * tilt); x.drawImage(bitI, 6 * 192, 0, 192, 192, -S * .22, -S * .72, S, S); x.setTransform(1, 0, 0, 1, 0, 0)
+        } x.globalAlpha = 1; return;
+      }
+      const lo = Math.floor(l), q = l - lo; draw(bowlI, (4 - lo) * 360, 0, 360, 200, X, Y, w, h); if (q > .01) { x.globalAlpha = b.a * q; draw(bowlI, (3 - lo) * 360, 0, 360, 200, X, Y, w, h) }
+      if (F > .05 && F < 1.2 && bitI.naturalWidth) for (let i = 0; i < 34; i++) { const t0 = .10 + i * .021, u = (F - t0) / .26; if (u < 0 || u > 1) continue; const h1 = hash(i * 7 + 3), h2 = hash(i * 13 + 5), z = (19 + h1 * 6) * s, px = b.x * k + (-6 + (h2 - .5) * (16 + 130 * u * u)) * s, py = Y + (-18 + u * u * (92 - l * 5) + (h1 - .5) * 14 * u) * s; x.globalAlpha = b.a * (u > .9 ? (1 - u) * 10 : 1); x.setTransform(Math.cos(i + u * 4), Math.sin(i + u * 4), -Math.sin(i + u * 4), Math.cos(i + u * 4), px, py); x.drawImage(bitI, (3 + i % 3) * 192, 0, 192, 192, -z / 2, -z / 2, z, z) } x.setTransform(1, 0, 0, 1, 0, 0);
+      const fi = FOODS.indexOf(b.food), eat = clamp(b.eaten / .8, 0, 1); if (fi >= 0 && F > .72 && eat < 1 && foodI.naturalWidth) { const u = clamp((F - .72) / .3, 0, 1), z = 92 * s * (1 - eat * .75), bob = u < 1 ? (1 - u * u) * 70 * s : 0; x.globalAlpha = b.a * Math.min(1, u * 3) * Math.min(1, (1 - eat) * 3); x.drawImage(foodI, fi * 160, 0, 160, 160, b.x * k - 20 * s - z / 2, Y + (70 - l * 6 + eat * 16) * s - z * .72 - bob, z, z) } x.globalAlpha = 1;
+    },
+    drawBall(x, k) { const draw = this.lit(x), B = this.ball, r = this.br() * k * this.sc(B.y) / this.sc(0), X = B.x * k, Y = (this.floor + B.y - this.top - B.h) * k - r; if (!ballI.naturalWidth) return; // нитка тянется следом
+      const q1 = B.sq > 0 ? .22 * Math.sin((1 - B.sq) * 9) * B.sq : 0, v = clamp(B.sp, -3, 3); if (Math.abs(v) > .15) B.dir = Math.sign(v); B.q = (B.q || -1) + ((-(B.dir || 1)) - (B.q || -1)) * .2; const q = B.q, l = r * (1.5 + Math.abs(v) * .5); x.lineCap = 'round'; x.lineWidth = Math.max(1.5, r * .12); x.strokeStyle = this.nt > .5 ? '#93496a' : '#d9604c'; x.beginPath(); x.moveTo(X + q * r * .5, Y + r * .86); x.bezierCurveTo(X + q * l * .7, Y + r * 1.05, X + q * l, Y + r * .62, X + q * (l + r * .55), Y + r * 1.02); x.stroke();
+      x.setTransform(1 + q1 * .5, 0, 0, 1 - q1, X, Y + r * q1); x.rotate(B.a); draw(ballI, 0, 0, 160, 160, -r * 1.1, -r * 1.1, r * 2.2, r * 2.2); x.setTransform(1, 0, 0, 1, 0, 0); draw(ballI, 160, 0, 160, 160, X - r * 1.1, Y - r * 1.1, r * 2.2, r * 2.2); if (!B.h) this.fringe(x, B.x, this.floor + B.y - this.top + .5, r / k * .72, r / 33 * .8, k) }
+  };
+  root.Actor = Actor;
+})(window);

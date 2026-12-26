@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Cütlər",
  "Открой все одинаковые карточки": "Bütün eyni kartları tap",
  "Во что играем?": "Nə oynayaq?",
+ "Мячик": "Top",
  "Рекорд": "Rekord",
  "Новый рекорд!": "Yeni rekord!",
  "Отлично сыграли!": "Əla oynadın!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Sağ ol! Mesaj göndərildi 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Rəylər tezliklə işləyəcək — bir az sonra cəhd et.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Bu günlük bəsdir — sağ ol! Sabah davam edərik.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Göndərmək alınmadı: interneti yoxla və yenə cəhd et."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Göndərmək alınmadı: interneti yoxla və yenə cəhd et.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

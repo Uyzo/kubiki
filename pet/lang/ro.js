@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Perechi",
  "Открой все одинаковые карточки": "Găsește toate cartonașele la fel",
  "Во что играем?": "Ce jucăm?",
+ "Мячик": "Minge",
  "Рекорд": "Record",
  "Новый рекорд!": "Record nou!",
  "Отлично сыграли!": "Bravo, ai jucat super!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Mulțumesc! Mesaj trimis 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Mesajele vor funcționa în curând — încearcă puțin mai târziu.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Ajunge pentru azi — mulțumesc! Continuăm mâine.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Nu s-a putut trimite: verifică internetul și mai încearcă o dată."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Nu s-a putut trimite: verifică internetul și mai încearcă o dată.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

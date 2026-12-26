@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Paires",
  "Открой все одинаковые карточки": "Trouve toutes les cartes identiques",
  "Во что играем?": "On joue à quoi ?",
+ "Мячик": "Balle",
  "Рекорд": "Record",
  "Новый рекорд!": "Nouveau record !",
  "Отлично сыграли!": "Bien joué !",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Merci ! Message envoyé 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Les avis seront bientôt disponibles — réessaie un peu plus tard.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Ça suffit pour aujourd'hui — merci ! On continue demain.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Envoi impossible : vérifie ta connexion et réessaie."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Envoi impossible : vérifie ta connexion et réessaie.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Padan Kad",
  "Открой все одинаковые карточки": "Cari semua kad yang sama",
  "Во что играем?": "Nak main apa?",
+ "Мячик": "Bola",
  "Рекорд": "Rekod",
  "Новый рекорд!": "Rekod baharu!",
  "Отлично сыграли!": "Hebatlah awak main!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Terima kasih! Mesej dihantar 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Maklum balas akan berfungsi tidak lama lagi — cuba sebentar lagi.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Cukup untuk hari ini — terima kasih! Sambung esok.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Gagal menghantar: semak internet dan cuba lagi."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Gagal menghantar: semak internet dan cuba lagi.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

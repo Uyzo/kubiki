@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Pexeso",
  "Открой все одинаковые карточки": "Nájdi všetky rovnaké kartičky",
  "Во что играем?": "Čo si zahráme?",
+ "Мячик": "Loptička",
  "Рекорд": "Rekord",
  "Новый рекорд!": "Nový rekord!",
  "Отлично сыграли!": "Skvelá hra!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Vďaka! Správa odoslaná 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Spätná väzba bude čoskoro fungovať — skús to o chvíľu.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Na dnes stačí — vďaka! Pokračujeme zajtra.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Nepodarilo sa odoslať: skontroluj internet a skús to znova."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Nepodarilo sa odoslať: skontroluj internet a skús to znova.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

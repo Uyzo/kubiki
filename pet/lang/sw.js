@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Jozi",
  "Открой все одинаковые карточки": "Tafuta kadi zote zinazofanana",
  "Во что играем?": "Tucheze nini?",
+ "Мячик": "Mpira",
  "Рекорд": "Rekodi",
  "Новый рекорд!": "Rekodi mpya!",
  "Отлично сыграли!": "Umecheza vizuri!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Asante! Ujumbe umetumwa 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Maoni yataanza kufanya kazi hivi karibuni — jaribu baadaye kidogo.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "Inatosha kwa leo — asante! Tutaendelea kesho.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Imeshindikana kutuma: angalia intaneti kisha jaribu tena."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Imeshindikana kutuma: angalia intaneti kisha jaribu tena.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

@@ -56,6 +56,7 @@ I18N.add({
  "Пары": "Pairs",
  "Открой все одинаковые карточки": "Find all the matching cards",
  "Во что играем?": "What shall we play?",
+ "Мячик": "Ball",
  "Рекорд": "Best",
  "Новый рекорд!": "New record!",
  "Отлично сыграли!": "Well played!",
@@ -201,5 +202,6 @@ I18N.add({
  "Спасибо! Сообщение отправлено 🙌": "Thank you! Message sent 🙌",
  "Отзывы скоро заработают — попробуй чуть позже.": "Feedback will work soon — try a bit later.",
  "На сегодня хватит — спасибо! Продолжим завтра.": "That's enough for today — thank you! Let's continue tomorrow.",
- "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Couldn't send: check your internet and try again."
+ "Не получилось отправить: проверь интернет и попробуй ещё раз.": "Couldn't send: check your internet and try again.",
+ "Модель кошки: {cat}, Vr-cvantorium (Sketchfab), {lic}, изменена": "Cat model: {cat}, Vr-cvantorium (Sketchfab), {lic}, modified"
 });

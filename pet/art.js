@@ -16,6 +16,8 @@
   const SIZE = [.66, .78, .9, 1]; // малыш → взрослый
   const coatOf = (kind, coat) => { const K = KINDS[kind] || KINDS.cat; return coat in K.coats ? coat : Object.keys(K.coats)[0] };
   const src = (kind, coat, clip) => `pets/${KINDS[kind] ? kind : 'cat'}-${coatOf(kind, coat)}${clip ? '-' + clip : ''}.webp`;
+  // нарисованные гуашью: в комнате живёт actor.js, здесь неподвижный портрет и место лица на нём
+  const PAINTED = { 'cat-ginger': [.134, .087] };
   const HALF = 'M0 34C-16 22 -34 8 -34 -10C-34 -30 -8 -36 0 -16Z';
   // сердце из двух половинок: левая — первый хозяин, правая — второй
   function heart(l, r) {
@@ -23,26 +25,29 @@
     const half = (on, f) => `<path d="${HALF}" transform="scale(${f} 1)" fill="url(#${id}${on ? 'a' : 'b'})" stroke="${on ? '#8e0f35' : '#6f7885'}" stroke-width="2"/>`;
     return `<svg class="heart ${l && r ? 'full' : ''}" viewBox="-46 -46 92 92" xmlns="http://www.w3.org/2000/svg"><defs>${g('a', '#ff7d9b', '#d0143f')}${g('b', '#eef1f5', '#a3acb8')}</defs><circle cy="-31" r="8" fill="none" stroke="#d9a632" stroke-width="4"/>${half(l, 1)}${half(r, -1)}<path d="M0 -14V32" stroke="#fff" stroke-width="${l && r ? 0 : 2.5}" opacity=".8"/>${l ? '<path d="M-26 -12C-25 -20 -19 -24 -13 -23" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>' : ''}</svg>`;
   }
-  const half = (on, right) => `<svg viewBox="-38 -40 76 80"><path d="M0 34C-16 22 -34 8 -34 -10C-34 -30 -8 -36 0 -16C8 -36 34 -30 34 -10C34 8 16 22 0 34Z" fill="#e3e8ee"/><path d="${HALF}" transform="scale(${right ? -1 : 1} 1)" fill="${on ? '#e8274f' : '#b4bdc9'}"/></svg>`;
+  // половинки нарисованного сердца: left/right — чья горит
+  const hh = (l, r, c) => `<i class="hh ${c || ''}" aria-hidden="true">${pic(l ? 'heart' : 'heartoff', 'lh')}${pic(r ? 'heart' : 'heartoff', 'rh')}</i>`;
+  const half = (on, right) => right ? hh(0, on) : hh(on, 0), pair = (l, r) => hh(l, r, 'pair');
   // o: {kind, coat, stage, mood, l, r, dirty, still}
   function pet(o) {
-    const K = KINDS[o.kind] || KINDS.cat, c = coatOf(o.kind, o.coat), z = SIZE[o.stage == null ? 3 : Math.min(3, o.stage)], clip = CLIP[o.mood || 'happy'], one = src(o.kind, c), t = (Art.tags && Art.tags[o.kind] && Art.tags[o.kind][clip]) || K.tag;
-    return `<div class="pet m-${o.mood || 'happy'}" style="--z:${z}"><div class="pin"><img src="${o.still ? one : src(o.kind, c, clip)}" onerror="this.onerror=null;this.src='${one}'" alt="" draggable="false">` +
+    const K = KINDS[o.kind] || KINDS.cat, c = coatOf(o.kind, o.coat), z = SIZE[o.stage == null ? 3 : Math.min(3, o.stage)], art = PAINTED[o.kind + '-' + c], clip = CLIP[o.mood || 'happy'], one = src(o.kind, c), t = (Art.tags && Art.tags[o.kind] && Art.tags[o.kind][clip]) || K.tag;
+    return `<div class="pet m-${o.mood || 'happy'}" style="--z:${z}"><div class="pin"><img src="${o.still || art ? one : src(o.kind, c, clip)}" onerror="this.onerror=null;this.src='${one}'" alt="" draggable="false">` +
       (o.dirty > .35 ? `<i class="mud" style="-webkit-mask-image:url(${one});mask-image:url(${one});opacity:${Math.min(.8, o.dirty)}"></i>` : '') +
-      (o.l == null ? '' : `<span class="tag" style="left:${t[0] * 100}%;top:${t[1] * 100}%">${heart(o.l, o.r)}</span>`) + '</div></div>';
+      (o.l == null || art ? '' : `<span class="tag" style="left:${t[0] * 100}%;top:${t[1] * 100}%">${heart(o.l, o.r)}</span>`) + '</div></div>';
   }
   const still = (kind, coat) => `<img class="still" src="${src(kind, coat)}" alt="" draggable="false">`;
-  const face = (kind, coat) => { const f = (KINDS[kind] || KINDS.cat).face; return `<i class="ava" style="background-image:url(${src(kind, coat)});background-position:${f[0] * 100}% ${f[1] * 70}%"></i>` };
+  const face = (kind, coat) => { const f = PAINTED[kind + '-' + coatOf(kind, coat)] || (KINDS[kind] || KINDS.cat).face; return `<i class="ava" style="background-image:url(${src(kind, coat)});background-position:${f[0] * 100}% ${f[1] * 70}%"></i>` };
 
 
   // ---------- комнаты: кадры из Blender (pet-app/blend/rooms.py), день и ночь; координаты 400×700, пол с y≈465 ----------
+  // tuft — цвета ворса или травы, в которых утопают лапы
   // note — место рисунка от второго хозяина (x, y, размер), sign — рамка на столбике, а не на стене
   const ROOMS = {
-    cozy: { cost: 0, note: [276, 180, 84] },
-    garden: { cost: 200, note: [290, 236, 80], sign: 1 },
+    cozy: { cost: 0, note: [276, 180, 84], tuft: ['#cdbfa6', '#dccfb8', '#e9dfca', '#bcae96', '#f1e8d6'] },
+    garden: { cost: 200, note: [290, 236, 80], sign: 1, tuft: ['#5d7a2c', '#6f8f35', '#4c6824', '#86a548', '#7b9a3e'] },
     beach: { cost: 350, note: [288, 230, 80], sign: 1 },
-    winter: { cost: 500, note: [276, 180, 84] },
-    sakura: { cost: 550, note: [32, 236, 80], sign: 1 }
+    winter: { cost: 500, note: [276, 180, 84], tuft: ['#b9b2ab', '#cbc5bf', '#d9d4ce', '#a8a19b', '#e2ded9'] },
+    sakura: { cost: 550, note: [32, 236, 80], sign: 1, tuft: ['#6d8a3a', '#7d9c45', '#5b7630', '#93af5a', '#88a550'] }
   };
   const roomSrc = (name, t) => `rooms/${ROOMS[name] ? name : 'cozy'}-${t === 'night' ? 'night' : 'day'}.webp`;
   const room = (name, t) => `<svg class="room ${t || 'day'}" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><image href="${roomSrc(name, t)}" width="400" height="700" preserveAspectRatio="xMidYMid slice"/></svg>`;
@@ -84,10 +89,14 @@
     lock: '<rect x="4.500" y="10" width="15" height="11" rx="3" fill="currentColor"/><path d="M8 10V7.500a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="2.400" fill="none"/>',
     globe: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.200" fill="none"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" stroke="currentColor" stroke-width="2" fill="none"/>',
     widget: '<rect x="3" y="3" width="8" height="8" rx="2.500" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2.500" fill="currentColor" opacity=".55"/><rect x="3" y="13" width="18" height="8" rx="2.500" fill="currentColor"/>',
+    sound: '<path d="M4 9.500h3.500L13 5v14l-5.500-4.500H4Z" fill="currentColor"/><path d="M16 9c1.600 1.600 1.600 4.400 0 6M18.500 6.500c3 3 3 8 0 11" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" fill="none"/>',
     flower: '<g fill="currentColor"><circle cx="12" cy="6" r="4"/><circle cx="17.700" cy="10.100" r="4"/><circle cx="15.500" cy="16.900" r="4"/><circle cx="8.500" cy="16.900" r="4"/><circle cx="6.300" cy="10.100" r="4"/></g><circle cx="12" cy="12" r="3.200" fill="#ffd34d"/>'
   };
-  const icon = (n, c) => `<svg class="ic ${c || ''}" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${I[n]}</svg>`;
+  // нарисованные гуашью значки (props/ui.webp, props/food.webp — pet-app/scripts/paint-icons.py), остальные — линией
+  const PIC = ['feed', 'wash', 'play', 'sleep', 'sun', 'heart', 'heartoff', 'gold', 'coin', 'gear', 'draw', 'album', 'shop'], pic = (n, c) => `<i class="ic pic ${c || ''}" style="background-position:${(PIC.indexOf(n) * 100 / (PIC.length - 1)).toFixed(3)}% 0"></i>`;
+  const snack = n => `<i class="snack" style="background-position:${(Object.keys(FOOD).indexOf(n) * 100 / 7).toFixed(3)}% 0"></i>`;
+  const icon = (n, c) => PIC.includes(n) ? pic(n, c) :  `<svg class="ic ${c || ''}" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${I[n]}</svg>`;
 
-  root.Art = { KINDS, SIZE, ROOMS, FOOD, pet, still, face, heart, half, src, coatOf, room, roomSrc, food, icon };
+  root.Art = { KINDS, SIZE, ROOMS, FOOD, pet, still, face, heart, half, pair, src, coatOf, room, roomSrc, food, snack, icon, hh };
   if (typeof module !== 'undefined') module.exports = root.Art;
 })(typeof window !== 'undefined' ? window : globalThis);
