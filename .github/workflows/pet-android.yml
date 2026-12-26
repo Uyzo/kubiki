@@ -32,7 +32,9 @@ jobs:
           mkdir -p /tmp/out && cp pet-app/android/app/build/outputs/bundle/release/app-release.aab /tmp/out/pet-unsigned.aab
           cp pet-app/android/app/build/outputs/apk/debug/app-debug.apk /tmp/out/pet-debug.apk
           echo "versionCode ${{ github.run_number }} · ${{ github.sha }}" > /tmp/out/VERSION.txt
-          cd /tmp/out && git init -q -b pet-builds && git add .
+          cd /tmp/out && sha256sum pet-* > SHA256.txt # GitHub не берёт файлы больше 100 МБ: режем на части, собрать: cat pet-debug.apk.* > pet-debug.apk
+          for f in pet-unsigned.aab pet-debug.apk; do split -b 45M $f $f. && rm $f; done
+          git init -q -b pet-builds && git add .
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Сборка ${{ github.run_number }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pet-builds
   phone: # проба на виртуальных телефонах: Android 11 и 16; отчёт и снимки в ветке pet-phone
