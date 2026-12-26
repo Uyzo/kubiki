@@ -67,8 +67,8 @@ def ground(c, i):  # где лапы касаются пола: низ звер�
     al = np.asarray(Image.open(path(c, i)).getchannel('A')) > 120; al = al[:, :W // 12 * 12].reshape(H, W // 12, 12).any(2); b = np.where(al.any(0), H - al[::-1].argmax(0), 0); a2 = np.vstack([al[::-1], np.zeros((1, al.shape[1]), bool)]); lo = a2.argmax(0); th_ = [int((~a2[k:, j]).argmax()) if al[:, j].any() else 0 for j, k in enumerate(lo)]  # и какой толщины там тело: на тонком хвосте ворс ниже
     return ''.join(chr(40 + min(80, max(0, int(v) - FL + 30))) for v in b), ''.join(chr(40 + min(80, t // 2)) for t in th_)
 def heads(c, n, fr, to):  # где макушка в каждом кадре: для облачка с репликой, сердечек и «z»
-    r = []
-    for i in range(n):
+    r = [[p[0] - RX, p[1]] for p in (clips[c].get('head') or [])[:n]]  # аниматор посчитал сам (жираф: голова бывает и у пола, и на спине)
+    for i in range(0 if r else n):
         al = np.asarray(Image.open(path(c, i)).getchannel('A')) > 120; xs = np.where(al.any(0))[0]; t = (i + .5) / n; right = to.endswith('R') if (fr.endswith('R') != to.endswith('R') and t > .5) else fr.endswith('R'); x0, x1 = (xs[-1] - 150, xs[-1]) if right else (xs[0], xs[0] + 150)
         col = al[:, max(0, x0):x1 + 1]; ys = np.where(col.any(1))[0]; r.append([(x0 + x1) / 2 - RX, float(ys[0])])
     r = np.array(r); p = np.pad(r, ((3, 3), (0, 0)), 'edge'); r = np.stack([p[i:i + n] for i in range(7)]).mean(0); return [[int(round(x)), int(round(y))] for x, y in r]
@@ -79,7 +79,7 @@ for g, names in GROUPS:
     if not names: continue
     buf = bytearray()
     for c in names:
-        m = clips[c]; n = m['n'] - (not m.get('loop')); e = {k: v for k, v in m.items() if k not in ('n', 'mouth', 'paw')}; e.update(g=g, n=n, f=[], s=[], g_=[], t_=[]); pos = {}
+        m = clips[c]; n = m['n'] - (not m.get('loop')); e = {k: v for k, v in m.items() if k not in ('n', 'mouth', 'paw', 'head')}; e.update(g=g, n=n, f=[], s=[], g_=[], t_=[]); pos = {}
         for i in range(n):
             u = use[c][i]
             if u not in pos: d = enc(c, u, q); b = box[c, u]; pos[u] = len(e['f']); e['f'].append([len(buf), len(d), b[0], b[1], b[2] - b[0], b[3] - b[1]]); buf += d; g_, t_ = ground(c, u); e['g_'].append(g_); e['t_'].append(t_)

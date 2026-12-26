@@ -5,10 +5,10 @@ import sys, os, json, numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as gf, distance_transform_edt as edt, zoom
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import eng
-src, OUT = sys.argv[1:3]; f4 = np.float32; N = 640; grain = eng.paper(np.random.default_rng(5))
+src, OUT = sys.argv[1:3] if __name__ == '__main__' else ('', ''); f4 = np.float32; N = 640; grain = eng.paper(np.random.default_rng(5))
 hx = lambda c: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], f4) / 255; sst = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 def paint(name, seed, soft=1., glass=False):
-    im = np.asarray(Image.open(f'{src}/{name}.png').convert('RGBA'), f4) / 255; A = im[..., 3]; B = im[..., :3].copy(); r = np.random.default_rng(seed)
+    im = np.asarray((Image.open(f'{src}/{name}.png') if isinstance(name, str) else name).convert('RGBA'), f4) / 255; A = im[..., 3]; B = im[..., :3].copy(); r = np.random.default_rng(seed)
     w = (eng.noise2(N, N, 90, np.random.default_rng(seed + 1), 2) - .5) * 9; din = edt(A > .5); dout = edt(A <= .5); sd = din - dout; m = sst(sd + w, -2.2, 2.2).astype(f4)          # край дрожит, как от руки
     ix = edt(A < .98, return_distances=False, return_indices=True); B = B[ix[0], ix[1]]                                                                          # цвет за край
     q = (B * 15 + .5).astype(int); key = q[..., 0] * 256 + q[..., 1] * 16 + q[..., 2]; H = np.zeros((N, N), f4)
@@ -46,4 +46,5 @@ ALL = dict(
     greens=(['scoopg', 'gr1', 'gr2', 'gr3'], 192),
     life=(['petal1', 'petal2', 'leaf1', 'leaf2', 'wing1', 'wing2', 'gull1', 'gull2', 'puff', 'cloud'], 96),
     game=(['burr', 'pad1', 'pad2', 'pad3'], 256))
-for f in (sys.argv[3].split(',') if len(sys.argv) > 3 else ALL): sheet(f, *ALL[f])
+if __name__ == '__main__':
+    for f in (sys.argv[3].split(',') if len(sys.argv) > 3 else ALL): sheet(f, *ALL[f])

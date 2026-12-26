@@ -152,13 +152,13 @@
   function life() { // снег, лепестки, огоньки: пересобираем, когда сменились комната, время дня или размер экрана
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; const k = Math.max((app.clientWidth + 12) / 400, (app.clientHeight + 12) / 700), c = cur(); if (!c) return; lifeK = k; const t = c.st.sleep ? 'night' : part(); ['back', 'front'].forEach(q => { const o = $('.life.' + q), n = el(`<div class="life ${q}" style="width:${400 * k}px;height:${700 * k}px;margin-left:${-200 * k}px">${Life.html(c.st.room, t === 'night' ? 'night' : 'day', q, k)}</div>`); o.replaceWith(n) });
   }
-  const TALL = [.86, .91, .955, 1], HIGH = { cat: 493, dog: 540, giraffe: 740 }; // малыш → взрослый, доля взрослого роста; рост взрослого в точках кадра
+  const TALL = [.86, .91, .955, 1], HIGH = { cat: 493, dog: 540, giraffe: 740 }, BIG = { giraffe: .87 }; // малыш → взрослый, доля взрослого роста; рост взрослого в точках кадра; BIG — жирафёнок в полтора раза выше кошки не нужен, хватит в 1,3
   function place() {
     const W = app.clientWidth, H = app.clientHeight, on = acts(), cr = cur(); scene.style.transform = ''; ['.side.l', '.side.r'].forEach(q => $(q).style.bottom = ''); if (!cr) return;
     // зверь ходит по полу комнаты: боковые кнопки выше, чтобы не закрывали пол; в магазине поднимается вся сцена. Масштаб у всех зверей один: жираф и правда выше кошки
-    const q = Math.max((W + 12) / 400, (H + 12) / 700), M = Math.max(0, Math.floor((400 * q - 12 - W) / 2)), floor = Math.round(Math.min(H + 6 - 128 * q, care.offsetTop - 26)), high = HIGH[cr.st.kind] || 493, full = Math.floor(Math.min(W * .511, H * .36, (floor - 168) * 493 / high)), z = TALL[Core.stage(cr.st)], u = full * z / 493, tall = u * high;
+    const q = Math.max((W + 12) / 400, (H + 12) / 700), M = Math.max(0, Math.floor((400 * q - 12 - W) / 2)), floor = Math.round(Math.min(H + 6 - 128 * q, care.offsetTop - 26)), big = BIG[cr.st.kind] || 1, high = (HIGH[cr.st.kind] || 493) * big, full = Math.floor(Math.min(W * .511, H * .36, (floor - 168) * 493 / high)), z = TALL[Core.stage(cr.st)], u = full * z * big / 493, tall = full * z * high / 493;
     if (wide !== M || !pan.style.getPropertyValue('--m')) { wide = M; pan.style.setProperty('--m', -M + 'px') } if (R0 && Math.abs(lifeK - q) > .001) life();
-    if (lift) scene.style.transform = `translateY(${Math.min(0, H - lift - 22 - floor)}px)`; else ['.side.l', '.side.r'].forEach(b => $(b).style.bottom = Math.round(H - floor + full + 58) + 'px');
+    if (lift) scene.style.transform = `translateY(${Math.min(0, H - lift - 22 - floor)}px)`; else { const d = $('.duo'), up = H - (d.offsetTop + d.offsetHeight || 80) - 12; ['.side.l', '.side.r'].forEach(b => { const e = $(b); e.style.bottom = Math.round(Math.max(H - floor + 40, Math.min(up - e.offsetHeight, H - floor + Math.max(full, tall) + 58))) + 'px' }) };
     if (on) { stage.layout(W + 2 * M, H, floor, u, M); if (!stage.live) sayE.style.top = floor - tall - 14 + 'px'; return } // дальше — звери, у которых пока только портрет
     const w = tall / .9; petbox.style.width = petbox.style.height = w + 'px'; petbox.style.bottom = H - floor - w * .05 + 'px'; sayE.style.left = ''; sayE.style.setProperty('--tx', '0px'); sayE.style.top = floor - tall - 14 + (lift ? Math.min(0, H - lift - 22 - floor) : 0) + 'px';
   }
@@ -229,7 +229,7 @@
   }
   function ball() { if (!live() || stage.busy()) return; const p = owe(() => doAct('play', { score: 0, id: 'ball' })); if (!stage.play({ done() { p(); hearts(3); Sfx('chirp') } })) p() }
   function runGame(g) {
-    pay(); const c = cur(); scene.style.display = 'none'; stage.pause(true); Games.run(g, { pet: Art.src(c.st.kind, c.st.wear.coat), still: Art.still(c.st.kind, c.st.wear.coat), onEnd(score) {
+    pay(); const c = cur(); scene.style.display = 'none'; stage.pause(true); Games.run(g, { pack: live() ? stage.pack : null, pet: Art.src(c.st.kind, c.st.wear.coat), still: Art.still(c.st.kind, c.st.wear.coat), onEnd(score) {
       scene.style.display = ''; stage.pause(false);
       const old = c.st.best[g + c.me] || 0, pay = Math.min(40, Math.round(g === 'hop' ? score / 5 : g === 'pairs' ? score / 2 : score / 1.6)); const joy = Math.min(35, pay); log('game', score);
       doAct('play', { score: joy, id: g }); if (score > old) setKey('best:' + g, score);

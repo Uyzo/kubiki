@@ -10,7 +10,7 @@
 ## Страница в магазине
 - Тексты на 51 языке: `pet-app/store/listing/<код>.json` (title до 30 знаков, short до 80, full)
 - Значок 512×512: `pet-app/art/icon-512.png`, картинка 1024×500: `pet-app/art/feature-1024x500.png`
-- Скриншоты: `pet-app/art/shots/<ru|en>/1.png …`
+- Скриншоты 1080×1920: `pet-app/art/shots/<ru|en>/1.jpg … 8.jpg` (снимает `pet-app/scripts/make-shots.js`; значки и заставка — `make-icons.py`, картинка 1024×500 — `make-feature.py`)
 
 Коды языков в Google Play отличаются: `pt` → pt-BR, `es` → es-419 или es-ES, `he` → iw-IL, `nb` → no-NO, остальные код плюс страна (например `de` → de-DE).
 

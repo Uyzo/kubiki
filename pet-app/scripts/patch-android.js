@@ -30,7 +30,9 @@ g = g.replace(/versionCode \d+/, 'versionCode ' + code).replace(/versionName "[^
 // код виджета
 const jd = path.join(main, 'java', 'uz', 'uyzo', 'petduo'); for (const f of ['MainActivity', 'PetWidgetPlugin', 'PetWidget', 'PetWorker', 'PetStore']) fs.copyFileSync(path.join(nat, f + '.java'), (fs.mkdirSync(jd, { recursive: true }), path.join(jd, f + '.java')));
 for (const [f, d] of [['pet_widget.xml', 'xml'], ['widget_pet.xml', 'layout'], ['ic_stat_paw.xml', 'drawable']]) wr(path.join(res, d, f), rd(path.join(nat, f)));
-// иконка
-const art = path.join(root, 'art', 'android'); if (fs.existsSync(art)) { for (const d of fs.readdirSync(art)) for (const f of fs.readdirSync(path.join(art, d))) { fs.mkdirSync(path.join(res, d), { recursive: true }); fs.copyFileSync(path.join(art, d, f), path.join(res, d, f)) } fs.copyFileSync(path.join(art, 'mipmap-xxxhdpi', 'ic_launcher_foreground.png'), path.join(res, 'drawable', 'widget_preview.png')) }
-wr(path.join(res, 'values', 'ic_launcher_background.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFD9A8</color>\n</resources>\n');
+// значки, картинка виджета и заставка (рисует scripts/make-icons.py). Заставка — цвет и картинка по центру: стандартную, что тянется на весь экран, убираем
+for (const d of fs.readdirSync(res)) if (/^drawable/.test(d)) fs.rmSync(path.join(res, d, 'splash.png'), { force: true });
+const art = path.join(root, 'art', 'android'); for (const d of fs.readdirSync(art)) { fs.mkdirSync(path.join(res, d), { recursive: true }); for (const f of fs.readdirSync(path.join(art, d))) fs.copyFileSync(path.join(art, d, f), path.join(res, d, f)) }
+wr(path.join(res, 'values', 'petwo_colors.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="petwo_splash">#FFE9D2</color>\n</resources>\n');
+wr(path.join(res, 'values', 'ic_launcher_background.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#F58453</color>\n</resources>\n');
 console.log('Android: версия', code, '· AdMob', ADMOB);
