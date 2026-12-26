@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const FPS = 15, STEP = 1000 / FPS, LOOK = 8, NEAR = 26, FADE = 3; // NEAR — отличие от ключевой позы, при котором клип можно оборвать; FADE — длина смягчения стыка в кадрах
-  const KIT = { cat: { bowl: 1, ball: 33, face: 58, neck: [110, 280] }, dog: { bowl: 1.12, ball: 36, face: 66, neck: [110, 280] }, giraffe: { bowl: 1.22, green: 1, ball: 37, face: 84, neck: [190, 400] } }; // посуда: размер миски (жирафу — деревянная кадка с листьями), радиус мячика; для пены: где морда и докуда шея, считая от макушки
+  const KIT = { cat: { bowl: 1, ball: 33, face: 58, neck: [110, 280] }, dog: { bowl: 1.12, ball: 36, face: 70, neck: [180, 320], eat: [-214, 5], trot: 1.5, paw: 1, itch: 38, life: { happy: 18, hello: 9, chase: 15, ball: 7, wash: 5 } }, giraffe: { bowl: 1.22, green: 1, ball: 37, face: 84, neck: [190, 400] } }; // посуда: размер миски (жирафу — деревянная кадка с листьями), радиус мячика; для пены: где морда и докуда шея, считая от макушки; eat — место миски от корня; собачье: trot — на зов бежит, paw — даёт лапу, itch — через сколько секунд покоя чешет ухо (idle2), life — вес дел, когда одна
   const UNIT = 493, BACK = .17; // рост сидящей кошки в точках кадра: общий масштаб для всех зверей; BACK — как далеко можно уйти вглубь
   const bell = p => p <= 0 ? 0 : p >= 1 ? 1 : p < .25 ? p * p / .375 : p > .75 ? 1 - (1 - p) * (1 - p) / .375 : (p - .125) / .75, bellD = p => (p <= 0 || p >= 1 ? 0 : p < .25 ? p * 4 : p > .75 ? (1 - p) * 4 : 1) / .75; // путь вглубь: наклон нарастает, держится, сходит на нет
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v, rnd = (a, b) => a + Math.random() * (b - a), ease = t => t * t * (3 - 2 * t);
@@ -46,7 +46,7 @@
   // та же вещь в ночном свете
   const night = i => { if (i._n) return i._n; const w = i.naturalWidth || i.width, h = i.naturalHeight || i.height, c = i._n = mk(w, h), x = c.getContext('2d'); x.drawImage(i, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(38,34,104,.42)'; x.fillRect(0, 0, w, h); return c };
   // ---------- миска, мячик, пузыри: картинки ----------
-  let bowlI, troughI, ballI, dotI, bubI, mudI, bitI, foodI, greenI, lifeI; const tufts = {}, TW = 26, TH = 34, FOODS = ['berry', 'soup', 'pear', 'melon', 'donut', 'cake', 'ice', 'sushi'];
+  let bowlI, troughI, ballI, dotI, bubI, dropI, mudI, bitI, foodI, greenI, lifeI; const tufts = {}, TW = 26, TH = 34, FOODS = ['berry', 'soup', 'pear', 'melon', 'donut', 'cake', 'ice', 'sushi'];
   const hash = k => { k = Math.imul(k ^ 0x5bd1e995, 0x27d4eb2d); return ((k ^ (k >>> 15)) >>> 0) / 4294967296 };
   function tuft(cs, kind) { // то, в чём тонут лапы: ворс ковра (wool), трава (grass) или песок (sand); 8 разных пучков в ряд, цвета взяты с картинки комнаты
     const id = kind + cs.join(); if (tufts[id]) return tufts[id]; const c = tufts[id] = mk(TW * 8, TH), x = c.getContext('2d'); let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -57,6 +57,7 @@
     if (bowlI) return; bowlI = pic('props/bowl.webp'); troughI = pic('props/trough.webp'); greenI = pic('props/greens.webp'); lifeI = pic('props/life.webp'); bitI = pic('props/bits.webp'); foodI = pic('props/food.webp'); ballI = pic('props/ball.webp');
     dotI = mk(128, 32); let x = dotI.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(58,38,84,.62)'); g.addColorStop(.55, 'rgba(58,38,84,.34)'); g.addColorStop(1, 'rgba(58,38,84,0)'); x.setTransform(1, 0, 0, .25, 0, 0); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     bubI = mk(96, 96); x = bubI.getContext('2d'); g = x.createRadialGradient(48, 48, 20, 48, 48, 46); g.addColorStop(0, 'rgba(255,255,255,.16)'); g.addColorStop(.72, 'rgba(196,226,255,.42)'); g.addColorStop(.93, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(190,205,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 96, 96); x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 6; x.beginPath(); x.arc(48, 48, 32, 3.5, 4.5); x.stroke(); x.strokeStyle = 'rgba(255,196,226,.55)'; x.lineWidth = 4; x.beginPath(); x.arc(48, 48, 36, .2, 1.3); x.stroke();
+    dropI = mk(32, 32); x = dropI.getContext('2d'); g = x.createRadialGradient(12, 11, 1, 16, 16, 15); g.addColorStop(0, '#fff'); g.addColorStop(.35, 'rgba(226,242,255,.95)'); g.addColorStop(.8, 'rgba(126,172,216,.9)'); g.addColorStop(1, 'rgba(96,140,196,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32);
     mudI = mk(384, 320); x = mudI.getContext('2d'); x.lineCap = 'round'; let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; // грязь мазками: лапы и живот
     for (let i = 0; i < 780; i++) { const q = Math.pow(r(), 1.7), px = r() * 384, py = 300 - q * 118, a = 1.35 + (r() - .5) * .8, l = 5 + r() * 13; x.strokeStyle = ['#6b4527', '#5b3a26', '#7d5636', '#4a3040'][i & 3]; x.globalAlpha = (.62 - q * .5) * (.5 + r() * .5); x.lineWidth = 2 + r() * 5; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke() }
   }
@@ -66,7 +67,7 @@
   // on: {ready(), fail(), move(x, top), cam(сдвиг), z(вкл, x, y), sound(имя)}
   function Actor(host, before, on) {
     const a = this; a.on = on; a.cv = mk(2, 2); a.cv.className = 'actor'; a.cv.style.display = 'none'; host.insertBefore(a.cv, before); a.cx = a.cv.getContext('2d'); a.buf = null; a.live = false; a.paused = false; a.id = null; a.pack = null; a.key = '';
-    a.W = a.H = a.floor = a.M = a.cam = a.cam1 = 0; a.u = .4; a.tall = 200; a.kit = KIT.cat; a.foam = []; a.leave = null; a.bug = null; a.did = ''; a.st = {}; a.q = []; a.cur = null; a.f = 0; a.acc = 0; a.last = 0; a.x = 0; a.y = 0; a.pose = 'SIT'; a.tail = { pose: 'SIT', x: 0, y: 0 }; a.pr = 0; a.cut = -1; a.dir = 1; a.old = null; a.fade = 0; a.ent = null; a.box = [0, 0, 1, 1]; a.bowl = null; a.ball = null; a.bub = []; a.abort = null; a.hold = false; a.t = 0; a.nap = false; a.zz = false; a.lastWalk = 0; a.stalls = 0; a.steps = 0;
+    a.W = a.H = a.floor = a.M = a.cam = a.cam1 = 0; a.u = .4; a.tall = 200; a.kit = KIT.cat; a.foam = []; a.leave = null; a.bug = null; a.did = ''; a.st = {}; a.q = []; a.cur = null; a.f = 0; a.acc = 0; a.last = 0; a.x = 0; a.y = 0; a.pose = 'SIT'; a.tail = { pose: 'SIT', x: 0, y: 0 }; a.pr = 0; a.cut = -1; a.dir = 1; a.old = null; a.fade = 0; a.ent = null; a.box = [0, 0, 1, 1]; a.bowl = null; a.ball = null; a.bub = []; a.abort = null; a.hold = false; a.t = 0; a.nap = false; a.zz = false; a.lastWalk = 0; a.pats = 0; a.itch = 0; a.stalls = 0; a.steps = 0;
     a.tick = a.tick.bind(a); a.arm = a.arm.bind(a); document.addEventListener('visibilitychange', () => { if (document.hidden) a.stop(); else { if (a.live && a.gone && performance.now() - a.gone > 90000) a.hello(); a.go_() } });
   }
   Actor.has = (kind, coat) => (root.ACTORS || []).includes(kind + '-' + coat);
@@ -86,7 +87,7 @@
     },
     meas(p) { // мерки зверя по кадрам: вылет в стороны на ходу, самая высокая точка, где должна стоять миска
       const ix = p.ix, F = ix.floor, R = ix.root; let l = 0, top = F; for (const c in ix.clips) { const C = ix.clips[c]; for (const f of C.f) { top = Math.min(top, f[3]); if (C.dx || C.step) l = Math.max(l, R - f[2], f[2] + f[4] - R) } } ix.reach = l * .98; ix.head = F - top;
-      const M = ((ix.clips.eat || {}).mouth || []).filter(Boolean), y = Math.max(...M.map(m => m[1]), 0), N = M.filter(m => m[1] > y - 15), k = this.kit.bowl; ix.eatX = N.length ? N.reduce((s, m) => s + m[0], 0) / N.length - 12 - R : -237; ix.eatY = 3 + (N.length ? clamp(54 * k - 27 - (F - y), -12, 34) : 0);
+      const M = ((ix.clips.eat || {}).mouth || []).filter(Boolean), y = Math.max(...M.map(m => m[1]), 0), N = M.filter(m => m[1] > y - 15), k = this.kit.bowl; ix.eatX = N.length ? N.reduce((s, m) => s + m[0], 0) / N.length - 12 - R : -237; ix.eatY = 3 + (N.length ? clamp(54 * k - 27 - (F - y), -12, 34) : 0); if (this.kit.eat) [ix.eatX, ix.eatY] = this.kit.eat;
     },
     off() { this.stop(); this.soon = null; this.freeze = false; if (this.pack) { for (const e of this.pack.map.values()) { if (e.img && e.img.close) e.img.close(); e.img = null } this.pack.map.clear() } this.shE = null; this.pack = null; this.key = ''; this.id = null; this.live = false; this.cur = null; this.ent = this.old = null; this.pts = null; this.q.length = 0; this.bowl = this.ball = this.leave = this.bug = null; this.bub.length = this.foam.length = 0; this.cv.style.display = 'none'; this.zed(false) },
     layout(W, H, floor, u, M) { // W — ширина мира, M — на сколько он шире экрана с каждой стороны, u — точка кадра в точках экрана
@@ -97,7 +98,7 @@
     size() { // холст: во всю ширину мира, в высоту — сколько занимает зверь в самом высоком прыжке и пузыри над ним
       if (!this.W) return; const ix = this.pack && this.pack.ix, u = this.u, k = this.k; this.tall = u * (ix ? ix.tall : UNIT); const up = Math.round(u * (ix && ix.head || 540) + 66), h = up + 54; this.top = this.floor - up; const w = Math.round(this.W * k), q = Math.round(h * k); if (this.cv.width !== w || this.cv.height !== q) { this.cv.width = w; this.cv.height = q } this.cv.style.top = this.top + 'px'; this.cv.style.width = this.W + 'px'; this.cv.style.height = h + 'px'; this.cx.imageSmoothingQuality = 'high'; this.moved = true;
     },
-    aim() { const b = this.bowl; return clamp(((b && b.ft < 1.4 ? Math.min(this.x, b.x + 40 * this.u) : this.x) - this.W / 2) * .8, -this.M, this.M) }, // пока насыпают корм, камера смотрит на миску
+    aim() { const b = this.bowl, c = this.cur, X = this.kit.trot && c && c.px && !this.coming ? this.x + (c.x1 - this.x) * .7 : this.x; return clamp(((b && b.ft < 1.4 ? Math.min(X, b.x + 40 * this.u) : X) - this.W / 2) * .8, -this.M, this.M) }, // пока насыпают корм, камера смотрит на миску; за бегущей собакой не отстаёт — смотрит, куда та бежит
     set(s) { // {sleep, sad, tired, night, dirty}
       const o = this.st, tint = o.night !== s.night || Math.abs((o.dirty || 0) - s.dirty) > .04 || o.dusk !== s.dusk || o.room !== s.room; this.st = s; if (!this.live) return; if (tint) { this.paint(); this.moved = true; this.go_() }
       if (s.sleep && !o.sleep) this.plan(4, () => { this.go('SLEEP') }); else if (!s.sleep && o.sleep) this.plan(3, () => { this.go('SIT'); this.add('happy', { beg: () => { this.on.sound('chirp'); if (this.on.hi) this.on.hi() } }) });
@@ -109,7 +110,9 @@
       const r = this.rect(), b = this.ball; if (b) { const q = this.cv.getBoundingClientRect(), R = this.br(); if (Math.hypot(cx - q.left - b.x, cy - (q.top + this.floor + b.y - this.top - R - b.h)) < Math.max(26, R * 1.5)) return 'ball' }
       if (cx > r.left + r.width * .08 && cx < r.right - r.width * .1 && cy > r.top + r.height * .03 && cy < r.bottom + 6) return 'pet'; return cy > this.cv.getBoundingClientRect().top + this.floor - this.top - 60 ? 'floor' : null;
     },
-    happy() { if (this.cur && this.cur.c === 'happy' && this.f < 26) return; this.plan(1, () => { this.go('SIT'); this.add('happy') }) },
+    happy() { // погладили; собака через раз ещё и даёт лапу
+      const c = this.cur, k = this.kit.paw; if (c && (c.c === 'happy' && this.f < 26 || k && c.c === 'hello' && this.f < 30)) return; if (k && ++this.pats % 2 === 0) return this.hello(); this.plan(1, () => { this.go('SIT'); this.add('happy') });
+    },
     hello() { this.plan(1, () => { this.go('SIT'); this.add('hello', { beg: () => this.on.sound('chirp') }) }) },
     busy() { return this.pr >= 3 },
 
@@ -134,8 +137,8 @@
     play(o) {
       if (!this.live) return false; o = o || {}; let done = 0; const fin = () => { if (!done) { done = 1; if (o.done) o.done() } };
       return this.plan(o.pr == null ? 3 : o.pr, () => {
-        const I = this.pack.ix, Y = this.tail.y, bat = this.clip('bat'), pn = this.clip('pounce'), BB = bat.ball, big = BB ? this.kit.ball - (bat.ball_r || 30) : 0, C = (pn.ball || [I.root - 303])[0] - big, D = BB ? this.len('go') + this.len('stop') : 0; // BB — аниматор задал место мяча: ударил, догнал шагом, прыгнул
-        const l = this.lim((I.root - Math.min(C, BB ? BB[0] - big : C) + 73) * this.sc(Y), Y), L0 = Math.min(l[1], l[0] + D * this.sc(Y)), t = this.near(this.home(), L0, l[1]), X0 = this.tail.x; if (t != null && (X0 < L0 || X0 > l[1])) this.walk(t, Y); this.go('SIT');
+        const I = this.pack.ix, Y = this.tail.y, bat = this.clip('bat'), pn = this.clip('pounce'), BB = bat.ball, big = BB ? this.kit.ball - (bat.ball_r || 30) : 0, C = (pn.ball || [I.root - 303])[0] - big, D = BB ? this.len('go') + this.len('stop') : 0; // BB — аниматор задал место мяча: ударил, догнал шагом, прыгнул; собака ради разбега не отходит, играет сразу
+        const l = this.lim((I.root - Math.min(C, BB ? BB[0] - big : C) + 73) * this.sc(Y), Y), L0 = Math.min(l[1], l[0] + (this.kit.trot ? 0 : D * this.sc(Y))), t = this.near(this.home(), L0, l[1]), X0 = this.tail.x; if (t != null && (X0 < L0 || X0 > l[1])) this.walk(t, Y); this.go('SIT');
         const X = this.tail.x, s = this.sc(Y), R = this.br(), H = bat.hit || [15, 26], G = pn.hit || [22, 28], at = v => X + (v - I.root) * s, y = Y + 3 * s, wait = 10, pw = i => ((bat.paw || [])[i] || [I.root - 170])[0] - 21, far = BB && X - D * s >= l[0] - 1;
         const B1 = BB ? at(BB[0] - big) : at(pw(H[0])), B2 = BB ? B1 : Math.min(at(pw(H[1])), B1 - 12 * s), Q = BB ? at(C) - (far ? D * s : 0) : Math.min(at(C - 4), B2 - 10 * s);
         this.add('idle', { n: wait, beg: () => { const b = this.ball; if (!b) this.ball = { x: Math.max(0, this.M + this.cam) - R * 1.6, y, h: 0, a: 0, p: null, sp: 0 }; this.ball.front = BB ? 0 : 1; this.roll([this.ball.x, B1], y, (wait + H[0] - 3) / FPS, 0) } });
@@ -144,28 +147,36 @@
           if (f === H[1]) { this.on.sound('pop'); this.ball.front = 0; if (far) this.roll([B1, Q], y, 1.9, 30 * s); else this.roll([B2, Q - (BB ? 44 : 26) * s, Q], y + (BB ? 0 : 12 * s), 1.5, 46 * s) } } });
         if (far) this.walk(X - D * s, Y); this.go('STAND'); const off = hop => { this.on.sound('pop'); this.roll([Q, Math.min(Q - R, this.W * .09)], -UNIT * this.u * .2, 1.7, hop * s) };
         this.add('pounce', { on: f => { if (G.length < 2) { if (f === 9 || f === 13) this.on.sound('hop'); if (f === G[0]) { off(64); fin() } return } if (f === G[0]) { this.on.sound('hop'); fin(); this.ball.sq = 1 } if (f === G[1]) off(20) } });
-        this.go('SIT'); this.add('happy');
+        this.go('SIT'); if (this.kit.paw) { this.add('happy', { beg: () => { if (this.pr) this.pr = 1; this.abort = null } }); this.add('hello', { beg: () => this.on.sound('chirp') }) } else this.add('happy'); // собака даёт лапу: «ещё!»
       }, () => { fin(); const b = this.ball; if (b) { b.front = 0; this.roll([b.x, this.W * .09], -UNIT * this.u * .2, 1.4, 0) } });
     },
     // мытьё: пока трут губкой — сидит; потом сама умывается в пузырях
     soap(on) { this.hold = on; if (on) this.plan(3, () => { this.go('SIT') }); else if (this.pr === 3) this.pr = 0 },
     rub() { if (this.hold && this.cur && this.cur.c === 'idle' && !this.q.length) { this.cutNow(); this.reset(); this.add('happy') } },
-    wash(o) { this.hold = false; return this.plan(3, () => { this.go('SIT'); this.add('wash', { beg: () => { this.rinse(); this.on.sound('splash') }, on: f => { if (f % 4 === 0 && f < 46) this.bubble() }, end: o && o.done }); this.add('happy') }) },
-    bubble() { if (this.bub.length > 22) return; const r = this.box, s = this.sc(this.y); this.bub.push({ x: this.x + (r[0] - this.pack.ix.root + rnd(.12, .8) * r[2]) * s, y: this.floor + this.y + (r[1] - this.pack.ix.floor + rnd(.35, .9) * r[3]) * s, r: UNIT * this.u * rnd(.035, .1), v: rnd(24, 46), w: rnd(0, 6), t: 0, l: rnd(1.6, 2.8) }) },
+    wash(o) { this.hold = false; return this.plan(3, () => { this.go('SIT'); this.add('wash', { beg: () => { this.rinse(); this.on.sound('splash') }, on: f => { if (f % 4 === 0 && f < 46) this.bubble(); if (this.kit.paw && f > 6 && f < 26) this.spray() }, end: o && o.done }); this.add('happy') }) },
+    bubble() { if (this.bub.length > 22) return; const r = this.box, s = this.sc(this.y); this.bub.push({ x: this.x + (r[0] - this.pack.ix.root + rnd(this.kit.paw ? .45 : .12, .8) * r[2]) * s, y: this.floor + this.y + (r[1] - this.pack.ix.floor + rnd(.35, .9) * r[3]) * s, r: UNIT * this.u * rnd(.035, .1), v: rnd(24, 46), w: rnd(0, 6), t: 0, l: rnd(1.6, 2.8) }) },
+    spray() { // собака отряхивается: капли летят в стороны
+      const h = this.crown(), s = this.sc(this.y); for (let i = 0; i < 3; i++) { const d = Math.random() < .5 ? -1 : 1, low = Math.random() < .45; this.bub.push({ x: h[0] + (low ? rnd(0, 190) : d * rnd(30, 90)) * s, y: h[1] + (low ? rnd(170, 330) : rnd(10, 130)) * s, r: UNIT * this.u * rnd(.009, .022), v: rnd(60, 230) * s * 1.6, vx: d * rnd(160, 420) * s * 1.4, g: 900 * s, w: 0, t: 0, l: rnd(.5, .9) }) }
+    },
     // пена живёт на звере: лежит на шерсти, голова ведёт за собой ту, что на голове и груди
     lather(cx, cy) { // точка экрана
       if (!this.live || this.foam.length > 40) return; const p = this.pack, I = p.ix, e = p.get('idle', 0) || (this.cur && this.cur.c === 'idle' && this.ent); if (!this.pts && e && e.img) { const k = 12, w = Math.ceil(I.w / k), h = Math.ceil(I.h / k), c = mk(w, h), x = c.getContext('2d'); x.drawImage(e.img, e.x / k, e.y / k, e.w / k, e.h / k); const d = x.getImageData(0, 0, w, h).data, on = (X, Y) => d[(Y * w + X) * 4 + 3] > 190, H = this.clip('idle').h[0], fx = I.root + H[0], fy = H[1] + 100; this.pts = []; for (let Y = 1; Y < h - 1; Y++) for (let X = 1; X < w - 1; X++) if (on(X, Y) && on(X - 1, Y) && on(X + 1, Y) && Math.hypot(X * k - fx, (Y * k - fy) * .8) > this.kit.face) this.pts.push([X * k, Y * k]) } const P = this.pts; if (!P || !P.length) return;
       const s = this.sc(this.y), q = this.cv.getBoundingClientRect(), X = (cx - q.left - this.x) / s + I.root + rnd(-26, 26), Y = (cy - q.top - (this.floor + this.y - this.top)) / s + I.floor + rnd(-26, 26); let b = null, m = 1e9; for (const a of P) { const d = (a[0] - X) * (a[0] - X) + (a[1] - Y) * (a[1] - Y); if (d < m && !this.foam.some(f => Math.hypot(f.x - a[0], f.y - a[1]) < 20)) { m = d; b = a } } if (!b) return; const top = this.clip('idle').h[0][1];
       this.foam.push({ x: b[0], y: b[1], r: rnd(36, 78), k: Math.random() < .5 ? 1 : 2, w: 1 - ease(clamp((b[1] - top - this.kit.neck[0]) / (this.kit.neck[1] - this.kit.neck[0]), 0, 1)), t: 0, out: 0 }); this.go_();
     },
-    rinse() { this.foam.forEach((f, i) => { f.out = f.out || .001 + i * .02 }); this.go_() },
+    rinse() { const k = this.kit.paw; this.foam.forEach((f, i) => { f.out = f.out || (k ? -.301 : .001) + i * .02; if (k) f.fx = (Math.random() < .5 ? -1 : 1) * rnd(60, 260) }); this.go_() },
     // залетела бабочка (в саду сакуры — лепесток, зимой — снежинка): пробует поймать
     chase(kind) {
-      const b = this.clip('bat'), H = b && b.hit; if (!H || !b.paw) return false; this.go('SIT'); const I = this.pack.ix, s = this.sc(this.tail.y), X = this.tail.x, F = this.tail.y, at = (i, up) => { const p = b.paw[i] || [I.root - 200, I.floor - 30]; return [X + (p[0] - 24 - I.root) * s, F + (p[1] - I.floor - up) * s] }, A = at(H[0], b.ball ? 26 : 0), B = b.ball ? [A[0] - 96 * s, F - .62 * I.tall * s] : at(H[1], 0), L = (H[0] + 22) / FPS, L2 = (H[1] - H[0]) / FPS;
+      const b = this.clip('bat'), H = b && b.hit; if (!H || !b.paw) return false; this.go('SIT'); if (this.kit.paw) return this.frisk(kind); const I = this.pack.ix, s = this.sc(this.tail.y), X = this.tail.x, F = this.tail.y, at = (i, up) => { const p = b.paw[i] || [I.root - 200, I.floor - 30]; return [X + (p[0] - 24 - I.root) * s, F + (p[1] - I.floor - up) * s] }, A = at(H[0], b.ball ? 26 : 0), B = b.ball ? [A[0] - 96 * s, F - .62 * I.tall * s] : at(H[1], 0), L = (H[0] + 22) / FPS, L2 = (H[1] - H[0]) / FPS;
       this.add('idle', { n: 22, beg: () => { this.bug = { kind, t: 0, x: 0, y: 0, way: [[A[0] - 150 * s, A[1] - 330 * s, 0], [A[0] - 40 * s, A[1] - 150 * s, L * .45], [A[0] + 10 * s, A[1] - 60 * s, L * .75], [A[0], A[1], L], [A[0] - 40 * s, A[1] - 130 * s, L + L2 * .5], [B[0], B[1], L + L2], [B[0] - 60 * s, B[1] - 190 * s, L + L2 + .5], [B[0] - 190 * s, B[1] - 520 * s, L + L2 + 1.9]] } } }); this.add('bat', { on: f => { if (b.ball ? f === H[0] : H.includes(f)) this.on.sound('pop') } }); this.add('look'); return true;
     },
+    frisk(kind) { // собака и бабочка: следит головой то одним, то другим ухом кверху, приседает — и прыг, а бабочка уже выше
+      const I = this.pack.ix, s = this.sc(this.tail.y), X = this.tail.x, F = this.tail.y, n0 = 12, L = this.clip('look').n, S = this.clip('stand').n, way = []; let t = 0; const at = (f, x, y) => way.push([X + (x - I.root) * s, F + (y - I.floor) * s, (t + f) / FPS]);
+      at(0, -40, -90); at(n0 + 6, 112, 66); t = n0; at(15, 146, 28); at(21, 108, 56); at(30, 478, 14); at(35, 506, 46); at(41, 330, -30); at(47, 110, 10); t += L; at(8, 52, 240); t += S; at(3, 44, 362); at(10, 74, 318); at(16, 40, 380); at(20, 22, 96); at(27, 96, -36); at(38, 236, 6); at(50, 120, -30); at(70, 330, -270);
+      this.add('idle', { n: n0, beg: () => { this.bug = { kind, t: 0, x: way[0][0], y: way[0][1], way } } }); this.add('look'); this.go('STAND'); this.add('pounce', { on: f => { if (f === 18) this.on.sound('hop') } }); this.go('SIT'); this.add('happy'); return true;
+    },
     stroll(x) { // позвали пальцем: подходит ближе, а если уже рядом — смотрит
-      x += this.M + this.cam; if (this.pr || this.st.sleep || this.st.sad) return; this.plan(1, () => { this.go('SIT'); const l = this.lim(), t = this.near(x, l[0], l[1], 1); if (t == null) return void this.add('look'); this.lastWalk = performance.now(); this.walk(t, this.depth(t, 0)); this.go('SIT') });
+      x += this.M + this.cam; if (this.pr || this.st.sleep || this.st.sad) return; this.plan(1, () => { const l = this.lim(), t = this.near(x, l[0], l[1], 1); if (t == null) { this.go('SIT'); return void this.add('look') } this.lastWalk = performance.now(); this.walk(t, this.depth(t, 0)); this.go('SIT') });
     },
 
     // ---------- размеры и пути ----------
@@ -193,20 +204,20 @@
       const x = this.tail.x, ok = x >= lo && x <= hi, r = this.spots(lo, hi).map(q => [Math.abs(q[0] - goal) - (q[1] && far ? UNIT * this.u * .3 : 0), q[0]]).sort((a, b) => a[0] - b[0])[0]; return r && (!ok || r[0] < Math.abs(x - goal) - UNIT * this.u * .08) ? r[1] : null;
     },
     walk(x, y, o) { // встать, шагнуть, целое число циклов, остановиться; возвращает, куда пришли
-      const right = x > this.tail.x, r = right ? 'r' : '', on = this.tail.pose === (right ? 'WALKR' : 'WALK'); if (!on) this.go(right ? 'STANDR' : 'STAND'); const x0 = this.tail.x, y0 = this.tail.y, a = on ? 0 : this.len('go'), b = this.len('stop'), c = this.len('walk2'), n = Math.max(0, Math.round((Math.abs(x - x0) / this.sc((y0 + y) / 2) - a - b) / c)), all = a + b + n * c; let at = 0;
-      const leg = (k, l) => { this.add(k + r, Object.assign(y === y0 ? { y0, y1: y0 } : { way: { y0, y1: y, at, all } }, at ? null : o)); at += l }; if (!on) leg('go', a); for (let i = 0; i < n; i++) leg('walk2', c); leg('stop', b); return this.tail.x;
+      const right = x > this.tail.x, r = right ? 'r' : '', on = this.tail.pose === (right ? 'WALKR' : 'WALK'); if (!on) this.go(right ? 'STANDR' : 'STAND'); const x0 = this.tail.x, y0 = this.tail.y, a = on ? 0 : this.len('go'), b = this.len('stop'), c = this.len('walk2'), n = Math.max(0, Math.round((Math.abs(x - x0) / this.sc((y0 + y) / 2) - a - b) / c)), all = a + b + n * c, rate = this.pr && this.kit.trot || 1; let at = 0;
+      const leg = (k, l) => { this.add(k + r, Object.assign({ rate }, y === y0 ? { y0, y1: y0 } : { way: { y0, y1: y, at, all } }, at ? null : o)); at += l }; if (!on) leg('go', a); for (let i = 0; i < n; i++) leg('walk2', c); leg('stop', b); return this.tail.x;
     },
-    rest() { this.add(Math.random() < .5 ? 'idle' : 'idle2') },
+    rest() { const i = this.kit.itch, t = performance.now(); if (!i) return void this.add(Math.random() < .5 ? 'idle' : 'idle2'); if (t - this.itch > i * 1000) { this.itch = t; this.add('idle2') } else this.add('idle') },
 
     // ---------- решения ----------
     start() { // выход на сцену
-      this.q.length = 0; this.bowl = this.leave = this.bug = null; this.bub.length = this.foam.length = 0; this.ball = null; this.cur = null; this.old = null; this.pr = 0; this.hold = false; this.nap = false; this.fed = null; this.abort = null; this.coming = false; this.tail = { pose: 'SIT', x: this.home(), y: 0 }; this.x = this.home(); this.y = 0; const cam = () => { this.cam = this.cam1 = this.aim(); this.on.cam(this.cam) };
+      this.q.length = 0; this.bowl = this.leave = this.bug = null; this.bub.length = this.foam.length = 0; this.ball = null; this.cur = null; this.old = null; this.pr = 0; this.hold = false; this.nap = false; this.fed = null; this.abort = null; this.coming = false; this.pats = 0; this.itch = performance.now(); this.tail = { pose: 'SIT', x: this.home(), y: 0 }; this.x = this.home(); this.y = 0; const cam = () => { this.cam = this.cam1 = this.aim(); this.on.cam(this.cam) };
       if (this.st.sleep) { this.pose = this.tail.pose = 'SLEEP'; cam(); this.go_(); return }
       const REACH = this.pack.ix.reach, s = this.sc(0), to = Math.random() < .5 ? this.home() : this.lim()[1], n = Math.ceil((this.W - to + (REACH - 60) * s) / (this.len('walk2') * s)); this.pose = this.tail.pose = 'WALK'; this.tail.x = this.x = to + (n * this.len('walk2') + this.len('stop')) * s; this.pr = 1;
       this.walk(to, 0); const q = this.q, seen = v => v - REACH * s < this.W + 3; while (q[0].c === 'walk2' && !seen(q[0].px[q[0].n])) q.shift(); if (q[0].px) { q[0].f0 = Math.max(0, q[0].px.findIndex(seen)); this.x = q[0].px[q[0].f0] } cam(); this.coming = true; this.go('SIT'); this.add('hello', { beg: () => { this.coming = false; this.on.sound('chirp'); if (this.on.hi) this.on.hi() } }); this.lastWalk = performance.now(); this.go_();
     },
     plan(pr, fn, abort) { // новое дело вместо нынешнего, если оно не важнее
-      if (!this.live || this.pr > pr || this.coming && pr < 2) return false; this.coming = false; const ab = this.abort; this.abort = null; if (ab) ab(); if (this.nap && pr) this.nap = false; this.cutNow(); this.reset(); this.pr = pr; this.abort = abort || null; /* позвали, пока ещё за краем экрана, — сначала входит */ const T = this.tail, l = this.lim(0, T.y); if (T.pose !== 'SLEEP' && (T.x > l[1] + 8 || T.x < l[0] - 8)) { const t = this.near(this.home(), l[0], l[1]); if (t != null) this.walk(t, T.y) } fn(); if (this.pr && !this.q.length) this.pr = 0; this.pump(); this.go_(); return true;
+      if (!this.live || this.pr > pr || this.coming && pr < 2) return false; this.coming = false; const ab = this.abort; this.abort = null; if (ab) ab(); if (this.nap && pr) this.nap = false; this.cutNow(); this.reset(); this.pr = pr; if (pr) this.itch = performance.now(); this.abort = abort || null; /* позвали, пока ещё за краем экрана, — сначала входит */ const T = this.tail, l = this.lim(0, T.y); if (T.pose !== 'SLEEP' && (T.x > l[1] + 8 || T.x < l[0] - 8)) { const t = this.near(this.home(), l[0], l[1]); if (t != null) this.walk(t, T.y) } fn(); if (this.pr && !this.q.length) this.pr = 0; this.pump(); this.go_(); return true;
     },
     reset() { this.q.length = 0; const c = this.cur, T = this.tail; if (c) { T.pose = c.pose; T.x = c.x1; T.y = c.y1 } else { T.pose = this.pose; T.x = this.x; T.y = this.y } },
     cutNow() { // прервать длинный клип: доиграть или отмотать назад до ближайшего спокойного кадра — что быстрее
@@ -218,9 +229,9 @@
       if (s.sleep) { this.go('SLEEP'); this.add('sleep'); return }
       if (T.pose === 'SLEEP') { if (this.nap && now < this.napT) { this.add('sleep'); return } this.nap = false; this.go('SIT'); return }
       if (T.pose !== 'SIT') { this.go('SIT'); return }
-      if (s.sad) { this.add('sad'); if (Math.random() < .4) this.add('idle'); return }
+      if (s.sad) { this.add('sad'); if (Math.random() < .4) this.add('idle', this.kit.paw ? { n: 22 } : {}); return } // у собаки дальше в idle — весёлое дыхание, грустной оно ни к чему
       this.rest(); if (Math.random() < .3) return; const far = now - this.lastWalk > 9000, bat = this.clip('bat'); // чем заняться: вес дела, два раза подряд одно и то же не делает
-      const L = [['look', 15], ['wash', 13], ['walk', far ? 34 : 0], ['chase', bat && bat.paw && !this.bug ? 11 : 0], ['ball', this.ball ? 9 : 3], ['nap', s.tired ? 26 : 4], ['hello', 5], ['happy', 5]].filter(a => a[0] !== this.did); let v = Math.random() * L.reduce((a, b) => a + b[1], 0), d = 'look'; for (const a of L) { v -= a[1]; if (v <= 0) { d = a[0]; break } } this.did = d;
+      const L = [['look', 15], ['wash', 13], ['walk', far ? 34 : 0], ['chase', bat && bat.paw && !this.bug ? 11 : 0], ['ball', this.ball ? 9 : 3], ['nap', s.tired ? 26 : 4], ['hello', 5], ['happy', 5]].filter(a => a[0] !== this.did), K = this.kit.life || {}; for (const a of L) if (a[1] && a[0] in K) a[1] = K[a[0]]; let v = Math.random() * L.reduce((a, b) => a + b[1], 0), d = 'look'; for (const a of L) { v -= a[1]; if (v <= 0) { d = a[0]; break } } this.did = d;
       if (d === 'walk') { // прогулка: по ковру, иногда вглубь и обратно, иногда с остановкой посередине
         this.lastWalk = now; const leg = y => { const l = this.lim(0, y), P = this.spots(l[0], l[1], (y + T.y) / 2), Q = P.filter(p => p[1]), k = Q.length ? Q : P; if (!k.length) return; const x = k[Math.random() * k.length | 0][0]; this.walk(x, this.depth(x, y)) }, D = -UNIT * this.u * BACK; leg(T.y < D * .4 ? (Math.random() < .75 ? 0 : D) : Math.random() < .5 ? D * rnd(.6, 1) : 0); if (Math.random() < .35) { if (Math.random() < .5) { this.go('SIT'); this.add('look') } leg(T.y < D * .4 ? 0 : D) } this.go('SIT') }
       else if (d === 'chase') this.chase(s.bug || 'fly'); else if (d === 'ball') this.play({ pr: 0 }); else if (d === 'nap') { this.nap = true; this.napT = now + (s.tired ? rnd(20, 40) : rnd(9, 18)) * 1000; this.go('SLEEP'); this.add('sleep') } else this.add(d);
@@ -288,7 +299,7 @@
       if (B && B.sq > 0) { B.sq -= dt * 2.4; on = true }
       if (B && B.p) { on = true; const p = B.p; p.t += dt; const t = Math.min(1, p.t / p.T), k = 1 - (1 - t) * (1 - t); let d = k * p.L, i = 1, x = p.xs[0]; for (; i < p.xs.length; i++) { const s = p.xs[i] - p.xs[i - 1], l = Math.abs(s); if (d <= l || i === p.xs.length - 1) { x = p.xs[i - 1] + Math.sign(s) * Math.min(d, l); break } d -= l }
         B.sp = x - B.x; B.a += (x - B.x) / this.br(); B.x = x; B.y = p.y0 + (p.y1 - p.y0) * ease(t); B.h = 0; if (p.hop) { let q = p.t / Math.min(p.T * .5, .55), h = p.hop; if (q < 1) B.h = 4 * h * q * (1 - q); else { q = (q - 1) / .6; if (q < 1) B.h = 4 * h * .3 * q * (1 - q) } } if (t >= 1) { B.p = null; B.h = 0; B.sp = 0 } }
-      for (let i = this.bub.length; i--;) { const u = this.bub[i]; u.t += dt; u.y -= u.v * dt; u.x += Math.sin(u.t * 2.6 + u.w) * 14 * dt; on = true; if (u.t > u.l) this.bub.splice(i, 1) } return on;
+      for (let i = this.bub.length; i--;) { const u = this.bub[i]; u.t += dt; u.y -= u.v * dt; if (u.vx) { u.x += u.vx * dt; u.v -= u.g * dt } else u.x += Math.sin(u.t * 2.6 + u.w) * 14 * dt; on = true; if (u.t > u.l) this.bub.splice(i, 1) } return on;
     },
     compose(fr) {
       const x = this.cx, k = this.k, c = this.cur; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, this.cv.width, this.cv.height); if (!this.pack) return;
@@ -300,10 +311,10 @@
       if (this.ent && this.see) { const v = this.see, g = fr && c && c.px ? (c.px[this.f + 1] - c.px[this.f]) * fr * k : 0; // шаг: тело едет плавно, лапы стоят на полу до следующего кадра (сдвиг книзу сходит на нет)
         const cy = Math.round(oy + (I.floor - 160) * s), sy = (cy - oy) / s; if (!g || sy <= v[1]) { x.setTransform(1, kk, 0, 1, 0, -kk * X0); x.drawImage(this.buf, v[0], v[1], v[2], v[3], ox + v[0] * s, oy + v[1] * s, v[2] * s, v[3] * s) } else { const m = -g / (fl - cy), e = g * fl / (fl - cy); x.setTransform(1, kk, 0, 1, 0, -kk * X0); x.drawImage(this.buf, v[0], v[1], v[2], sy - v[1], ox + v[0] * s + g, oy + v[1] * s, v[2] * s, cy - oy - v[1] * s); x.setTransform(1, kk, m, 1 + kk * m, e, kk * (e - X0)); x.drawImage(this.buf, v[0], sy, v[2], v[1] + v[3] - sy, ox + v[0] * s, cy, v[2] * s, (v[1] + v[3] - sy) * s) } x.setTransform(1, 0, 0, 1, 0, 0) }
       if (b) this.drawBowl(x, k, 1, b); this.drawFoam(x, ox, oy, s); if (B && B.front) this.drawBall(x, k); if (this.leave) { this.drawBowl(x, k, 0, this.leave); this.drawBowl(x, k, 1, this.leave) } if (this.bug) this.drawBug(x, k);
-      for (const u of this.bub) { x.globalAlpha = Math.min(1, u.t * 4, (u.l - u.t) * 3); const r = u.r * (1 + .06 * Math.sin(u.t * 7 + u.w)); x.drawImage(bubI, (u.x - r) * k, (u.y - this.top - r) * k, r * 2 * k, r * 2 * k) } x.globalAlpha = 1;
+      for (const u of this.bub) { x.globalAlpha = Math.min(1, u.t * 4, (u.l - u.t) * 3); const r = u.r * (1 + .06 * Math.sin(u.t * 7 + u.w)); x.drawImage(u.vx ? dropI : bubI, (u.x - r) * k, (u.y - this.top - r) * k, r * 2 * k, r * 2 * k) } x.globalAlpha = 1;
     },
     drawFoam(x, ox, oy, s) {
-      if (!this.foam.length || !bitI.naturalWidth) return; const H = this.clip('idle').h[0], c = this.cur, h = c && this.clip(c.c).h, q = h ? h[Math.min(this.f, h.length - 1)] : H, dx = q[0] - H[0], dy = q[1] - H[1], N = this.nt || 0; for (const f of this.foam) { const o = clamp((f.out - .4 - f.y * .0004) / .8, 0, 1), z = f.r * (ease(clamp(f.t / .25, 0, 1)) * .6 + .4 + .03 * Math.sin(this.t * .004 + f.x)) * (1 - o * .5) * s; x.globalAlpha = .97 * (1 - o) * (1 - N * .25); x.drawImage(bitI, f.k * 192, 0, 192, 192, ox + (f.x + dx * f.w) * s - z / 2, oy + (f.y + dy * f.w + o * o * 150) * s - z / 2, z, z) } x.globalAlpha = 1;
+      if (!this.foam.length || !bitI.naturalWidth) return; const H = this.clip('idle').h[0], c = this.cur, h = c && this.clip(c.c).h, q = h ? h[Math.min(this.f, h.length - 1)] : H, dx = q[0] - H[0], dy = q[1] - H[1], N = this.nt || 0; for (const f of this.foam) { const o = clamp((f.out - .4 - f.y * .0004) / .8, 0, 1), z = f.r * (ease(clamp(f.t / .25, 0, 1)) * .6 + .4 + .03 * Math.sin(this.t * .004 + f.x)) * (1 - o * .5) * s; x.globalAlpha = .97 * (1 - o) * (1 - N * .25); x.drawImage(bitI, f.k * 192, 0, 192, 192, ox + (f.x + dx * f.w + (f.fx || 0) * o) * s - z / 2, oy + (f.y + dy * f.w + (f.fx ? 260 * o * o - 90 * o : o * o * 150)) * s - z / 2, z, z) } x.globalAlpha = 1;
     },
     drawBug(x, k) { // бабочка машет крыльями; лепесток и снежинка кружатся
       const g = this.bug, z = 62 * this.u * k, X = g.x * k, Y = (this.floor + g.y - this.top) * k; if (!lifeI.naturalWidth) return; x.globalAlpha = Math.min(1, g.t * 3, (g.way[g.way.length - 1][2] - g.t) * 2);
