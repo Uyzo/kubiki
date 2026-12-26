@@ -1,6 +1,6 @@
-"""Значки, еда и мелочи той же кистью, что кошка: python paint-icons.py <папка из icons-src.js> <pet/props>
+"""Значки, еда и мелочи той же кистью, что кошка: python paint-icons.py <папка из icons-src.js> <pet/props> [листы через запятую]
 Плоская фигура -> объём по расстоянию до края (целиком и по каждому цвету), свет слева сверху, лиловая тень, мазки вдоль формы, неровный край.
-ui.webp (клетка 128), food.webp (160), bits.webp (губка, пена, крупинки, совок, буква z, сердце; 192)."""
+Листы и порядок клеток — в ALL внизу."""
 import sys, os, json, numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as gf, distance_transform_edt as edt, zoom
@@ -38,7 +38,12 @@ def paint(name, seed, soft=1., glass=False):
 def ball(): b = Image.open(f'{OUT}/ball.webp').convert('RGBA'); o = b.crop((0, 0, 160, 160)); o.alpha_composite(b.crop((160, 0, 320, 160))); return o
 def cell(P, s): z = Image.fromarray; a = np.stack([np.asarray(z(P[..., c]).resize((s, s), Image.LANCZOS)) for c in range(4)], -1); al = np.clip(a[..., 3:], 0, 1); return Image.fromarray((np.dstack([np.clip(a[..., :3] / np.maximum(al, 1e-3), 0, 1), al]) * 255 + .5).astype(np.uint8), 'RGBA')
 def sheet(f, names, s, q=84):
-    o = Image.new('RGBA', (s * len(names), s)); [o.paste(ball().resize((s, s), Image.LANCZOS) if n == 'play' else cell(paint(n, 40 + 7 * i, soft=.55 if n.startswith('foam') or n == 'letter' else 1.), s), (i * s, 0)) for i, n in enumerate(names)]; o.save(f'{OUT}/{f}.webp', quality=q, method=6); print(f, len(names), os.path.getsize(f'{OUT}/{f}.webp')); return o
-sheet('ui', ['feed', 'wash', 'play', 'sleep', 'sun', 'heart', 'heartoff', 'gold', 'coin', 'gear', 'draw', 'album', 'shop'], 128)
-sheet('food', ['berry', 'soup', 'pear', 'melon', 'donut', 'cake', 'ice', 'sushi'], 160)
-sheet('bits', ['sponge', 'foam1', 'foam2', 'kib1', 'kib2', 'kib3', 'scoop', 'letter'], 192)
+    o = Image.new('RGBA', (s * len(names), s)); [o.paste(ball().resize((s, s), Image.LANCZOS) if n == 'play' else cell(paint(n, 40 + 7 * i, soft=.55 if n.startswith(('foam', 'puff', 'cloud', 'pad', 'gull', 'petal')) or n == 'letter' else 1.), s), (i * s, 0)) for i, n in enumerate(names)]; o.save(f'{OUT}/{f}.webp', quality=q, method=6); print(f, len(names), os.path.getsize(f'{OUT}/{f}.webp')); return o
+ALL = dict(
+    ui=(['feed', 'wash', 'play', 'sleep', 'sun', 'heart', 'heartoff', 'gold', 'coin', 'gear', 'draw', 'album', 'shop', 'sound', 'bell', 'globe', 'phone', 'mail', 'lock', 'bin', 'widget', 'door', 'gift', 'tv', 'tag', 'home', 'ok', 'hug', 'kiss', 'miss', 'strong', 'gcatch', 'ghop', 'gpairs'], 128),
+    food=(['berry', 'soup', 'pear', 'melon', 'donut', 'cake', 'ice', 'sushi'], 160),
+    bits=(['sponge', 'foam1', 'foam2', 'kib1', 'kib2', 'kib3', 'scoop', 'letter'], 192),
+    greens=(['scoopg', 'gr1', 'gr2', 'gr3'], 192),
+    life=(['petal1', 'petal2', 'leaf1', 'leaf2', 'wing1', 'wing2', 'gull1', 'gull2', 'puff', 'cloud'], 96),
+    game=(['burr', 'pad1', 'pad2', 'pad3'], 256))
+for f in (sys.argv[3].split(',') if len(sys.argv) > 3 else ALL): sheet(f, *ALL[f])

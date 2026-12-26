@@ -1,5 +1,5 @@
 """Миска и мячик гуашью, той же кистью, что кошка и комната (eng.py): python paint-props.py <pet/props>
-bowl.webp — 5 задних слоёв (миска полная … пустая) и передняя стенка, клетки 360x200 в ряд; ball.webp — шерсть (крутится) и свет (не крутится), клетки 160x160."""
+bowl.webp — 5 задних слоёв (миска полная … пустая) и передняя стенка, клетки 360x200 в ряд; trough.webp — такая же кадка с листьями для жирафа (ONLY=trough — только она); ball.webp — шерсть (крутится) и свет (не крутится), клетки 160x160."""
 import sys, os, numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as gf, map_coordinates
@@ -62,6 +62,43 @@ def front():
     for a_, b_, wd, op in ((-.62, .30, 9, .55), (-.55, .62, 5, .4)): tt = np.linspace(0, 1, 14); P.line(np.stack([CX + a_ * (150 - 18 * tt), RY + 46 + 44 * tt * b_ * 1.6], 1), wd, '#f4fffa', op, .5)                                               # блик окна
     P.lay((wall * sst(v, .78, 1.0)).astype(f4), ramp(sh * 0 + .5, '#4a3f78', '#4a3f78'), Fh, 60, (4, 9), (24, 60), op=(.12, .3))
     return P.out(wall)
+# ---------- рамка для рисунка и столбик, на котором она стоит на улице ----------
+def frame():
+    P = Pic(200, 200, 61); w = wob(P.x.shape, .9, 22, 23); x, y = P.x - 100, P.y - 100; R = 14; q = lambda h, r: np.hypot(np.maximum(abs(x) - h + r, 0), np.maximum(abs(y) - h + r, 0)) + np.minimum(np.maximum(abs(x), abs(y)) - h + r, 0) - r
+    out, inn = q(94, 16) + w, q(74, 8) + w * .6; m = sst(-out, -.7, .7).astype(f4); hole = sst(-inn, -.7, .7).astype(f4); side = abs(x) > abs(y); wood = m * (1 - hole); d = (84 - np.maximum(abs(x), abs(y))) / 10
+    lit = np.where(side, -np.sign(x), -np.sign(y)) * .16 + .10 * d * np.where(side, np.sign(x) * -1, np.sign(y) * -1) + eng.noise2(*P.x.shape, 60 * S, np.random.default_rng(3), 2) * .3 - .15; cm = ramp(.52 - lit, '#eebd80', '#cf935a', '#a8683c', '#7a4a34', '#5b3a40'); P.fill(m, cm); F = (np.where(side, .03, 1.).astype(f4), np.where(side, 1., .03).astype(f4)); P.lay(wood.astype(f4), cm, F, 620, (3, 8), (20, 70), op=(.35, .8), vj=.03)
+    j = np.exp(-((abs(x) - abs(y)) / 1.6) ** 2) * wood * .55; P.C = P.C * (1 - j[..., None]) + hx('#5b3530') * j[..., None]; pc = ramp(.12 + .3 * sst(-inn, 9, 0) * (x + y < 0), '#fffdf4', '#fbf1dc', '#d9c6b4', '#b7a0a8'); keep = P.C.copy(); P.C = pc.copy(); P.lay(hole, pc, (np.full_like(x, .97), np.full_like(x, -.2)), 160, (6, 14), (30, 80), op=(.25, .5), hj=.006, vj=.006); sh = np.exp(-np.maximum(-inn, 0) / 3.5)[..., None] * .22; P.C = P.C * (1 - sh) + hx('#8a6a72') * sh; P.C = keep * (1 - hole[..., None]) + P.C * hole[..., None]; return P.out(m)
+def post():
+    P = Pic(60, 200, 62); w = wob(P.x.shape, 1.2, 30, 24); x = P.x - 30; hw = 12 + w; m = (sst(hw - abs(x), -.7, .7) * sst(196 - P.y + w * 2, -1, 1)).astype(f4); cm = ramp(.45 + x / 30 + .1 * w, '#e3b073', '#c98a55', '#9a6440', '#6d4434', '#4f3340'); P.fill(m, cm); P.lay(m, cm, (np.full_like(x, .02), np.ones_like(x)), 260, (3, 7), (24, 80), op=(.35, .8), vj=.035); return P.out(m)
+sh = Image.new('RGBA', (260, 200)); sh.paste(frame(), (0, 0)); sh.paste(post(), (200, 0)); sh.save(OUT + '/frame.webp', quality=88, method=6)
+if os.environ.get('ONLY') == 'frame': sys.exit()
+# ---------- деревянная кадка с листьями для жирафа: те же клетки, что у миски ----------
+LEAF = ['#7fb04a', '#a5c95c', '#5f9a45', '#8dbb4c', '#4f8a3e']
+def tback(level):
+    P = Pic(W, H, 51 + level); w = wob(P.x.shape, 1.1, 26, 13); rim = ell(P, CX, RY, 160, 42, w); inn = ell(P, CX, RY + 2, 146, 34, w); a = np.arctan2((P.y - RY) / 42, (P.x - CX) / 158); tx, ty = -np.sin(a) * 158, np.cos(a) * 42; n = np.hypot(tx, ty) + 1e-3; F = (tx / n, ty / n)
+    lit = .55 - .45 * np.cos(a - np.deg2rad(215)); cm = ramp(1 - lit * .9, '#7a4a30', '#a8683c', '#cf935a', '#f0c78c'); P.fill(rim, cm); P.lay(rim, cm, F, 420, (4, 9), (30, 80), op=(.4, .8))
+    t = np.clip((P.y - RY + 34) / 68, 0, 1); ci = ramp(t * .75 + .25 * (P.x / W), '#3a2230', '#54302c', '#7d4b31', '#a26a40'); P.fill(inn, ci); P.lay(inn, ci, (np.full_like(P.x, .05), np.ones_like(P.x)), 260, (6, 14), (14, 40), op=(.35, .7)); m = np.maximum(rim, inn)
+    if level:
+        k = level / 4.; cy = RY + 22 - 20 * k; rx, ry = 82 + 58 * k, 10 + 21 * k; top = 8 + 26 * k; keep = np.where(P.y > RY, inn, 1); g = np.maximum(np.minimum(ell(P, CX, cy, rx, ry, w * 2), keep), np.minimum(ell(P, CX, cy - top * .42, rx * .84, ry * .72 + top * .42, w), keep))
+        base = ramp((P.y - cy + top + 14) / 60 + (P.x - CX) / 700, '#5f8f3c', '#39652f', '#2c3f3a'); P.fill(g, base); m = np.maximum(m, g); r = np.random.default_rng(170 + level); n = int(30 + 74 * k); u = np.sqrt(r.random(n)); th = r.random(n) * 6.283; kx = CX + np.cos(th) * u * rx * .95; ky0 = cy + np.sin(th) * u * ry * .86; ky = ky0 - top * (1 - u ** 2) * 1.15
+        for q in np.argsort(ky0):
+            x, y, R = kx[q], ky[q], r.uniform(15, 23); cc = r.choice(LEAF); an = r.uniform(-2.6, -.5); c, s_ = np.cos(an), np.sin(an); i0, i1, j0, j1 = [int(max(0, v)) for v in ((y - 26) * S, (y + 26) * S, (x - 26) * S, (x + 26) * S)]; X = P.x[i0:i1, j0:j1] - x; Y = P.y[i0:i1, j0:j1] - y
+            if X.size == 0: continue
+            u_, v_ = (X * c + Y * s_) / R, (-X * s_ + Y * c) / R; hw = .40 * np.clip(1 - u_ ** 2, 0, 1) ** .8 * (1 - .25 * u_); mm = sst((hw - abs(v_)) * R, -.6, .6) * (inn[i0:i1, j0:j1] if y > RY + 8 else 1); up = -X * .5 - Y * .8
+            sh = np.clip(.52 + .02 * up - .28 * np.sign(v_) * np.sign(c * .8 + s_ * -.5) * .6, 0, 1); col = ramp(1 - sh, '#e4efa0', cc, cc, '#3d6a3c', '#2f4a4a') + (GR[i0:i1, j0:j1, None] - .5) * .09; vein = np.exp(-(v_ * R / 1.1) ** 2)[..., None] * .5; col = col * (1 - vein) + hx('#d9e8a0') * vein; edge = (sst(abs(v_) - hw + .10, 0, .10) * .35)[..., None]; col = col * (1 - edge) + hx('#2f4f35') * edge
+            P.C[i0:i1, j0:j1] = P.C[i0:i1, j0:j1] * (1 - mm[..., None]) + col * mm[..., None]; P.A[i0:i1, j0:j1] = np.maximum(P.A[i0:i1, j0:j1], mm)
+    return P.out(m)
+def tfront():
+    P = Pic(W, H, 55); w = wob(P.x.shape, 1.1, 26, 13); x, y = P.x, P.y; t = np.clip((y - RY) / 86, 0, 1); hw = 159 - 20 * t; q = (x - CX) / hw; by = RY + 40 * np.sqrt(np.clip(1 - ((x - CX) / 160) ** 2, 0, 1)); bot = RY + 84 + 27 * np.sqrt(np.clip(1 - ((x - CX) / 139) ** 2, 0, 1))
+    wall = (sst((hw - abs(x - CX)) + w, -.7, .7) * sst(bot - y + w, -.7, .7) * sst(y - (RY + 34 * np.sqrt(np.clip(1 - ((x - CX) / 147) ** 2, 0, 1))) + w, -.7, .7)).astype(f4) * (y > RY)
+    v = (y - by) / 72; ang = np.arcsin(np.clip(q, -.999, .999)) / 1.571; pl = (ang + 1) * 5.5; idx = np.floor(pl); fr = pl - idx; rr = np.random.default_rng(3).uniform(-.07, .07, 14)[np.clip(idx, 0, 13).astype(int)]; sh = .30 + .60 * sst(q, -.75, 1.) + .26 * sst(v, .5, 1.2) - .16 * np.exp(-((q + .5) / .22) ** 2) + rr
+    cm = ramp(sh, '#f1cb94', '#d99f63', '#b9763f', '#8f5636', '#5e3a40', '#46304c'); P.fill(wall, cm); sl = np.clip(q, -1, 1) * -.18; F = (sl, np.ones_like(sl)); n = np.hypot(*F); P.lay(wall, cm, (F[0] / n, F[1] / n), 560, (4, 11), (26, 80), op=(.35, .75), vj=.02)
+    gap = (np.exp(-(np.minimum(fr, 1 - fr) * (hw / 5.5) * np.sqrt(np.clip(1 - q ** 2, .05, 1)) / 1.5) ** 2) * wall * .62)[..., None]; P.C = P.C * (1 - gap) + hx('#4a2c30') * gap
+    Fh = (np.ones_like(x), -(x - CX) / 158 * .42 * .6); n = np.hypot(*Fh); Fh = (Fh[0] / n, Fh[1] / n)
+    for lo, hi in ((14, 24), (50, 60)): band = (wall * sst(y - by, lo, lo + 2) * (1 - sst(y - by, hi - 2, hi))).astype(f4); cb = ramp(sh * .85 + .05, '#8fe0cf', '#3fa79c', '#1f7f80', '#2b4f70'); P.fill(band * .95, cb); P.lay(band, cb, Fh, 80, (3, 6), (22, 60), op=(.5, .85))
+    lip = (wall * (1 - sst(y - by, 4.5, 6.5))).astype(f4); cl = ramp(.05 + .75 * sst(q, -.6, 1.), '#ffe6b8', '#e3b073', '#b9763f', '#8f5636'); P.fill(lip, cl); P.lay(lip, cl, Fh, 90, (2, 4.5), (26, 70), op=(.5, .9)); return P.out(wall)
+cells = [tback(i) for i in (4, 3, 2, 1, 0)] + [tfront()]; sh = Image.new('RGBA', (W * 6, H)); [sh.paste(c, (i * W, 0)) for i, c in enumerate(cells)]; sh.save(OUT + '/trough.webp', quality=86, method=6)
+if os.environ.get('ONLY') == 'trough': sys.exit()
 cells = [back(i) for i in (4, 3, 2, 1, 0)] + [front()]; sh = Image.new('RGBA', (W * 6, H)); [sh.paste(c, (i * W, 0)) for i, c in enumerate(cells)]; sh.save(OUT + '/bowl.webp', quality=86, method=6)
 
 # ---------- мячик из шерсти ----------

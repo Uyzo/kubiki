@@ -1,6 +1,6 @@
 // Живой зверь: запись поведения и замеры. Нужны playwright-core и @sparticuz/chromium:
 //   NODE_PATH=/home/claude/tools/node_modules node pet-app/tests/actor.js rec <папка> [enter,feed,…]   видео 393x852 dpr 2 и листы кадров (FPS=60 — каждый кадр экрана)
-//   NODE_PATH=… node pet-app/tests/actor.js perf [замедление, по умолчанию 4]                            плавность, раскодирование, память
+//   NODE_PATH=… node pet-app/tests/actor.js perf [замедление, по умолчанию 4]                            плавность, раскодирование, память (ROOM=winter HOUR=23 — в другой комнате)
 // Запись идёт в поддельном времени: ролик ровный, даже если машина занята.
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), { chromium } = require('playwright-core'), sp = require('@sparticuz/chromium').default || require('@sparticuz/chromium');
@@ -40,7 +40,7 @@ async function rec(out, only) {
   } await b.close(); s.close();
 }
 async function perf(rate) {
-  const s = await serve(), b = await chromium.launch({ executablePath: await sp.executablePath(), args: ['--no-sandbox', ...OFF, '--enable-precise-memory-info', '--js-flags=--expose-gc'], headless: true }), p = await page(b, { food: 30, joy: 30, clean: 90 }, { dpr: 2.75, seed: 11 }), cdp = await p.context().newCDPSession(p);
+  const s = await serve(), b = await chromium.launch({ executablePath: await sp.executablePath(), args: ['--no-sandbox', ...OFF, '--enable-precise-memory-info', '--js-flags=--expose-gc'], headless: true }), p = await page(b, Object.assign({ food: 30, joy: 30, clean: 90 }, process.env.ROOM ? { room: process.env.ROOM } : {}), { dpr: 2.75, seed: 11, hour: +process.env.HOUR || 12 }), cdp = await p.context().newCDPSession(p);
   await p.goto(`http://localhost:${s.address().port}/pet/`); await p.waitForFunction(() => __pet.stage.live); await cdp.send('Emulation.setCPUThrottlingRate', { rate }); await cdp.send('Performance.enable');
   await p.evaluate(() => { const g = window.__gaps = []; let l = 0; (function f(t) { if (l) g.push(t - l); l = t; requestAnimationFrame(f) })(0); const A = __pet.stage, c = A.compose.bind(A), q = A.paint.bind(A); window.__c = [0, 0, 0]; A.compose = x => { const t = performance.now(); c(x); const d = performance.now() - t; __c[0]++; __c[1] += d; __c[2] = Math.max(__c[2], d) }; window.__q = [0, 0]; A.paint = () => { const t = performance.now(); q(); __q[0]++; __q[1] += performance.now() - t } });
   const mem = async () => { await p.evaluate(() => window.gc && gc()); const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value])); return `куча ${(m.JSHeapUsedSize / 1e6).toFixed(1)} МБ, узлов ${m.Nodes}, раскодировано ${(await p.evaluate(() => __pet.stage.pack.bytes) / 1e6).toFixed(1)} МБ` };
