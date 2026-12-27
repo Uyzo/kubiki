@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Elfogytak a lépések",
  "Время намаза для твоего города": "Imaidők a városodra",
  "Напоминание перед каждым намазом": "Emlékeztető minden ima előtt",
- "Кибла, Рамадан и календарь": "Qibla, ramadán és naptár"
+ "Кибла, Рамадан и календарь": "Qibla, ramadán és naptár",
+ "🌐 Здесь меняется язык игры": "🌐 Itt váltasz nyelvet",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Bolt: kinézetek érmékért és „Reklámok nélkül”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Elakadtál? A tipp megmutatja a következő lépést",
+ "Ходы на исходе: следи за счётчиком": "Fogynak a lépések: figyeld a számlálót",
+ "Реклама мешает? В магазине её можно отключить": "Zavarnak a reklámok? A boltban kikapcsolhatod őket",
+ "Нажми, чтобы закрыть": "Koppints a bezáráshoz",
+ "Показать подсказки снова": "Tippek újra",
+ "Подсказки покажутся снова": "A tippek újra megjelennek",
+ "Звук": "Hang"
 });

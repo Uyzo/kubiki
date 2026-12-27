@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Käigud said otsa",
  "Время намаза для твоего города": "Palveajad sinu linnale",
  "Напоминание перед каждым намазом": "Meeldetuletus enne iga palvet",
- "Кибла, Рамадан и календарь": "Qibla, ramadaan ja kalender"
+ "Кибла, Рамадан и календарь": "Qibla, ramadaan ja kalender",
+ "🌐 Здесь меняется язык игры": "🌐 Siin saab mängu keelt vahetada",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Pood: välimused müntide eest ja „Reklaamideta”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Jäid kinni? Vihje näitab järgmist käiku",
+ "Ходы на исходе: следи за счётчиком": "Käigud saavad otsa: jälgi loendurit",
+ "Реклама мешает? В магазине её можно отключить": "Reklaamid segavad? Poes saad need välja lülitada",
+ "Нажми, чтобы закрыть": "Puuduta sulgemiseks",
+ "Показать подсказки снова": "Näita nõuandeid uuesti",
+ "Подсказки покажутся снова": "Nõuanded ilmuvad uuesti",
+ "Звук": "Heli"
 });

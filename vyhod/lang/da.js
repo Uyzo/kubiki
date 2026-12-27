@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Ikke flere træk",
  "Время намаза для твоего города": "Bedetider for din by",
  "Напоминание перед каждым намазом": "Påmindelse før hver bøn",
- "Кибла, Рамадан и календарь": "Qibla, ramadan og kalender"
+ "Кибла, Рамадан и календарь": "Qibla, ramadan og kalender",
+ "🌐 Здесь меняется язык игры": "🌐 Her skifter du spillets sprog",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Butik: skins for mønter og »Ingen reklamer«",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Kørt fast? Et hint viser næste træk",
+ "Ходы на исходе: следи за счётчиком": "Trækkene er ved at slippe op: hold øje med tælleren",
+ "Реклама мешает? В магазине её можно отключить": "Generer reklamerne? I butikken kan du slå dem fra",
+ "Нажми, чтобы закрыть": "Tryk for at lukke",
+ "Показать подсказки снова": "Vis tips igen",
+ "Подсказки покажутся снова": "Tips vises igen",
+ "Звук": "Lyd"
 });

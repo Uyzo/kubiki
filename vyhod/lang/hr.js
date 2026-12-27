@@ -182,5 +182,14 @@ I18N.add({
  "Ходы закончились": "Potezi su potrošeni",
  "Время намаза для твоего города": "Vremena namaza za tvoj grad",
  "Напоминание перед каждым намазом": "Podsjetnik prije svakog namaza",
- "Кибла, Рамадан и календарь": "Kibla, ramazan i kalendar"
+ "Кибла, Рамадан и календарь": "Kibla, ramazan i kalendar",
+ "🌐 Здесь меняется язык игры": "🌐 Ovdje mijenjaš jezik igre",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Trgovina: izgledi za novčiće i „Bez reklama“",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Zapeo si? Savjet pokazuje sljedeći potez",
+ "Ходы на исходе: следи за счётчиком": "Potezi ponestaju: prati brojač",
+ "Реклама мешает? В магазине её можно отключить": "Smetaju ti reklame? Isključi ih u trgovini",
+ "Нажми, чтобы закрыть": "Dodirni za zatvaranje",
+ "Показать подсказки снова": "Ponovno prikaži savjete",
+ "Подсказки покажутся снова": "Savjeti će se opet prikazati",
+ "Звук": "Zvuk"
 });

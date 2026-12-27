@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Yurishlar tugadi",
  "Время намаза для твоего города": "Shahring uchun namoz vaqtlari",
  "Напоминание перед каждым намазом": "Har bir namozdan oldin eslatma",
- "Кибла, Рамадан и календарь": "Qibla, Ramazon va taqvim"
+ "Кибла, Рамадан и календарь": "Qibla, Ramazon va taqvim",
+ "🌐 Здесь меняется язык игры": "🌐 Oʻyin tili shu yerda almashadi",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Doʻkon: tangalarga koʻrinishlar va «Reklamasiz»",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Qotib qoldingmi? Maslahat keyingi yurishni koʻrsatadi",
+ "Ходы на исходе: следи за счётчиком": "Yurishlar tugayapti: hisoblagichga qara",
+ "Реклама мешает? В магазине её можно отключить": "Reklama xalaqit beryaptimi? Doʻkonda oʻchirsa boʻladi",
+ "Нажми, чтобы закрыть": "Yopish uchun bos",
+ "Показать подсказки снова": "Maslahatlarni qayta koʻrsatish",
+ "Подсказки покажутся снова": "Maslahatlar yana koʻrsatiladi",
+ "Звук": "Ovoz"
 });

@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Gedişlər bitdi",
  "Время намаза для твоего города": "Şəhərin üçün namaz vaxtları",
  "Напоминание перед каждым намазом": "Hər namazdan əvvəl xatırlatma",
- "Кибла, Рамадан и календарь": "Qiblə, Ramazan və təqvim"
+ "Кибла, Рамадан и календарь": "Qiblə, Ramazan və təqvim",
+ "🌐 Здесь меняется язык игры": "🌐 Oyunun dili burada dəyişir",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Mağaza: sikkələrə görünüşlər və «Reklamsız»",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 İlişdin? İpucu növbəti gedişi göstərəcək",
+ "Ходы на исходе: следи за счётчиком": "Gedişlər bitir: sayğaca bax",
+ "Реклама мешает? В магазине её можно отключить": "Reklam mane olur? Mağazada onu söndürmək olar",
+ "Нажми, чтобы закрыть": "Bağlamaq üçün toxun",
+ "Показать подсказки снова": "İpuclarını yenidən göstər",
+ "Подсказки покажутся снова": "İpucları yenidən görünəcək",
+ "Звук": "Səs"
 });

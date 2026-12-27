@@ -182,5 +182,14 @@ I18N.add({
  "Ходы закончились": "Plus de coups",
  "Время намаза для твоего города": "Les heures de prière de ta ville",
  "Напоминание перед каждым намазом": "Un rappel avant chaque prière",
- "Кибла, Рамадан и календарь": "Qibla, Ramadan et calendrier"
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan et calendrier",
+ "🌐 Здесь меняется язык игры": "🌐 Change la langue du jeu ici",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Boutique : apparences contre des pièces et « Sans pubs »",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Bloqué ? Un indice montre le coup suivant",
+ "Ходы на исходе: следи за счётчиком": "Plus beaucoup de coups : surveille le compteur",
+ "Реклама мешает? В магазине её можно отключить": "Les pubs te gênent ? Coupe-les dans la boutique",
+ "Нажми, чтобы закрыть": "Touche pour fermer",
+ "Показать подсказки снова": "Revoir les conseils",
+ "Подсказки покажутся снова": "Les conseils s'afficheront à nouveau",
+ "Звук": "Son"
 });

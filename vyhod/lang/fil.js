@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Ubos na ang galaw",
  "Время намаза для твоего города": "Oras ng dasal para sa iyong lungsod",
  "Напоминание перед каждым намазом": "Paalala bago ang bawat dasal",
- "Кибла, Рамадан и календарь": "Qibla, Ramadan at kalendaryo"
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan at kalendaryo",
+ "🌐 Здесь меняется язык игры": "🌐 Dito pinapalitan ang wika ng laro",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Tindahan: skins kapalit ng coins at “Walang ads”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Naipit? Ipapakita ng hint ang susunod na galaw",
+ "Ходы на исходе: следи за счётчиком": "Paubos na ang galaw: bantayan ang bilang",
+ "Реклама мешает? В магазине её можно отключить": "Nakakaistorbo ang ads? Patayin ito sa tindahan",
+ "Нажми, чтобы закрыть": "I-tap para isara",
+ "Показать подсказки снова": "Ipakita ulit ang mga tip",
+ "Подсказки покажутся снова": "Lalabas ulit ang mga tip",
+ "Звук": "Tunog"
 });

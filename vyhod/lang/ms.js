@@ -178,5 +178,14 @@ I18N.add({
  "Ходы закончились": "Langkah habis",
  "Время намаза для твоего города": "Waktu solat untuk bandar anda",
  "Напоминание перед каждым намазом": "Peringatan sebelum setiap solat",
- "Кибла, Рамадан и календарь": "Kiblat, Ramadan dan kalendar"
+ "Кибла, Рамадан и календарь": "Kiblat, Ramadan dan kalendar",
+ "🌐 Здесь меняется язык игры": "🌐 Tukar bahasa permainan di sini",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Kedai: kulit dengan syiling dan “Tanpa iklan”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Buntu? Petunjuk tunjukkan langkah seterusnya",
+ "Ходы на исходе: следи за счётчиком": "Langkah hampir habis: perhatikan kiraan",
+ "Реклама мешает? В магазине её можно отключить": "Iklan mengganggu? Matikan di kedai",
+ "Нажми, чтобы закрыть": "Ketik untuk tutup",
+ "Показать подсказки снова": "Tunjuk tip semula",
+ "Подсказки покажутся снова": "Tip akan ditunjuk semula",
+ "Звук": "Bunyi"
 });

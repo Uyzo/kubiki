@@ -182,5 +182,14 @@ I18N.add({
  "Ходы закончились": "Gājieni beigušies",
  "Время намаза для твоего города": "Lūgšanu laiki tavai pilsētai",
  "Напоминание перед каждым намазом": "Atgādinājums pirms katras lūgšanas",
- "Кибла, Рамадан и календарь": "Kibla, ramadāns un kalendārs"
+ "Кибла, Рамадан и календарь": "Kibla, ramadāns un kalendārs",
+ "🌐 Здесь меняется язык игры": "🌐 Šeit maina spēles valodu",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Veikals: izskati par monētām un „Bez reklāmām”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Iestrēgi? Padoms parādīs nākamo gājienu",
+ "Ходы на исходе: следи за счётчиком": "Gājieni beidzas: seko skaitītājam",
+ "Реклама мешает? В магазине её можно отключить": "Traucē reklāmas? Veikalā tās var izslēgt",
+ "Нажми, чтобы закрыть": "Pieskaries, lai aizvērtu",
+ "Показать подсказки снова": "Rādīt padomus vēlreiz",
+ "Подсказки покажутся снова": "Padomi tiks rādīti vēlreiz",
+ "Звук": "Skaņa"
 });

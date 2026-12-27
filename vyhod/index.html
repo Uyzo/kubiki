@@ -143,6 +143,12 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
 .big-stars .no{filter:grayscale(1);opacity:.25}
 .big-stars span{display:inline-block;animation:pop .4s backwards}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
+.tipb{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 20px));background:#2b2420;color:#f4ece2;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.3;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:tipin .25s ease-out;pointer-events:none}
+.tipb small{display:block;font-weight:500;font-size:12px;color:#c9b9a6;margin-top:3px}
+.tipb::after{content:'';position:absolute;left:calc(var(--ax) - 8px);border:8px solid transparent}
+.tipb.dn::after{bottom:100%;border-bottom-color:#2b2420}.tipb.up::after{top:100%;border-top-color:#2b2420}
+.tipt{animation:tipring 1.2s ease-in-out 3}
+@keyframes tipring{50%{box-shadow:0 0 0 6px rgba(255,194,61,.6)}}@keyframes tipin{from{opacity:0;transform:translateY(6px)}}
 .card p{margin:0;color:var(--mute)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 a.link{color:var(--ink);font-weight:600;font-size:13px;text-decoration:underline}
@@ -158,12 +164,12 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
     <h1><span data-t>Кубики: Выход</span><small data-t>Выведи каждый блок в его ворота</small></h1>
     <div class="stars-total" id="tot">★ 0</div>
   </div>
-  <div class="eco"><span class="pill fire" id="fire" title="Серия дней" data-t-title>🔥 0</span><span class="pill" id="coins" title="Монеты" data-t-title>🪙 0</span><button id="langB" aria-label="Язык" data-t-aria>🌐</button><button id="shopB" data-t>🛒 Магазин</button></div>
+  <div class="eco"><span class="pill fire" id="fire" title="Серия дней" data-t-title>🔥 0</span><span class="pill" id="coins" title="Монеты" data-t-title>🪙 0</span><button id="sndB" aria-label="Звук" data-t-aria>🔊</button><button id="langB" aria-label="Язык" data-t-aria>🌐</button><button id="shopB" data-t>🛒 Магазин</button></div>
   <div id="inbox"></div>
   <button class="daily" id="dailyBtn"><span class="ico">📅</span><span><b data-t>Уровень дня</b><span id="dailyTxt"></span><span class="week" id="week"></span></span></button>
   <div class="grid" id="grid"></div>
   <button id="fbMap" data-t>💬 Написать разработчику</button>
-  <p class="note"><span data-t>Прогресс сохраняется в аккаунте</span> · <button class="link" id="moveB" data-t>Перенести на другой телефон</button> · <a class="link" id="privB" href="https://uyzo.github.io/kubiki/vyhod/privacy.html" target="_blank" rel="noopener" data-t>Политика конфиденциальности</a></p>
+  <p class="note"><span data-t>Прогресс сохраняется в аккаунте</span> · <button class="link" id="moveB" data-t>Перенести на другой телефон</button> · <button class="link" id="tipsB" data-t>Показать подсказки снова</button> · <a class="link" id="privB" href="https://uyzo.github.io/kubiki/vyhod/privacy.html" target="_blank" rel="noopener" data-t>Политика конфиденциальности</a></p>
 </main>
 
 <!-- экран уровня -->
@@ -261,7 +267,7 @@ function mergeProgress(a,b){ // a — на телефоне, b — с серве
   if(!b||typeof b!=='object')return a;const r=Object.assign({},b,a);
   const mx=(x,y)=>{const o=Object.assign({},x);for(const k in y||{})o[k]=Math.max(o[k]||0,y[k]||0);return o};
   const mn=(x,y)=>{const o=Object.assign({},x);for(const k in y||{}){const v=y[k];if(v>0&&(!o[k]||v<o[k]))o[k]=v}return o};
-  r.stars=mx(a.stars,b.stars);r.best=mn(a.best,b.best);r.daily=mn(a.daily,b.daily);r.got=Object.assign({},b.got,a.got);
+  r.stars=mx(a.stars,b.stars);r.best=mn(a.best,b.best);r.daily=mn(a.daily,b.daily);r.got=Object.assign({},b.got,a.got);r.tips=Object.assign({},b.tips,a.tips);
   const newer=(+b.t||0)>(+a.t||0)?b:a;r.coins=+newer.coins||0;r.skin=newer.skin||a.skin;r.t=Math.max(+a.t||0,+b.t||0);r.skins=[...new Set([].concat(a.skins||[],b.skins||[]))];
   const sa=a.streak||{n:0,last:null},sb=b.streak||{n:0,last:null};r.streak=(sb.last||'')>(sa.last||'')||(sb.last===sa.last&&sb.n>sa.n)?sb:sa;
   for(const k of['welcome','named','sent','noads'])if(a[k]||b[k])r[k]=a[k]||b[k];
@@ -308,6 +314,7 @@ function startLevel(c){
   else{ctx.challenge=c.chMoves||0}
   $('map').hidden=true;$('play').hidden=false;$('win').hidden=true;$('lost').hidden=true;
   hud();layout();render(true);
+  {const s0=S;setTimeout(()=>{if(S===s0&&!S.done&&!$('play').hidden)tip('hint')},40000)}
   logEv('start',lvNo());
 }
 const lvNo=()=>ctx?(ctx.kind==='day'?0:ctx.n):null;
@@ -390,6 +397,7 @@ function hud(){
   const g=$('goal');g.innerHTML='';
   const add=(t,cls)=>{const s=document.createElement('span');s.className='pill'+(cls?' '+cls:'');s.textContent=t;g.appendChild(s)};
   const ml=Math.max(0,limNow()-S.moves);
+  if(!S.done&&S.moves){if(ml<=3)setTimeout(()=>tip('limit'),400);else if(S.moves>=L.par+3)setTimeout(()=>tip('hint'),400)}
   add(T('Ходов: {n}',{n:S.moves}));add(T('Ходов осталось: {n}',{n:ml}),'left'+(ml<=3?' warn':''));add(T('★★★ за {n}',{n:TARGET(L.par)}));add(T('Осталось блоков: {n}',{n:left}));
   if(ctx.challenge)add(T('Побей {who}{n}',{who:ctx.chNick?ctx.chNick+': ':'',n:ctx.challenge}),'ch');
   $('coinsP').textContent='🪙 '+P.coins;
@@ -612,7 +620,7 @@ function win(){
   $('wNext').hidden=ctx.kind==='day'||ctx.n>=MAXLV;$('wShare').style.gridColumn=$('wNext').hidden?'span 2':'';
   $('win').hidden=false;
 }
-$('wNext').onclick=async()=>{const n=ctx.n;$('wNext').disabled=true;await Monet.afterWin(n,P.noads);$('wNext').disabled=false;startLevel({kind:'lvl',n:n+1})};
+$('wNext').onclick=async()=>{const n=ctx.n;$('wNext').disabled=true;if(await Monet.afterWin(n,P.noads)&&!P.adSeen){P.adSeen=1;save()}$('wNext').disabled=false;startLevel({kind:'lvl',n:n+1})};
 $('wMap').onclick=showMap;
 $('wShare').onclick=()=>share(true);
 async function share(after){
@@ -662,6 +670,7 @@ async function inbox(){
 
 /* ---------- карта ---------- */
 function showMap(){
+  setTimeout(()=>mapTips(),700);
   $('play').hidden=true;$('win').hidden=true;$('lost').hidden=true;$('coinS').hidden=true;$('map').hidden=false;
   const done=Object.keys(P.stars).map(Number),open=Math.min(MAXLV,Math.max(0,...done)+1);
   const tot=Object.values(P.stars).reduce((a,b)=>a+b,0);$('tot').textContent='★ '+tot;
@@ -707,10 +716,32 @@ $('dailyBtn').onclick=()=>startLevel({kind:'day',day:today()});
 
 /* ---------- эффекты ---------- */
 let AC=null;
-function sfx(k){try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+function sfx(k){if(P.mute)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
   const f={drop:220,rot:330,out:520,win:660}[k];o.type='triangle';o.frequency.setValueAtTime(f,t);if(k==='out'||k==='win')o.frequency.exponentialRampToValueAtTime(f*2,t+.18);
   g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(k==='win'?.5:.15));o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.5)}catch(_){}}
 function hint(t){$('hint').textContent=t;clearTimeout(hint.t);hint.t=setTimeout(()=>$('hint').textContent=T('Тяни блок к воротам · тап — повернуть'),3500)}
+/* ---------- подсказки про интерфейс: по одной, один раз, у своей кнопки, в тот момент, когда пригодятся ---------- */
+const TIPS={lang:['langB','🌐 Здесь меняется язык игры'],shop:['shopB','🛒 Магазин: скины за монеты и «Без рекламы»'],
+  hint:['hintB','💡 Застрял? Подсказка покажет следующий ход'],limit:['.goal .left','Ходы на исходе: следи за счётчиком'],noads:['shopB','Реклама мешает? В магазине её можно отключить']};
+let tipOn=null,tipLast=0;
+const tipBusy=()=>!!(document.getElementById('intro')||document.querySelector('.nsad,.house')||[...document.querySelectorAll('.sheet')].some(e=>!e.hidden));
+function tip(k){
+  P.tips=P.tips||{};if(P.tips[k]||tipOn||Date.now()-tipLast<15000||tipBusy())return false;
+  const sel=TIPS[k][0],el=sel[0]==='.'?document.querySelector(sel):$(sel);if(!el||!el.offsetParent)return false;
+  P.tips[k]=1;save();tipLast=Date.now();
+  const r=el.getBoundingClientRect(),b=document.createElement('div');b.className='tipb';b.setAttribute('role','status');b.textContent=T(TIPS[k][1]);
+  const sm=document.createElement('small');sm.textContent=T('Нажми, чтобы закрыть');b.appendChild(sm);document.body.appendChild(b);el.classList.add('tipt');
+  const bw=b.offsetWidth,bh=b.offsetHeight,below=r.bottom+bh+16<innerHeight,x=Math.max(10,Math.min(innerWidth-bw-10,r.left+r.width/2-bw/2));
+  b.style.left=x+'px';b.style.top=(below?r.bottom+12:r.top-bh-12)+'px';b.classList.add(below?'dn':'up');b.style.setProperty('--ax',(r.left+r.width/2-x)+'px');
+  let tm=0;const close=()=>{if(tipOn!==b)return;tipOn=null;b.remove();el.classList.remove('tipt');removeEventListener('pointerdown',close,true);clearTimeout(tm)};
+  tipOn=b;tm=setTimeout(close,9000);setTimeout(()=>{if(tipOn===b)addEventListener('pointerdown',close,true)},300);return true}
+function mapTips(n=0){ // на карте: после рекламы — про «Без рекламы», при первом заходе — язык, после первого уровня — магазин
+  if($('map').hidden)return;if(tipBusy()){if(n<40)setTimeout(()=>mapTips(n+1),500);return}
+  for(const k of[P.adSeen&&!P.noads&&'noads','lang',Object.keys(P.stars).length&&'shop'])if(k&&tip(k))return}
+window.soundOn=()=>!P.mute; // звук игры и рекламы Next Salah
+const sndUi=()=>{$('sndB').textContent=P.mute?'🔇':'🔊';$('sndB').setAttribute('aria-pressed',P.mute?'false':'true')};sndUi();
+$('sndB').onclick=()=>{P.mute=P.mute?0:1;save();sndUi();toast(P.mute?'🔇':'🔊')};
+$('tipsB').onclick=()=>{P.tips={};save();toast(T('Подсказки покажутся снова'));setTimeout(()=>mapTips(),600)};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 function bump(el){if(!el)return;el.animate([{transform:el.style.transform+' translateX(0)'},{transform:el.style.transform+' translateX(-5px)'},{transform:el.style.transform+' translateX(5px)'},{transform:el.style.transform}],{duration:220})}
 function burst(g,c){const fx=$('fx');const horiz=g.side==='T'||g.side==='B';
@@ -733,7 +764,7 @@ addEventListener('resize',()=>{if(!$('play').hidden){layout();render(true)}});
 setInterval(()=>{if(!document.hidden&&!$('play').hidden)logEv('ping',lvNo())},60000);
 logEv('open');pullProgress();
 Monet.init().then(()=>Monet.native()&&Monet.restore()).then(ids=>{if(ids&&ids.includes('vyhod_noads')&&!P.noads){P.noads=1;save()}}).catch(()=>{});
-window.__v={get S(){return S},get L(){return L},get att(){return att},get P(){return P},startLevel,reachFull,plan,render:()=>render(false),lvl,leave,overCheck,moveTo,LIM,hud};
+window.__v={get S(){return S},get L(){return L},get att(){return att},get P(){return P},startLevel,reachFull,plan,render:()=>render(false),lvl,leave,overCheck,moveTo,LIM,hud,tip:k=>{tipLast=0;if(tipOn)tipOn.remove(),tipOn=null;return tip(k)},showMap};
 </script>
 </body>
 </html>

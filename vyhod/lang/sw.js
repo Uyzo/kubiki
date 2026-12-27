@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Hatua zimeisha",
  "Время намаза для твоего города": "Nyakati za swala kwa mji wako",
  "Напоминание перед каждым намазом": "Kikumbusho kabla ya kila swala",
- "Кибла, Рамадан и календарь": "Kibla, Ramadhani na kalenda"
+ "Кибла, Рамадан и календарь": "Kibla, Ramadhani na kalenda",
+ "🌐 Здесь меняется язык игры": "🌐 Badilisha lugha ya mchezo hapa",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Duka: mwonekano kwa sarafu na “Bila matangazo”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Umekwama? Kidokezo kinaonyesha hatua inayofuata",
+ "Ходы на исходе: следи за счётчиком": "Hatua zinakwisha: angalia kihesabu",
+ "Реклама мешает? В магазине её можно отключить": "Matangazo yanakusumbua? Yazime dukani",
+ "Нажми, чтобы закрыть": "Gusa ili kufunga",
+ "Показать подсказки снова": "Onyesha vidokezo tena",
+ "Подсказки покажутся снова": "Vidokezo vitaonekana tena",
+ "Звук": "Sauti"
 });

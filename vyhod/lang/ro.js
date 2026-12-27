@@ -182,5 +182,14 @@ I18N.add({
  "Ходы закончились": "S-au terminat mutările",
  "Время намаза для твоего города": "Orele de rugăciune pentru orașul tău",
  "Напоминание перед каждым намазом": "Memento înainte de fiecare rugăciune",
- "Кибла, Рамадан и календарь": "Qibla, Ramadan și calendar"
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan și calendar",
+ "🌐 Здесь меняется язык игры": "🌐 Aici schimbi limba jocului",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Magazin: aspecte pe monede și „Fără reclame”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Te-ai blocat? Indiciul arată mutarea următoare",
+ "Ходы на исходе: следи за счётчиком": "Mutările se termină: urmărește contorul",
+ "Реклама мешает? В магазине её можно отключить": "Te deranjează reclamele? Oprește-le din magazin",
+ "Нажми, чтобы закрыть": "Atinge pentru a închide",
+ "Показать подсказки снова": "Arată din nou sfaturile",
+ "Подсказки покажутся снова": "Sfaturile vor apărea din nou",
+ "Звук": "Sunet"
 });

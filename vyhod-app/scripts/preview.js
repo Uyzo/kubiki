@@ -27,6 +27,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       for (let i = 0; i < v.S.pos.length; i++) { if (!v.S.pos[i]) continue; const r = v.reachFull(i); if (r.out.length > 1) { v.moveTo(i, r.out[1]); break } }
     });
     await sleep(900); await p.screenshot({ path: path.join(dir, 'lost.png') });
+    // подсказки про интерфейс: язык, магазин, подсказка, ходы, «Без рекламы»
+    await p.evaluate(() => { const v = __v; v.P.tips = {}; v.showMap() }); await sleep(400);
+    await p.evaluate(() => __v.tip('lang')); await sleep(500); await p.screenshot({ path: path.join(dir, 'tip-lang.png') });
+    await p.evaluate(() => { __v.P.stars[1] = 3; __v.showMap() }); await sleep(400);
+    await p.evaluate(() => __v.tip('shop')); await sleep(500); await p.screenshot({ path: path.join(dir, 'tip-shop.png') });
+    await p.evaluate(() => { __v.P.noads = 0; __v.tip('noads') }); await sleep(500); await p.screenshot({ path: path.join(dir, 'tip-noads.png') });
+    await p.evaluate(() => { __v.startLevel({ kind: 'lvl', n: 4 }) }); await sleep(600);
+    await p.evaluate(() => __v.tip('hint')); await sleep(500); await p.screenshot({ path: path.join(dir, 'tip-hint.png') });
+    await p.evaluate(() => { const v = __v; v.S.moves = v.LIM(v.L.par) - 2; v.hud(); v.tip('limit') }); await sleep(500); await p.screenshot({ path: path.join(dir, 'tip-limit.png') });
     await ctx.close();
     // реклама Next Salah: видео и кадры; открывается 7 нажатиями на название игры (способ для проверки)
     const actx = await browser.newContext({ viewport: { width: 360, height: 720 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: code,

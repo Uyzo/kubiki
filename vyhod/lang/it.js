@@ -182,5 +182,14 @@ I18N.add({
  "Ходы закончились": "Mosse finite",
  "Время намаза для твоего города": "Orari di preghiera per la tua città",
  "Напоминание перед каждым намазом": "Un promemoria prima di ogni preghiera",
- "Кибла, Рамадан и календарь": "Qibla, Ramadan e calendario"
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan e calendario",
+ "🌐 Здесь меняется язык игры": "🌐 Qui cambi la lingua del gioco",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Negozio: aspetti con le monete e «Senza pubblicità»",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Bloccato? Un suggerimento mostra la prossima mossa",
+ "Ходы на исходе: следи за счётчиком": "Le mosse stanno finendo: guarda il contatore",
+ "Реклама мешает? В магазине её можно отключить": "La pubblicità ti disturba? Toglila nel negozio",
+ "Нажми, чтобы закрыть": "Tocca per chiudere",
+ "Показать подсказки снова": "Mostra di nuovo i consigli",
+ "Подсказки покажутся снова": "I consigli verranno mostrati di nuovo",
+ "Звук": "Audio"
 });

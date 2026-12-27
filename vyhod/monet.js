@@ -23,8 +23,10 @@
   // никогда — тем, кто купил «Без рекламы». Сейчас ведёт на закрытый тест Next Salah.
   // выключить или заменить ссылку на страницу магазина, когда Next Salah выйдет в Google Play
   const HOUSE_ADS = { nextSalah: true };
+  // голос для рекламы Next Salah: добавить файл ads/voice/<код языка>.ogg и строку вида voices: { uz: 'ads/voice/uz.ogg' } —
+  // подписи пойдут по длине файла; язык без файла остаётся с подписями и музыкой
   const HOUSE = {
-    nextSalah: { name: 'Next Salah', icon: 'ads/next-salah.png', video: 'ads/next-salah.webm', pitch: 'Точное время намаза и напоминания', url: 'https://play.google.com/apps/testing/uz.uyzo.namoz' }
+    nextSalah: { name: 'Next Salah', icon: 'ads/next-salah.png', video: 'ads/next-salah.webm', music: 'ads/next-salah-music.ogg', voices: {}, pitch: 'Точное время намаза и напоминания', url: 'https://play.google.com/apps/testing/uz.uyzo.namoz' }
   };
 
   const cap = () => root.Capacitor && root.Capacitor.isNativePlatform && root.Capacitor.isNativePlatform() ? root.Capacitor : null;
@@ -101,7 +103,7 @@
     });
   }
   const houseOn = () => HOUSE_ADS.nextSalah && (!!cap() || test);
-  // реклама между уровнями; вызывать после победы перед следующим уровнем
+  // реклама между уровнями; вызывать после победы перед следующим уровнем; true — реклама была показана
   async function afterWin(level, noads) {
     wins++;
     if (noads || level < INTER.fromLevel || wins % INTER.everyWins) return;
@@ -111,9 +113,9 @@
     if (!ads && !test) return;
     inters++;
     // каждая вторая реклама между уровнями — своя (Next Salah)
-    if (houseOn() && inters % 2 === 0) { await houseAd(HOUSE.nextSalah); lastInter = Date.now(); return; }
-    if (!ads) { lastInter = now; await fakeAd('Реклама между уровнями'); return; }
-    try { await ads.prepareInterstitial({ adId: AD.interstitial, isTesting: AD.testing }); await ads.showInterstitial(); lastInter = Date.now(); } catch (_) {}
+    if (houseOn() && inters % 2 === 0) { await houseAd(HOUSE.nextSalah); lastInter = Date.now(); return true; }
+    if (!ads) { lastInter = now; await fakeAd('Реклама между уровнями'); return true; }
+    try { await ads.prepareInterstitial({ adId: AD.interstitial, isTesting: AD.testing }); await ads.showInterstitial(); lastInter = Date.now(); return true; } catch (_) { return false; }
   }
   const canBuy = () => !!(plug('NativePurchases') || test);
   const price = p => prices[p.id] || p.fallback;

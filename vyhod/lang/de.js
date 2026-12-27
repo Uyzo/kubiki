@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Keine Züge mehr",
  "Время намаза для твоего города": "Gebetszeiten für deine Stadt",
  "Напоминание перед каждым намазом": "Erinnerung vor jedem Gebet",
- "Кибла, Рамадан и календарь": "Qibla, Ramadan und Kalender"
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan und Kalender",
+ "🌐 Здесь меняется язык игры": "🌐 Hier stellst du die Sprache um",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Shop: Skins für Münzen und „Keine Werbung“",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Festgefahren? Ein Tipp zeigt den nächsten Zug",
+ "Ходы на исходе: следи за счётчиком": "Die Züge gehen aus: behalte den Zähler im Blick",
+ "Реклама мешает? В магазине её можно отключить": "Stört die Werbung? Im Shop kannst du sie abschalten",
+ "Нажми, чтобы закрыть": "Tippen zum Schließen",
+ "Показать подсказки снова": "Tipps wieder zeigen",
+ "Подсказки покажутся снова": "Die Tipps erscheinen wieder",
+ "Звук": "Ton"
 });

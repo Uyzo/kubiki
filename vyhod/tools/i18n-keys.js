@@ -21,6 +21,7 @@ for (const m of html.matchAll(/<(\w+)[^>]*\sdata-t(?=[\s>])[^>]*>([^<]*)</g)) { 
 for (const [attr, a] of [['data-t-title', 'title'], ['data-t-aria', 'aria-label'], ['data-t-ph', 'placeholder'], ['data-t-label', 'data-label']])
   for (const m of html.matchAll(new RegExp('<[^>]*\\s' + attr + '[\\s>][^>]*>', 'g'))) { const v = m[0].match(new RegExp('\\s' + a + '="([^"]*)"')); if (v && CYR.test(v[1])) keys.add(unesc(v[1])) }
 const names = html.match(/const NAMES=\[([^\]]*)\]/); lits(names[1]).forEach(k => keys.add(k));
+const tips = html.match(/const TIPS=\{([\s\S]*?)\};/); lits(tips[1]).forEach(k => { if (CYR.test(k)) keys.add(k) }); // подсказки про интерфейс
 addFrom(fs.readFileSync(path.join(root, '..', 'fb.js'), 'utf8'), 'tr');
 const monet = fs.readFileSync(path.join(root, 'monet.js'), 'utf8');
 for (const m of monet.matchAll(/(?:title|note|pitch): '([^']*)'/g)) if (CYR.test(m[1])) keys.add(m[1]);

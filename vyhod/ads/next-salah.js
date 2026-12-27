@@ -2,7 +2,9 @@
 // Ночное небо, арка из значка Next Salah с полумесяцем, дуга солнца с пятью временами намаза и колокольчиком,
 // компас киблы, в конце — название и кнопка «Открыть». Около 7 с, затем сцена замирает (анимация останавливается).
 // Метка «Реклама» и ✕ видны всё время, ✕ закрывает сразу. При «уменьшить движение» — сразу последний кадр.
-// Вызов: NSAd.show({ name, url, icon, pitch }) → Promise, который выполняется при закрытии.
+// Звук: тихая музыка (h.music) и, если есть файл для языка игрока, голос (h.voices[язык]) — только при включённом звуке игры
+// (window.soundOn), всё замолкает при закрытии. С голосом подписи идут по его длине.
+// Вызов: NSAd.show({ name, url, icon, pitch, video, music, voices }) → Promise, который выполняется при закрытии.
 (function (root) {
   'use strict';
   const d = root.document;
@@ -60,8 +62,19 @@
       const stars = Array.from({ length: 46 }, (_, i) => ({ x: (i * 97.3 % 100) / 100, y: (i * 53.7 % 62) / 100, r: 0.6 + (i * 7 % 10) / 9, ph: i * 1.7 }));
       function size() { dpr = Math.min(2, root.devicePixelRatio || 1); W = root.innerWidth || 360; H = root.innerHeight || 640; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); if (t0 === -1) frame(DUR); }
       size(); root.addEventListener('resize', size);
-      let vid = null;
-      const close = () => { if (done) return; done = true; cancelAnimationFrame(raf); root.removeEventListener('resize', size); if (vid) { try { vid.pause(); } catch (_) {} } w.remove(); res(); };
+      let vid = null, mus = null, voc = null;
+      const sound = !root.soundOn || root.soundOn();
+      const lang = (root.I18N && root.I18N.lang) || 'ru';
+      const mkA = (src, vol) => { try { const a = new root.Audio(src); a.volume = vol; a.preload = 'auto'; return a; } catch (_) { return null; } };
+      if (sound && h.music) mus = mkA(h.music, h.voices && h.voices[lang] ? 0.22 : 0.45);
+      if (sound && h.voices && h.voices[lang]) voc = mkA(h.voices[lang], 1);
+      let audioOn = false;
+      const startAudio = () => { if (audioOn) return; audioOn = true; for (const a of [mus, voc]) if (a) { const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); } };
+      // доля прослушанного голоса → подпись: три подписи поровну по длине файла, после конца — финал
+      const voiceCap = () => { if (!voc || !(voc.duration > 0)) return null; if (voc.ended) return 3; return Math.min(2, Math.floor(voc.currentTime / voc.duration * 3)); };
+      const close = () => { if (done) return; done = true; cancelAnimationFrame(raf); root.removeEventListener('resize', size);
+        for (const a of [vid, mus, voc]) if (a) { try { a.pause(); a.removeAttribute('src'); a.load && a.load(); } catch (_) {} }
+        w.remove(); res(); };
       x.onclick = close;
       go.onclick = () => { try { root.open(h.url, '_blank'); } catch (_) {} close(); };
 
@@ -150,7 +163,7 @@
         // в конце: тёплое свечение под аркой вместо дуги
         const fin = seg(t, 6.5, 7.2);
         if (fin > 0) { const fg = g.createRadialGradient(W / 2, H * 0.52, 4, W / 2, H * 0.52, m * 0.45); fg.addColorStop(0, 'rgba(88,199,184,' + 0.28 * fin + ')'); fg.addColorStop(1, 'rgba(88,199,184,0)'); g.fillStyle = fg; g.fillRect(0, 0, W, H); }
-        setCap(t < 1.9 ? -1 : t < 3.3 ? 0 : t < 4.8 ? 1 : t < 6.5 ? 2 : 3);
+        const vc = voiceCap(); setCap(vc !== null ? vc : t < 1.9 ? -1 : t < 3.3 ? 0 : t < 4.8 ? 1 : t < 6.5 ? 2 : 3);
       }
       function setCap(ci) {
         if (ci !== capI) {
@@ -162,7 +175,7 @@
       }
       function canvasScene() {
         if (reduce || !g) { t0 = -1; frame(DUR); end.classList.add('fin'); return; }
-        raf = requestAnimationFrame(loop);
+        startAudio(); raf = requestAnimationFrame(loop);
       }
       // объёмная версия — готовое видео из приложения (без интернета); если не играет, рисуем сцену кодом
       if (h.video && !reduce && typeof d.createElement('video').play === 'function') {
@@ -170,9 +183,10 @@
         vid.src = h.video; cv.replaceWith(vid);
         let started = false;
         const fallback = () => { if (started || done) return; started = true; vid.replaceWith(cv); vid = null; canvasScene(); };
-        const tick = () => { if (done || !vid) return; const t = vid.currentTime; setCap(t < 0.4 ? -1 : t < 2.0 ? 0 : t < 3.6 ? 1 : t < 5.4 ? 2 : 3); if (!vid.ended) raf = requestAnimationFrame(tick); };
-        vid.addEventListener('playing', () => { if (!started) { started = true; raf = requestAnimationFrame(tick); } });
-        vid.addEventListener('ended', () => setCap(3));
+        const tick = () => { if (done || !vid) return; const t = vid.currentTime, vc = voiceCap(); setCap(vc !== null ? vc : t < 0.4 ? -1 : t < 2.0 ? 0 : t < 3.6 ? 1 : t < 5.4 ? 2 : 3); if (!vid.ended || (voc && !voc.ended)) raf = requestAnimationFrame(tick); };
+        vid.addEventListener('playing', () => { if (!started) { started = true; startAudio(); raf = requestAnimationFrame(tick); } });
+        vid.addEventListener('ended', () => { if (!voc || voc.ended) setCap(3); });
+        if (voc) voc.addEventListener('ended', () => setCap(3));
         vid.addEventListener('error', fallback);
         setTimeout(fallback, 2500);
         const pr = vid.play(); if (pr && pr.catch) pr.catch(fallback);

@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Siirrot loppuivat",
  "Время намаза для твоего города": "Rukousajat kaupunkiisi",
  "Напоминание перед каждым намазом": "Muistutus ennen jokaista rukousta",
- "Кибла, Рамадан и календарь": "Qibla, ramadan ja kalenteri"
+ "Кибла, Рамадан и календарь": "Qibla, ramadan ja kalenteri",
+ "🌐 Здесь меняется язык игры": "🌐 Tästä vaihdat pelin kielen",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Kauppa: ulkoasuja kolikoilla ja ”Ei mainoksia”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Jumissa? Vihje näyttää seuraavan siirron",
+ "Ходы на исходе: следи за счётчиком": "Siirrot loppuvat: seuraa laskuria",
+ "Реклама мешает? В магазине её можно отключить": "Häiritsevätkö mainokset? Kaupasta voit poistaa ne",
+ "Нажми, чтобы закрыть": "Sulje napauttamalla",
+ "Показать подсказки снова": "Näytä vinkit uudelleen",
+ "Подсказки покажутся снова": "Vinkit näytetään uudelleen",
+ "Звук": "Ääni"
 });

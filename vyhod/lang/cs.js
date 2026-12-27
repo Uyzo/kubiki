@@ -184,5 +184,14 @@ I18N.add({
  "Ходы закончились": "Došly tahy",
  "Время намаза для твоего города": "Časy modliteb pro tvé město",
  "Напоминание перед каждым намазом": "Připomínka před každou modlitbou",
- "Кибла, Рамадан и календарь": "Kibla, ramadán a kalendář"
+ "Кибла, Рамадан и календарь": "Kibla, ramadán a kalendář",
+ "🌐 Здесь меняется язык игры": "🌐 Tady se mění jazyk hry",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Obchod: vzhledy za mince a „Bez reklam“",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Zasekl ses? Nápověda ukáže další tah",
+ "Ходы на исходе: следи за счётчиком": "Tahy docházejí: sleduj počítadlo",
+ "Реклама мешает? В магазине её можно отключить": "Vadí ti reklamy? V obchodě je můžeš vypnout",
+ "Нажми, чтобы закрыть": "Klepni pro zavření",
+ "Показать подсказки снова": "Zobrazit tipy znovu",
+ "Подсказки покажутся снова": "Tipy se zobrazí znovu",
+ "Звук": "Zvuk"
 });

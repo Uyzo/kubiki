@@ -180,5 +180,14 @@ I18N.add({
  "Ходы закончились": "Out of moves",
  "Время намаза для твоего города": "Prayer times for your city",
  "Напоминание перед каждым намазом": "A reminder before every prayer",
- "Кибла, Рамадан и календарь": "Qibla, Ramadan and calendar"
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan and calendar",
+ "🌐 Здесь меняется язык игры": "🌐 Change the game language here",
+ "🛒 Магазин: скины за монеты и «Без рекламы»": "🛒 Shop: skins for coins and “No ads”",
+ "💡 Застрял? Подсказка покажет следующий ход": "💡 Stuck? A hint shows the next move",
+ "Ходы на исходе: следи за счётчиком": "Running out of moves: watch the counter",
+ "Реклама мешает? В магазине её можно отключить": "Ads bothering you? Turn them off in the shop",
+ "Нажми, чтобы закрыть": "Tap to close",
+ "Показать подсказки снова": "Show tips again",
+ "Подсказки покажутся снова": "Tips will show again",
+ "Звук": "Sound"
 });
