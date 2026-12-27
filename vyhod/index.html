@@ -124,7 +124,7 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .acts button,.acts .pill{padding:0 6px;white-space:nowrap;justify-content:center}
 #hintB,#rotP{line-height:1.15;flex-direction:column;gap:0}
 #hintB.off,#rotP.off{color:var(--mute)}
-.acts .cap{display:block;font-size:10.5px;font-weight:600;color:var(--mute);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.acts .cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:10.5px;line-height:1.05;font-weight:600;color:var(--mute);letter-spacing:0;white-space:normal;overflow-wrap:anywhere;overflow:hidden;max-width:100%;text-align:center}
 .lostc .big-stars{font-size:40px}
 #lM:empty{display:none}
 .hint{min-height:20px;text-align:center;font-size:14px;color:var(--mute);margin:0}
@@ -392,7 +392,8 @@ function hud(){
   if(ctx.challenge)add(T('Побей {who}{n}',{who:ctx.chNick?ctx.chNick+': ':'',n:ctx.challenge}),'ch');
   $('coinsP').textContent='🪙 '+P.coins;
   // на кнопках — цена, внизу мелко — что это; монет не хватает: «за рекламу» (в приложении) или «не хватает N» (на сайте)
-  const lab=(el,main,cap,off)=>{el.textContent=main;const c=document.createElement('small');c.className='cap';c.textContent=cap;el.appendChild(c);el.classList.toggle('off',!!off)};
+  const fitCap=c=>{let z=10.5;c.style.fontSize='';while(z>7.5&&(c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1)){z-=.5;c.style.fontSize=z+'px'}};
+  const lab=(el,main,cap,off)=>{el.textContent=main;const c=document.createElement('small');c.className='cap';c.textContent=cap;el.appendChild(c);el.classList.toggle('off',!!off);fitCap(c)};
   const ad=Monet.canReward();
   if(S.rot)lab($('rotP'),'↻ '+S.rot,T('повороты'));
   else if(P.coins>=ROT_PRICE)lab($('rotP'),'+↻ '+ROT_PRICE+'🪙',T('ещё поворот'));
