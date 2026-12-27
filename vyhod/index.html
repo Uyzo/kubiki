@@ -122,7 +122,7 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .skin small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
 #wX2{background:#3ec46d;border-color:#2e9e55;color:#fff}
 .acts button,.acts .pill{padding:0 6px;white-space:nowrap;justify-content:center}
-#hintB,#rotP{line-height:1.15;flex-direction:column;gap:0;padding:0 3px}
+#hintB,#rotP{line-height:1.1;flex-direction:column;gap:0;padding:0 3px;font-size:14px}
 #hintB.off,#rotP.off{color:var(--mute)}
 .acts .cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:10.5px;line-height:1.05;font-weight:600;color:var(--mute);letter-spacing:0;white-space:normal;overflow-wrap:anywhere;overflow:hidden;max-width:100%;text-align:center}
 .lostc .big-stars{font-size:40px}
@@ -393,7 +393,8 @@ function hud(){
   $('coinsP').textContent='🪙 '+P.coins;
   // на кнопках — цена, внизу мелко — что это; монет не хватает: «за рекламу» (в приложении) или «не хватает N» (на сайте)
   const fitCap=c=>{let z=10.5;c.style.fontSize='';while(z>8&&(c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1)){z-=.5;c.style.fontSize=z+'px'}};
-  const lab=(el,main,cap,off)=>{el.textContent=main;const c=document.createElement('small');c.className='cap';c.textContent=cap;el.appendChild(c);el.classList.toggle('off',!!off);fitCap(c)};
+  const fitW=(el,z0)=>{let z=z0;el.style.fontSize='';while(z>10&&el.scrollWidth>el.clientWidth+1){z-=1;el.style.fontSize=z+'px'}};
+  const lab=(el,main,cap,off)=>{el.textContent=main;const c=document.createElement('small');c.className='cap';c.textContent=cap;el.appendChild(c);el.classList.toggle('off',!!off);fitW(el,14);fitCap(c)};
   const ad=Monet.canReward();
   if(S.rot)lab($('rotP'),'↻ '+S.rot,T('повороты'));
   else if(P.coins>=ROT_PRICE)lab($('rotP'),'+↻ '+ROT_PRICE+'🪙',T('повороты'));
@@ -403,7 +404,7 @@ function hud(){
   else if(ad)lab($('hintB'),'💡 📺',T('за рекламу'));
   else lab($('hintB'),'💡 '+HINT+'🪙',P.coins+'/'+HINT+' 🪙',true);
   $('hintB').title=T('Подсказка · у тебя {n} 🪙',{n:P.coins});
-  $('undo').disabled=!hist.length;
+  $('undo').disabled=!hist.length;fitW($('undo'),16);
 }
 const dayW=n=>I18N.plural(n,'day');
 const word=n=>I18N.plural(n,'move');
