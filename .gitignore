@@ -2,3 +2,4 @@
 # three.js для рендера рекламы ставится в CI
 /vyhod-app/render/three/
 /vyhod-app/render/out/
+/vyhod-app/voice/out/

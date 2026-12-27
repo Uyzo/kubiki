@@ -1,0 +1,29 @@
+# Пробы озвучки рекламы Next Salah для «Выхода». Результат — ветка vyhod-voice (mp3 и карточки голосов с лицензиями).
+name: vyhod-voice
+on:
+  workflow_dispatch:
+  push:
+    branches: [vyhod-play]
+    paths: ['vyhod-app/voice/**', '.github/workflows/vyhod-voice.yml']
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Piper, espeak-ng, ffmpeg
+        run: |
+          pip install -q piper-tts==1.2.0
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - name: Пробы
+        run: cd vyhod-app/voice && ./make-samples.sh
+      - name: В ветку vyhod-voice
+        run: |
+          cd vyhod-app/voice/out
+          git init -q -b vyhod-voice && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Пробы озвучки Next Salah"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vyhod-voice
