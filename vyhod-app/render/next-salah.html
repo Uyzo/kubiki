@@ -43,11 +43,11 @@ scene.add(sky);
   scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xdfe8ff, size: 1.6, sizeAttenuation: false, fog: false, transparent: true, opacity: .85 }))); }
 // полумесяц
 function crescentTex() { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
-  const gr = g.createRadialGradient(128, 128, 20, 128, 128, 128); gr.addColorStop(0, 'rgba(255,240,210,.35)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.fillStyle = '#fff6df'; g.beginPath(); g.arc(120, 128, 54, 0, 7); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(146, 112, 50, 0, 7); g.fill();
+  g.globalCompositeOperation = 'destination-over'; const gr = g.createRadialGradient(118, 132, 30, 128, 128, 128); gr.addColorStop(0, 'rgba(255,240,210,.22)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: crescentTex(), color: new THREE.Color(1.25, 1.2, 1.1), fog: false, depthWrite: false }));
-moon.scale.set(20, 20, 1); moon.position.set(-13, 50, GZ - 95); scene.add(moon);
+moon.scale.set(20, 20, 1); moon.position.set(-19, 64, GZ - 95); scene.add(moon);
 
 // земля: дюны, у тропы и перед аркой ровнее
 const hash = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
