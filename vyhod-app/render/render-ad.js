@@ -22,7 +22,9 @@ const FPS = 30;
   }
   await b.close();
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(fr, 'f%04d.png'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(out, 'next-salah.mp4')]);
+  // WebM (VP9) — играет и в Android WebView, и в Chromium для записи превью; MP4 — запасной
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(fr, 'f%04d.png'), '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', '34', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', '-pix_fmt', 'yuv420p', path.join(out, 'next-salah.webm')]);
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-sseof', '-0.04', '-i', path.join(out, 'next-salah.mp4'), '-frames:v', '1', '-q:v', '4', path.join(out, 'next-salah-last.jpg')]);
   fs.rmSync(fr, { recursive: true });
-  console.log('size', fs.statSync(path.join(out, 'next-salah.mp4')).size);
+  console.log('size', fs.statSync(path.join(out, 'next-salah.mp4')).size, fs.statSync(path.join(out, 'next-salah.webm')).size);
 })().catch(e => { console.error(e); process.exit(1) });
