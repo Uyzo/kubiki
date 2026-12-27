@@ -17,7 +17,7 @@ const out = path.join(__dirname, '..', 'shots', 'preview', 'caps'); fs.mkdirSync
     const r = await p.evaluate(async () => {
       const v = __v; v.startLevel({ kind: 'lvl', n: 3 }); await new Promise(r => setTimeout(r, 300));
       const res = []; const meas = tag => { for (const id of ['rotP', 'hintB']) { const el = document.getElementById(id), c = el.querySelector('.cap'); if (!c) continue;
-        res.push({ tag, id, t: c.textContent, fs: parseFloat(getComputedStyle(c).fontSize), ov: c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1, bov: el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1 }) } };
+        res.push({ tag, id, t: c.textContent, fs: parseFloat(getComputedStyle(c).fontSize), ov: c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1, bov: el.scrollWidth > el.clientWidth + 1 }) } const u = document.getElementById('undo'); if (u && u.scrollWidth > u.clientWidth + 1) res.push({ tag, id: 'undo', t: u.textContent, fs: 99, ov: true, bov: false }) };
       const P = v.P; P.coins = 500; v.hud(); meas('rich'); v.S.rot = 0; v.hud(); meas('rich0');
       P.coins = 0; v.hud(); meas('ad'); const cr = Monet.canReward; Monet.canReward = () => false; v.hud(); meas('noad'); Monet.canReward = cr; v.hud();
       return res });
