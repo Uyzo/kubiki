@@ -19,20 +19,27 @@
   ];
   // Реклама между уровнями: не раньше 10-го уровня, не чаще раза в 3 минуты и только после каждого 3-го пройденного уровня
   const INTER = { fromLevel: 10, everyWins: 3, minGapMs: 180000, afterRewardMs: 90000 };
+  // Своя реклама вместо каждой второй рекламы между уровнями: только в приложении для Android (или на сайте с ?adtest=1),
+  // никогда — тем, кто купил «Без рекламы». Сейчас ведёт на закрытый тест Next Salah.
+  // выключить или заменить ссылку на страницу магазина, когда Next Salah выйдет в Google Play
+  const HOUSE_ADS = { nextSalah: true };
+  const HOUSE = {
+    nextSalah: { name: 'Next Salah', icon: 'ads/next-salah.png', pitch: 'Точное время намаза и напоминания', url: 'https://play.google.com/apps/testing/uz.uyzo.namoz' }
+  };
 
   const cap = () => root.Capacitor && root.Capacitor.isNativePlatform && root.Capacitor.isNativePlatform() ? root.Capacitor : null;
   const plug = n => { const c = cap(); return c && c.Plugins && c.Plugins[n]; };
   const test = /[?&]adtest=1/.test(root.location ? root.location.search : '');
-  let ready = false, wins = 0, lastInter = 0, lastReward = 0, prices = {};
+  let ready = false, wins = 0, inters = 0, lastInter = 0, lastReward = 0, prices = {};
 
   async function init() {
     const ads = plug('AdMob');
     if (ads && !ready) {
+      try { await ads.initialize({ initializeForTesting: AD.testing }); ready = true; } catch (_) {}
+      // окно согласия (Европа и т. п.); ошибка здесь не должна выключать рекламу
       try {
-        await ads.initialize({ initializeForTesting: AD.testing });
         const ci = await ads.requestConsentInfo();
         if (ci && ci.isConsentFormAvailable && ci.status === 'REQUIRED') await ads.showConsentForm();
-        ready = true;
       } catch (_) {}
     }
     const shop = plug('NativePurchases');
@@ -63,6 +70,36 @@
       return !!item;
     } catch (_) { return false; }
   }
+  // своя реклама: карточка на весь экран, «Открыть» ведёт в Google Play, ✕ закрывает сразу
+  function houseAd(h) {
+    const d = root.document, T = root.T || (s => s);
+    return new Promise(res => {
+      if (!d.getElementById('houseCss')) {
+        const st = d.createElement('style'); st.id = 'houseCss';
+        st.textContent = '.house{position:fixed;inset:0;z-index:95;background:rgba(21,18,15,.82);display:grid;place-items:center;padding:20px}' +
+          '.house .hc{position:relative;width:min(100%,340px);background:#2b2420;color:#f4ece2;border-radius:24px;padding:46px 22px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}' +
+          '.house .tag{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:8px;background:#ffc23d;color:#2b2420}' +
+          '.house .hx{position:absolute;top:6px;right:6px;width:44px;min-height:44px;padding:0;border:0;background:none;color:#f4ece2;font-size:22px}' +
+          '.house img,.house .ic{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 20px rgba(0,0,0,.4);background:#1f3b34;display:grid;place-items:center;font-size:54px}' +
+          '.house b{font-size:24px;font-weight:800}.house p{margin:0 0 6px;color:#c9b9a6}.house .go{width:100%}';
+        d.head.appendChild(st);
+      }
+      const w = d.createElement('div'); w.className = 'house'; w.setAttribute('role', 'dialog');
+      const c = d.createElement('div'); c.className = 'hc';
+      const tag = d.createElement('span'); tag.className = 'tag'; tag.textContent = T('Реклама');
+      const x = d.createElement('button'); x.className = 'hx'; x.textContent = '✕'; x.setAttribute('aria-label', T('Закрыть'));
+      const img = d.createElement('img'); img.src = h.icon; img.alt = ''; img.width = img.height = 104;
+      img.onerror = () => { const i = d.createElement('div'); i.className = 'ic'; i.textContent = '🕌'; img.replaceWith(i); };
+      const nm = d.createElement('b'); nm.textContent = h.name;
+      const p = d.createElement('p'); p.textContent = T(h.pitch);
+      const go = d.createElement('button'); go.className = 'go'; go.textContent = T('Открыть');
+      const close = () => { w.remove(); res(); };
+      x.onclick = close;
+      go.onclick = () => { try { root.open(h.url, '_blank'); } catch (_) {} close(); };
+      c.append(tag, x, img, nm, p, go); w.appendChild(c); d.body.appendChild(w);
+    });
+  }
+  const houseOn = () => HOUSE_ADS.nextSalah && (!!cap() || test);
   // реклама между уровнями; вызывать после победы перед следующим уровнем
   async function afterWin(level, noads) {
     wins++;
@@ -70,7 +107,11 @@
     const now = Date.now();
     if (now - lastInter < INTER.minGapMs || now - lastReward < INTER.afterRewardMs) return;
     const ads = plug('AdMob');
-    if (!ads) { if (test) { lastInter = now; await fakeAd('Реклама между уровнями'); } return; }
+    if (!ads && !test) return;
+    inters++;
+    // каждая вторая реклама между уровнями — своя (Next Salah)
+    if (houseOn() && inters % 2 === 0) { await houseAd(HOUSE.nextSalah); lastInter = Date.now(); return; }
+    if (!ads) { lastInter = now; await fakeAd('Реклама между уровнями'); return; }
     try { await ads.prepareInterstitial({ adId: AD.interstitial, isTesting: AD.testing }); await ads.showInterstitial(); lastInter = Date.now(); } catch (_) {}
   }
   const canBuy = () => !!(plug('NativePurchases') || test);
@@ -94,5 +135,5 @@
       return ((r && r.purchases) || []).filter(x => ['PURCHASED', '1'].includes(String(x.purchaseState || ''))).map(x => x.productIdentifier || x.productId);
     } catch (_) { return []; }
   }
-  root.Monet = { PRODUCTS, init, canReward, rewarded, afterWin, canBuy, price, buy, restore, native: () => !!cap(), test };
+  root.Monet = { PRODUCTS, INTER, HOUSE_ADS, init, canReward, rewarded, afterWin, canBuy, price, buy, restore, native: () => !!cap(), test };
 })(this);

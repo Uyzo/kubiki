@@ -1,6 +1,6 @@
 // Собирает все русские строки игры, которые надо переводить, в lang/_keys.json.
 // Источники: вызовы T('…') и tr('…') (в т.ч. строки внутри них, например в тернарниках),
-// элементы с data-t / data-t-title / data-t-aria / data-t-ph / data-t-label, цвета NAMES, товары monet.js.
+// элементы с data-t / data-t-title / data-t-aria / data-t-ph / data-t-label, цвета NAMES, товары и своя реклама monet.js, заставка intro.js.
 // Запуск: node tools/i18n-keys.js
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -23,7 +23,9 @@ for (const [attr, a] of [['data-t-title', 'title'], ['data-t-aria', 'aria-label'
 const names = html.match(/const NAMES=\[([^\]]*)\]/); lits(names[1]).forEach(k => keys.add(k));
 addFrom(fs.readFileSync(path.join(root, '..', 'fb.js'), 'utf8'), 'tr');
 const monet = fs.readFileSync(path.join(root, 'monet.js'), 'utf8');
-for (const m of monet.matchAll(/(?:title|note): '([^']*)'/g)) if (CYR.test(m[1])) keys.add(m[1]);
+for (const m of monet.matchAll(/(?:title|note|pitch): '([^']*)'/g)) if (CYR.test(m[1])) keys.add(m[1]);
+addFrom(monet, 'T'); // своя реклама (карточка Next Salah)
+addFrom(fs.readFileSync(path.join(root, 'intro.js'), 'utf8'), 'T'); // заставка
 ['Кубики: Выход', 'Язык'].forEach(k => keys.add(k));
 const list = [...keys].sort((a, b) => a.localeCompare(b, 'ru'));
 fs.writeFileSync(path.join(root, 'lang', '_keys.json'), JSON.stringify(list, null, 1) + '\n');

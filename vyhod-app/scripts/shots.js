@@ -21,7 +21,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function raw(browser, code) {
   const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, locale: code });
   await ctx.route('**/fb.js', r => r.fulfill({ contentType: 'application/javascript', body: STUB }));
-  await ctx.addInitScript(([s, l]) => { if (!localStorage.getItem('vyhod.shot')) { localStorage.setItem('vyhod.v1', s); localStorage.setItem('vyhod.lang', l); localStorage.setItem('vyhod.shot', '1') } }, [JSON.stringify(SAVE), code]);
+  await ctx.addInitScript(([s, l]) => { if (!localStorage.getItem('vyhod.shot')) { localStorage.setItem('vyhod.v1', s); localStorage.setItem('vyhod.lang', l); localStorage.setItem('vyhod.shot', '1') } sessionStorage.setItem('vyhod.intro', '1') }, [JSON.stringify(SAVE), code]);
   const p = await ctx.newPage(); await p.goto(BASE); await p.waitForFunction(() => window.__v); await sleep(800);
   const out = {};
   out.map = await p.screenshot();

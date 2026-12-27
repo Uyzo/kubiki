@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [vyhod-play]
-    paths: ['vyhod-app/scripts/shots.js', 'vyhod/lang/**', 'vyhod/index.html', '.github/workflows/vyhod-shots.yml']
+    paths: ['vyhod-app/scripts/shots.js', 'vyhod-app/scripts/preview.js', 'vyhod/intro.js', 'vyhod/monet.js', 'vyhod/lang/**', 'vyhod/index.html', '.github/workflows/vyhod-shots.yml']
 permissions:
   contents: write
 jobs:
@@ -23,6 +23,7 @@ jobs:
         run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
+          NODE_PATH=/tmp/pw/node_modules node vyhod-app/scripts/preview.js
           NODE_PATH=/tmp/pw/node_modules node vyhod-app/scripts/shots.js
       - uses: actions/upload-artifact@v4
         with: { name: vyhod-shots, path: vyhod-app/shots, retention-days: 30 }

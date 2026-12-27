@@ -51,12 +51,16 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:0}
 
 /* экран уровня */
-.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+.top{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px}
+.top .pill{padding:0 10px}
 .top .t{text-align:center;font-weight:800;font-size:18px;line-height:1.15}
 .top .t small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
 .goal{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .goal .pill{min-height:38px;font-size:15px}
 .goal .pill.ch{background:#ffc23d;color:#2b2420}
+.goal .pill.left{background:color-mix(in srgb,#3ec46d 18%,var(--seg))}
+.goal .pill.left.warn{background:#ff5a4e;color:#fff;animation:warn 1s ease-in-out infinite alternate}
+@keyframes warn{to{filter:brightness(1.15)}}
 .stage{flex:1 1 0;display:grid;place-items:center;min-height:0}
 .top,.goal,.hint,.dock{flex:none}
 .board{position:relative;background:var(--board);border-radius:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.06);touch-action:none}
@@ -118,6 +122,11 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .skin small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
 #wX2{background:#3ec46d;border-color:#2e9e55;color:#fff}
 .acts button,.acts .pill{padding:0 6px;white-space:nowrap;justify-content:center}
+#hintB,#rotP{line-height:1.15;flex-direction:column;gap:0}
+#hintB.off,#rotP.off{color:var(--mute)}
+.acts .cap{display:block;font-size:10.5px;font-weight:600;color:var(--mute);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lostc .big-stars{font-size:40px}
+#lM:empty{display:none}
 .hint{min-height:20px;text-align:center;font-size:14px;color:var(--mute);margin:0}
 .toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:30px;font-weight:800;color:#fff;pointer-events:none;z-index:30;
 text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
@@ -161,6 +170,7 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
   <div class="top">
     <button id="back" aria-label="К карте уровней" data-t-aria>←</button>
     <div class="t" id="title"></div>
+    <span class="pill" id="coinsP" title="Монеты" data-t-title>🪙 0</span>
     <button id="restart" aria-label="Начать уровень заново" data-t-aria>↺</button>
   </div>
   <div class="goal" id="goal"></div>
@@ -186,6 +196,20 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
   <div class="row"><button id="wShare" data-t>⚔ Вызов</button><button class="go" id="wNext" data-t>Дальше</button></div>
   <button id="wMap" data-t>К уровням</button>
 </div></div>
+<div class="sheet" id="lost" hidden><div class="card lostc">
+  <h2 data-t>Ходы закончились</h2>
+  <div class="big-stars"><span class="no">★</span><span class="no">★</span><span class="no">★</span></div>
+  <p id="lP"></p>
+  <p id="lM" role="status"></p>
+  <button class="go" id="lAd" hidden data-t>📺 +3 хода</button>
+  <button class="go" id="lCoin" hidden></button>
+  <button id="lRe" data-t>Начать заново</button>
+  <button id="lMap" data-t>К уровням</button>
+</div></div>
+<div class="sheet" id="coinS" hidden><div class="card"><h2 data-t>Не хватает монет</h2>
+  <p id="cP"></p>
+  <p data-t>Монеты дают за новые звёзды (+5 за каждую) и за уровень дня (от +20 🪙).</p>
+  <div class="row"><button id="cX" data-t>Закрыть</button><button class="go" id="cShop" data-t>🛒 Магазин</button></div></div></div>
 <div class="sheet" id="shop" hidden><div class="card shopc"><h2 data-t>🛒 Магазин</h2>
   <div class="skins" id="packs"></div>
   <h3 data-t>🎨 Цвета блоков</h3><p data-t>Открываются за монеты или в сундуке за 7 дней подряд.</p><div class="skins" id="skins"></div>
@@ -204,6 +228,7 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
 
 <script src="../fb.js"></script>
 <script src="i18n.js"></script>
+<script src="intro.js"></script>
 <script src="monet.js"></script>
 <script src="gen.js"></script>
 <script src="levels.js"></script>
@@ -256,10 +281,16 @@ if(!P.welcome){P.welcome=1;P.coins+=30;}
 function nextSkin(){return SKINS.find(k=>!P.skins.includes(k.id))}
 function untilMidnight(){const d=new Date(),m=new Date(d);m.setHours(24,0,0,0);const t=Math.max(0,m-d),h=Math.floor(t/36e5),mm=Math.floor(t%36e5/6e4);return T('{h} ч {m} мин',{h,m:mm})}
 const starsFor=(m,par)=>m<=par?3:m<=par+3?2:1;
+// лимит ходов на одну звезду: решатель нашёл par, сверху запас — минимум 6 ходов, на длинных уровнях три четверти par
+// (par 3 → 9, par 8 → 14, par 12 → 21, par 17 → 30). Не уложился — уровень проигран; один раз за попытку можно взять ещё 3 хода
+const LIM=par=>par+Math.max(6,Math.round(par*0.75));
+const RESCUE=3,RESCUE_PRICE=20; // +3 хода: за рекламу, а где рекламы нет (сайт) — за монеты
 const TARGET=par=>par; // цель на 3 звезды = минимальное число ходов, найденное решателем
 
 /* ---------- состояние ---------- */
 let L=null,S=null,hist=[],ctx=null; // ctx: {kind:'lvl'|'day', n, day}
+let att={extra:0,rescued:false}; // текущая попытка: сколько ходов добавлено и использовано ли спасение
+const limNow=()=>LIM(L.par)+att.extra;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function startLevel(c){
   ctx=c;ctx.cid=c.cid||null;ctx.chNick=c.chNick||null;ctx.chMine=!!c.chMine;
@@ -268,12 +299,12 @@ function startLevel(c){
   prefetch(c.kind==='day'?0:c.n);
   L={w:src.w,h:src.h,walls:src.walls||[],gates:src.gates,par:src.par,blocks:[]};
   S={pos:src.blocks.map(b=>[b.y,b.x]),cells:src.blocks.map(b=>b.cells.map(q=>q.slice())),c:src.blocks.map(b=>b.c),hold:-1,moves:0,rot:ROT_BUDGET,done:false};
-  hist=[];
+  hist=[];att={extra:0,rescued:false};
   const ch=new URLSearchParams(location.search);
   const fromLink=ch.get('l')==(c.kind==='day'?'d':c.n)&&(c.kind!=='day'||(ch.get('d')||today())===c.day);
   if(!c.cid&&fromLink){ctx.challenge=ctx.chMoves=+ch.get('m')||0;ctx.cid=/^[0-9a-f]{10}$/.test(ch.get('c')||'')?ch.get('c'):null;ctx.chNick=LINK.nick||null;ctx.chMine=!!LINK.mine}
   else{ctx.challenge=c.chMoves||0}
-  $('map').hidden=true;$('play').hidden=false;$('win').hidden=true;
+  $('map').hidden=true;$('play').hidden=false;$('win').hidden=true;$('lost').hidden=true;
   hud();layout();render(true);
   logEv('start',lvNo());
 }
@@ -356,9 +387,21 @@ function hud(){
   $('title').innerHTML='';$('title').append(title);const sm=document.createElement('small');sm.textContent=best?T('Твой рекорд: {n} {w}',{n:best,w:word(best)}):T('Ещё не пройден');$('title').append(sm);
   const g=$('goal');g.innerHTML='';
   const add=(t,cls)=>{const s=document.createElement('span');s.className='pill'+(cls?' '+cls:'');s.textContent=t;g.appendChild(s)};
-  add(T('Ходов: {n}',{n:S.moves}));add(T('★★★ за {n}',{n:TARGET(L.par)}));add(T('Осталось блоков: {n}',{n:left}));
+  const ml=Math.max(0,limNow()-S.moves);
+  add(T('Ходов: {n}',{n:S.moves}));add(T('Ходов осталось: {n}',{n:ml}),'left'+(ml<=3?' warn':''));add(T('★★★ за {n}',{n:TARGET(L.par)}));add(T('Осталось блоков: {n}',{n:left}));
   if(ctx.challenge)add(T('Побей {who}{n}',{who:ctx.chNick?ctx.chNick+': ':'',n:ctx.challenge}),'ch');
-  $('rotP').textContent=S.rot?'↻ '+S.rot:P.coins<ROT_PRICE&&Monet.canReward()?'+↻ 📺':'+↻ '+ROT_PRICE+'🪙';$('rotP').classList.toggle('off',!S.rot);$('hintB').textContent=P.coins<HINT&&Monet.canReward()?'💡 📺':'💡 '+HINT;$('hintB').title=T('Подсказка · у тебя {n} 🪙',{n:P.coins});
+  $('coinsP').textContent='🪙 '+P.coins;
+  // на кнопках — цена, внизу мелко — что это; монет не хватает: «за рекламу» (в приложении) или «не хватает N» (на сайте)
+  const lab=(el,main,cap,off)=>{el.textContent=main;const c=document.createElement('small');c.className='cap';c.textContent=cap;el.appendChild(c);el.classList.toggle('off',!!off)};
+  const ad=Monet.canReward();
+  if(S.rot)lab($('rotP'),'↻ '+S.rot,T('повороты'));
+  else if(P.coins>=ROT_PRICE)lab($('rotP'),'+↻ '+ROT_PRICE+'🪙',T('ещё поворот'));
+  else if(ad)lab($('rotP'),'+↻ 📺',T('за рекламу'));
+  else lab($('rotP'),'+↻ '+ROT_PRICE+'🪙',T('не хватает {n}',{n:ROT_PRICE-P.coins}),true);
+  if(P.coins>=HINT)lab($('hintB'),'💡 '+HINT+'🪙',T('подсказка'));
+  else if(ad)lab($('hintB'),'💡 📺',T('за рекламу'));
+  else lab($('hintB'),'💡 '+HINT+'🪙',T('не хватает {n}',{n:HINT-P.coins}),true);
+  $('hintB').title=T('Подсказка · у тебя {n} 🪙',{n:P.coins});
   $('undo').disabled=!hist.length;
 }
 const dayW=n=>I18N.plural(n,'day');
@@ -419,18 +462,19 @@ function finishDrag(exited,e){
   if(d.fromHold){
     if(!d.moved||!d.cur){d.el.remove();if(!d.moved)hint(T('Тяни блок из запаса на свободное место'));return}
     snap();S.pos[d.i]=d.cur;S.hold=-1;S.moves++;sfx('drop');
-    if(VG.exitAt(lvl(),lvl().blocks[d.i],d.cur[0],d.cur[1])){render(false);leave(d.i);return}
-    render(false);check();return;
+    if(VG.exitAt(lvl(),lvl().blocks[d.i],d.cur[0],d.cur[1])){render(false);leave(d.i);overCheck();return}
+    render(false);check();overCheck();return;
   }
   if(!d.moved){rotate(d.i);return}
   const hr=$('hold').getBoundingClientRect();
   if(!exited&&e&&S.hold<0&&e.clientX>=hr.left&&e.clientX<=hr.right&&e.clientY>=hr.top-6&&e.clientY<=hr.bottom){
-    snap();S.pos[d.i]=null;S.hold=d.i;S.moves++;sfx('drop');render(false);hint(T('Блок в запасе — верни его на поле, когда освободится место'));return;
+    snap();S.pos[d.i]=null;S.hold=d.i;S.moves++;sfx('drop');render(false);hint(T('Блок в запасе — верни его на поле, когда освободится место'));overCheck();return;
   }
-  if(exited){snap();S.pos[d.i]=d.cur;S.moves++;leave(d.i,d.el);return}
+  if(exited){snap();S.pos[d.i]=d.cur;S.moves++;leave(d.i,d.el);overCheck();return}
   if(d.cur[0]===d.from[0]&&d.cur[1]===d.from[1]){place(d.el,d.from);if(!d.R.out.length&&!d.R.exits.length)bump(d.el);return}
-  snap();S.pos[d.i]=d.cur;S.moves++;sfx('drop');hud();
+  moveTo(d.i,d.cur);
 }
+function moveTo(i,t){snap();S.pos[i]=t;S.moves++;sfx('drop');hud();overCheck()} // обычный ход по полю
 function leave(i,el){
   el=el||$('board').querySelector(`.blk[data-i="${i}"]`);
   const g=L.gates.find(q=>VG.exitAt(lvl(),lvl().blocks[i],S.pos[i][0],S.pos[i][1])===q)||VG.exitAt(lvl(),lvl().blocks[i],S.pos[i][0],S.pos[i][1]);
@@ -454,6 +498,34 @@ function check(){
   if(S.done)return;
   if(S.pos.every(p=>!p)&&S.hold<0){S.done=true;const s=S;setTimeout(()=>{if(S===s)win()},250)}
 }
+/* ---------- лимит ходов: проигрыш и «+3 хода» ---------- */
+// вызывается после каждого хода; ход, который выводит последний блок, — победа, даже если он последний разрешённый
+function overCheck(){
+  if(S.done||(S.pos.every(p=>!p)&&S.hold<0)||S.moves<limNow())return;
+  S.done=true;const s=S;logEv('quit',lvNo(),S.moves); // в vyhod_log нет вида 'lose' — проигрыш пишется как 'quit'
+  setTimeout(()=>{if(S===s)showLost()},450);
+}
+function showLost(){
+  const lim=limNow(),canAd=!att.rescued&&Monet.canReward(),canCoin=!att.rescued&&!Monet.canReward()&&P.coins>=RESCUE_PRICE;
+  $('lP').textContent=att.rescued?T('Даже с запасными ходами не вышло. Начни заново — теперь ты знаешь, где ловушка.')
+    :canAd||canCoin?T('Лимит — {n} {w}. Возьми ещё 3 хода и продолжай с этого места.',{n:lim,w:word(lim)}):T('Лимит — {n} {w}. Начни заново — теперь ты знаешь, где ловушка.',{n:lim,w:word(lim)});
+  $('lM').textContent='';$('lAd').hidden=!canAd;$('lAd').disabled=false;
+  $('lCoin').hidden=!canCoin;$('lCoin').disabled=false;$('lCoin').textContent=T('+3 хода за {n} 🪙',{n:RESCUE_PRICE});
+  $('lRe').className=canAd||canCoin?'':'go';$('lost').hidden=false;
+}
+function rescue(){att.extra+=RESCUE;att.rescued=true;S.done=false;$('lost').hidden=true;hud();toast(T('+3 хода'))}
+$('lAd').onclick=async()=>{const s0=S;$('lAd').disabled=true;$('lM').textContent='…';
+  const ok=await Monet.rewarded();if(S!==s0||$('lost').hidden)return;
+  if(ok){logEv('ad',lvNo());rescue();return}
+  $('lAd').disabled=false;$('lM').textContent=T('Реклама не загрузилась — попробуй чуть позже');
+  if(P.coins>=RESCUE_PRICE){$('lCoin').hidden=false;$('lCoin').textContent=T('+3 хода за {n} 🪙',{n:RESCUE_PRICE})}};
+$('lCoin').onclick=()=>{if(att.rescued||P.coins<RESCUE_PRICE)return;P.coins-=RESCUE_PRICE;save();rescue()};
+$('lRe').onclick=()=>{$('lost').hidden=true;startLevel(ctx)};
+$('lMap').onclick=()=>{$('lost').hidden=true;showMap()};
+// монет не хватает, а рекламы нет (сайт): где взять монеты и кнопка в магазин
+function needCoins(what,price){$('cP').textContent=what==='rot'?T('Поворот стоит {n} 🪙, а у тебя {c} 🪙.',{n:price,c:P.coins}):T('Подсказка стоит {n} 🪙, а у тебя {c} 🪙.',{n:price,c:P.coins});$('coinS').hidden=false}
+$('cX').onclick=()=>$('coinS').hidden=true;$('coinS').addEventListener('click',e=>{if(e.target.id==='coinS')$('coinS').hidden=true});
+$('cShop').onclick=()=>{$('coinS').hidden=true;shop()};
 function plan(){
   const LV=lvl();for(let i=0;i<S.pos.length;i++)if(S.pos[i]){const r=reachFull(i);if(r.exits.length)return{i,t:r.exits[0]}}
   const key=q=>q.map(v=>v?v.join(':'):'x').join(','),ex=q=>{let a=true;while(a){a=false;for(let i=0;i<q.length;i++)if(q[i]&&VG.reach(LV,q,i).exit){q[i]=null;a=true}}};
@@ -465,9 +537,9 @@ async function adFor(what){hint(T('Реклама… после неё — {what
 $('hintB').onclick=async()=>{
   if(S.done)return;if(S.hold>=0){hint(T('Сначала верни блок из запаса на поле'));return}
   const m=plan();if(!m){hint(T('Отсюда не выйти — нажми «Назад» или ↺'));return}
-  if(P.coins<HINT){if(!Monet.canReward()){hint(T('Нужно {n} 🪙 — их дают за уровень дня и новые звёзды',{n:HINT}));bump($('hintB'));return}
-    const s0=S;if(!await adFor(T('подсказка'))||S!==s0)return}
-  else P.coins-=HINT;
+  if(P.coins<HINT){if(!Monet.canReward()){needCoins('hint',HINT);return}
+    const s0=S;if(!await adFor(T('подсказка'))||S!==s0||S.done)return}
+  else{P.coins-=HINT;bump($('coinsP'))}
   save();hud();logEv('hint',lvNo());
   const b=$('board'),e=b.querySelector(`.blk[data-i="${m.i}"]`);if(e){e.classList.remove('hintme');void e.offsetWidth;e.classList.add('hintme')}
   const g=blkEl(m.i);g.className='ghost';g.removeAttribute('data-i');place(g,m.t);b.appendChild(g);setTimeout(()=>g.remove(),3400);
@@ -475,7 +547,7 @@ $('hintB').onclick=async()=>{
 };
 $('rotP').onclick=()=>{
   if(S.done||S.rot)return;
-  if(P.coins<ROT_PRICE){if(!Monet.canReward()){hint(T('Ещё поворот — {n} 🪙, а монет не хватает',{n:ROT_PRICE}));return}
+  if(P.coins<ROT_PRICE){if(!Monet.canReward()){needCoins('rot',ROT_PRICE);return}
     const s0=S;adFor(T('поворот')).then(ok=>{if(ok&&S===s0){S.rot++;hist.forEach(h=>h.rot++);hud();toast(T('+1 поворот'))}});return}
   P.coins-=ROT_PRICE;save();S.rot++;hist.forEach(h=>h.rot++);hud();toast(T('+1 поворот'));
 };
@@ -486,7 +558,7 @@ function packs(){const w=$('packs');w.innerHTML='';
     const b=document.createElement('button');b.className='go';b.textContent=Monet.price(p);
     b.onclick=async()=>{b.disabled=true;const ok=await Monet.buy(p.id);b.disabled=false;if(!ok)return;
       if(p.kind==='noads'){P.noads=1;toast(T('Рекламы больше не будет'))}else{P.coins+=p.coins;toast('+'+p.coins+' 🪙')}
-      logEv('buy',null,p.coins||0);save();hud();packs();showMap()};
+      logEv('buy',null,p.coins||0);save();if(S&&L)hud();packs();afterShop()};
     r.append(nm,b);w.appendChild(r)});
   $('restoreB').hidden=!Monet.native()}
 $('restoreB').onclick=async()=>{const ids=await Monet.restore();if(ids.includes('vyhod_noads')){P.noads=1;save();packs();toast(T('Покупки возвращены'))}else toast(T('Покупок не нашлось'))};
@@ -495,9 +567,11 @@ function shop(){packs();const w=$('skins');w.innerHTML='';
     const sw=document.createElement('span');sw.className='sw';k.c.forEach(c=>{const i=document.createElement('i');i.style.background=c;sw.appendChild(i)});
     const nm=document.createElement('b');nm.textContent=k.nm;const b=document.createElement('button');
     const own=P.skins.includes(k.id);b.textContent=P.skin===k.id?T('Выбрано'):own?T('Выбрать'):k.price+' 🪙';b.disabled=P.skin===k.id||(!own&&P.coins<k.price);if(!own&&P.coins>=k.price)b.className='go';
-    b.onclick=()=>{if(!own){P.coins-=k.price;P.skins.push(k.id);toast(T('Открыто!'))}P.skin=k.id;applySkin();save();shop();showMap()};
+    b.onclick=()=>{if(!own){P.coins-=k.price;P.skins.push(k.id);toast(T('Открыто!'))}P.skin=k.id;applySkin();save();shop();afterShop()};
     r.append(sw,nm,b);w.appendChild(r)});
   $('shop').hidden=false}
+// магазин открывается и с карты, и из уровня (когда не хватает монет): обновляем то, что под ним
+function afterShop(){if(!$('map').hidden)showMap();else if(!$('play').hidden&&L&&S)render(true)}
 $('shopB').onclick=shop;$('shopX').onclick=()=>$('shop').hidden=true;
 $('shop').addEventListener('click',e=>{if(e.target.id==='shop')$('shop').hidden=true});
 $('undo').onclick=()=>{if(!hist.length)return;S=hist.pop();render(false)};
@@ -581,7 +655,7 @@ async function inbox(){
 
 /* ---------- карта ---------- */
 function showMap(){
-  $('play').hidden=true;$('win').hidden=true;$('map').hidden=false;
+  $('play').hidden=true;$('win').hidden=true;$('lost').hidden=true;$('coinS').hidden=true;$('map').hidden=false;
   const done=Object.keys(P.stars).map(Number),open=Math.min(MAXLV,Math.max(0,...done)+1);
   const tot=Object.values(P.stars).reduce((a,b)=>a+b,0);$('tot').textContent='★ '+tot;
   const g=$('grid');g.innerHTML='';
@@ -652,7 +726,7 @@ addEventListener('resize',()=>{if(!$('play').hidden){layout();render(true)}});
 setInterval(()=>{if(!document.hidden&&!$('play').hidden)logEv('ping',lvNo())},60000);
 logEv('open');pullProgress();
 Monet.init().then(()=>Monet.native()&&Monet.restore()).then(ids=>{if(ids&&ids.includes('vyhod_noads')&&!P.noads){P.noads=1;save()}}).catch(()=>{});
-window.__v={get S(){return S},get L(){return L},startLevel,reachFull,plan,render:()=>render(false),lvl,leave};
+window.__v={get S(){return S},get L(){return L},get att(){return att},get P(){return P},startLevel,reachFull,plan,render:()=>render(false),lvl,leave,overCheck,moveTo,LIM,hud};
 </script>
 </body>
 </html>
