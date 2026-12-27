@@ -26,6 +26,7 @@ const monet = fs.readFileSync(path.join(root, 'monet.js'), 'utf8');
 for (const m of monet.matchAll(/(?:title|note|pitch): '([^']*)'/g)) if (CYR.test(m[1])) keys.add(m[1]);
 addFrom(monet, 'T'); // своя реклама (карточка Next Salah)
 addFrom(fs.readFileSync(path.join(root, 'intro.js'), 'utf8'), 'T'); // заставка
+addFrom(fs.readFileSync(path.join(root, 'ads', 'next-salah.js'), 'utf8'), 'T'); // своя реклама Next Salah
 ['Кубики: Выход', 'Язык'].forEach(k => keys.add(k));
 const list = [...keys].sort((a, b) => a.localeCompare(b, 'ru'));
 fs.writeFileSync(path.join(root, 'lang', '_keys.json'), JSON.stringify(list, null, 1) + '\n');

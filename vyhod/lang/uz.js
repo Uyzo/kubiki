@@ -177,5 +177,8 @@ I18N.add({
  "Реклама": "Reklama",
  "Точное время намаза и напоминания": "Aniq namoz vaqtlari va eslatmalar",
  "Ходов осталось: {n}": "Qolgan yurishlar: {n}",
- "Ходы закончились": "Yurishlar tugadi"
+ "Ходы закончились": "Yurishlar tugadi",
+ "Время намаза для твоего города": "Shahring uchun namoz vaqtlari",
+ "Напоминание перед каждым намазом": "Har bir namozdan oldin eslatma",
+ "Кибла, Рамадан и календарь": "Qibla, Ramazon va taqvim"
 });

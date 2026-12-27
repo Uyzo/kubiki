@@ -72,6 +72,7 @@
   }
   // своя реклама: карточка на весь экран, «Открыть» ведёт в Google Play, ✕ закрывает сразу
   function houseAd(h) {
+    if (root.NSAd && h === HOUSE.nextSalah) return root.NSAd.show(h); // анимированная сцена из ads/next-salah.js
     const d = root.document, T = root.T || (s => s);
     return new Promise(res => {
       if (!d.getElementById('houseCss')) {
@@ -135,5 +136,7 @@
       return ((r && r.purchases) || []).filter(x => ['PURCHASED', '1'].includes(String(x.purchaseState || ''))).map(x => x.productIdentifier || x.productId);
     } catch (_) { return []; }
   }
-  root.Monet = { PRODUCTS, INTER, HOUSE_ADS, init, canReward, rewarded, afterWin, canBuy, price, buy, restore, native: () => !!cap(), test };
+  // показать свою рекламу сразу — только для проверки: в приложении или с ?adtest=1, пока реклама включена
+  const showHouse = () => houseOn() ? houseAd(HOUSE.nextSalah) : Promise.resolve();
+  root.Monet = { PRODUCTS, INTER, HOUSE_ADS, init, canReward, rewarded, afterWin, canBuy, price, buy, restore, showHouse, native: () => !!cap(), test };
 })(this);

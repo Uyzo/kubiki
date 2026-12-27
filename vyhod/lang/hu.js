@@ -177,5 +177,8 @@ I18N.add({
  "Реклама": "Reklám",
  "Точное время намаза и напоминания": "Pontos imaidők és emlékeztetők",
  "Ходов осталось: {n}": "Hátralévő lépések: {n}",
- "Ходы закончились": "Elfogytak a lépések"
+ "Ходы закончились": "Elfogytak a lépések",
+ "Время намаза для твоего города": "Imaidők a városodra",
+ "Напоминание перед каждым намазом": "Emlékeztető minden ima előtt",
+ "Кибла, Рамадан и календарь": "Qibla, ramadán és naptár"
 });

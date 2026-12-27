@@ -27,10 +27,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       for (let i = 0; i < v.S.pos.length; i++) { if (!v.S.pos[i]) continue; const r = v.reachFull(i); if (r.out.length > 1) { v.moveTo(i, r.out[1]); break } }
     });
     await sleep(900); await p.screenshot({ path: path.join(dir, 'lost.png') });
-    // реклама Next Salah: вторая реклама между уровнями
-    await p.evaluate(async () => { Object.assign(Monet.INTER, { fromLevel: 1, everyWins: 1, minGapMs: 0, afterRewardMs: 0 }); await Monet.afterWin(11, false); Monet.afterWin(12, false) });
-    await sleep(700); await p.screenshot({ path: path.join(dir, 'next-salah-ad.png') });
     await ctx.close();
+    // реклама Next Salah: видео и кадры; открывается 7 нажатиями на название игры (способ для проверки)
+    const actx = await browser.newContext({ viewport: { width: 360, height: 720 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: code,
+      recordVideo: { dir: path.join(dir, 'ad-video'), size: { width: 720, height: 1440 } } });
+    await actx.route('**/fb.js', r => r.fulfill({ contentType: 'application/javascript', body: STUB }));
+    await actx.addInitScript(l => { localStorage.setItem('vyhod.lang', l); localStorage.setItem('vyhod.v1', JSON.stringify({ welcome: 1, named: 1, coins: 5 })); sessionStorage.setItem('vyhod.intro', '1') }, code);
+    const a = await actx.newPage();
+    await a.goto(BASE); await sleep(900);
+    for (let i = 0; i < 7; i++) { await a.click('h1'); await sleep(90) }
+    const t0 = Date.now();
+    for (const t of [1200, 2700, 4000, 5700, 8000]) { await sleep(Math.max(0, t - (Date.now() - t0))); await a.screenshot({ path: path.join(dir, `next-salah-${t}.png`) }) }
+    await sleep(600);
+    await actx.close();
     console.log(code, 'ok');
   }
   await browser.close();

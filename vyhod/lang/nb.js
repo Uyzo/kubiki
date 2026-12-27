@@ -177,5 +177,8 @@ I18N.add({
  "Реклама": "Reklame",
  "Точное время намаза и напоминания": "Nøyaktige bønnetider og påminnelser",
  "Ходов осталось: {n}": "Trekk igjen: {n}",
- "Ходы закончились": "Tom for trekk"
+ "Ходы закончились": "Tom for trekk",
+ "Время намаза для твоего города": "Bønnetider for byen din",
+ "Напоминание перед каждым намазом": "Påminnelse før hver bønn",
+ "Кибла, Рамадан и календарь": "Qibla, ramadan og kalender"
 });

@@ -175,5 +175,8 @@ I18N.add({
  "Реклама": "Iklan",
  "Точное время намаза и напоминания": "Waktu salat yang akurat dan pengingat",
  "Ходов осталось: {n}": "Sisa langkah: {n}",
- "Ходы закончились": "Langkah habis"
+ "Ходы закончились": "Langkah habis",
+ "Время намаза для твоего города": "Waktu salat untuk kotamu",
+ "Напоминание перед каждым намазом": "Pengingat sebelum setiap salat",
+ "Кибла, Рамадан и календарь": "Kiblat, Ramadan, dan kalender"
 });

@@ -179,5 +179,8 @@ I18N.add({
  "Реклама": "Pub",
  "Точное время намаза и напоминания": "Heures de prière précises et rappels",
  "Ходов осталось: {n}": "Coups restants : {n}",
- "Ходы закончились": "Plus de coups"
+ "Ходы закончились": "Plus de coups",
+ "Время намаза для твоего города": "Les heures de prière de ta ville",
+ "Напоминание перед каждым намазом": "Un rappel avant chaque prière",
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan et calendrier"
 });

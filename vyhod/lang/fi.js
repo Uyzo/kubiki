@@ -177,5 +177,8 @@ I18N.add({
  "Реклама": "Mainos",
  "Точное время намаза и напоминания": "Tarkat rukousajat ja muistutukset",
  "Ходов осталось: {n}": "Siirtoja jäljellä: {n}",
- "Ходы закончились": "Siirrot loppuivat"
+ "Ходы закончились": "Siirrot loppuivat",
+ "Время намаза для твоего города": "Rukousajat kaupunkiisi",
+ "Напоминание перед каждым намазом": "Muistutus ennen jokaista rukousta",
+ "Кибла, Рамадан и календарь": "Qibla, ramadan ja kalenteri"
 });

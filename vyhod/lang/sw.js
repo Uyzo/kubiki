@@ -177,5 +177,8 @@ I18N.add({
  "Реклама": "Tangazo",
  "Точное время намаза и напоминания": "Nyakati sahihi za swala na vikumbusho",
  "Ходов осталось: {n}": "Hatua zilizobaki: {n}",
- "Ходы закончились": "Hatua zimeisha"
+ "Ходы закончились": "Hatua zimeisha",
+ "Время намаза для твоего города": "Nyakati za swala kwa mji wako",
+ "Напоминание перед каждым намазом": "Kikumbusho kabla ya kila swala",
+ "Кибла, Рамадан и календарь": "Kibla, Ramadhani na kalenda"
 });

@@ -177,5 +177,8 @@ I18N.add({
  "Реклама": "Ad",
  "Точное время намаза и напоминания": "Tumpak na oras ng pagdarasal at mga paalala",
  "Ходов осталось: {n}": "Natitirang galaw: {n}",
- "Ходы закончились": "Ubos na ang galaw"
+ "Ходы закончились": "Ubos na ang galaw",
+ "Время намаза для твоего города": "Oras ng dasal para sa iyong lungsod",
+ "Напоминание перед каждым намазом": "Paalala bago ang bawat dasal",
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan at kalendaryo"
 });

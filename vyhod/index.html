@@ -230,6 +230,7 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
 <script src="../fb.js"></script>
 <script src="i18n.js"></script>
 <script src="intro.js"></script>
+<script src="ads/next-salah.js"></script>
 <script src="monet.js"></script>
 <script src="gen.js"></script>
 <script src="levels.js"></script>
@@ -575,7 +576,10 @@ function shop(){packs();const w=$('skins');w.innerHTML='';
   $('shop').hidden=false}
 // магазин открывается и с карты, и из уровня (когда не хватает монет): обновляем то, что под ним
 function afterShop(){if(!$('map').hidden)showMap();else if(!$('play').hidden&&L&&S)render(true)}
-$('shopB').onclick=shop;$('shopX').onclick=()=>$('shop').hidden=true;
+$('shopB').onclick=shop;
+// для проверки: 7 быстрых нажатий на название игры показывают свою рекламу сразу (только в приложении или с ?adtest=1)
+{let n=0,tm=0;document.querySelector('h1').addEventListener('click',()=>{clearTimeout(tm);tm=setTimeout(()=>n=0,1500);if(++n>=7){n=0;Monet.showHouse()}})}
+$('shopX').onclick=()=>$('shop').hidden=true;
 $('shop').addEventListener('click',e=>{if(e.target.id==='shop')$('shop').hidden=true});
 $('undo').onclick=()=>{if(!hist.length)return;S=hist.pop();render(false)};
 $('restart').onclick=()=>startLevel(ctx);

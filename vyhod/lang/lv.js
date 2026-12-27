@@ -179,5 +179,8 @@ I18N.add({
  "Реклама": "Reklāma",
  "Точное время намаза и напоминания": "Precīzi lūgšanu laiki un atgādinājumi",
  "Ходов осталось: {n}": "Atlikuši gājieni: {n}",
- "Ходы закончились": "Gājieni beigušies"
+ "Ходы закончились": "Gājieni beigušies",
+ "Время намаза для твоего города": "Lūgšanu laiki tavai pilsētai",
+ "Напоминание перед каждым намазом": "Atgādinājums pirms katras lūgšanas",
+ "Кибла, Рамадан и календарь": "Kibla, ramadāns un kalendārs"
 });

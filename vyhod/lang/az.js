@@ -177,5 +177,8 @@ I18N.add({
  "Реклама": "Reklam",
  "Точное время намаза и напоминания": "Dəqiq namaz vaxtları və xatırlatmalar",
  "Ходов осталось: {n}": "Qalan gedişlər: {n}",
- "Ходы закончились": "Gedişlər bitdi"
+ "Ходы закончились": "Gedişlər bitdi",
+ "Время намаза для твоего города": "Şəhərin üçün namaz vaxtları",
+ "Напоминание перед каждым намазом": "Hər namazdan əvvəl xatırlatma",
+ "Кибла, Рамадан и календарь": "Qiblə, Ramazan və təqvim"
 });

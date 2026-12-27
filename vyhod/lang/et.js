@@ -177,5 +177,8 @@ I18N.add({
  "Реклама": "Reklaam",
  "Точное время намаза и напоминания": "Täpsed palveajad ja meeldetuletused",
  "Ходов осталось: {n}": "Käike alles: {n}",
- "Ходы закончились": "Käigud said otsa"
+ "Ходы закончились": "Käigud said otsa",
+ "Время намаза для твоего города": "Palveajad sinu linnale",
+ "Напоминание перед каждым намазом": "Meeldetuletus enne iga palvet",
+ "Кибла, Рамадан и календарь": "Qibla, ramadaan ja kalender"
 });

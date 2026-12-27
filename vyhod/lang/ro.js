@@ -179,5 +179,8 @@ I18N.add({
  "Реклама": "Reclamă",
  "Точное время намаза и напоминания": "Ore de rugăciune exacte și mementouri",
  "Ходов осталось: {n}": "Mutări rămase: {n}",
- "Ходы закончились": "S-au terminat mutările"
+ "Ходы закончились": "S-au terminat mutările",
+ "Время намаза для твоего города": "Orele de rugăciune pentru orașul tău",
+ "Напоминание перед каждым намазом": "Memento înainte de fiecare rugăciune",
+ "Кибла, Рамадан и календарь": "Qibla, Ramadan și calendar"
 });

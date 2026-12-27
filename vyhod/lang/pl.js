@@ -181,5 +181,8 @@ I18N.add({
  "Реклама": "Reklama",
  "Точное время намаза и напоминания": "Dokładne godziny modlitw i przypomnienia",
  "Ходов осталось: {n}": "Zostało ruchów: {n}",
- "Ходы закончились": "Koniec ruchów"
+ "Ходы закончились": "Koniec ruchów",
+ "Время намаза для твоего города": "Godziny modlitw dla twojego miasta",
+ "Напоминание перед каждым намазом": "Przypomnienie przed każdą modlitwą",
+ "Кибла, Рамадан и календарь": "Kibla, ramadan i kalendarz"
 });
