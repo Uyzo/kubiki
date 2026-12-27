@@ -170,7 +170,7 @@
         vid.src = h.video; cv.replaceWith(vid);
         let started = false;
         const fallback = () => { if (started || done) return; started = true; vid.replaceWith(cv); vid = null; canvasScene(); };
-        const tick = () => { if (done || !vid) return; const t = vid.currentTime; setCap(t < 0.5 ? -1 : t < 2.2 ? 0 : t < 3.9 ? 1 : t < 5.6 ? 2 : 3); if (!vid.ended) raf = requestAnimationFrame(tick); };
+        const tick = () => { if (done || !vid) return; const t = vid.currentTime; setCap(t < 0.4 ? -1 : t < 2.0 ? 0 : t < 3.6 ? 1 : t < 5.4 ? 2 : 3); if (!vid.ended) raf = requestAnimationFrame(tick); };
         vid.addEventListener('playing', () => { if (!started) { started = true; raf = requestAnimationFrame(tick); } });
         vid.addEventListener('ended', () => setCap(3));
         vid.addEventListener('error', fallback);

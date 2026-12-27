@@ -24,7 +24,7 @@
   // выключить или заменить ссылку на страницу магазина, когда Next Salah выйдет в Google Play
   const HOUSE_ADS = { nextSalah: true };
   const HOUSE = {
-    nextSalah: { name: 'Next Salah', icon: 'ads/next-salah.png', pitch: 'Точное время намаза и напоминания', url: 'https://play.google.com/apps/testing/uz.uyzo.namoz' }
+    nextSalah: { name: 'Next Salah', icon: 'ads/next-salah.png', video: 'ads/next-salah.webm', pitch: 'Точное время намаза и напоминания', url: 'https://play.google.com/apps/testing/uz.uyzo.namoz' }
   };
 
   const cap = () => root.Capacitor && root.Capacitor.isNativePlatform && root.Capacitor.isNativePlatform() ? root.Capacitor : null;
