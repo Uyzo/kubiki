@@ -21,7 +21,8 @@
     const st = d.createElement('style'); st.id = 'nsCss';
     st.textContent =
       '.nsad{position:fixed;inset:0;z-index:96;background:#0f1b3d;color:' + INK + ';font-family:' + FONT + ';overflow:hidden;touch-action:none}' +
-      '.nsad canvas{position:absolute;inset:0;width:100%;height:100%;display:block}' +
+      '.nsad canvas,.nsad video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}' +
+      '.nsad .scrim{position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(rgba(5,8,20,0),rgba(5,8,20,.78));pointer-events:none}' +
       '.nsad .tag{position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:8px;background:#ffc23d;color:#2b2420}' +
       '.nsad .hx{position:absolute;top:calc(4px + env(safe-area-inset-top));right:4px;width:48px;min-height:48px;padding:0;border:0;background:rgba(0,0,0,.25);border-radius:50%;color:' + INK + ';font-size:22px;cursor:pointer}' +
       '.nsad .cap{position:absolute;left:24px;right:24px;top:66%;text-align:center;font-size:21px;font-weight:700;line-height:1.25;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;text-wrap:balance}' +
@@ -51,14 +52,16 @@
       const p = d.createElement('p'); p.textContent = T(h.pitch);
       const go = d.createElement('button'); go.className = 'go'; go.textContent = T('Открыть');
       end.append(nm, p, go);
-      w.append(cv, cap, end, tag, x); d.body.appendChild(w);
+      const scrim = d.createElement('div'); scrim.className = 'scrim';
+      w.append(cv, scrim, cap, end, tag, x); d.body.appendChild(w);
       const g = cv.getContext && cv.getContext('2d');
       const caps = [T('Время намаза для твоего города'), T('Напоминание перед каждым намазом'), T('Кибла, Рамадан и календарь')];
       let W = 0, H = 0, dpr = 1, raf = 0, t0 = 0, capI = -1, done = false;
       const stars = Array.from({ length: 46 }, (_, i) => ({ x: (i * 97.3 % 100) / 100, y: (i * 53.7 % 62) / 100, r: 0.6 + (i * 7 % 10) / 9, ph: i * 1.7 }));
       function size() { dpr = Math.min(2, root.devicePixelRatio || 1); W = root.innerWidth || 360; H = root.innerHeight || 640; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); if (t0 === -1) frame(DUR); }
       size(); root.addEventListener('resize', size);
-      const close = () => { if (done) return; done = true; cancelAnimationFrame(raf); root.removeEventListener('resize', size); w.remove(); res(); };
+      let vid = null;
+      const close = () => { if (done) return; done = true; cancelAnimationFrame(raf); root.removeEventListener('resize', size); if (vid) { try { vid.pause(); } catch (_) {} } w.remove(); res(); };
       x.onclick = close;
       go.onclick = () => { try { root.open(h.url, '_blank'); } catch (_) {} close(); };
 
@@ -147,8 +150,9 @@
         // в конце: тёплое свечение под аркой вместо дуги
         const fin = seg(t, 6.5, 7.2);
         if (fin > 0) { const fg = g.createRadialGradient(W / 2, H * 0.52, 4, W / 2, H * 0.52, m * 0.45); fg.addColorStop(0, 'rgba(88,199,184,' + 0.28 * fin + ')'); fg.addColorStop(1, 'rgba(88,199,184,0)'); g.fillStyle = fg; g.fillRect(0, 0, W, H); }
-        // подписи
-        const ci = t < 1.9 ? -1 : t < 3.3 ? 0 : t < 4.8 ? 1 : t < 6.5 ? 2 : 3;
+        setCap(t < 1.9 ? -1 : t < 3.3 ? 0 : t < 4.8 ? 1 : t < 6.5 ? 2 : 3);
+      }
+      function setCap(ci) {
         if (ci !== capI) {
           capI = ci;
           if (ci >= 0 && ci < 3) { cap.classList.remove('on'); const c = caps[ci]; setTimeout(() => { cap.textContent = c; cap.classList.add('on'); }, 120); }
@@ -156,7 +160,25 @@
           if (ci === 3) end.classList.add('fin');
         }
       }
-      if (reduce || !g) { t0 = -1; frame(DUR); end.classList.add('fin'); return; }
+      function canvasScene() {
+        if (reduce || !g) { t0 = -1; frame(DUR); end.classList.add('fin'); return; }
+        raf = requestAnimationFrame(loop);
+      }
+      // объёмная версия — готовое видео из приложения (без интернета); если не играет, рисуем сцену кодом
+      if (h.video && !reduce && typeof d.createElement('video').play === 'function') {
+        vid = d.createElement('video'); vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.setAttribute('muted', ''); vid.preload = 'auto';
+        vid.src = h.video; cv.replaceWith(vid);
+        let started = false;
+        const fallback = () => { if (started || done) return; started = true; vid.replaceWith(cv); vid = null; canvasScene(); };
+        const tick = () => { if (done || !vid) return; const t = vid.currentTime; setCap(t < 0.5 ? -1 : t < 2.2 ? 0 : t < 3.9 ? 1 : t < 5.6 ? 2 : 3); if (!vid.ended) raf = requestAnimationFrame(tick); };
+        vid.addEventListener('playing', () => { if (!started) { started = true; raf = requestAnimationFrame(tick); } });
+        vid.addEventListener('ended', () => setCap(3));
+        vid.addEventListener('error', fallback);
+        setTimeout(fallback, 2500);
+        const pr = vid.play(); if (pr && pr.catch) pr.catch(fallback);
+        return;
+      }
+      canvasScene();
       function loop(now) {
         if (done) return;
         if (!t0) t0 = now;
@@ -164,7 +186,6 @@
         frame(Math.min(t, DUR));
         if (t < DUR) raf = requestAnimationFrame(loop); else t0 = -1;
       }
-      raf = requestAnimationFrame(loop);
     });
   }
   root.NSAd = { show, DUR };

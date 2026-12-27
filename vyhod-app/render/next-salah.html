@@ -21,7 +21,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x0b1630, 0.016);
+scene.fog = new THREE.FogExp2(0x14244a, 0.012);
 const cam = new THREE.PerspectiveCamera(52, W / H, 0.1, 600);
 
 // небо: вертикальный градиент и тёплое свечение у горизонта за аркой
@@ -46,8 +46,8 @@ function crescentTex() { const c = document.createElement('canvas'); c.width = c
   const gr = g.createRadialGradient(128, 128, 20, 128, 128, 128); gr.addColorStop(0, 'rgba(255,240,210,.35)'); gr.addColorStop(1, 'rgba(255,240,210,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.fillStyle = '#fff6df'; g.beginPath(); g.arc(120, 128, 54, 0, 7); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(146, 112, 50, 0, 7); g.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: crescentTex(), color: new THREE.Color(2.2, 2.1, 1.9), fog: false, depthWrite: false }));
-moon.scale.set(34, 34, 1); moon.position.set(-14, 62, GZ - 160); scene.add(moon);
+const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: crescentTex(), color: new THREE.Color(1.25, 1.2, 1.1), fog: false, depthWrite: false }));
+moon.scale.set(26, 26, 1); moon.position.set(-14, 62, GZ - 160); scene.add(moon);
 
 // земля: дюны, у тропы и перед аркой ровнее
 const hash = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -64,29 +64,33 @@ function height(x, z) {
 { const g = new THREE.PlaneGeometry(220, 300, 220, 300); g.rotateX(-Math.PI / 2); g.translate(0, 0, -40);
   const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, height(p.getX(i), p.getZ(i)));
   g.computeVertexNormals();
-  scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x2a2c3a, roughness: .95, metalness: 0 }))); }
-scene.add(new THREE.HemisphereLight(0x3a5a9a, 0x0a0a12, .55));
-const moonL = new THREE.DirectionalLight(0x9fb8ff, .9); moonL.position.set(-30, 60, -80); scene.add(moonL);
+  scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x5a5466, roughness: .92, metalness: 0 }))); }
+scene.add(new THREE.HemisphereLight(0x4a6aaa, 0x0a0a12, 1.1));
+const moonL = new THREE.DirectionalLight(0xa8c0ff, 1.8); moonL.position.set(-40, 30, -120); scene.add(moonL);
 
 // светящаяся тропа к арке, «загорается» вперёд
 const pts = []; for (let z = 48; z >= GZ + 4; z -= 0.5) pts.push(new THREE.Vector3(pathX(z), height(pathX(z), z) + 0.06, z));
 const curve = new THREE.CatmullRomCurve3(pts);
 const tube = new THREE.TubeGeometry(curve, 600, 0.07, 6, false);
-const pathM = new THREE.Mesh(tube, new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 2.6, 1.1), fog: false })); scene.add(pathM);
-const halo = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.35, 6, false), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .55, .2), transparent: true, opacity: .18, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); scene.add(halo);
+const pathM = new THREE.Mesh(tube, new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.35, 0.6), fog: false })); scene.add(pathM);
+const halo = new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.3, 6, false), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .55, .2), transparent: true, opacity: .06, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); scene.add(halo);
 const runner = new THREE.PointLight(0xffb060, 30, 18, 2); scene.add(runner);
 
 // арка: стена с остроконечным проёмом, золотая окантовка как на значке
 const GY = height(0, GZ), AW = 8, AH = 15;
 function archPath(sh, w, h, x0 = 0) { const l = x0 - w / 2, r = x0 + w / 2, side = h * 0.55;
   sh.moveTo(l, 0); sh.lineTo(l, side); sh.quadraticCurveTo(l, h * 0.86, x0, h); sh.quadraticCurveTo(r, h * 0.86, r, side); sh.lineTo(r, 0); }
-const wall = new THREE.Shape(); wall.moveTo(-22, -2); wall.lineTo(22, -2); wall.lineTo(22, 21); wall.lineTo(-22, 21); wall.closePath();
+const wall = new THREE.Shape(); wall.moveTo(-8, -2); wall.lineTo(8, -2); wall.lineTo(8, 11); wall.quadraticCurveTo(8, 19, 0, 22.5); wall.quadraticCurveTo(-8, 19, -8, 11); wall.closePath();
 const hole = new THREE.Path(); archPath(hole, AW, AH); hole.closePath(); wall.holes.push(hole);
-const stone = new THREE.MeshStandardMaterial({ color: 0x3a3646, roughness: .85, metalness: .05 });
+const stone = new THREE.MeshStandardMaterial({ color: 0x6a6070, roughness: .8, metalness: .05 });
+const trim0 = () => new THREE.MeshStandardMaterial({ color: 0xd9a948, metalness: .9, roughness: .3, emissive: new THREE.Color(0.9, 0.6, 0.2), emissiveIntensity: .3 });
 const wallM = new THREE.Mesh(new THREE.ExtrudeGeometry(wall, { depth: 3, bevelEnabled: true, bevelSize: .3, bevelThickness: .3, bevelSegments: 2, curveSegments: 40 }), stone);
 wallM.position.set(0, GY, GZ - 1.5); scene.add(wallM);
 // пояс узора на стене: ряд маленьких арок
-for (let i = -5; i <= 5; i++) { if (Math.abs(i) < 2) continue; const s = new THREE.Shape(); archPath(s, 2.2, 4.4); s.closePath();
+for (const sx of [-1, 1]) { const sw = new THREE.Mesh(new THREE.BoxGeometry(30, 5, 2.4), stone); sw.position.set(sx * 23, GY + 2.5, GZ - 1); scene.add(sw);
+  const tw = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.4, 20, 16), stone); tw.position.set(sx * 9.5, GY + 10, GZ - 1); scene.add(tw);
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(1.5, 4, 16), trim0()); cap.position.set(sx * 9.5, GY + 22, GZ - 1); scene.add(cap); }
+for (let i = -5; i <= 5; i++) { if (true) continue; const s = new THREE.Shape(); archPath(s, 2.2, 4.4); s.closePath();
   const m = new THREE.Mesh(new THREE.ShapeGeometry(s, 16), new THREE.MeshStandardMaterial({ color: 0x15131c, roughness: 1 })); m.position.set(i * 3.6, GY + 9, GZ + 1.82); scene.add(m); }
 const trimPts = []; { const s = new THREE.Path(); archPath(s, AW + 0.9, AH + 0.7); for (const p of s.getSpacedPoints(160)) trimPts.push(new THREE.Vector3(p.x, p.y, 0)); }
 const trimC = new THREE.CatmullRomCurve3(trimPts);
@@ -97,7 +101,7 @@ const inner = new THREE.Shape(); archPath(inner, AW, AH); inner.closePath();
 const lightM = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3.6, 2.2), fog: false });
 const lightPlane = new THREE.Mesh(new THREE.PlaneGeometry(20, 22), lightM); lightPlane.position.set(0, GY + 9, GZ - 7); scene.add(lightPlane);
 // двери: две половинки арки на петлях
-const doorMat = new THREE.MeshStandardMaterial({ color: 0x1d1a26, roughness: .55, metalness: .6 });
+const doorMat = new THREE.MeshStandardMaterial({ color: 0x2e3a4a, roughness: .45, metalness: .7 });
 function door(sign) { const s = new THREE.Shape(), w = AW / 2, side = AH * 0.55;
   if (sign < 0) { s.moveTo(0, 0); s.lineTo(0, side); s.quadraticCurveTo(0, AH * 0.86, w, AH); s.lineTo(w, 0); }
   else { s.moveTo(0, 0); s.lineTo(0, AH); s.quadraticCurveTo(w, AH * 0.86, w, side); s.lineTo(w, 0); }
@@ -124,16 +128,16 @@ scene.add(new THREE.Points(dustG, dustM));
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, cam));
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 1.0, .65, .8); composer.addPass(bloom);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.7, .5, .92); composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 // камера: низкий полёт вдоль тропы, затем подлёт к арке и плавный наезд в свет
 function camAt(t) {
   const f = ease(seg(t, 0, 4.2));
   const z = 44 - f * (44 - (GZ + 30)) - eo(seg(t, 4.2, DUR)) * 8;
-  const x = pathX(z) * 0.85;
+  const x = pathX(z);
   const y = height(x, z) + 1.6 + seg(t, 2.6, 4.8) * 2.2 + Math.sin(t * 1.3) * 0.08;
-  const look = new THREE.Vector3(pathX(z - 12) * 0.6, height(0, z - 12) + 1.2 + (GY + 5.5 - height(0, z - 12) - 1.2) * ease(seg(t, 1.6, 4.4)), z - 14 - (GZ - z + 14) * ease(seg(t, 2.0, 4.4)) * 0.0);
+  const look = new THREE.Vector3(pathX(z - 12), height(0, z - 12) + 1.2 + (GY + 5.5 - height(0, z - 12) - 1.2) * ease(seg(t, 1.6, 4.4)), z - 14 - (GZ - z + 14) * ease(seg(t, 2.0, 4.4)) * 0.0);
   look.z = Math.max(GZ, z - 14 - ease(seg(t, 1.6, 4.4)) * (z - 14 - GZ));
   return { pos: new THREE.Vector3(x, y, z), look, roll: Math.sin(t * 0.9) * 0.025 * (1 - seg(t, 3, 4.5)) };
 }
@@ -143,15 +147,15 @@ window.renderAt = t => {
   halo.geometry.setDrawRange(0, Math.floor(halo.geometry.index.count * pr / 3) * 3);
   const tip = curve.getPointAt(Math.min(.999, pr)); runner.position.set(tip.x, tip.y + .6, tip.z); runner.intensity = 30 * (1 - seg(t, 3.2, 3.6));
   const open = ease(seg(t, 3.5, 5.3)); dL.rotation.y = open * 1.45; dR.rotation.y = -open * 1.45;
-  lightM.color.setRGB(5 * (.15 + .85 * open), 3.6 * (.15 + .85 * open), 2.2 * (.15 + .85 * open));
-  rays.forEach((r, i) => r.material.opacity = 0.05 * open * (0.75 + 0.25 * Math.sin(t * 1.7 + i)));
-  gateL.intensity = 260 * open; sky.material.uniforms.dawn.value = open;
-  trim.material.emissiveIntensity = .25 + 1.6 * seg(t, 3.0, 4.0);
-  dustM.opacity = .9 * open;
+  lightM.color.setRGB(2.2 * (.1 + .9 * open), 1.5 * (.1 + .9 * open), .85 * (.1 + .9 * open));
+  rays.forEach((r, i) => r.material.opacity = 0.022 * open * (0.75 + 0.25 * Math.sin(t * 1.7 + i)));
+  gateL.intensity = 140 * open; sky.material.uniforms.dawn.value = open;
+  trim.material.emissiveIntensity = .2 + .7 * seg(t, 3.0, 4.0);
+  dustM.opacity = .6 * open;
   for (let i = 0; i < dustN; i++) { const d = dust0[i]; dustP.set([d[0] + Math.sin(t * .6 + d[3]) * .4, GY + d[1] + Math.sin(t * .4 + d[3] * 2) * .3, d[2]], i * 3); }
   dustG.attributes.position.needsUpdate = true;
-  bloom.strength = 0.9 + 0.5 * open;
-  renderer.toneMappingExposure = 1.0 + 0.15 * open;
+  bloom.strength = 0.7 + 0.25 * open;
+  renderer.toneMappingExposure = 1.0;
   composer.render();
 };
 window.DUR = DUR; window.ready = true;
