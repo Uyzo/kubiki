@@ -93,7 +93,8 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .eco{display:flex;gap:8px;align-items:center}
 .eco .pill{min-height:38px;font-size:15px}
 .eco .fire.cold{filter:grayscale(1);opacity:.6}
-.eco button{min-height:38px;margin-left:auto}
+.eco button{min-height:38px;margin-left:auto;white-space:nowrap}
+#sndB,#langB{padding:0 10px}#sndB{margin-left:auto}#sndB+#langB,#langB+#shopB{margin-left:0}
 .week{display:flex;gap:5px;margin-top:6px}
 .week i{width:22px;height:22px;border-radius:7px;background:#3a312b;display:grid;place-items:center;font-style:normal;font-size:12px;color:#8a7a6b}
 .week i.on{background:#ff8f3a;color:#2b2420}
@@ -143,10 +144,10 @@ text-shadow:0 3px 0 rgba(0,0,0,.35);opacity:0;white-space:nowrap}
 .big-stars .no{filter:grayscale(1);opacity:.25}
 .big-stars span{display:inline-block;animation:pop .4s backwards}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}}
-.tipb{position:fixed;z-index:90;max-width:min(300px,calc(100vw - 20px));background:#2b2420;color:#f4ece2;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.3;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:tipin .25s ease-out;pointer-events:none}
+.tipb{position:fixed;z-index:90;border:2px solid #ffc23d;max-width:min(300px,calc(100vw - 20px));background:#2b2420;color:#f4ece2;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.3;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:tipin .25s ease-out;pointer-events:none}
 .tipb small{display:block;font-weight:500;font-size:12px;color:#c9b9a6;margin-top:3px}
 .tipb::after{content:'';position:absolute;left:calc(var(--ax) - 8px);border:8px solid transparent}
-.tipb.dn::after{bottom:100%;border-bottom-color:#2b2420}.tipb.up::after{top:100%;border-top-color:#2b2420}
+.tipb.dn::after{bottom:100%;border-bottom-color:#ffc23d}.tipb.up::after{top:100%;border-top-color:#ffc23d}
 .tipt{animation:tipring 1.2s ease-in-out 3}
 @keyframes tipring{50%{box-shadow:0 0 0 6px rgba(255,194,61,.6)}}@keyframes tipin{from{opacity:0;transform:translateY(6px)}}
 .card p{margin:0;color:var(--mute)}
