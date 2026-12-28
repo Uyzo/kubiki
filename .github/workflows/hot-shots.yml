@@ -21,7 +21,7 @@ jobs:
       - run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
           sleep 2
-          NODE_PATH=/tmp/pw/node_modules node hot/tools/shots.js 2>&1 | tee /tmp/log.txt; test ${PIPESTATUS[0]} -eq 0 || echo "ЕСТЬ ОШИБКИ" >> /tmp/log.txt
+          NODE_PATH=/tmp/pw/node_modules timeout 300 node hot/tools/shots.js 2>&1 | tee /tmp/log.txt; test ${PIPESTATUS[0]} -eq 0 || echo "ЕСТЬ ОШИБКИ" >> /tmp/log.txt
       - run: |
           cp /tmp/log.txt hot/shots/log.txt; echo "${{ github.sha }}" > hot/shots/sha.txt; cd hot/shots
           git init -q -b hot-shots && git add .

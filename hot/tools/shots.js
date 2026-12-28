@@ -25,8 +25,8 @@ const SIZES = process.env.QUICK ? [['r', 393, 800]] : [['r', 393, 800], ['s', 36
     // большая рука, комбо и выбор масти: рука подложена
     await p.evaluate(() => { const C = HOT.create; HOT.create = o => { const g = C(o), D = HOT.DECK, all = D.map(c => c.id), top = all.find(i => D[i].s === 0 && D[i].n === 3); const pick = f => all.filter(i => i !== top && f(D[i])); const mine = [...pick(c => c.n === 5 && c.k === 'n').slice(0, 5), pick(c => c.k === 'mix')[0], pick(c => c.k === 'heat')[0], ...pick(c => c.k === 'p2').slice(0, 2), ...pick(c => c.n === 1 && c.k === 'n').slice(0, 3)]; const rest = all.filter(i => i !== top && !mine.includes(i)); g.players[0].hand = mine; [1, 2, 3].forEach((p, k) => g.players[p].hand = rest.splice(0, [2, 14, 7][k])); g.pile = [top]; g.deck = rest; g.suit = 0; g.turn = 0; window.MIX = mine[5]; return g }; HOT.create._ = 1; const H = HOT.HAND; APP.P.felt = 'ocean'; APP.P.back = 'wave'; document.getElementById('layer').innerHTML = ''; try { HOT.HAND = 14 } catch (_) {} APP.play(true, true) });
     await p.waitForFunction(() => GAME.want, null, { timeout: 20000 }).catch(() => err('нет хода с большой рукой')); await sleep(500); await shot('many'); await wide('many');
-    const id = await p.evaluate(() => { const g = GAME.g; return g.players[0].hand.find(i => HOT.DECK[i].n === 5 && HOT.DECK[i].s === 0) }); if (id != null) { await p.evaluate(i => GAME.tap(i), id); await sleep(400); await shot('combo') ; await p.evaluate(i => GAME.tap(i), id) }
-    await p.evaluate(() => GAME.tap(MIX)); await sleep(400); await shot('suits'); await wide('suits'); await c.close();
+    const id = await p.evaluate(() => { const g = GAME.g; return g.players[0].hand.find(i => HOT.DECK[i].n === 5 && HOT.DECK[i].s === 0) }); if (id != null) { await p.evaluate(i => { GAME.tap(i) }, id); await sleep(400); await shot('combo') ; await p.evaluate(i => { GAME.tap(i) }, id) }
+    await p.evaluate(() => { GAME.tap(MIX) }); await sleep(400); await shot('suits'); await wide('suits'); await c.close();
   }));
   await br.close(); console.log(bad ? 'ошибок: ' + bad : 'без ошибок'); process.exit(bad ? 1 : 0);
 })();
