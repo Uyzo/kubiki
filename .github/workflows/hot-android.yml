@@ -5,7 +5,7 @@ name: Сборка Hot Four под Android
 on:
   push:
     branches: [hot-play]
-    paths: ['hot/**', '!hot/tests/**', '!hot/tools/**', 'hot-app/**', '.github/workflows/hot-android.yml']
+    paths: ['hot/**', '!hot/tests/**', '!hot/tools/**', 'hot-app/**', 'fb.js', '.github/workflows/hot-android.yml']
   workflow_dispatch:
 concurrency: { group: hot-android, cancel-in-progress: true }
 permissions:

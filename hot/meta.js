@@ -22,8 +22,8 @@
   const can = (P, t) => P.coins >= t.need;
   const topTable = P => TABLES.filter(t => can(P, t)).pop();
 
-  const LEAGUES = ['Ember league', 'Candle league', 'Campfire league', 'Torch league', 'Lava league', 'Comet league', 'Sun league'], SIZE = 30, MOVE = 7, WEEK = 7 * 864e5, MON = 4 * 864e5;
-  const CUPS = [30, 15, 6, 2], TOPGEMS = [0, 25, 15, 10], UPGEMS = 10; // кубки за место; алмазы за неделю
+  const LEAGUES = ['Ember league', 'Candle league', 'Campfire league', 'Torch league', 'Lava league', 'Comet league', 'Sun league'], WEEK = 7 * 864e5, MON = 4 * 864e5;
+  const CUPS = [30, 15, 6, 2]; // кубки за место
   const week = now => Math.floor((now - MON) / WEEK), weekEnd = w => MON + (w + 1) * WEEK;
   const dayKey = now => { const d = new Date(now); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() };
   const seedOf = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 };
@@ -55,28 +55,16 @@
   const adsLeft = (P, now) => (daily(P, now), Math.max(0, ADS - P.ads));
   function adCoins(P, t, now) { if (!adsLeft(P, now)) return 0; P.ads++; P.coins += t.ad; return t.ad }
   const spins = (P, now) => { const d = daily(P, now); return { free: P.spun !== d, ad: P.spun === d && P.spun2 !== d && adsLeft(P, now) > 0 } };
+  function roll1(P, r) { let x = (r || Math.random)() * 100, i = 0; while (i < WHEEL.length - 1 && (x -= WHEEL[i].p) >= 0) i++; P.coins += WHEEL[i].coins || 0; P.gems += WHEEL[i].gems || 0; return Object.assign({ i }, WHEEL[i]) }
   function spin(P, now, r) {
     const s = spins(P, now), d = dayKey(now); if (!s.free && !s.ad) return null; if (s.free) P.spun = d; else { P.spun2 = d; P.ads++ }
-    let x = (r || Math.random)() * 100, i = 0; while (i < WHEEL.length - 1 && (x -= WHEEL[i].p) >= 0) i++;
-    P.coins += WHEEL[i].coins || 0; P.gems += WHEEL[i].gems || 0; return Object.assign({ i }, WHEEL[i]);
+    return roll1(P, r);
   }
 
-  // лига недели: 30 мест, соперники из таблицы — компьютеры и так подписаны
-  const NAMES = 'Nova Milo Zara Timur Aiko Leo Noor Dima Lola Omar Ines Kai Maya Rustam Sofi Bruno Laylo Theo Yuki Aziza Marco Dana Ravi Elif Sam Kira Jahon Lucia Finn Madina Igor Chloe Anvar Priya Hugo Malika Ben Ayla Nico Vera'.split(' ');
-  function board(P, now) {
-    const w = P.week, r = rng(seedOf(P.id + ':' + w + ':' + P.tier)), part = Math.max(0, Math.min(1, (now - (weekEnd(w) - WEEK)) / WEEK)), nm = NAMES.slice(), hs = Object.keys(LOOKS.hero), rows = [];
-    for (let i = 0; i < SIZE - 1; i++) { const goal = Math.round((12 + 420 * Math.pow(r(), 1.7)) * Math.pow(1.25, P.tier)), pace = .7 + r() * .6; rows.push({ name: nm.splice(Math.floor(r() * nm.length), 1)[0], hero: hs[Math.floor(r() * hs.length)], bot: true, cups: Math.floor(goal * Math.pow(part, pace)) }) }
-    rows.push({ me: true, hero: P.hero, cups: P.cups }); rows.sort((a, b) => b.cups - a.cups || (b.me ? 1 : 0) - (a.me ? 1 : 0));
-    rows.forEach((x, i) => { x.place = i + 1; x.zone = i < MOVE && P.tier < LEAGUES.length - 1 ? 'up' : i >= SIZE - MOVE && P.tier > 0 ? 'down' : '' }); return rows;
-  }
-  function roll(P, now) {
-    const w = week(now); if (P.week === w) return null; let res = null;
-    if (P.week >= 0 && P.week < w && P.cups > 0) { const me = board(P, weekEnd(P.week)).find(x => x.me), from = P.tier; if (me.zone === 'up') P.tier++; else if (me.zone === 'down') P.tier--; const gems = (TOPGEMS[me.place] || 0) + (me.zone === 'up' ? UPGEMS : 0); P.gems += gems; res = { place: me.place, from, to: P.tier, gems } }
-    P.week = w; P.cups = 0; return res;
-  }
+  // лига недели: места занимают только живые игроки, таблицу и переходы считает сервер (net.js, supabase/007_hot.sql)
   const price = (kind, id) => LOOKS[kind] && LOOKS[kind][id], owns = (P, kind, id) => price(kind, id) === 0 || P.own.includes(kind + ':' + id);
   function buy(P, kind, id) { const c = price(kind, id); if (c == null || owns(P, kind, id) || P.gems < c) return false; P.gems -= c; P.own.push(kind + ':' + id); return true }
 
-  const M = { TABLES, WHEEL, FEE, START, GIFT, GIFT_MS, FIRST_WIN, ADS, LEAGUES, SIZE, MOVE, CUPS, LOOKS, table, capFor, can, topTable, week, weekEnd, dayKey, fresh, daily, settle, giftLeft, gift, adsLeft, adCoins, spins, spin, board, roll, price, owns, buy, seedOf };
+  const M = { TABLES, WHEEL, FEE, START, GIFT, GIFT_MS, FIRST_WIN, ADS, LEAGUES, CUPS, LOOKS, table, capFor, can, topTable, week, weekEnd, dayKey, fresh, daily, settle, giftLeft, gift, adsLeft, adCoins, spins, spin, roll1, price, owns, buy, seedOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.META = M;
 })(typeof window !== 'undefined' ? window : globalThis);

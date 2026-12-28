@@ -13,7 +13,7 @@ for (let u = 0; u < N; u++) {
       const b = P.coins, s = M.settle(P, t, g.result, 0, now); if (s.gain < -b / 2 - 1) throw new Error('потерял больше половины'); acc.n++; acc.x[s.x] = (acc.x[s.x] || 0) + 1; mw = Math.max(mw, s.gain); ml = Math.min(ml, s.gain);
       if (s.fell) { acc.fall++; if (r() < .5 && M.adCoins(P, t, now)) acc.ads++ }
     }
-    if (P.coins <= s0 / 2) acc.half++; if (P.coins >= s0 * 2) acc.dbl++; if (acc.wal[d]) acc.wal[d].push(P.coins); M.roll(P, now);
+    if (P.coins <= s0 / 2) acc.half++; if (P.coins >= s0 * 2) acc.dbl++; if (acc.wal[d]) acc.wal[d].push(P.coins);
   }
   acc.zero.push(zero); acc.mw.push(mw); acc.ml.push(ml);
 }

@@ -4,7 +4,7 @@
   'use strict';
   const E = root.HOT, A = root.ART, S = root.SND, T = (k, v) => root.T(k, v), $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), num = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
-  let g = null, o = null, run = 0, ME = 0, fast = 1, el = {}, cards = new Map(), slots = [], sel = [], want = null, wild = null, W = 0, H = 0, cw = 0, ch = 0, z = 10, mood = [], hint = 0, shown = 1, uid = 0;
+  let g = null, o = null, run = 0, ME = 0, fast = 1, el = {}, cards = new Map(), slots = [], sel = [], want = null, wild = null, W = 0, H = 0, cw = 0, ch = 0, z = 10, mood = [], net = null, st = null, shown = 1, uid = 0;
   const sleep = ms => new Promise(r => setTimeout(r, ms / fast)), POS = [null, [.133, .325], [.5, .105], [.867, .325]];
   const rel = i => (i - ME + 4) % 4, nm = i => i === ME ? T('You') : esc(o.players[i].name), pot = () => o.table.stake ? 3 * o.table.stake * shown : 3 * o.table.free * shown;
 
@@ -154,37 +154,47 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
   // ---- последняя карта: кричит тот, у кого она осталась; остальные могут поймать
   let win = null;
   function lastBtns() { document.querySelectorAll('.lastb').forEach(b => b.remove()); if (win) { const w = win; win = null; w() } }
+  const live = i => !o.players[i].bot;
+  function lastBtn(i, hit) {
+    const mine = i === ME, b = document.createElement('button'); b.className = 'lastb ' + (mine ? 'my' : 'th'); b.innerHTML = mine ? T('LAST!') : T('Catch!');
+    if (!mine) { const [x, y] = seatXY(i); b.style.left = Math.max(78, Math.min(W - 78, x)) + 'px'; b.style.top = y + 104 + 'px' } b.onclick = hit; el.felt.append(b); return b;
+  }
   async function lastWindow(i, id) {
-    const p = g.players[i]; if (g.over || !p.open) return; const mine = i === ME, says = !mine && E.says(p, Math.random), spy = g.players.find(q => q.bot && q.i !== i && E.sees(q, Math.random));
-    const b = document.createElement('button'); b.className = 'lastb ' + (mine ? 'my' : 'th'); b.innerHTML = mine ? T('LAST!') : T('Catch!');
-    if (!mine) { const [x, y] = seatXY(i); b.style.left = Math.max(78, Math.min(W - 78, x)) + 'px'; b.style.top = y + 104 + 'px' }
-    if (mine || !says) { let hit = null; b.onclick = () => { hit = true; if (win) { const w = win; win = null; w() } }; if (mine || rel(i) !== 0) el.felt.append(b);
-      await new Promise(r => { win = r; setTimeout(() => { if (win === r) { win = null; r() } }, (mine ? 2400 : 1700) / fast) }); b.remove(); if (id !== run) return;
-      if (hit) return show(E.act(g, mine ? { a: 'shout', who: ME } : { a: 'snitch', who: ME, on: i }), id); if (spy) return show(E.act(g, { a: 'snitch', who: spy.i, on: i }), id);
-    } else { await sleep(250 + Math.random() * 350); if (id === run) await show(E.act(g, { a: 'shout', who: i }), id) }
+    const p = g.players[i]; if (g.over || !p.open) return; const mine = i === ME;
+    if (net) { // за живым столом окно закрывает только запись на сервере, поэтому у всех оно кончается одинаково
+      if (!live(i) && E.says(p, g.br)) { await sleep(300); return show(E.act(g, { a: 'shout', who: i }), id) }
+      const N = net, b = lastBtn(i, () => { b.disabled = true; N.send(ME, mine ? { a: 'shout' } : { a: 'snitch', on: i }) });
+      const x = await N.next(q => (q.m.a === 'shout' && q.s === i) || (q.m.a === 'snitch' && q.s !== i && q.m.on === i) || q.m.a === 'time', dt => { if (dt > 2600 + ME * 300) N.send(ME, { a: 'time' }, 1) }); b.remove(); if (id !== run) return;
+      if (x.m.a === 'shout') return show(E.act(g, { a: 'shout', who: i }), id); if (x.m.a === 'snitch') return show(E.act(g, { a: 'snitch', who: x.s, on: i }), id);
+      const spy = g.players.find(q => !live(q.i) && q.i !== i && E.sees(q, g.br)); if (spy) return show(E.act(g, { a: 'snitch', who: spy.i, on: i }), id); return;
+    }
+    const says = !mine && E.says(p, Math.random), spy = g.players.find(q => q.bot && q.i !== i && E.sees(q, Math.random)); if (says) { await sleep(250 + Math.random() * 350); if (id === run) await show(E.act(g, { a: 'shout', who: i }), id); return }
+    let hit = false; const b = lastBtn(i, () => { hit = true; if (win) { const w = win; win = null; w() } });
+    await new Promise(r => { win = r; setTimeout(() => { if (win === r) { win = null; r() } }, (mine ? 2400 : 1700) / fast) }); b.remove(); if (id !== run) return;
+    if (hit) return show(E.act(g, mine ? { a: 'shout', who: ME } : { a: 'snitch', who: ME, on: i }), id); if (spy) return show(E.act(g, { a: 'snitch', who: spy.i, on: i }), id);
   }
 
   async function start(opt) {
-    o = opt; ME = o.me || 0; const id = ++run; fast = 1; sel = []; want = null; wild = null; win = null; shown = 1; z = 10; cards = new Map(); $('layer').innerHTML = '';
+    o = opt; ME = o.me || 0; net = o.net || null; st = root.LIVE ? root.LIVE.tally() : {}; const id = ++run; fast = 1; sel = []; want = null; wild = null; win = null; shown = 1; z = 10; cards = new Map(); $('layer').innerHTML = '';
     g = E.create({ seed: o.seed, cap: o.cap, players: o.players }); mood = o.players.map(() => 'idle'); slots = o.players.map(() => []); $('home').hidden = true; $('game').hidden = false; build(); size(); faces(); heatNow(); who(-1); $('now').style.visibility = 'hidden';
     const hands = g.players.map(p => p.hand.slice()); g.players.forEach(p => p.hand = []); // раздача по одной
     for (let k = 0; k < E.HAND; k++) for (let j = 0; j < 4; j++) { const i = (ME + j) % 4; if (hands[i][k] == null) continue; g.players[i].hand.push(hands[i][k]); deal1(i, hands[i][k]); layout(); counts(); if (j % 2) S.play('deal'); await sleep(38); if (id !== run) return }
     const first = g.pile[0], d = node(first), [x, y] = deckXY(), [px] = pileXY(); jump(d, () => put(d, x, y, 0, 1, 15, false)); d.className = 'c pl'; d.dataset.r = 4; put(d, px, y, 4, 1, ++z, true); S.play('drop'); await sleep(420); if (id !== run) return;
     $('now').style.visibility = ''; suitNow(); who(g.turn); let taught = o.teach ? 0 : 9;
     while (!g.over && id === run) {
-      const a = g.turn; let m;
+      const a = g.turn; let m; if (net) fast = net.behind() > 1 ? 14 : 1;
       if (a === ME) {
         S.play('mine'); const p = new Promise(r => want = r), L = E.legal(g); acts(); layout();
         say(L.pass ? T('Play it or keep it') : g.pend ? T('Answer with + or take {n}', { n: g.pend }) : !L.play.length ? T('No match: take a card') : T('Your turn'));
         if (taught < 3) tip([T('Match the suit or the number. Glowing cards fit.'), T('Same numbers can drop together. Three or more turn up the heat!'), T('Heat ×2 doubles the bank. Play it when you are ahead.')][taught++]);
-        m = await p; if (id !== run) return; tip(''); acts();
-      } else { who(a); await sleep(g.drawn >= 0 ? 380 : 620 + Math.random() * 640); if (id !== run) return; m = E.think(E.view(g, a), g.br) }
-      const ev = E.act(g, m); if (!ev) continue; await show(ev, id); if (id !== run) return; layout(); await lastWindow(a, id); if (id !== run) return;
+        if (net) { const N = net, w = N.turn(a), clock = setInterval(() => { const l = Math.ceil(N.left()); if (want && l <= 9) say(T('Your turn') + ' · ' + Math.max(0, l)) }, 500); p.then(q => N.send(ME, q)); m = (await w).m; clearInterval(clock); want = null; if (wild) { wild.remove(); wild = null } } else m = await p; if (id !== run) return; tip(''); acts();
+      } else if (net && live(a)) { who(a); m = (await net.turn(a)).m; if (id !== run) return } else { who(a); await sleep(g.drawn >= 0 ? 380 : 620 + Math.random() * 640); if (id !== run) return; m = E.think(E.view(g, a), g.br) }
+      if (m.a === 'auto') m = E.think(E.view(g, a), g.br); const ev = E.act(g, m); if (!ev) continue; if (a === ME && root.LIVE) root.LIVE.note(st, ev, E.DECK); await show(ev, id); if (id !== run) return; layout(); await lastWindow(a, id); if (id !== run) return;
     }
-    if (id !== run) return; await sleep(500); if (id === run) o.onEnd(g.result, g);
+    if (id !== run) return; await sleep(500); if (id === run) o.onEnd(g.result, g, st);
   }
   function tip(t) { const q = el.felt.querySelector('.tip'); if (q) q.remove(); if (!t) return; const d = document.createElement('div'); d.className = 'tip'; d.textContent = t; el.felt.append(d) }
-  function stop() { run++; want = null; win = null; wild = null; fire.set(0); $('layer').innerHTML = ''; $('game').hidden = true; $('game').innerHTML = ''; el = {}; $('home').hidden = false }
+  function stop() { run++; if (net) net.close(); net = null; want = null; win = null; wild = null; fire.set(0); $('layer').innerHTML = ''; $('game').hidden = true; $('game').innerHTML = ''; el = {}; $('home').hidden = false }
   addEventListener('resize', () => { if (!$('game').hidden) size() });
   root.GAME = { start, stop, esc, num, tap, give, take, get g() { return g }, get want() { return want }, get sel() { return sel }, speed(x) { fast = x } };
 })(window);

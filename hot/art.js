@@ -38,10 +38,11 @@
     wave: ['#29b6f6', '#1a3fae', () => Array.from({ length: 5 }, (_, i) => `<path d="M10 ${38 + i * 18}q10-12 20 0t20 0 20 0 20 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="${.9 - i * .14}"/>`).join('')],
     leaf: ['#5fd068', '#136a4a', () => `<g fill="#eaffc9">${[[8, 26], [50, 26], [8, 76], [50, 76]].map(([x, y], i) => `<g transform="translate(${x + 3} ${y}) rotate(${i % 2 ? 90 : 0} 18 18) scale(.36)">${SHAPE[2]}</g>`).join('')}</g>`],
     moon: ['#5a4bd8', '#150d3f', () => `<g fill="#ffe9a8" transform="translate(16 38) scale(.68)">${SHAPE[3]}</g>`],
+    crown: ['#e01e5a', '#4b0f6e', () => '<g transform="translate(14 34) scale(3)"><path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z" fill="#ffd95c" stroke="#ffa800" stroke-width="1.400" stroke-linejoin="round"/></g>'],
     gold: ['#ffe08a', '#b87400', () => `<g transform="translate(14 36) scale(.72)" fill="#fff6d2">${SHAPE[0]}</g><g transform="translate(29 50) scale(.42)" fill="#c77d00">${FLAME}</g>`]
   };
   function back(k) {
-    const id = 'b' + (++uid), [a, b, f] = BACK[k] || BACK.flame;
+    const id = 'b' + (++uid), pk = /^a_/.test(k) && root.PACKS && root.PACKS.get(k.slice(2)), [a, b, f] = pk ? [pk.c[0], pk.c[1], () => `<circle cx="50" cy="70" r="37" fill="#fff" opacity=".16"/><g transform="translate(18 38) scale(.64)">${pk.items[8].svg}</g>`] : BACK[k] || BACK.flame;
     return svg(100, 144, `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="144" rx="15" fill="#12082b"/><rect width="100" height="140" rx="15" fill="url(#${id})"/><rect x="7" y="7" width="86" height="126" rx="10" fill="none" stroke="#fff" stroke-width="2.500" opacity=".45"/>${f()}`);
   }
 
@@ -79,6 +80,14 @@
     play: svg(24, 24, '<path d="M8 5.500v13a1 1 0 0 0 1.500.9l10-6.500a1 1 0 0 0 0-1.700l-10-6.500A1 1 0 0 0 8 5.500z" fill="currentColor"/>', 'ic'),
     crown: svg(24, 24, '<path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z" fill="#ffc12e" stroke="#e08a00" stroke-width="1.400" stroke-linejoin="round"/>', 'ic')
   };
+  const svgw = x => svg(24, 24, x, 'ic'), ln = (d, w = 2.6) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  I.shop = svg(100, 100, '<path d="M14 40h72v44q0 6-6 6H20q-6 0-6-6z" fill="#fff3c4"/><path d="M14 40h72v8H14z" fill="#e0c878"/><path d="M12 14h76l8 24a11 11 0 0 1-21 3 12 12 0 0 1-24 0 12 12 0 0 1-24 0A11 11 0 0 1 4 38z" fill="#ff4d6d"/><path d="M31 14h19v27a12 12 0 0 1-23 0zM69 14h19l8 24a11 11 0 0 1-21 3z" fill="#fff"/><path d="M50 58h22v32H50z" fill="#8f5bff"/><rect x="24" y="58" width="19" height="17" rx="3" fill="#7fdcff"/>', 'ic');
+  I.album = svg(100, 100, '<rect x="16" y="10" width="68" height="80" rx="10" fill="#4b34dd"/><rect x="26" y="10" width="58" height="80" rx="8" fill="#8f7bff"/><path d="M55 26l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd95c"/><path d="M10 26h12M10 42h12M10 58h12M10 74h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>', 'ic');
+  I.event = svg(100, 100, '<path d="M50 6l12 13 18-2 2 18 14 11-9 16 5 17-17 6-7 16-17-5-17 5-7-16-17-6 5-17L6 46l14-11 2-18 18 2z" fill="#ff5a36"/><path d="M56 22L32 54h16l-6 26 26-36H52z" fill="#ffe07a"/>', 'ic');
+  I.party = svg(100, 100, '<path d="M34 34L8 90q-2 5 4 3l56-25z" fill="#ffc53d"/><path d="M26 51l23 25 19-8-34-34z" fill="#ff6b9d"/><circle cx="72" cy="20" r="6" fill="#5ee0ff"/><circle cx="88" cy="44" r="5" fill="#ffd95c"/><circle cx="50" cy="12" r="5" fill="#ff6b9d"/><path d="M58 40q16-2 12-18M66 48q18 4 26 14M54 30q2-14-8-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>', 'ic');
+  I.friends = svg(100, 100, '<circle cx="36" cy="34" r="17" fill="currentColor"/><path d="M6 84q2-28 30-28t30 28z" fill="currentColor"/><path d="M76 42v32M60 58h32" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>', 'ic');
+  I.noads = svgw('<rect x="2.500" y="6" width="19" height="13" rx="3" fill="#8fe3ff"/><path d="M10 9.500v6l5-3z" fill="#2a1a52"/><path d="M4 21L20 3" stroke="#ff3b5c" stroke-width="3" stroke-linecap="round"/>');
+  I.ok = svgw(ln('M4 13l5 5L20 6', 3.600));
   const suit = s => svg(100, 100, shape(s, 0, 0, 100, COL[s][0]), 'ic');
   root.ART = { COL, NAME, SHAPE, FLAME, HERO, BACK, face, back, hero, heroBg, suit, shape, I };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,19 @@
+// Альбом, событие недели, сюрприз, магазин: правила и прогон месяца на разных игроках
+'use strict';
+const L = require('../live.js'), M = require('../meta.js'), E = require('../engine.js'), K = require('../packs.js'), D = 864e5; let bad = 0; const ok = (c, t) => { if (!c) { bad++; console.log('НЕ ТАК:', t) } };
+ok(L.THEMES.length === 60 && new Set(L.THEMES).size === 60, '60 разных тем ' + L.THEMES.length); ok(K.PACKS.length === 3 && K.PACKS.every(k => k.items.every(x => K.safe(x.svg))), 'первые три альбома'); ok(L.THEMES.slice(0, 3).every(t => K.get(t)), 'первые три месяца нарисованы');
+ok(!K.add({ id: 'evil', c: ['#ffffff', '#000000'], items: Array(9).fill({ name: 'x', svg: '<image href="x"/>' }) }) && !K.add({ id: 'evil', c: ['#ffffff', '#000000'], items: Array(9).fill({ name: 'x', svg: '<path onload="x"/>' }) }), 'чужая картинка не проходит');
+const t0 = +new Date(2027, 0, 1, 10), r = E.rng(5); // средние за партию: что успевает игрок
+const per = { combo: 0, heat: 0, plus: 0, ice: 0, turn: 0 }, N = 400; let wins = 0, two = 0;
+for (let i = 0; i < N; i++) { const g = E.create({ seed: i + 1, cap: 16, players: [0, 1, 2, 3].map(k => ({ name: 'p' + k, bot: true, level: 2 })) }), st = L.tally(); while (!g.over) { const a = g.turn, e = E.act(g, E.think(E.view(g, a), g.br)); if (a === 0) L.note(st, e, E.DECK); for (const p of g.players) if (p.open) E.act(g, { a: 'shout', who: p.i }) } for (const k in per) per[k] += st[k] / N; if (g.result.winner === 0) wins++; if (g.result.order.indexOf(0) < 2) two++ }
+console.log('за партию:', Object.entries(per).map(([k, v]) => k + ' ' + v.toFixed(2)).join(', '), 'победы', (wins / N).toFixed(2), 'в двойке', (two / N).toFixed(2));
+Object.assign(per, { win: wins / N, two: two / N, games: 1 }); for (const e of L.EVENTS) console.log('событие', e.id, 'партий до наград', e.goal.map(g => (g / per[e.id]).toFixed(0)).join(' / '));
+for (const [nm, games, ads] of [['обычный, 4 партии', 4, .3], ['частый, 12 партий', 12, .6]]) { let done = 0, sum = 0, days = [], sups = 0; const Q = 400;
+  for (let q = 0; q < Q; q++) { const P = M.fresh(t0); let day = 0; P.games = 5; for (let d = 0; d < 31; d++) { const now = t0 + d * D; for (let v = 0; v < 3; v++) if (L.visit(P, now + v * 4 * 36e5, r)) sups++; L.sticker(P, now, r); if (r() < ads) L.sticker(P, now, r);
+        for (let i = 0; i < games; i++) { const won = r() < .25; L.after(P, { won, gain: won ? 100 : -30, place: won ? 0 : 2, cups: 2 }, L.tally(), now, r) }
+        for (let i = 8; i >= 0; i--) if (!L.got(P, 'space')[i] && P.dust >= L.DUST[L.RARE[i]] + 0) L.pick(P, 'space', i, 'dust'); if (!day && L.count(P, 'space') === 9) day = d + 1 } sum += L.count(P, 'space'); if (day) { done++; days.push(day) } }
+  days.sort((a, b) => a - b); console.log(nm + ' в день: альбом собрали', Math.round(done / Q * 100) + '%', 'средний день', days[days.length >> 1], 'предметов', (sum / Q).toFixed(1), 'сюрпризов за месяц', (sups / Q).toFixed(1)) }
+const P = M.fresh(t0); L.got(P, 'space').fill(1); const c0 = P.coins, g0 = P.gems; [0, 1, 2, 3].forEach(n => ok(L.claim(P, 'space', n) && !L.claim(P, 'space', n), 'награда один раз')); ok(P.coins === c0 + 2000 && P.gems === g0 + 50 && P.own.includes('back:a_space'), 'награды альбома');
+ok(L.grant(P, 'hot_starter') && !L.grant(P, 'hot_starter') && L.grant(P, 'hot_gems_100') && L.grant(P, 'hot_gems_100'), 'покупки'); ok(L.visit(Object.assign(M.fresh(t0), { games: 2 }), t0, () => 0) === false, 'новичку сюрприз рано');
+const S = Object.assign(M.fresh(t0), { games: 9 }); ok(L.visit(S, t0, () => 0) && !L.visit(S, t0 + 36e5, () => 0) && L.sup(S, t0 + 36e5) && !L.sup(S, t0 + 5 * 36e5) && !L.visit(S, t0 + 60 * 36e5, () => 0) && L.visit(S, t0 + 80 * 36e5, () => 0), 'сюрприз: время и перерыв');
+ok(new Set(Array.from({ length: 8 }, (_, i) => L.event(t0 + i * 7 * D).id)).size === 8, 'восемь недель разные'); console.log(bad ? 'ОШИБОК ' + bad : 'альбом, события и магазин в порядке'); process.exit(bad ? 1 : 0);

@@ -1,0 +1,22 @@
+// Hot Four: реклама и покупки. На Android работает через плагины Capacitor (@capacitor-community/admob, @capgo/native-purchases).
+// В браузере — проба: вместо ролика заглушка, покупки выдаются без денег и об этом написано.
+(function (root) {
+  'use strict';
+  // Сейчас стоят официальные тестовые блоки Google: показывают пробную рекламу и не платят. Перед магазином заменить на блоки из AdMob.
+  const AD = { inter: 'ca-app-pub-3940256099942544/1033173712', reward: 'ca-app-pub-3940256099942544/5224354917', testing: true };
+  // Реклама между партиями: первые 5 партий без неё, потом после каждой 3-й, не чаще раза в 5 минут и не после ролика за награду
+  const INTER = { from: 6, every: 3, gap: 300000, after: 180000 };
+  const cap = () => root.Capacitor && root.Capacitor.isNativePlatform && root.Capacitor.isNativePlatform() ? root.Capacitor : null, plug = n => { const c = cap(); return c && c.Plugins && c.Plugins[n] };
+  let ready = false, n = 0, lastI = 0, lastR = 0; const prices = {};
+  async function init(ids) {
+    const ads = plug('AdMob'), shop = plug('NativePurchases');
+    if (ads && !ready) try { await ads.initialize({ initializeForTesting: AD.testing, maxAdContentRating: 'Teen' }); const c = await ads.requestConsentInfo(); if (c && c.isConsentFormAvailable && c.status === 'REQUIRED') await ads.showConsentForm(); ready = true } catch (_) {}
+    if (shop) try { const r = await shop.getProducts({ productIdentifiers: ids, productType: 'inapp' }); for (const p of (r && r.products) || []) prices[p.identifier || p.productIdentifier] = p.priceString } catch (_) {}
+  }
+  async function rewarded() { const ads = plug('AdMob'); if (!ads) return null; try { await ads.prepareRewardVideoAd({ adId: AD.reward, isTesting: AD.testing }); const r = await ads.showRewardVideoAd(); lastR = Date.now(); return !!r } catch (_) { return false } }
+  async function between(games, noads) { n++; const ads = plug('AdMob'), t = Date.now(); if (!ads || noads || games < INTER.from || n % INTER.every || t - lastI < INTER.gap || t - lastR < INTER.after) return; try { await ads.prepareInterstitial({ adId: AD.inter, isTesting: AD.testing }); await ads.showInterstitial(); lastI = Date.now() } catch (_) {} }
+  // true — оплачено, false — нет; в браузере всегда true (проба без денег)
+  async function buy(id, once) { const shop = plug('NativePurchases'); if (!shop) return !cap(); try { const t = await shop.purchaseProduct({ productIdentifier: id, productType: 'inapp', isConsumable: !once }); return !!(t && t.transactionId) } catch (_) { return false } }
+  async function restore() { const shop = plug('NativePurchases'); if (!shop) return []; try { await shop.restorePurchases(); const r = await shop.getPurchases({ productType: 'inapp' }); return ((r && r.purchases) || []).filter(x => ['PURCHASED', '1'].includes(String(x.purchaseState || ''))).map(x => x.productIdentifier || x.productId) } catch (_) { return [] } }
+  root.Monet = { init, rewarded, between, buy, restore, native: () => !!cap(), plug, price: p => prices[p.id] || p.usd, known: p => !cap() || !!prices[p.id] };
+})(window);
