@@ -1,0 +1,31 @@
+Проблемы (обрезано / кнопка не вмещает / шрифт меньше 9px): 16
+320 el rich undo «↶ Αναίρεση» 99px ОБРЕЗАНО
+320 el rich0 undo «↶ Αναίρεση» 99px ОБРЕЗАНО
+320 el ad rotP «με διαφήμιση» 8px
+320 el ad hintB «με διαφήμιση» 8px
+320 el ad undo «↶ Αναίρεση» 99px ОБРЕЗАНО
+320 el noad undo «↶ Αναίρεση» 99px ОБРЕЗАНО
+320 es rich undo «↶ Deshacer» 99px ОБРЕЗАНО
+320 es rich0 undo «↶ Deshacer» 99px ОБРЕЗАНО
+320 es ad undo «↶ Deshacer» 99px ОБРЕЗАНО
+320 es noad undo «↶ Deshacer» 99px ОБРЕЗАНО
+320 id rich undo «↶ Urungkan» 99px ОБРЕЗАНО
+320 id rich0 undo «↶ Urungkan» 99px ОБРЕЗАНО
+320 id ad undo «↶ Urungkan» 99px ОБРЕЗАНО
+320 id noad undo «↶ Urungkan» 99px ОБРЕЗАНО
+320 vi ad rotP «xem quảng cáo» 8.5px
+320 vi ad hintB «xem quảng cáo» 8.5px
+
+Самый мелкий шрифт подписи при 360px:
+el 10px
+ru 10.5px
+ar 10.5px
+az 10.5px
+bg 10.5px
+bn 10.5px
+cs 10.5px
+da 10.5px
+de 10.5px
+en 10.5px
+es 10.5px
+et 10.5px
