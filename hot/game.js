@@ -5,7 +5,7 @@
   const E = root.HOT, A = root.ART, S = root.SND, T = (k, v) => root.T(k, v), $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), num = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
   let g = null, o = null, run = 0, ME = 0, fast = 1, el = {}, cards = new Map(), slots = [], sel = [], want = null, wild = null, W = 0, H = 0, cw = 0, ch = 0, z = 10, mood = [], hint = 0, shown = 1, uid = 0;
-  const sleep = ms => new Promise(r => setTimeout(r, ms / fast)), POS = [null, [.135, .3], [.5, .118], [.865, .3]];
+  const sleep = ms => new Promise(r => setTimeout(r, ms / fast)), POS = [null, [.14, .325], [.5, .105], [.86, .325]];
   const rel = i => (i - ME + 4) % 4, nm = i => i === ME ? T('You') : esc(o.players[i].name), pot = () => o.table.stake ? 3 * o.table.stake * shown : 3 * o.table.free * shown;
 
   // ---- карты на столе
@@ -15,7 +15,7 @@
   function setFace(d, id) { d.dataset.id = id; d.querySelector('.fc').innerHTML = A.face(E.DECK[id]) }
   function put(d, x, y, rot, k, zi, up) { d.style.zIndex = zi; d.style.transform = `translate3d(${(x - cw / 2).toFixed(1)}px,${(y - ch / 2).toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${k})`; d.classList.toggle('up', !!up) }
   const jump = (d, f) => { d.style.transition = 'none'; f(); void d.offsetWidth; d.style.transition = '' };
-  const deckXY = () => [W / 2 - cw * .74, H * .425], pileXY = () => [W / 2 + cw * .54, H * .425];
+  const deckXY = () => [W / 2 - cw * .74, H * .452], pileXY = () => [W / 2 + cw * .54, H * .452];
   function handXY(k, n) {
     const rows = n > 9 ? 2 : 1, per = Math.ceil(n / rows), r = rows === 2 && k < n - per ? 0 : 1, m = r ? (rows === 2 ? per : n) : n - per, i = r && rows === 2 ? k - (n - per) : k;
     const gap = Math.min(cw * .84, (W - 18 - cw) / Math.max(1, m - 1)), t = m > 1 ? i / (m - 1) - .5 : 0;
@@ -29,11 +29,11 @@
       const d = cards.get(id); if (!d) return; const [x, y, a] = handXY(k, hand.length), s = sel.includes(id), can = my && L.includes(id), mate = my && !can && sel.length && E.mates(g, sel[0]).includes(id);
       put(d, x, y - (s ? ch * .3 : can ? ch * .1 : 0), a, 1, 200 + k, true); d.className = `c up mine ${s ? 'sel' : ''} ${can || mate ? 'can' : my ? 'dim' : ''}`; d.setAttribute('aria-label', label(id));
     });
-    slots.forEach((L, i) => { if (i === ME) return; const [x, y] = seatXY(i), n = L.length, m = Math.min(n, 8), k = .4, side = rel(i); L.forEach((d, q) => { const j = Math.max(0, q - (n - m)), t = m > 1 ? j / (m - 1) - .5 : 0, sp = Math.min(cw * .26, cw * 1.25 / m); put(d, x + (j - (m - 1) / 2) * sp, y + 56 + Math.abs(t) * 7 + (side === 2 ? 0 : 6), t * 34, k, 20 + q, false) }) });
+    slots.forEach((L, i) => { if (i === ME) return; const [x, y] = seatXY(i), n = L.length, side = rel(i), m = Math.min(n, side === 2 ? 9 : 6), k = side === 2 ? .42 : .38, full = cw * (side === 2 ? 1.5 : .72); L.forEach((d, q) => { const j = Math.max(0, q - (n - m)), t = m > 1 ? j / (m - 1) - .5 : 0, sp = Math.min(cw * .24, full / m); put(d, x + (j - (m - 1) / 2) * sp, y + 60 + Math.abs(t) * 7, t * 34, k, 20 + q, false) }) });
   }
   const label = id => { const c = E.DECK[id], n = { ice: 'Freeze', turn: 'Reverse', p2: '+2', mix: 'Pick a suit', p3: '+3', heat: 'Heat ×2' }[c.k]; return (c.s >= 0 ? T(A.NAME[c.s]) + ' ' : '') + (n ? T(n) : c.n) };
   function size() {
-    if (!el.felt) return; W = el.felt.clientWidth; H = el.felt.clientHeight; cw = Math.min(W * .205, H * .118, 104); ch = cw * 1.44; el.pad = Math.max(10, parseFloat(getComputedStyle(el.felt).paddingBottom) || 0);
+    if (!el.felt) return; W = el.felt.clientWidth; H = el.felt.clientHeight; cw = Math.min(W * .215, H * .122, 108); ch = cw * 1.44; el.pad = Math.max(10, parseFloat(getComputedStyle(el.felt).paddingBottom) || 0);
     el.felt.style.setProperty('--cw', cw + 'px'); [1, 2, 3].forEach(r => { const s = el.seat[(ME + r) % 4]; s.style.left = POS[r][0] * 100 + '%'; s.style.top = POS[r][1] * 100 + '%' });
     const [dx, dy] = deckXY(), [px] = pileXY(); el.deck.style.transform = `translate(${dx - cw / 2}px,${dy - ch / 2}px)`; el.spot.style.transform = `translate(${px}px,${dy}px)`; el.mid.style.top = dy - ch / 2 + 'px'; el.low.style.top = dy + ch / 2 + 'px'; el.ring.style.top = dy + 'px';
     pileNodes().forEach((d, i, a) => put(d, px + (+d.dataset.dx || 0), dy, +d.dataset.r || 0, 1, +d.style.zIndex, true)); layout(); fire.size();
@@ -97,12 +97,12 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
       } else if (e.t === 'dir') { S.play('turn'); el.ring.classList.toggle('rev', e.dir < 0); el.ring.classList.add('bump'); setTimeout(() => el.ring && el.ring.classList.remove('bump'), 400); await sleep(260) }
       else if (e.t === 'ice') { S.play('ice'); mood[e.who] = 'sad'; faces(); mark(e.who, `<svg viewBox="0 0 100 100" color="#bff3ff"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M50 10v80M38 18l12 11 12-11M38 82l12-11 12 11" transform="rotate(${a} 50 50)"/>`).join('')}</g></svg>`, 'ic1'); say(T('{p}: turn skipped', { p: nm(e.who) })); await sleep(620) }
       else if (e.t === 'draw') {
-        const many = e.ids.length > 2; if (e.why === 'plus') { mood[e.who] = many ? 'wow' : 'sad'; mark(e.who, `<b>+${e.ids.length}</b>`, 'bad') } else if (e.why === 'caught') mood[e.who] = 'wow'; faces();
+        const many = e.ids.length > 2; if (e.why === 'plus') { mood[e.who] = many ? 'wow' : 'sad'; mark(e.who, `<b>+${e.ids.length}</b>`, 'hit') } else if (e.why === 'caught') mood[e.who] = 'wow'; faces();
         for (const cid of e.ids) { deal1(e.who, cid); S.play('draw'); layout(); counts(); await sleep(many ? 95 : 150); if (id !== run) return }
         if (e.why === 'plus') { say(e.who === ME ? T('You take {n}', { n: e.ids.length }) : T('{p} takes {n}', { p: nm(e.who), n: e.ids.length })); await sleep(430) } else await sleep(140);
       } else if (e.t === 'turn') { who(e.who); if (mood[e.who] === 'sad' || mood[e.who] === 'wow') mood[e.who] = 'idle' }
       else if (e.t === 'shout') { S.play('last'); mark(e.who, `<b>${T('LAST!')}</b>`, 'ls'); lastBtns(); await sleep(300) }
-      else if (e.t === 'caught') { S.play('caught'); S.buzz(60); lastBtns(); mark(e.who, `<b>${T('Caught!')}</b>`, 'bad'); say(e.who === ME ? T('You forgot to say LAST! +2 cards') : T('{p} forgot to say LAST! +2 cards', { p: nm(e.who) })); await sleep(500) }
+      else if (e.t === 'caught') { S.play('caught'); S.buzz(60); lastBtns(); mark(e.who, `<b>${T('Caught!')}</b>`, 'hit'); say(e.who === ME ? T('You forgot to say LAST! +2 cards') : T('{p} forgot to say LAST! +2 cards', { p: nm(e.who) })); await sleep(500) }
       else if (e.t === 'over') { say(''); who(-1); mood = mood.map((_, i) => i === e.winner ? 'happy' : 'sad'); faces(); await sleep(500) }
       faces();
     }
