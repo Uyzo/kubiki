@@ -100,7 +100,7 @@
       d.innerHTML = `<div class="sk"><h2>${T('Gathering the table')}</h2><div class="four"><i class="in">${sl({ hero: P.hero, name: P.nick })}</i><i></i><i></i><i></i></div><p>${T('Empty seats are taken by computer players')}</p><button class="soft" data-c>${T('Cancel')}</button></div>`; layer().innerHTML = ''; layer().append(d); d.querySelector('[data-c]').onclick = () => { off = true; d.remove(); home() };
       const q = d.querySelectorAll('.four i'); for (let i = 0; i < 3; i++) { await sleep(420 + Math.random() * 380); if (off) return; q[i + 1].innerHTML = sl(mates[i]); q[i + 1].classList.add('in'); S.play('pick') } await sleep(600); if (off) return;
     }
-    G.start({ table: t, seed, cap: M.capFor(t, [P.coins]), players: [{ name: P.nick, hero: P.hero }].concat(mates), me: 0, wallet: P.coins, back: P.back, felt: P.felt, teach: P.games < 1, onSeat: seat, onQuit: quit, onEnd: (R, g) => end(t, R, g) });
+    G.start({ table: t, seed, cap: M.capFor(t, [P.coins]), players: [{ name: P.nick, hero: P.hero }].concat(mates), me: 0, wallet: P.coins, back: P.back, felt: P.felt, teach: P.games < 2, onSeat: seat, onQuit: quit, onEnd: (R, g) => end(t, R, g) });
   }
   function quit(stop) {
     const t = M.table(P.table), g = G.g, x = g ? g.x : 1, lose = t.stake ? Math.min(P.coins, Math.round(1.5 * t.stake * x)) : 0;

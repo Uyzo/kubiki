@@ -13,7 +13,7 @@ svg{display:block;width:100%;height:100%}
 .pill{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px 0 7px;border-radius:19px;background:#0005;font-weight:700;font-size:15px;white-space:nowrap}
 .pill svg{width:24px;height:24px;flex:none}.pill small{color:var(--mut);font-weight:600;font-size:12px}
 .top{display:flex;align-items:center;gap:7px}
-.me{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:start}
+.top .me{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:start}
 .av{display:block;border-radius:50%;overflow:hidden;flex:none;width:44px;height:44px;border:3px solid #fff;box-shadow:0 3px 0 #0004}
 .nk{min-width:0;display:grid}.nk b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nk small{color:var(--mut);font-size:12px;font-weight:600}
 .show{flex:1;min-height:170px;position:relative;display:grid;place-items:center}
@@ -94,5 +94,5 @@ select,input{font:inherit;font-weight:700;color:#fff;background:#0005;border:2px
 .tip{position:absolute;z-index:14;left:50%;transform:translateX(-50%);top:62%;width:min(86%,360px);background:#fff;color:#2a1a52;font-weight:700;font-size:14.5px;line-height:1.3;text-align:center;border-radius:18px;padding:10px 14px;box-shadow:0 8px 20px #0007;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.fan i,.ring svg{animation:none}}
 .top,.tables,.play,.nav{position:relative;z-index:2}
-@media (max-width:379px){.nk{display:none}.me{flex:none;margin-inline-end:auto}}
-@media (max-height:679px){.tip{top:calc(6px + var(--st));width:calc(100% - 124px);z-index:31}.two-row .mine-bar .pill,.two-row .msg{display:none}.two-row .mine-bar{bottom:calc(var(--cw)*1.44*1.58 + 20px + var(--sb))}.low{padding-top:10px;gap:4px}.mid{transform:translateY(calc(-100% - 8px))}.heat{padding:3px 13px 3px 7px}.heat b{font-size:25px}.lastb.my{height:78px;bottom:25%}.eb{padding:14px}.top1{width:82px;height:82px}}
+@media (max-width:379px){.nk{display:none}.top .me{flex:none;margin-inline-end:auto}}
+@media (max-height:679px){.fan{transform:translateY(9%) scale(.9)}.tip{top:calc(6px + var(--st));width:calc(100% - 124px);z-index:31}.two-row .mine-bar .pill,.two-row .msg{display:none}.two-row .mine-bar{bottom:calc(var(--cw)*1.44*1.58 + 20px + var(--sb))}.low{padding-top:10px;gap:4px}.mid{transform:translateY(calc(-100% - 8px))}.heat{padding:3px 13px 3px 7px}.heat b{font-size:25px}.lastb.my{height:78px;bottom:25%}.eb{padding:14px}.top1{width:82px;height:82px}}
