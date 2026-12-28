@@ -1,0 +1,8 @@
+s turn не влезло: BUTTON.seat:7Player 99898464 | EM.nick:Player 99898464 | BUTTON.seat:7Player 18893658 | EM.nick:Player 18893658
+s turn не влезло: BUTTON.seat:5Player 99898464 | EM.nick:Player 99898464 | BUTTON.seat:6Player 18893658 | EM.nick:Player 18893658
+s end не влезло: BUTTON.seat:2Player 99898464 | EM.nick:Player 99898464 | BUTTON.seat:5Player 18893658 | EM.nick:Player 18893658
+s many не влезло: BUTTON.seat:2Player 99898464 | EM.nick:Player 99898464 | BUTTON.seat:7Player 18893658 | EM.nick:Player 18893658
+s suits не влезло: BUTTON.seat:2Player 99898464 | EM.nick:Player 99898464 | BUTTON.seat:7Player 18893658 | EM.nick:Player 18893658
+без ошибок
+итог одинаковый: true
+живой стол: без ошибок
