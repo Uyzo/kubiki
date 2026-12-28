@@ -5,7 +5,7 @@
   const E = root.HOT, A = root.ART, S = root.SND, T = (k, v) => root.T(k, v), $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), num = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
   let g = null, o = null, run = 0, ME = 0, fast = 1, el = {}, cards = new Map(), slots = [], sel = [], want = null, wild = null, W = 0, H = 0, cw = 0, ch = 0, z = 10, mood = [], hint = 0, shown = 1, uid = 0;
-  const sleep = ms => new Promise(r => setTimeout(r, ms / fast)), POS = [null, [.14, .325], [.5, .105], [.86, .325]];
+  const sleep = ms => new Promise(r => setTimeout(r, ms / fast)), POS = [null, [.133, .325], [.5, .105], [.867, .325]];
   const rel = i => (i - ME + 4) % 4, nm = i => i === ME ? T('You') : esc(o.players[i].name), pot = () => o.table.stake ? 3 * o.table.stake * shown : 3 * o.table.free * shown;
 
   // ---- карты на столе
@@ -15,11 +15,11 @@
   function setFace(d, id) { d.dataset.id = id; d.querySelector('.fc').innerHTML = A.face(E.DECK[id]) }
   function put(d, x, y, rot, k, zi, up) { d.style.zIndex = zi; d.style.transform = `translate3d(${(x - cw / 2).toFixed(1)}px,${(y - ch / 2).toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${k})`; d.classList.toggle('up', !!up) }
   const jump = (d, f) => { d.style.transition = 'none'; f(); void d.offsetWidth; d.style.transition = '' };
-  const deckXY = () => [W / 2 - cw * .74, H * .452], pileXY = () => [W / 2 + cw * .54, H * .452];
+  const deckXY = () => [W / 2 - cw * .69, H * .452], pileXY = () => [W / 2 + cw * .57, H * .452];
   function handXY(k, n) {
     const rows = n > 9 ? 2 : 1, per = Math.ceil(n / rows), r = rows === 2 && k < n - per ? 0 : 1, m = r ? (rows === 2 ? per : n) : n - per, i = r && rows === 2 ? k - (n - per) : k;
     const gap = Math.min(cw * .84, (W - 18 - cw) / Math.max(1, m - 1)), t = m > 1 ? i / (m - 1) - .5 : 0;
-    return [W / 2 + (i - (m - 1) / 2) * gap, H - el.pad - ch * .56 - (r ? 0 : ch * .56) + Math.abs(t) * Math.abs(t) * 26, t * Math.min(16, m * 2.2)];
+    return [W / 2 + (i - (m - 1) / 2) * gap, H - el.pad - ch * .56 - (r ? 0 : ch * (H < 680 ? .42 : .56)) + Math.abs(t) * Math.abs(t) * 26, t * Math.min(16, m * 2.2)];
   }
   function seatXY(i) { const p = POS[rel(i)]; return p ? [W * p[0], H * p[1]] : [W * .12, H - el.pad - ch * 1.42] }
   const order = h => h.slice().sort((a, b) => { const x = E.DECK[a], y = E.DECK[b]; return (x.s < 0) - (y.s < 0) || x.s - y.s || (x.k !== 'n') - (y.k !== 'n') || x.n - y.n || (x.k < y.k ? -1 : 1) || a - b });
@@ -76,7 +76,7 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
   function say(t) { el.msg.textContent = t || '' }
   function suitNow() { const c = A.COL[g.suit]; $('now').innerHTML = A.suit(g.suit) + `<span>${T(A.NAME[g.suit])}</span>`; $('now').style.setProperty('--s', c[0]); el.spot.style.setProperty('--s', c[0]); $('now').classList.toggle('bump', true); setTimeout(() => $('now') && $('now').classList.remove('bump'), 260) }
   function heatNow() { $('hx').textContent = '×' + shown; $('bank').textContent = num(pot()); const l = Math.min(1, Math.log2(shown) / 5); el.felt.style.setProperty('--h', l.toFixed(2)); fire.set(l * 6) }
-  function mark(i, html, cls) { const [x, y] = seatXY(i), d = document.createElement('div'); d.className = 'mk ' + (cls || ''); d.style.left = Math.max(54, Math.min(W - 54, x)) + 'px'; d.style.top = y + (i === ME ? -34 : 0) + 'px'; d.innerHTML = html; el.fx.append(d); setTimeout(() => d.remove(), 1250 / Math.min(fast, 3)) }
+  function mark(i, html, cls) { const [x, y] = seatXY(i), d = document.createElement('div'); d.className = 'mk ' + (cls || ''); d.style.left = (i === ME ? W / 2 : Math.max(80, Math.min(W - 80, x))) + 'px'; d.style.top = y + (i === ME ? -14 : 0) + 'px'; d.innerHTML = html; el.fx.append(d); setTimeout(() => d.remove(), 1250 / Math.min(fast, 3)) }
   function big(t, cls) { const d = document.createElement('div'); d.className = 'big1 ' + (cls || ''); d.innerHTML = t; el.fx.append(d); setTimeout(() => d.remove(), 1150 / Math.min(fast, 3)) }
 
   // ---- показ событий
@@ -157,7 +157,7 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
   async function lastWindow(i, id) {
     const p = g.players[i]; if (g.over || !p.open) return; const mine = i === ME, says = !mine && E.says(p, Math.random), spy = g.players.find(q => q.bot && q.i !== i && E.sees(q, Math.random));
     const b = document.createElement('button'); b.className = 'lastb ' + (mine ? 'my' : 'th'); b.innerHTML = mine ? T('LAST!') : T('Catch!');
-    if (!mine) { const [x, y] = seatXY(i); b.style.left = Math.max(60, Math.min(W - 60, x)) + 'px'; b.style.top = y + 104 + 'px' }
+    if (!mine) { const [x, y] = seatXY(i); b.style.left = Math.max(78, Math.min(W - 78, x)) + 'px'; b.style.top = y + 104 + 'px' }
     if (mine || !says) { let hit = null; b.onclick = () => { hit = true; if (win) { const w = win; win = null; w() } }; if (mine || rel(i) !== 0) el.felt.append(b);
       await new Promise(r => { win = r; setTimeout(() => { if (win === r) { win = null; r() } }, (mine ? 2400 : 1700) / fast) }); b.remove(); if (id !== run) return;
       if (hit) return show(E.act(g, mine ? { a: 'shout', who: ME } : { a: 'snitch', who: ME, on: i }), id); if (spy) return show(E.act(g, { a: 'snitch', who: spy.i, on: i }), id);
