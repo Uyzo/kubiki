@@ -34,7 +34,7 @@ svg{display:block;width:100%;height:100%}
 .dot::after{content:'';position:absolute;top:7px;right:9px;width:14px;height:14px;border-radius:50%;background:#ff3b5c;border:3px solid #fff}
 @media (max-height:640px){.tb-c{height:112px}.tb-c .fl{width:28px;height:28px}.play{height:62px}.nav{margin-top:14px}.nav button{height:64px}.nav span{width:30px;height:30px}.show{min-height:120px}}
 /* окна */
-.veil{position:fixed;inset:0;z-index:50;background:#0c0620c4;display:grid;place-items:end center;animation:fade .16s}@keyframes fade{from{opacity:0}}
+.veil{position:fixed;inset:0;z-index:50;background:#0c0620c4;display:grid;grid-template-columns:minmax(0,1fr);place-items:end center;animation:fade .16s}@keyframes fade{from{opacity:0}}
 .sheet{width:100%;max-width:560px;max-height:88%;display:flex;flex-direction:column;background:linear-gradient(#3a2670,#25164a);border-radius:28px 28px 0 0;padding:16px 16px calc(18px + var(--sb));animation:rise .22s cubic-bezier(.2,1.1,.4,1)}@keyframes rise{from{transform:translateY(60px);opacity:0}}
 .sheet header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sheet h2{margin:0;font-size:23px;font-weight:800;overflow:hidden;text-overflow:ellipsis}
 .bd{overflow-y:auto;font-size:15px;line-height:1.4;min-height:0}.bd p{margin:6px 0}.note{color:var(--mut);font-size:13.5px}
@@ -56,7 +56,7 @@ select,input{font:inherit;font-weight:700;color:#fff;background:#0005;border:2px
 .toast{position:fixed;z-index:90;left:50%;top:calc(66px + var(--st));transform:translateX(-50%);background:#fff;color:#2a1a52;font-weight:800;border-radius:18px;padding:11px 18px;box-shadow:0 8px 24px #0007;max-width:90%;width:max-content;text-align:center;animation:pop .2s}@keyframes pop{from{transform:translateX(-50%) scale(.7);opacity:0}}
 .fly{position:fixed;z-index:95;width:26px;height:26px;pointer-events:none}
 .adv{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-items:center;text-align:center;color:#ddd}.adv svg{width:60px;height:60px;margin:auto}.adv b{font-size:40px}
-.seek{place-items:center}.sk{width:min(92%,440px);text-align:center}.sk h2{font-size:25px;font-weight:800;margin:0 0 18px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.four i{font-style:normal;height:128px;border-radius:20px;background:#ffffff12;display:grid;justify-items:center;align-content:center;gap:7px;border:2px dashed #ffffff40;min-width:0}.four i.in{border:2px solid #ffffff70;background:#ffffff22;animation:in .25s}.four .av{width:58px;height:58px}.four b{font-size:11.5px;width:100%;padding:0 5px;overflow-wrap:anywhere;line-height:1.15}.sk p{color:var(--mut);font-size:14.5px;margin:16px 0}@keyframes in{from{transform:scale(.7)}}
+.seek{place-items:center}.sk{width:min(92%,440px);text-align:center}.sk h2{font-size:25px;font-weight:800;margin:0 0 18px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.four i{font-style:normal;height:128px;border-radius:20px;background:#ffffff12;display:grid;justify-items:center;align-content:center;gap:7px;border:2px dashed #ffffff40;min-width:0}.four i.in{border:2px solid #ffffff70;background:#ffffff22;animation:in .25s}.four .av{width:58px;height:58px}.four b{text-align:center;font-size:11.5px;width:100%;padding:0 5px;overflow-wrap:anywhere;line-height:1.15}.sk p{color:var(--mut);font-size:14.5px;margin:16px 0}@keyframes in{from{transform:scale(.7)}}
 /* итог */
 .end{place-items:center}.eb{position:relative;width:min(94%,440px);max-height:96%;overflow-y:auto;overflow-x:hidden;background:linear-gradient(#3a2670,#25164a);border-radius:30px;padding:18px;text-align:center;animation:rise .3s cubic-bezier(.2,1.2,.4,1)}.end.w .eb{background:linear-gradient(#a8341c,#3a1450 60%)}
 .top1{width:104px;height:104px;margin:0 auto 6px}.eb h2{margin:0;font-size:30px;font-weight:900}
@@ -121,3 +121,4 @@ select,input{font:inherit;font-weight:700;color:#fff;background:#0005;border:2px
 .pickt{margin:4px -16px 0;padding:10px 16px}.pickt .tb-c{width:92px;height:70px;border-radius:18px}.pickt b{font-size:15px}
 .sheet .four i{height:112px}.tx p{margin:0 0 12px}.toast .it{margin:-6px 0 -6px 8px}
 @media (max-height:679px){.side button{width:58px;height:58px}.side span{width:28px;height:28px}.fr{width:76px}.fr svg{width:24px;height:22px}.got{padding:5px}.got .it{width:44px;height:44px}}
+.eb>*{position:relative;z-index:1}.eb>.conf{position:absolute;z-index:0}

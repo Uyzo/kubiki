@@ -3,7 +3,7 @@
 const L = require('../live.js'), M = require('../meta.js'), E = require('../engine.js'), K = require('../packs.js'), D = 864e5; let bad = 0; const ok = (c, t) => { if (!c) { bad++; console.log('НЕ ТАК:', t) } };
 ok(L.THEMES.length === 60 && new Set(L.THEMES).size === 60, '60 разных тем ' + L.THEMES.length); ok(K.PACKS.length === 3 && K.PACKS.every(k => k.items.every(x => K.safe(x.svg))), 'первые три альбома'); ok(L.THEMES.slice(0, 3).every(t => K.get(t)), 'первые три месяца нарисованы');
 ok(!K.add({ id: 'evil', c: ['#ffffff', '#000000'], items: Array(9).fill({ name: 'x', svg: '<image href="x"/>' }) }) && !K.add({ id: 'evil', c: ['#ffffff', '#000000'], items: Array(9).fill({ name: 'x', svg: '<path onload="x"/>' }) }), 'чужая картинка не проходит');
-const t0 = +new Date(2027, 0, 1, 10), r = E.rng(5); // средние за партию: что успевает игрок
+const t0 = +new Date(2027, 2, 1, 10), r = E.rng(5); // средние за партию: что успевает игрок
 const per = { combo: 0, heat: 0, plus: 0, ice: 0, turn: 0 }, N = 400; let wins = 0, two = 0;
 for (let i = 0; i < N; i++) { const g = E.create({ seed: i + 1, cap: 16, players: [0, 1, 2, 3].map(k => ({ name: 'p' + k, bot: true, level: 2 })) }), st = L.tally(); while (!g.over) { const a = g.turn, e = E.act(g, E.think(E.view(g, a), g.br)); if (a === 0) L.note(st, e, E.DECK); for (const p of g.players) if (p.open) E.act(g, { a: 'shout', who: p.i }) } for (const k in per) per[k] += st[k] / N; if (g.result.winner === 0) wins++; if (g.result.order.indexOf(0) < 2) two++ }
 console.log('за партию:', Object.entries(per).map(([k, v]) => k + ' ' + v.toFixed(2)).join(', '), 'победы', (wins / N).toFixed(2), 'в двойке', (two / N).toFixed(2));

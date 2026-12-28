@@ -5,12 +5,12 @@
   const node = typeof require !== 'undefined' && typeof module !== 'undefined', M = root.META || (node && require('./meta.js')), K = root.PACKS || (node && require('./packs.js')), DAY = 864e5, HOUR = 36e5;
 
   // ---- альбом. 60 месяцев вперёд: порядок тем, первые три нарисованы, остальные приходят с сервера
-  const FROM = [2027, 0]; // месяц первого альбома (год, месяц с нуля)
+  const FROM = [2027, 2]; // месяц первого альбома (год, месяц с нуля), поправить перед выпуском; до него по кругу идут три готовых
   const THEMES = 'space ocean food jungle music magic robots winter sweets dinos sport garden pirates city egypt birds camp cinema farm desert arctic races knights bakery school circus japan insects beach autumn castle train toys volcano mexico jazz lab wildwest fruits samurai lanterns clouds harbor chess greece balloon market vikings coffee puppies safari dance mushrooms painters picnic rain detective kites gems fireworks'.split(' ');
   const RARE = [0, 0, 1, 0, 0, 1, 0, 1, 2], CH = [.80, .18, .02], DUST = [10, 20, 35], GEMS = [15, 30, 70]; // редкость клеток, шансы, цена недостающего
   const ROWS = [{ coins: 500 }, { gems: 10 }, { coins: 1500 }], FULL = { gems: 40 }, PWIN = .3, PLAY = .08;
   const month = now => { const d = new Date(now); return (d.getFullYear() - FROM[0]) * 12 + d.getMonth() - FROM[1] }, monthEnd = now => { const d = new Date(now); return +new Date(d.getFullYear(), d.getMonth() + 1, 1) };
-  const themeId = now => THEMES[((month(now) % 60) + 60) % 60];
+  const themeId = now => { const m = month(now); return THEMES[m < 0 ? ((m % 3) + 3) % 3 : m % 60] };
   const got = (P, id) => (P.alb = P.alb || {})[id] || (P.alb[id] = [0, 0, 0, 0, 0, 0, 0, 0, 0]);
   const count = (P, id) => got(P, id).filter(Boolean).length;
   function sticker(P, now, r) { // один предмет в альбом этого месяца; null — альбом ещё не загружен
