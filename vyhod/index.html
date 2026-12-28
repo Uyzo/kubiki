@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4efe6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Выход">
-<title>Кубики: Выход</title>
+<title>Cubes: Exit</title>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,7 +162,7 @@ button.link{min-height:32px;padding:0 4px;border:0;background:none;color:var(--i
 <!-- карта уровней -->
 <main class="app" id="map">
   <div class="mtop">
-    <h1><span data-t>Кубики: Выход</span><small data-t>Выведи каждый блок в его ворота</small></h1>
+    <h1><span>Cubes: Exit</span><small data-t>Выведи каждый блок в его ворота</small></h1>
     <div class="stars-total" id="tot">★ 0</div>
   </div>
   <div class="eco"><span class="pill fire" id="fire" title="Серия дней" data-t-title>🔥 0</span><span class="pill" id="coins" title="Монеты" data-t-title>🪙 0</span><button id="sndB" aria-label="Звук" data-t-aria>🔊</button><button id="langB" aria-label="Язык" data-t-aria>🌐</button><button id="shopB" data-t>🛒 Магазин</button></div>
@@ -631,8 +631,8 @@ async function share(after){
   // вызов на сервере: друг ответит, и ты увидишь его результат на главном экране
   try{await askName();const cid=await SB('challenge_create',{p_game:'vyhod',p_level:ctx.kind==='day'?'d'+ctx.day:String(ctx.n),p_moves:m});
     if(typeof cid==='string'&&/^[0-9a-f]{10}$/.test(cid)){url+='&c='+cid;P.sent=1;save()}}catch(_){}
-  const text=T('{lv} в «Кубики: Выход»: мой результат — {n} {w}. Сможешь быстрее? Я увижу твой ответ.',{lv:ctx.kind==='day'?T('Уровень дня'):T('Уровень {n}',{n:ctx.n}),n:m,w:word(m)});
-  try{if(navigator.share){await navigator.share({title:T('Кубики: Выход'),text,url});return}}catch(_){return}
+  const text=T('{lv} в «Cubes: Exit»: мой результат — {n} {w}. Сможешь быстрее? Я увижу твой ответ.',{lv:ctx.kind==='day'?T('Уровень дня'):T('Уровень {n}',{n:ctx.n}),n:m,w:word(m)});
+  try{if(navigator.share){await navigator.share({title:'Cubes: Exit',text,url});return}}catch(_){return}
   try{await navigator.clipboard.writeText(text+' '+url);toast(T('Ссылка скопирована'))}catch(_){prompt(T('Скопируй ссылку'),url)}
 }
 

@@ -17,7 +17,7 @@
 
   const ov = d.createElement('div');
   ov.id = 'intro';
-  ov.setAttribute('aria-label', 'Nova Studio · ' + T('Кубики: Выход'));
+  ov.setAttribute('aria-label', 'Nova Studio · ' + 'Cubes: Exit');
   ov.style.cssText = 'position:fixed;inset:0;z-index:200;background:' + BG + ';cursor:pointer;touch-action:none;opacity:1;transition:opacity .18s ease-out';
   const cv = d.createElement('canvas');
   cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
@@ -130,7 +130,7 @@
       g.globalAlpha = seg(t, 0, 0.3);
       sparkle(cx, cy - m * 0.2, m * 0.08, 0, 1);
       text('Ask Nova Studio', cx, cy - m * 0.06, Math.round(m * 0.06), 800, INK, 1, 1);
-      text(T('Кубики: Выход'), cx, cy + m * 0.1, Math.round(m * 0.075), 800, INK, 1, 0, W * 0.86);
+      text('Cubes: Exit', cx, cy + m * 0.1, Math.round(m * 0.075), 800, INK, 1, 0, W * 0.86);
       g.globalAlpha = 1;
       return;
     }
@@ -206,7 +206,7 @@
         block(gx + Math.cos(ang) * dd, by + Math.sin(ang) * dd, bs * 0.14 * (1 - gs * 0.6), C[n - 1], ang + gs * 4, 1 - gs);
       }
       // название над доской: проявляется, затем по нему проходит блик
-      const tt = eOut(seg(t, 1.95, 2.45)), title = T('Кубики: Выход'), fs = Math.round(Math.min(m * 0.095, 46));
+      const tt = eOut(seg(t, 1.95, 2.45)), title = 'Cubes: Exit', fs = Math.round(Math.min(m * 0.095, 46));
       const ty = by - bs * 1.55 - (1 - tt) * m * 0.025;
       titleLayer(title, cx, ty, fs, W * 0.88, tt, seg(t, 2.45, 3.1));
       // подпись студии внизу

@@ -51,7 +51,7 @@
   // перевести статичную разметку: data-t (текст), data-t-title, data-t-aria, data-t-ph, data-t-label
   function apply(doc) {
     const de = doc.documentElement; de.lang = lang; de.dir = RTL[lang] ? 'rtl' : 'ltr';
-    doc.title = T('Кубики: Выход');
+    doc.title = 'Cubes: Exit';
     doc.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.textContent.trim()) });
     [['data-t-title', 'title'], ['data-t-aria', 'aria-label'], ['data-t-ph', 'placeholder'], ['data-t-label', 'data-label']].forEach(([m, a]) =>
       doc.querySelectorAll('[' + m + ']').forEach(e => { if (e.hasAttribute(a)) e.setAttribute(a, T(e.getAttribute(a))) }));

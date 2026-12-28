@@ -25,20 +25,10 @@ for (const d of fs.readdirSync(art)) for (const f of fs.readdirSync(path.join(ar
 fs.mkdirSync(path.join(res, 'values'), { recursive: true });
 fs.writeFileSync(path.join(res, 'values', 'ic_launcher_background.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#2B2420</color>\n</resources>\n');
 
-// Название под иконкой на языке телефона: из словарей игры (ключ «Кубики: Выход»); по умолчанию — английское
-const vm = require('vm'), langDir = path.join(__dirname, '..', '..', 'vyhod', 'lang');
+// Название под иконкой одно на всех языках: Cubes: Exit (по просьбе владельца все названия игр — на английском)
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, "\\'").replace(/"/g, '\\"');
-const strings = n => `<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">${esc(n)}</string>\n    <string name="title_activity_main">${esc(n)}</string>\n</resources>\n`;
-const QUAL = { 'zh-CN': ['zh-rCN', 'zh'], 'zh-TW': ['zh-rTW', 'zh-rHK'], he: ['iw', 'he'], id: ['in', 'id'], fil: ['tl', 'fil'] };
-const names = { ru: 'Кубики: Выход' };
-for (const f of fs.readdirSync(langDir)) if (f.endsWith('.js')) {
-  let d = null; vm.runInNewContext(fs.readFileSync(path.join(langDir, f), 'utf8'), { I18N: { add: x => d = x } });
-  names[f.slice(0, -3)] = d['Кубики: Выход'];
-}
+const NAME = 'Cubes: Exit';
 const sf = path.join(res, 'values', 'strings.xml');
-let s = fs.readFileSync(sf, 'utf8').replace(/(<string name="(?:app_name|title_activity_main)">)[^<]*(<\/string>)/g, `$1${esc(names.en)}$2`);
-fs.writeFileSync(sf, s);
-for (const [code, n] of Object.entries(names)) for (const q of QUAL[code] || [code]) {
-  fs.mkdirSync(path.join(res, 'values-' + q), { recursive: true }); fs.writeFileSync(path.join(res, 'values-' + q, 'strings.xml'), strings(n));
-}
+fs.writeFileSync(sf, fs.readFileSync(sf, 'utf8').replace(/(<string name="(?:app_name|title_activity_main)">)[^<]*(<\/string>)/g, `$1${esc(NAME)}$2`));
+const names = { en: NAME };
 console.log('Android: иконка и название на', Object.keys(names).length, 'языках');

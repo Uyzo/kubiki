@@ -1,7 +1,7 @@
 {
   "name": "vyhod-app",
   "private": true,
-  "description": "«Кубики: Выход» для Android: игра из папки vyhod в обёртке Capacitor с AdMob и покупками Google Play",
+  "description": "«Cubes: Exit» для Android: игра из папки vyhod в обёртке Capacitor с AdMob и покупками Google Play",
   "scripts": {
     "web": "node scripts/copy-web.js",
     "android:add": "npm run web && npx cap add android && node scripts/patch-android.js",

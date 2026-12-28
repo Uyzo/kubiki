@@ -54,7 +54,7 @@ async function frame(page, code, T, img, caption, sub) {
   for (const code of LANGS) {
     const T = dict(code), r = await raw(browser, code), dir = path.join(__dirname, '..', 'shots', code);
     fs.mkdirSync(dir, { recursive: true });
-    const name = T('Кубики: Выход');
+    const name = 'Cubes: Exit';
     const shots = [
       [r.play, T('Выведи каждый блок в его ворота'), name],
       [r.win, T('Идеально!') + ' ★★★', ''],
