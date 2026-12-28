@@ -15,7 +15,7 @@ const dict = code => { if (code === 'ru') return k => k; let d; vm.runInNewConte
 const STUB = `window.KubikiSB={rpc(n){return Promise.resolve(n==='me'?{nick:'Player'}:null)}};window.KubikiFB={open(){}};`;
 const today = new Date(); const dk = today.toISOString().slice(0, 10);
 const stars = {}; for (let i = 1; i <= 23; i++) stars[i] = i % 4 ? 3 : 2;
-const SAVE = { welcome: 1, named: 1, coins: 340, stars, best: {}, streak: { n: 5, last: dk }, skin: 'candy', skins: ['candy', 'neon'], got: {} };
+const SAVE = { welcome: 1, named: 1, coins: 340, stars, best: {}, streak: { n: 5, last: dk }, skin: 'candy', skins: ['candy', 'neon'], got: {}, tips: { lang: 1, shop: 1, hint: 1, limit: 1, noads: 1 } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function raw(browser, code) {

@@ -94,7 +94,7 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .eco .pill{min-height:38px;font-size:15px}
 .eco .fire.cold{filter:grayscale(1);opacity:.6}
 .eco button{min-height:38px;margin-left:auto;white-space:nowrap}
-#sndB,#langB{padding:0 10px}#sndB{margin-left:auto}#sndB+#langB,#langB+#shopB{margin-left:0}
+#sndB,#langB{padding:0 9px}#shopB{padding:0 14px}#sndB{margin-left:auto}#sndB+#langB,#langB+#shopB{margin-left:0}
 .week{display:flex;gap:5px;margin-top:6px}
 .week i{width:22px;height:22px;border-radius:7px;background:#3a312b;display:grid;place-items:center;font-style:normal;font-size:12px;color:#8a7a6b}
 .week i.on{background:#ff8f3a;color:#2b2420}
@@ -111,14 +111,14 @@ button.go{background:#ffc23d;border-color:#e0a100;color:#2b2420}
 .skin{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:1.5px solid var(--edge);min-height:56px}
 .skin.sel{border-color:#ffc23d;background:color-mix(in srgb,#ffc23d 15%,transparent)}
 .skin .sw{display:flex;gap:2px;flex:none}.skin .sw i{width:11px;height:22px;border-radius:4px}
-.skin b{flex:1}
+.skin b{flex:1;min-width:0;overflow-wrap:anywhere}
 #inbox{display:flex;flex-direction:column;gap:8px}#inbox:empty{display:none}
 .ans{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 12px;border-radius:16px;background:var(--seg)}
 .ans.hot{background:color-mix(in srgb,#ff5a4e 18%,var(--seg))}
 .ans .at{flex:1;font-size:14px;line-height:1.3}.ans .at small{display:block;color:var(--mute)}
 .ans button{min-height:40px;padding:0 12px;flex:none}
 .card input{font:inherit;font-size:17px;min-height:48px;border-radius:12px;border:1.5px solid var(--edge);padding:0 12px;background:var(--btn);color:var(--ink);user-select:text;-webkit-user-select:text}
-.skin button{min-height:38px;padding:0 12px}
+.skin button{min-height:38px;padding:0 12px;flex:none;margin-left:4px}
 .shopc{max-height:88vh;overflow-y:auto;touch-action:pan-y}.shopc h3{margin:6px 0 0;font-size:18px}
 .skin small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
 #wX2{background:#3ec46d;border-color:#2e9e55;color:#fff}
