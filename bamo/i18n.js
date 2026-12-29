@@ -35,7 +35,9 @@
     if (c === 'en' || dicts[c]) return go();
     const s = root.document.createElement('script'); s.src = 'lang/' + c + '.js'; s.onload = go; root.document.head.append(s);
   }
-  root.I18N = { LANGS, READY, get lang() { return lang }, T, set, mark, norm, has, dicts, add(c, d) { dicts[c] = d } };
+  let chosen = false; try { chosen = !!root.localStorage.getItem(KEY) } catch (_) {}
+  const keep = () => { try { root.localStorage.setItem(KEY, lang) } catch (_) {} };
+  root.I18N = { LANGS, fresh: !chosen, keep, READY, get lang() { return lang }, T, set, mark, norm, has, dicts, add(c, d) { dicts[c] = d } };
   root.T = T; mark();
   if (lang !== 'en' && root.document && root.document.readyState === 'loading' && !root.HOT_INLINE) root.document.write('<script src="lang/' + lang + '.js"><\/script>');
 })(typeof window !== 'undefined' ? window : globalThis);

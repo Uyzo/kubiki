@@ -13,7 +13,7 @@
   // шесть бонусов: сколько карт и сколько из них точно новые
   const BOX = [{ id: 'common', name: 'Common bonus', n: 1, sure: 0 }, { id: 'bronze', name: 'Bronze bonus', n: 2, sure: 0 }, { id: 'silver', name: 'Silver bonus', n: 3, sure: 0 }, { id: 'gold', name: 'Gold bonus', n: 4, sure: 1 }, { id: 'ruby', name: 'Ruby bonus', n: 6, sure: 1 }, { id: 'platinum', name: 'Platinum bonus', n: 8, sure: 2 }];
   // шанс бонуса за партию и какой он будет: чем выше множитель режима, тем чаще и богаче. Победа повышает шанс на треть
-  const DROP = { warm: [.15, [82, 14, 3, 1, 0, 0]], spark: [.22, [68, 22, 7, 2, 1, 0]], flame: [.28, [56, 27, 11, 4, 1.5, .5]], blaze: [.35, [44, 30, 15, 7, 3, 1]], inferno: [.45, [30, 30, 20, 11, 6, 3]] }, WINUP = 4 / 3;
+  const DROP = { warm: [.15, [82, 14, 3, 1, 0, 0]], spark: [.22, [68, 22, 7, 2, 1, 0]], flame: [.28, [56, 27, 11, 4, 1.5, .5]], blaze: [.35, [44, 30, 15, 7, 3, 1]], inferno: [.45, [30, 30, 20, 11, 6, 3]], titan: [.55, [20, 28, 22, 15, 10, 5]] }, WINUP = 4 / 3;
   const month = now => { const d = new Date(now); return (d.getFullYear() - FROM[0]) * 12 + d.getMonth() - FROM[1] }, monthEnd = now => { const d = new Date(now); return +new Date(d.getFullYear(), d.getMonth() + 1, 1) };
   const themeId = now => { const m = month(now); return K.TH[m < 0 ? ((m % 3) + 3) % 3 : m % 60].id };
   const got = (P, id) => (P.col = P.col || {})[id] || (P.col[id] = Array(80).fill(0));
@@ -76,7 +76,7 @@
 
   // всё, что добавляется после партии: событие, сюрприз, бонус с картами. tbl — режим, R — разбор M.settle, st — tally()
   function after(P, R, st, now, r, tbl) {
-    r = r || Math.random; const e = ev(P, now), id = event(now).id, was = e.n, out = { box: -1, bonus: 0, cups: 0, ev: 0 }; e.n += id === 'win' ? +R.won : id === 'games' ? 1 : id === 'two' ? +(R.place < 2) : st[id] || 0; out.ev = e.n - was;
+    r = r || Math.random; const e = ev(P, now), id = event(now).id, was = e.n, out = { box: -1, bonus: 0, cups: 0, ev: 0 }; e.n += id === 'win' ? +R.won : id === 'games' ? 1 : id === 'two' ? +!!R.up : st[id] || 0; out.ev = e.n - was;
     if (R.won && R.gain > 0 && use(P, 'bonus', now)) { out.bonus = Math.round(R.gain / 2); P.coins += out.bonus } if (R.cups && use(P, 'cups', now)) { out.cups = R.cups; P.cups += R.cups }
     if (use(P, 'item', now) || r() < chance(tbl, R.won)) out.box = box(P, tier(tbl, r)); return out;
   }

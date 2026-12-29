@@ -7,8 +7,9 @@ create table if not exists public.bamo_rooms (
   id text primary key check (id ~ '^[a-z2-9]{6}$'),
   open boolean not null,                                   -- true — случайные соперники, false — по приглашению
   host uuid not null references public.players(id) on delete cascade,
-  tbl text not null check (tbl in ('warm', 'spark', 'flame', 'blaze', 'inferno')),
-  gen int not null default 0, seed bigint, playing boolean not null default false,
+  tbl text not null check (tbl in ('warm', 'spark', 'flame', 'blaze', 'inferno', 'titan')),
+  pairs boolean not null default false,                    -- двое на двое: места 0 и 2 против 1 и 3
+  gen int not null default 0, seed bigint, playing boolean not null default false, started_at timestamptz,
   floor bigint not null default 0,                         -- самый тонкий кошелёк за столом при старте: от него предел множителя
   created_at timestamptz not null default now(), joined_at timestamptz not null default now(), moved_at timestamptz not null default now()
 );
@@ -16,6 +17,7 @@ create table if not exists public.bamo_seats (
   room text not null references public.bamo_rooms(id) on delete cascade, seat int not null check (seat between 0 and 3),
   player uuid not null references public.players(id) on delete cascade,
   name text not null check (char_length(name) between 1 and 16), hero text not null check (hero ~ '^[a-z]{2,12}$'), wallet bigint not null default 0 check (wallet >= 0),
+  react text, react_n int not null default 0, react_at timestamptz,  -- последняя реакция
   left_at timestamptz, seen_at timestamptz not null default now(), primary key (room, seat), unique (room, player)
 );
 create table if not exists public.bamo_moves (
@@ -29,7 +31,7 @@ create table if not exists public.bamo_week (
 create table if not exists public.bamo_reports (player uuid not null references public.players(id) on delete cascade, by_player uuid not null references public.players(id) on delete cascade, name text not null, at timestamptz not null default now(), primary key (player, by_player));
 create table if not exists public.bamo_conf (key text primary key, val jsonb not null);
 insert into public.bamo_conf values ('coins_off', '[]'), ('gems_off', '[]'), ('packs_off', '["BE","JP","BR"]') on conflict do nothing;   -- страны, где не показываем пакеты монет, алмазов и паки случайных карт
-create index if not exists bamo_rooms_wait on public.bamo_rooms (tbl, created_at) where open and not playing;
+create index if not exists bamo_rooms_wait on public.bamo_rooms (tbl, pairs, created_at) where open and not playing;
 create index if not exists bamo_rooms_host on public.bamo_rooms (host, created_at); create index if not exists bamo_rooms_created on public.bamo_rooms (created_at);
 create index if not exists bamo_seats_player on public.bamo_seats (player); create index if not exists bamo_tries_at on public.bamo_tries (player, at); create index if not exists bamo_week_grp on public.bamo_week (week, tier, grp, cups desc);
 
@@ -50,10 +52,10 @@ begin
   if p_hero is null or p_hero !~ '^[a-z]{2,12}$' or p_wallet is null or p_wallet < 0 or p_wallet > 1000000000000 then raise exception 'bad_input'; end if;
   return uid;
 end $$;
-create or replace function public._bamo_make(uid uuid, p_open boolean, p_tbl text, p_name text, p_hero text, p_wallet bigint) returns text language plpgsql security definer set search_path = '' as $$
+create or replace function public._bamo_make(uid uuid, p_open boolean, p_tbl text, p_pairs boolean, p_name text, p_hero text, p_wallet bigint) returns text language plpgsql security definer set search_path = '' as $$
 declare rid text; abc constant text := 'abcdefghjkmnpqrstuvwxyz23456789'; i int; b bytea;
 begin
-  if p_tbl is null or p_tbl not in ('warm', 'spark', 'flame', 'blaze', 'inferno') then raise exception 'bad_input'; end if;
+  if p_tbl is null or p_tbl not in ('warm', 'spark', 'flame', 'blaze', 'inferno', 'titan') then raise exception 'bad_input'; end if;
   if (select count(*) from public.bamo_rooms where host = uid and created_at > now() - interval '1 day') >= 300 then raise exception 'too_many'; end if;
   delete from public.bamo_rooms where id in (select id from public.bamo_rooms where created_at < now() - interval '1 day' or (open and created_at < now() - interval '2 hours') limit 200);
   delete from public.bamo_tries where at < now() - interval '1 day';
@@ -61,15 +63,15 @@ begin
     b := decode(replace(gen_random_uuid()::text, '-', ''), 'hex'); rid := '';
     foreach i in array array[0, 1, 2, 3, 4, 5] loop rid := rid || substr(abc, 1 + get_byte(b, i) % length(abc), 1); end loop;
     begin
-      insert into public.bamo_rooms (id, open, host, tbl) values (rid, p_open, uid, p_tbl);
+      insert into public.bamo_rooms (id, open, host, tbl, pairs) values (rid, p_open, uid, p_tbl, coalesce(p_pairs, false));
       insert into public.bamo_seats (room, seat, player, name, hero, wallet) values (rid, 0, uid, public._bamo_name(p_name, uid), p_hero, p_wallet); return rid;
     exception when unique_violation then null; end;
   end loop; raise exception 'try_again';
 end $$;
 
 -- стол по приглашению: хозяин садится на место 0
-create or replace function public.bamo_create(p_name text, p_hero text, p_wallet bigint, p_tbl text) returns text language plpgsql security definer set search_path = '' as $$
-declare uid uuid := public._bamo_in(p_hero, p_wallet); begin return public._bamo_make(uid, false, p_tbl, p_name, p_hero, p_wallet); end $$;
+create or replace function public.bamo_create(p_name text, p_hero text, p_wallet bigint, p_tbl text, p_pairs boolean) returns text language plpgsql security definer set search_path = '' as $$
+declare uid uuid := public._bamo_in(p_hero, p_wallet); begin return public._bamo_make(uid, false, p_tbl, p_pairs, p_name, p_hero, p_wallet); end $$;
 
 -- сесть за стол по коду: место, −1 нет стола, −2 нет мест, −3 партия идёт
 create or replace function public.bamo_join(p_room text, p_name text, p_hero text, p_wallet bigint) returns int language plpgsql security definer set search_path = '' as $$
@@ -88,24 +90,24 @@ begin
 end $$;
 
 -- случайные соперники: подсесть к тем, кто ждёт за таким же столом, или открыть свой
-create or replace function public.bamo_find(p_name text, p_hero text, p_wallet bigint, p_tbl text) returns text language plpgsql security definer set search_path = '' as $$
+create or replace function public.bamo_find(p_name text, p_hero text, p_wallet bigint, p_tbl text, p_pairs boolean) returns text language plpgsql security definer set search_path = '' as $$
 declare uid uuid := public._bamo_in(p_hero, p_wallet); r public.bamo_rooms; s int;
 begin
   if (select count(*) from public.bamo_tries where player = uid and kind = 'find' and at > now() - interval '1 minute') >= 12 then raise exception 'too_many'; end if;
-  insert into public.bamo_tries (player, kind) values (uid, 'find'); perform pg_advisory_xact_lock(hashtext('bamo_find'), hashtext(coalesce(p_tbl, '')));  -- двое, нажавшие разом, не разойдутся по разным столам
+  insert into public.bamo_tries (player, kind) values (uid, 'find'); perform pg_advisory_xact_lock(hashtext('bamo_find'), hashtext(coalesce(p_tbl, '') || coalesce(p_pairs, false)));  -- двое, нажавшие разом, не разойдутся по разным столам
   delete from public.bamo_seats q using public.bamo_rooms z where q.room = z.id and z.open and not z.playing and q.player = uid;  -- мой прошлый поиск
-  for r in select * from public.bamo_rooms z where z.open and not z.playing and z.gen = 0 and z.tbl = p_tbl and z.created_at > now() - interval '1 minute'
+  for r in select * from public.bamo_rooms z where z.open and not z.playing and z.gen = 0 and z.tbl = p_tbl and z.pairs = coalesce(p_pairs, false) and z.created_at > now() - interval '1 minute'
       and exists (select 1 from public.bamo_seats q where q.room = z.id and q.seen_at > now() - interval '5 seconds') order by z.created_at limit 5 for update skip locked loop
     delete from public.bamo_seats where room = r.id and seen_at < now() - interval '5 seconds';
     select min(x) into s from generate_series(0, 3) x where not exists (select 1 from public.bamo_seats where room = r.id and seat = x);
     if s is not null then insert into public.bamo_seats (room, seat, player, name, hero, wallet) values (r.id, s, uid, public._bamo_name(p_name, uid), p_hero, p_wallet); update public.bamo_rooms set joined_at = now() where id = r.id; return r.id; end if;
   end loop;
-  return public._bamo_make(uid, true, p_tbl, p_name, p_hero, p_wallet);
+  return public._bamo_make(uid, true, p_tbl, p_pairs, p_name, p_hero, p_wallet);
 end $$;
 
 -- начать партию. По приглашению — хозяин; случайный стол — любой сидящий, когда мест нет или никто новый не сел 3 секунды. Меньше двух живых не начинаем
-create or replace function public.bamo_start(p_room text, p_tbl text) returns int language plpgsql security definer set search_path = '' as $$
-declare uid uuid := auth.uid(); r public.bamo_rooms; k int;
+create or replace function public.bamo_start(p_room text, p_tbl text, p_pairs boolean) returns int language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid(); r public.bamo_rooms; k int; q public.bamo_seats[];
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
   select * into r from public.bamo_rooms where id = p_room for update; if not found or not exists (select 1 from public.bamo_seats where room = r.id and player = uid) then raise exception 'not_here'; end if;
@@ -115,9 +117,14 @@ begin
   delete from public.bamo_seats where room = r.id and player <> uid and (left_at is not null or seen_at < now() - case when r.open then interval '6 seconds' else interval '1 minute' end);
   select count(*) into k from public.bamo_seats where room = r.id; if k < 2 then raise exception 'need_two'; end if;
   if r.open and k < 4 and r.joined_at > now() - interval '3 seconds' then return r.gen; end if;
-  if not r.open and p_tbl is not null then if p_tbl not in ('warm', 'spark', 'flame', 'blaze', 'inferno') then raise exception 'bad_input'; end if; r.tbl := p_tbl; end if;
+  if not r.open and p_tbl is not null then if p_tbl not in ('warm', 'spark', 'flame', 'blaze', 'inferno', 'titan') then raise exception 'bad_input'; end if; r.tbl := p_tbl; end if; if not r.open and p_pairs is not null then r.pairs := p_pairs; end if;
+  -- за приглашённым столом первые двое садятся в одну пару: места 0 и 2
+  if r.pairs and not r.open then
+    select array_agg(x order by x.seat) into q from public.bamo_seats x where x.room = r.id; delete from public.bamo_seats where room = r.id;
+    for i in 1..k loop q[i].seat := (array[0, 2, 1, 3])[i]; insert into public.bamo_seats select (q[i]).*; end loop;
+  end if;
   delete from public.bamo_moves where room = r.id;
-  update public.bamo_rooms set gen = gen + 1, playing = true, moved_at = now(), tbl = r.tbl, seed = floor(random() * 4294967296)::bigint, floor = (select min(wallet) from public.bamo_seats where room = r.id) where id = r.id;
+  update public.bamo_rooms set gen = gen + 1, playing = true, moved_at = now(), started_at = now(), tbl = r.tbl, pairs = r.pairs, seed = floor(random() * 4294967296)::bigint, floor = (select min(wallet) from public.bamo_seats where room = r.id) where id = r.id;
   return r.gen + 1;
 end $$;
 
@@ -128,8 +135,8 @@ begin
   select * into r from public.bamo_rooms where id = p_room; if not found then return null; end if;
   update public.bamo_seats set seen_at = now(), wallet = case when r.playing or p_wallet is null or p_wallet < 0 or p_wallet > 1000000000000 then wallet else p_wallet end where room = p_room and player = uid returning seat into s;
   if not found then return null; end if;
-  return json_build_object('gen', r.gen, 'playing', r.playing, 'seed', r.seed, 'tbl', r.tbl, 'floor', r.floor, 'open', r.open, 'me', s, 'host', (select seat from public.bamo_seats where room = r.id and player = r.host),
-    'seats', (select json_agg(json_build_object('seat', x.seat, 'name', x.name, 'hero', x.hero, 'wallet', x.wallet, 'left', x.left_at is not null, 'gone', x.left_at is not null or x.seen_at < now() - interval '15 seconds') order by x.seat) from public.bamo_seats x where x.room = r.id),
+  return json_build_object('gen', r.gen, 'playing', r.playing, 'seed', r.seed, 'tbl', r.tbl, 'floor', r.floor, 'open', r.open, 'pairs', r.pairs, 't', case when r.playing then round(extract(epoch from now() - r.started_at)::numeric, 1) else 0 end, 'me', s, 'host', (select seat from public.bamo_seats where room = r.id and player = r.host),
+    'seats', (select json_agg(json_build_object('seat', x.seat, 'name', x.name, 'hero', x.hero, 'wallet', x.wallet, 'left', x.left_at is not null, 'gone', x.left_at is not null or x.seen_at < now() - interval '15 seconds', 'r', x.react, 'rn', x.react_n) order by x.seat) from public.bamo_seats x where x.room = r.id),
     'moves', (select coalesce(json_agg(json_build_object('n', m.n, 's', m.seat, 'm', m.move) order by m.n), '[]') from public.bamo_moves m where m.room = r.id and m.gen = r.gen and m.n >= case when p_gen = r.gen then greatest(coalesce(p_from, 0), 0) else 0 end));
 end $$;
 
@@ -139,10 +146,11 @@ declare uid uuid := auth.uid(); r public.bamo_rooms; mine int; x public.bamo_sea
 begin
   if uid is null then raise exception 'not_signed_in'; end if;
   select seat into mine from public.bamo_seats where room = p_room and player = uid and left_at is null; if not found then raise exception 'not_here'; end if;
-  if p_move is null or jsonb_typeof(p_move) <> 'object' or octet_length(p_move::text) > 200 or a not in ('drop', 'draw', 'keep', 'shout', 'snitch', 'auto', 'time') or p_n is null or p_n not between 0 and 1999 or p_seat is null then raise exception 'bad_input'; end if;
+  if p_move is null or jsonb_typeof(p_move) <> 'object' or octet_length(p_move::text) > 200 or a not in ('drop', 'draw', 'keep', 'shout', 'snitch', 'auto', 'time', 'stop') or p_n is null or p_n not between 0 and 1999 or p_seat is null then raise exception 'bad_input'; end if;
   select * into r from public.bamo_rooms where id = p_room for update;
   if not r.playing or r.gen is distinct from p_gen then return false; end if;
   if p_n <> (select count(*) from public.bamo_moves where room = r.id and gen = r.gen) then return false; end if;
+  if a = 'stop' and r.started_at > now() - interval '180 seconds' then return false; end if;  -- партия идёт три минуты
   if a = 'time' and r.moved_at > now() - interval '2 seconds' then return false; end if;
   if p_seat <> mine then
     if p_move <> '{"a":"auto"}'::jsonb then raise exception 'not_yours'; end if;
@@ -151,6 +159,13 @@ begin
     if r.moved_at > now() - wait then return false; end if;
   end if;
   insert into public.bamo_moves (room, gen, n, seat, move) values (r.id, r.gen, p_n, p_seat, p_move); update public.bamo_rooms set moved_at = now() where id = r.id; return true;
+end $$;
+
+-- реакция за столом: не чаще раза в секунду, видна всем сидящим
+create or replace function public.bamo_react(p_room text, p_r text) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'not_signed_in'; end if; if p_r is null or p_r !~ '^[a-z]{2,12}$' then raise exception 'bad_input'; end if;
+  update public.bamo_seats set react = p_r, react_n = react_n + 1, react_at = now() where room = p_room and player = auth.uid() and left_at is null and (react_at is null or react_at < now() - interval '1 second');
 end $$;
 
 create or replace function public.bamo_done(p_room text, p_gen int) returns void language plpgsql security definer set search_path = '' as $$
@@ -227,7 +242,7 @@ begin
     'packs', not coalesce((select val ? c or val ? '*' from public.bamo_conf where key = 'packs_off'), false));
 end $$;
 
-revoke all on function public._bamo_name(text, uuid), public._bamo_in(text, bigint), public._bamo_make(uuid, boolean, text, text, text, bigint), public._bamo_wk(), public._bamo_close(uuid), public._bamo_board(uuid, json), public.bamo_create(text, text, bigint, text), public.bamo_join(text, text, text, bigint),
-  public.bamo_find(text, text, bigint, text), public.bamo_start(text, text), public.bamo_sync(text, int, int, bigint), public.bamo_move(text, int, int, int, jsonb), public.bamo_done(text, int), public.bamo_leave(text), public.bamo_report(text, int), public.bamo_score(text, text, int), public.bamo_setup(text) from public, anon, authenticated;
-grant execute on function public.bamo_create(text, text, bigint, text), public.bamo_join(text, text, text, bigint), public.bamo_find(text, text, bigint, text), public.bamo_start(text, text), public.bamo_sync(text, int, int, bigint), public.bamo_move(text, int, int, int, jsonb),
-  public.bamo_done(text, int), public.bamo_leave(text), public.bamo_report(text, int), public.bamo_score(text, text, int), public.bamo_setup(text) to authenticated;
+revoke all on function public._bamo_name(text, uuid), public._bamo_in(text, bigint), public._bamo_make(uuid, boolean, text, boolean, text, text, bigint), public._bamo_wk(), public._bamo_close(uuid), public._bamo_board(uuid, json), public.bamo_create(text, text, bigint, text, boolean), public.bamo_join(text, text, text, bigint),
+  public.bamo_find(text, text, bigint, text, boolean), public.bamo_start(text, text, boolean), public.bamo_sync(text, int, int, bigint), public.bamo_move(text, int, int, int, jsonb), public.bamo_react(text, text), public.bamo_done(text, int), public.bamo_leave(text), public.bamo_report(text, int), public.bamo_score(text, text, int), public.bamo_setup(text) from public, anon, authenticated;
+grant execute on function public.bamo_create(text, text, bigint, text, boolean), public.bamo_join(text, text, text, bigint), public.bamo_find(text, text, bigint, text, boolean), public.bamo_start(text, text, boolean), public.bamo_sync(text, int, int, bigint), public.bamo_move(text, int, int, int, jsonb),
+  public.bamo_react(text, text), public.bamo_done(text, int), public.bamo_leave(text), public.bamo_report(text, int), public.bamo_score(text, text, int), public.bamo_setup(text) to authenticated;

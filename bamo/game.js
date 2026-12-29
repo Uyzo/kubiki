@@ -4,9 +4,9 @@
   'use strict';
   const E = root.HOT, A = root.ART, S = root.SND, T = (k, v) => root.T(k, v), $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), num = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
-  let g = null, o = null, run = 0, ME = 0, fast = 1, el = {}, cards = new Map(), slots = [], sel = [], want = null, wild = null, W = 0, H = 0, cw = 0, ch = 0, z = 10, mood = [], net = null, st = null, shown = 1, uid = 0;
+  let g = null, o = null, run = 0, ME = 0, fast = 1, el = {}, cards = new Map(), slots = [], sel = [], want = null, wild = null, W = 0, H = 0, cw = 0, ch = 0, z = 10, mood = [], net = null, st = null, shown = 1, uid = 0, clock = 0, left = 0, timeUp = false;
   const sleep = ms => new Promise(r => setTimeout(r, ms / fast)), POS = [null, [.133, .325], [.5, .105], [.867, .325]];
-  const rel = i => (i - ME + 4) % 4, nm = i => i === ME ? T('You') : esc(o.players[i].name), pot = () => o.table.stake ? 3 * o.table.stake * shown : 3 * o.table.free * shown;
+  const rel = i => (i - ME + 4) % 4, nm = i => i === ME ? T('You') : esc(o.players[i].name), prize = () => root.META.pay(o.table, 1, shown), pal = () => E.mate(g, ME), mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
   // ---- карты на столе
   function node(face) {
@@ -23,13 +23,13 @@
   }
   function seatXY(i) { const p = POS[rel(i)]; return p ? [W * p[0], H * p[1]] : [W * .12, H - el.pad - ch * 1.42] }
   const order = h => h.slice().sort((a, b) => { const x = E.DECK[a], y = E.DECK[b]; return (x.s < 0) - (y.s < 0) || x.s - y.s || (x.k !== 'n') - (y.k !== 'n') || x.n - y.n || (x.k < y.k ? -1 : 1) || a - b });
-  function layout() {
+  function layout(open) {
     if (!g || !el.felt) return; const me = g.players[ME], hand = order(me.hand), L = want ? E.legal(g).play : [], my = !!want; el.felt.classList.toggle('two-row', hand.length > 9);
     hand.forEach((id, k) => {
       const d = cards.get(id); if (!d) return; const [x, y, a] = handXY(k, hand.length), s = sel.includes(id), can = my && L.includes(id), mate = my && !can && sel.length && E.mates(g, sel[0]).includes(id);
       put(d, x, y - (s ? ch * .3 : can ? ch * .1 : 0), a, 1, 200 + k, true); d.className = `c up mine ${s ? 'sel' : ''} ${can || mate ? 'can' : my ? 'dim' : ''}`; d.setAttribute('aria-label', label(id));
     });
-    slots.forEach((L, i) => { if (i === ME) return; const [x, y] = seatXY(i), n = L.length, side = rel(i), m = Math.min(n, side === 2 ? 9 : 6), k = side === 2 ? .42 : .38, full = cw * (side === 2 ? 1.5 : .72); L.forEach((d, q) => { const j = Math.max(0, q - (n - m)), t = m > 1 ? j / (m - 1) - .5 : 0, sp = Math.min(cw * .24, full / m); put(d, x + (j - (m - 1) / 2) * sp, y + 60 + Math.abs(t) * 7, t * 34, k, 20 + q, false) }) });
+    slots.forEach((L, i) => { if (i === ME) return; const [x, y] = seatXY(i), n = L.length, side = rel(i), m = Math.min(n, side === 2 ? 9 : 6), k = side === 2 ? .42 : .38, full = cw * (side === 2 ? 1.5 : .72); L.forEach((d, q) => { const j = Math.max(0, q - (n - m)), t = m > 1 ? j / (m - 1) - .5 : 0, sp = Math.min(cw * .24, full / m); put(d, x + (j - (m - 1) / 2) * sp, y + 60 + Math.abs(t) * 7, t * 34, k, 20 + q, !!open) }) });
   }
   const label = id => { const c = E.DECK[id], n = { ice: 'Freeze', turn: 'Reverse', p2: '+2', mix: 'Pick a suit', p3: '+3', heat: 'Heat ×2' }[c.k]; return (c.s >= 0 ? T(A.NAME[c.s]) + ' ' : '') + (n ? T(n) : c.n) };
   function size() {
@@ -57,25 +57,25 @@
   // ---- каркас
   function build() {
     $('game').innerHTML = `<div class="felt f-${o.felt}" id="felt"><div class="glow"></div><canvas class="fire"></canvas>
-<div class="bar"><button class="rb" id="quit" aria-label="${T('Leave the match')}">${A.I.x}</button><span class="pill tb">${A.I.flame}<b>${T(o.table.name)}</b><small>${o.table.stake ? T('stake {n}', { n: num(o.table.stake) }) : T('free')}</small></span><button class="rb" id="help" aria-label="${T('Rules')}">${A.I.help}</button></div>
+<div class="bar"><button class="rb" id="quit" aria-label="${T('Leave the match')}">${A.I.x}</button><span class="tm" id="tm">${A.I.clock}<b>${mmss(E.TIME)}</b></span><span class="sp"></span><button class="rb" id="help" aria-label="${T('Rules')}">${A.I.help}</button></div>
 <div class="ring" id="ring"><svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 62A82 82 0 0 1 138 28M172 138A82 82 0 0 1 62 172"/><path d="M124 18l16 10-11 15M76 182l-16-10 11-15"/></g></svg></div>
 <div class="spot" id="spot"><i></i></div><button class="deck" id="deck" aria-label="${T('Take a card')}">${A.back(o.back)}</button>
-<div class="mid" id="mid"><div class="heat" id="heat">${A.I.flame}<b id="hx">×1</b><span><small>${T('Bank')}</small><em id="bank"></em></span></div></div>
+<div class="mid" id="mid"><div class="heat" id="heat"><i id="hf" hidden>${A.I.flame}</i><b id="hx"></b><span><small>${T(o.pairs ? 'Your pair wins' : '1st place')}</small><em><u id="bank"></u>${A.I.coin}</em></span></div></div>
 <div class="low" id="low"><div class="now" id="now"></div><div class="msg" id="msg" role="status"></div></div>
 <div class="cards" id="cards"></div>
-${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><span class="av" style="background:${A.heroBg(p.hero)}"></span><b class="cnt"></b><em class="nick">${esc(p.name)}</em></button>`).join('')}
-<div class="mine-bar" id="mb"><span class="av" id="av" style="background:${A.heroBg(o.players[ME].hero)}"></span><span class="pill">${A.I.coin}<b id="wal"></b></span><span class="sp"></span><span id="acts"></span></div><div class="fx" id="fx"></div></div>`;
-    el = { felt: $('felt'), cards: $('cards'), deck: $('deck'), spot: $('spot'), mid: $('mid'), low: $('low'), ring: $('ring'), msg: $('msg'), acts: $('acts'), heat: $('heat'), fx: $('fx'), seat: [], pad: 10 };
+${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><span class="av" style="background:${A.heroBg(p.hero)}"></span><b class="cnt"></b><em class="nick">${esc(p.name)}</em>${o.pairs && rel(i) === 2 ? `<u class="pal">${T('Partner')}</u>` : ''}</button>`).join('')}
+<div class="mine-bar" id="mb"><span class="av" id="av" style="background:${A.heroBg(o.players[ME].hero)}"></span><span class="pill pts" id="pt"><small>${T('Points')}</small><b></b></span><button class="rb rxb" id="rx" aria-label="${T('Reactions')}">${A.I.smile}</button><span class="sp"></span><span id="acts"></span></div><div class="fx" id="fx"></div></div>`;
+    el = { felt: $('felt'), cards: $('cards'), deck: $('deck'), spot: $('spot'), mid: $('mid'), low: $('low'), ring: $('ring'), msg: $('msg'), acts: $('acts'), heat: $('heat'), fx: $('fx'), tm: $('tm'), pt: $('pt').lastElementChild, seat: [], pad: 10 }; el.felt.classList.toggle('pairs', !!o.pairs);
     $('game').querySelectorAll('.seat').forEach(s => { el.seat[+s.dataset.s] = s; s.onclick = () => o.onSeat(o.players[+s.dataset.s]) });
     fire.mount($('game').querySelector('canvas')); $('quit').onclick = () => o.onQuit(stop); $('help').onclick = () => root.APP.rules(); el.deck.onclick = () => take();
-    el.cards.onclick = e => { const c = e.target.closest('.mine'); if (c) tap(+c.dataset.id) }; $('wal').textContent = num(o.wallet); if (!o.table.stake) $('wal').parentNode.hidden = false;
+    el.cards.onclick = e => { const c = e.target.closest('.mine'); if (c) tap(+c.dataset.id) }; $('rx').onclick = panel;
   }
   function faces() { o.players.forEach((p, i) => { const a = i === ME ? $('av') : el.seat[i].querySelector('.av'), m = mood[i] || 'idle'; if (a.dataset.m !== m) { a.dataset.m = m; a.innerHTML = A.hero(p.hero, m) } }) }
-  function counts() { g.players.forEach((p, i) => { if (i === ME) return; const c = el.seat[i].querySelector('.cnt'), n = String(slots[i].length); if (c.textContent !== n) { c.textContent = n; c.classList.toggle('hot', slots[i].length <= 2) } }) }
+  function counts() { el.pt.textContent = E.points(g.players[ME]); g.players.forEach((p, i) => { if (i === ME) return; const c = el.seat[i].querySelector('.cnt'), n = String(slots[i].length); if (c.textContent !== n) { c.textContent = n; c.classList.toggle('hot', slots[i].length <= 2) } }) }
   function who(i) { el.seat.forEach((s, k) => s && s.classList.toggle('on', k === i)); $('mb').classList.toggle('on', i === ME) }
   function say(t) { el.msg.textContent = t || '' }
   function suitNow() { const c = A.COL[g.suit]; $('now').innerHTML = A.suit(g.suit) + `<span>${T(A.NAME[g.suit])}</span>`; $('now').style.setProperty('--s', c[0]); el.spot.style.setProperty('--s', c[0]); $('now').classList.toggle('bump', true); setTimeout(() => $('now') && $('now').classList.remove('bump'), 260) }
-  function heatNow() { $('hx').textContent = '×' + shown; $('bank').textContent = num(pot()); const l = Math.min(1, Math.log2(shown) / 5); el.felt.style.setProperty('--h', l.toFixed(2)); fire.set(l * 6) }
+  function heatNow() { $('hx').textContent = '×' + o.table.mult * shown; $('bank').textContent = '+' + num(prize()); $('hf').hidden = shown < 2; const l = Math.min(1, Math.log2(shown) / 3.4); el.felt.style.setProperty('--h', l.toFixed(2)); fire.set(l * 6) }
   function mark(i, html, cls) { const [x, y] = seatXY(i), d = document.createElement('div'); d.className = 'mk ' + (cls || ''); d.style.left = (i === ME ? W / 2 : Math.max(80, Math.min(W - 80, x))) + 'px'; d.style.top = y + (i === ME ? -14 : 0) + 'px'; d.innerHTML = html; el.fx.append(d); setTimeout(() => d.remove(), 1250 / Math.min(fast, 3)) }
   function big(t, cls) { const d = document.createElement('div'); d.className = 'big1 ' + (cls || ''); d.innerHTML = t; el.fx.append(d); setTimeout(() => d.remove(), 1150 / Math.min(fast, 3)) }
 
@@ -92,7 +92,7 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
         sel = []; layout(); counts(); if (e.ids.length > 1) mark(e.who, `<b>${T('Combo')} ×${e.ids.length}</b>`, 'cb'); mood = mood.map((m, i) => i === e.who ? (e.left <= 2 ? 'sly' : 'idle') : m); await sleep(230); if (id !== run) return; suitNow(); trim();
         const c = E.DECK[e.ids[0]]; if (E.PLUS[c.k]) { S.play('plus'); say(T('+{n} for the next player', { n: g.pend || E.PLUS[c.k] })) } else say('');
       } else if (e.t === 'heat') {
-        if (e.up) { shown = e.x; S.play('heat', e.x); S.buzz([30, 30, 60]); heatNow(); fire.burst(26); el.felt.classList.remove('flash'); void el.felt.offsetWidth; el.felt.classList.add('flash'); big(`<small>${T({ card: 'Heat!', combo: 'Hot combo!', chain: 'Overheat!' }[e.why])}</small>×${e.x}`, 'ht'); await sleep(900) }
+        if (e.up) { shown = e.x; S.play('heat', e.x); S.buzz([30, 30, 60]); heatNow(); fire.burst(26); el.felt.classList.remove('flash'); void el.felt.offsetWidth; el.felt.classList.add('flash'); big(`<small>${T({ card: 'Heat!', combo: 'Hot combo!', chain: 'Overheat!' }[e.why])}</small>×${e.x * o.table.mult}`, 'ht'); await sleep(900) }
         else { say(T('Maximum heat for this table')); await sleep(350) }
       } else if (e.t === 'dir') { S.play('turn'); el.ring.classList.toggle('rev', e.dir < 0); el.ring.classList.add('bump'); setTimeout(() => el.ring && el.ring.classList.remove('bump'), 400); await sleep(260) }
       else if (e.t === 'ice') { S.play('ice'); mood[e.who] = 'sad'; faces(); mark(e.who, `<svg viewBox="0 0 100 100" color="#bff3ff"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M50 10v80M38 18l12 11 12-11M38 82l12-11 12 11" transform="rotate(${a} 50 50)"/>`).join('')}</g></svg>`, 'ic1'); say(T('{p}: turn skipped', { p: nm(e.who) })); await sleep(620) }
@@ -103,8 +103,12 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
       } else if (e.t === 'turn') { who(e.who); if (mood[e.who] === 'sad' || mood[e.who] === 'wow') mood[e.who] = 'idle' }
       else if (e.t === 'shout') { S.play('last'); mark(e.who, `<b>${T('BAMO!')}</b>`, 'ls'); lastBtns(); await sleep(300) }
       else if (e.t === 'caught') { S.play('caught'); S.buzz(60); lastBtns(); mark(e.who, `<b>${T('Caught!')}</b>`, 'hit'); say(e.who === ME ? T('You forgot to say BAMO! +2 cards') : T('{p} forgot to say BAMO! +2 cards', { p: nm(e.who) })); await sleep(500) }
-      else if (e.t === 'over') { say(''); who(-1); mood = mood.map((_, i) => i === e.winner ? 'happy' : 'sad'); faces(); await sleep(500) }
-      faces();
+      else if (e.t === 'over') {
+        say(''); who(-1); clearInterval(clock); mood = mood.map((_, i) => e.share[i] > 0 ? 'happy' : 'sad'); faces(); el.felt.classList.add('fin');
+        if (e.time) { S.play('bell'); big(T('Time!'), 'tu'); await sleep(900); if (id !== run) return }
+        g.players.forEach((p, i) => { if (i !== ME) slots[i].forEach((d, k) => { setFace(d, p.hand[k]); d.classList.add('up') }) }); layout(true); g.players.forEach((p, i) => mark(i, `<b>${T('{n} points', { n: e.pts[i] })}</b>`, 'pp')); S.play('deal'); await sleep(e.time ? 1500 : 1000);
+      }
+      faces(); chat(e);
     }
   }
   function deal1(i, cid) {
@@ -125,6 +129,27 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
     }
     el.acts.innerHTML = h; el.acts.onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'drop') fling(); else if (b.dataset.a === 'keep') give({ a: 'keep' }); else take() };
     el.deck.classList.toggle('call', !!want && !E.legal(g).play.length && !E.legal(g).pass);
+  }
+  // время вышло: против компьютера партию закрывает телефон, за живым столом — запись на сервере, одна на всех
+  function tick(id) {
+    if (id !== run || !g || g.over) return clearInterval(clock); const now = performance.now(), dt = now - tick.at; tick.at = now;
+    if (net) left = Math.max(0, net.clock()); else left = Math.max(0, left - (root.document.hidden ? 0 : Math.min(dt, 1000)));
+    const s = Math.ceil(left / 1000), t = mmss(s), b = el.tm.lastElementChild; if (b.textContent !== t) { b.textContent = t; el.tm.classList.toggle('low1', s <= 20); if (s <= 10 && s > 0) S.play('hurry') }
+    if (left > 0) return; if (net) return net.finish(ME); if (timeUp) return; timeUp = true; if (win) { const w = win; win = null; w() } if (want) give({ a: 'stop' });
+  }
+
+  // ---- реакции: игрок выбирает из своих, компьютерные игроки отвечают на то, что случилось за столом
+  let said = 0, botAt = 0, box = null;
+  function pop(i, r, h) { const d = document.createElement('div'), [x, y] = seatXY(i); d.className = 'rxn'; d.innerHTML = A.react(r, h || o.players[i].hero); d.style.left = (i === ME ? W * .17 : Math.max(46, Math.min(W - 46, x + (rel(i) === 2 ? 74 : 0)))) + 'px'; d.style.top = y + (i === ME ? -76 : rel(i) === 2 ? 4 : -66) + 'px'; el.fx.append(d); S.play('react'); setTimeout(() => d.remove(), 2300) }
+  function panel() {
+    if (box) { box.remove(); box = null; return } S.play('tap'); box = document.createElement('div'); box.className = 'rxp'; box.innerHTML = A.REACTS.filter(r => (o.reacts || ['happy', 'wow', 'sad', 'sly', 'like', 'bamo']).includes(r)).map(r => `<button data-r="${r}">${A.react(r, o.players[ME].hero)}</button>`).join('');
+    box.onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; box.remove(); box = null; react(b.dataset.r) }; el.felt.append(box);
+  }
+  function react(r) { const t = performance.now(); if (t - said < 1500) return; said = t; pop(ME, r); if (net) net.react(r); const b = g && !g.over ? g.players.filter(p => p.bot) : []; if (b.length && Math.random() < .45) { const w = b[Math.floor(Math.random() * b.length)].i, id = run; setTimeout(() => { if (id === run && el.felt) botSay(w, { sad: ['happy', 'sly', 'like'], happy: ['happy', 'sly', 'angry'], wow: ['wow', 'like'], sly: ['wow', 'sly'], like: ['like', 'happy', 'heart'] }[r] || ['happy', 'wow', 'like', 'sly'], 1) }, 900 + Math.random() * 1400) } }
+  function botSay(i, list, sure) { const t = performance.now(); if (!sure && t - botAt < 5000) return; botAt = t; pop(i, list[Math.floor(Math.random() * list.length)]) }
+  function chat(e) { // кто из компьютерных игроков и чем ответит на событие
+    if (fast > 1 || !g) return; const say1 = (i, list, p) => { if (o.players[i] && o.players[i].bot && Math.random() < p) { const id = run; setTimeout(() => { if (id === run && el.felt) botSay(i, list) }, 250 + Math.random() * 500) } }, prev = i => E.next(g, i, -1);
+    if (e.t === 'draw' && e.why === 'plus') { say1(e.who, ['sad', 'angry', 'wow'], e.ids.length > 2 ? .6 : .3); if (!(o.players[e.who] || {}).bot) say1(prev(e.who), ['happy', 'sly'], .35) } else if (e.t === 'caught') { say1(e.who, ['wow', 'sad'], .5); say1(e.by, ['happy', 'sly'], .5) } else if (e.t === 'ice') say1(e.who, ['sad', 'angry', 'snow'], .3) ; else if (e.t === 'heat' && e.up) g.players.forEach(p => say1(p.i, ['wow', 'fire', 'happy'], .2)); else if (e.t === 'shout') say1(e.who, ['bamo', 'sly', 'happy'], .45); else if (e.t === 'over') e.order.forEach((i, k) => say1(i, e.share[i] > 0 ? ['happy', 'like', 'sly'] : ['sad', 'angry', 'like'], k ? .25 : .8));
   }
   function give(m) { if (!want) return; const w = want; want = null; sel = []; w(m); acts(); layout() }
   function take() { if (want && E.legal(g).draw) give({ a: 'draw' }) }
@@ -161,14 +186,15 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
   }
   async function lastWindow(i, id) {
     const p = g.players[i]; if (g.over || !p.open) return; const mine = i === ME;
+    if (!mine && i === pal() && live(i) === false && !net) { if (E.says(p, Math.random)) { await sleep(300); await show(E.act(g, { a: 'shout', who: i }), id) } return } // напарника не ловим
     if (net) { // за живым столом окно закрывает только запись на сервере, поэтому у всех оно кончается одинаково
       if (!live(i) && E.says(p, g.br)) { await sleep(300); return show(E.act(g, { a: 'shout', who: i }), id) }
-      const N = net, b = lastBtn(i, () => { b.disabled = true; N.send(ME, mine ? { a: 'shout' } : { a: 'snitch', on: i }) });
-      const x = await N.next(q => (q.m.a === 'shout' && q.s === i) || (q.m.a === 'snitch' && q.s !== i && q.m.on === i) || q.m.a === 'time', dt => { if (dt > 2600 + ME * 300) N.send(ME, { a: 'time' }, 1) }); b.remove(); if (id !== run) return;
-      if (x.m.a === 'shout') return show(E.act(g, { a: 'shout', who: i }), id); if (x.m.a === 'snitch') return show(E.act(g, { a: 'snitch', who: x.s, on: i }), id);
-      const spy = g.players.find(q => !live(q.i) && q.i !== i && E.sees(q, g.br)); if (spy) return show(E.act(g, { a: 'snitch', who: spy.i, on: i }), id); return;
+      const N = net, b = !mine && i === pal() ? document.createElement('i') : lastBtn(i, () => { b.disabled = true; N.send(ME, mine ? { a: 'shout' } : { a: 'snitch', on: i }) });
+      const x = await N.next(q => (q.m.a === 'shout' && q.s === i) || (q.m.a === 'snitch' && q.s !== i && q.m.on === i) || q.m.a === 'time' || q.m.a === 'stop', dt => { if (dt > 2600 + ME * 300) N.send(ME, { a: 'time' }, 1) }); b.remove(); if (id !== run) return;
+      if (x.m.a === 'stop') return show(E.act(g, { a: 'stop' }), id); if (x.m.a === 'shout') return show(E.act(g, { a: 'shout', who: i }), id); if (x.m.a === 'snitch') return show(E.act(g, { a: 'snitch', who: x.s, on: i }), id);
+      const spy = g.players.find(q => !live(q.i) && q.i !== i && q.i !== E.mate(g, i) && E.sees(q, g.br)); if (spy) return show(E.act(g, { a: 'snitch', who: spy.i, on: i }), id); return;
     }
-    const says = !mine && E.says(p, Math.random), spy = g.players.find(q => q.bot && q.i !== i && E.sees(q, Math.random)); if (says) { await sleep(250 + Math.random() * 350); if (id === run) await show(E.act(g, { a: 'shout', who: i }), id); return }
+    const says = !mine && E.says(p, Math.random), spy = g.players.find(q => q.bot && q.i !== i && q.i !== E.mate(g, i) && E.sees(q, Math.random)); if (says) { await sleep(250 + Math.random() * 350); if (id === run) await show(E.act(g, { a: 'shout', who: i }), id); return }
     let hit = false; const b = lastBtn(i, () => { hit = true; if (win) { const w = win; win = null; w() } });
     await new Promise(r => { win = r; setTimeout(() => { if (win === r) { win = null; r() } }, (mine ? 2400 : 1700) / fast) }); b.remove(); if (id !== run) return;
     if (hit) return show(E.act(g, mine ? { a: 'shout', who: ME } : { a: 'snitch', who: ME, on: i }), id); if (spy) return show(E.act(g, { a: 'snitch', who: spy.i, on: i }), id);
@@ -176,25 +202,26 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
 
   async function start(opt) {
     o = opt; ME = o.me || 0; net = o.net || null; st = root.LIVE ? root.LIVE.tally() : {}; const id = ++run; fast = 1; sel = []; want = null; wild = null; win = null; shown = 1; z = 10; cards = new Map(); $('layer').innerHTML = '';
-    g = E.create({ seed: o.seed, cap: o.cap, players: o.players }); mood = o.players.map(() => 'idle'); slots = o.players.map(() => []); $('home').hidden = true; $('game').hidden = false; build(); size(); faces(); heatNow(); who(-1); $('now').style.visibility = 'hidden';
+    g = E.create({ seed: o.seed, cap: o.cap, players: o.players, pairs: !!o.pairs }); clearInterval(clock); left = (root.HOT_TIME || E.TIME) * 1000; timeUp = false; box = null; S.music('match'); mood = o.players.map(() => 'idle'); slots = o.players.map(() => []); $('home').hidden = true; $('game').hidden = false; build(); size(); faces(); heatNow(); who(-1); $('now').style.visibility = 'hidden';
     const hands = g.players.map(p => p.hand.slice()); g.players.forEach(p => p.hand = []); // раздача по одной
     for (let k = 0; k < E.HAND; k++) for (let j = 0; j < 4; j++) { const i = (ME + j) % 4; if (hands[i][k] == null) continue; g.players[i].hand.push(hands[i][k]); deal1(i, hands[i][k]); layout(); counts(); if (j % 2) S.play('deal'); await sleep(38); if (id !== run) return }
     const first = g.pile[0], d = node(first), [x, y] = deckXY(), [px] = pileXY(); jump(d, () => put(d, x, y, 0, 1, 15, false)); d.className = 'c pl'; d.dataset.r = 4; put(d, px, y, 4, 1, ++z, true); S.play('drop'); await sleep(420); if (id !== run) return;
-    $('now').style.visibility = ''; suitNow(); who(g.turn); let taught = o.teach ? 0 : 9;
+    $('now').style.visibility = ''; suitNow(); who(g.turn); tick.at = performance.now(); clock = setInterval(() => tick(id), 250); if (net) net.onReact = (s, r, h) => { if (id === run && el.felt) pop(s, r, h) }; let taught = o.teach ? 0 : 9;
     while (!g.over && id === run) {
+      if (timeUp && !net) { await show(E.act(g, { a: 'stop' }), id); break }
       const a = g.turn; let m; if (net) fast = net.behind() > 1 ? 14 : 1;
       if (a === ME) {
         S.play('mine'); const p = new Promise(r => want = r), L = E.legal(g); acts(); layout();
         say(L.pass ? T('Play it or keep it') : g.pend ? T('Answer with + or take {n}', { n: g.pend }) : !L.play.length ? T('No match: take a card') : T('Your turn'));
-        if (taught < 3) tip([T('Match the suit or the number. Glowing cards fit.'), T('Same numbers can drop together. Three or more turn up the heat!'), T('Heat ×2 doubles the bank. Play it when you are ahead.')][taught++]);
-        if (net) { const N = net, w = N.turn(a), clock = setInterval(() => { const l = Math.ceil(N.left()); if (want && l <= 9) say(T('Your turn') + ' · ' + Math.max(0, l)) }, 500); p.then(q => N.send(ME, q)); m = (await w).m; clearInterval(clock); want = null; if (wild) { wild.remove(); wild = null } } else m = await p; if (id !== run) return; tip(''); acts();
+        if (taught < 3) tip([T('Match the suit or the number. Glowing cards fit.'), T('Same numbers can drop together. Three or more turn up the heat!'), T('Heat ×2 doubles wins and losses. Play it when you are ahead.')][taught++]);
+        if (net) { const N = net, w = N.turn(a), tock = setInterval(() => { const l = Math.ceil(N.left()); if (want && l <= 9) say(T('Your turn') + ' · ' + Math.max(0, l)) }, 500); p.then(q => N.send(ME, q)); m = (await w).m; clearInterval(tock); want = null; if (wild) { wild.remove(); wild = null } } else m = await p; if (id !== run) return; tip(''); acts();
       } else if (net && live(a)) { who(a); m = (await net.turn(a)).m; if (id !== run) return } else { who(a); await sleep(g.drawn >= 0 ? 380 : 620 + Math.random() * 640); if (id !== run) return; m = E.think(E.view(g, a), g.br) }
-      if (m.a === 'auto') m = E.think(E.view(g, a), g.br); const ev = E.act(g, m); if (!ev) continue; if (a === ME && root.LIVE) root.LIVE.note(st, ev, E.DECK); await show(ev, id); if (id !== run) return; layout(); await lastWindow(a, id); if (id !== run) return;
+      if (m.a === 'auto') m = E.think(E.view(g, a), g.br); if (m.a === 'stop' && wild) { wild.remove(); wild = null } const ev = E.act(g, m); if (!ev) continue; if (a === ME && root.LIVE) root.LIVE.note(st, ev, E.DECK); await show(ev, id); if (id !== run) return; layout(); await lastWindow(a, id); if (id !== run) return;
     }
-    if (id !== run) return; await sleep(500); if (id === run) o.onEnd(g.result, g, st);
+    if (id !== run) return; await sleep(600); if (id === run) o.onEnd(g.result, g, st);
   }
   function tip(t) { const q = el.felt.querySelector('.tip'); if (q) q.remove(); if (!t) return; const d = document.createElement('div'); d.className = 'tip'; d.textContent = t; el.felt.append(d) }
-  function stop() { run++; if (net) net.close(); net = null; want = null; win = null; wild = null; fire.set(0); $('layer').innerHTML = ''; $('game').hidden = true; $('game').innerHTML = ''; el = {}; $('home').hidden = false }
+  function stop() { run++; clearInterval(clock); S.music('menu'); if (net) net.close(); net = null; want = null; win = null; wild = null; fire.set(0); $('layer').innerHTML = ''; $('game').hidden = true; $('game').innerHTML = ''; el = {}; $('home').hidden = false }
   addEventListener('resize', () => { if (!$('game').hidden) size() });
-  root.GAME = { start, stop, esc, num, tap, give, take, get g() { return g }, get want() { return want }, get sel() { return sel }, speed(x) { fast = x } };
+  root.GAME = { start, stop, esc, num, tap, give, take, get g() { return g }, get want() { return want }, get sel() { return sel }, react, get left() { return left }, set left(x) { left = x }, speed(x) { fast = x } };
 })(window);
