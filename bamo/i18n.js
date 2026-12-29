@@ -37,7 +37,10 @@
   }
   let chosen = false; try { chosen = !!root.localStorage.getItem(KEY) } catch (_) {}
   const keep = () => { try { root.localStorage.setItem(KEY, lang) } catch (_) {} };
-  root.I18N = { LANGS, fresh: !chosen, keep, READY, get lang() { return lang }, T, set, mark, norm, has, dicts, add(c, d) { dicts[c] = d } };
+  // число и месяц словом; если телефон не знает языка, ставим цифрами
+  const UZ = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+  function day(t) { const x = new Date(t); if (lang === 'uz') return x.getDate() + '-' + UZ[x.getMonth()]; let s = ''; try { s = x.toLocaleDateString(lang === 'ar' || lang === 'fa' ? lang + '-u-nu-latn-ca-gregory' : lang, { day: 'numeric', month: 'long' }) } catch (_) {} return !s || /M\d\d/.test(s) ? x.getDate() + '.' + String(x.getMonth() + 1).padStart(2, '0') : s }
+  root.I18N = { day, LANGS, fresh: !chosen, keep, READY, get lang() { return lang }, T, set, mark, norm, has, dicts, add(c, d) { dicts[c] = d } };
   root.T = T; mark();
   if (lang !== 'en' && root.document && root.document.readyState === 'loading' && !root.HOT_INLINE) root.document.write('<script src="lang/' + lang + '.js"><\/script>');
 })(typeof window !== 'undefined' ? window : globalThis);
