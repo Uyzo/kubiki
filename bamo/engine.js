@@ -12,7 +12,7 @@
   const PLUS = { p2: 2, p3: 3 }, WILD = { mix: 1, p3: 1, heat: 1 }, COST = { n: 0, ice: 10, turn: 10, p2: 10, mix: 20, p3: 20, heat: 20 };
   const DECK = [];
   for (let s = 0; s < 4; s++) { for (let n = 1; n <= TOP; n++) for (let q = 0; q < 2; q++) DECK.push({ s, k: 'n', n }); for (const k of ['ice', 'turn', 'p2']) for (let q = 0; q < 2; q++) DECK.push({ s, k, n: 0 }) }
-  for (const [k, q] of [['mix', 4], ['p3', 3], ['heat', 4]]) for (let i = 0; i < q; i++) DECK.push({ s: -1, k, n: 0 });
+  for (const [k, q] of [['mix', 4], ['p3', 3], ['heat', 2]]) for (let i = 0; i < q; i++) DECK.push({ s: -1, k, n: 0 });
   DECK.forEach((c, i) => { c.id = i; Object.freeze(c) });
 
   function rng(seed) { // mulberry32

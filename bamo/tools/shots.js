@@ -2,7 +2,7 @@
 'use strict';
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), OUT = path.join(__dirname, '..', 'shots'), sleep = ms => new Promise(r => setTimeout(r, ms));
 fs.mkdirSync(OUT, { recursive: true }); let bad = 0;
-const SIZES = process.env.QUICK ? [['r', 393, 800]] : [['r', 393, 800], ['s', 360, 600], ['t', 412, 892]];
+const SIZES = process.env.QUICK ? [['r', 393, 800]] : [['r', 393, 800], ['s', 360, 640], ['t', 412, 892]];
 (async () => {
   const br = await chromium.launch();
   await Promise.all(SIZES.map(async ([nm, w, h]) => {

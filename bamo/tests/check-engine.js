@@ -11,7 +11,7 @@ function play(seed, lv, cap, mess, pairs, lim) {
     const p = g.players[me]; if (p.open) { if (E.says(p, g.br)) E.shout(g, me); else { const q = g.players.find(q => q.i !== me && E.sees(q, g.br)); if (q) { E.snitch(g, q.i, me); caught++ } } }
   }
   const R = g.result, P = R.pts; ok(Math.abs(R.share.reduce((a, b) => a + b, 0)) < 1e-9, 'сколько выиграли, столько проиграли'); ok(R.x >= 1 && R.x <= cap, 'предел'); ok(R.time ? g.players.every(p => p.hand.length) : !g.players[R.out].hand.length, 'кто вышел');
-  if (pairs) { ok(R.share[0] === R.share[2] && R.share[1] === R.share[3] && (!R.time || !R.share[0] || (R.share[0] > 0) === (P[0] + P[2] < P[1] + P[3] || (P[0] + P[2] === P[1] + P[3]))), 'счёт пар'); if (!R.time) ok(R.share[R.out] === 1, 'пара вышедшего победила') }
+  if (pairs) { ok(R.share[0] === R.share[2] && R.share[1] === R.share[3] && (!R.time || P[0] + P[2] === P[1] + P[3] || (R.share[0] > 0) === (P[0] + P[2] < P[1] + P[3])), 'счёт пар'); if (!R.time) ok(R.share[R.out] === 1, 'пара вышедшего победила') }
   else { ok(R.time || R.order[0] === R.out, 'первый — кто сбросил всё'); for (let i = R.time ? 1 : 2; i < 4; i++) ok(P[R.order[i - 1]] <= P[R.order[i]] && R.share[R.order[i - 1]] >= R.share[R.order[i]], 'меньше очков, выше место') }
   return { g, n, R, caught };
 }

@@ -16,13 +16,13 @@
     { id: 'inferno', name: 'Legend', stake: 100, mult: 20, need: 32000, cap: 8, ad: 5000, level: 3 },
     { id: 'titan', name: 'Titan', stake: 200, mult: 100, need: 320000, cap: 8, ad: 20000, level: 3 }
   ];
-  const FEE = .05, START = { coins: 1000, gems: 30 }, GIFT = 150, GIFT_MS = 4 * 36e5, FIRST_WIN = 200, ADS = 5;
+  const START = { coins: 1000, gems: 30 }, GIFT = 150, GIFT_MS = 4 * 36e5, FIRST_WIN = 200, ADS = 5;
   const SPINS = 6; // попыток колеса за ролик в день, сверх одной бесплатной
   const WHEEL = [{ coins: 100, p: 28 }, { coins: 300, p: 20 }, { gems: 5, p: 6 }, { coins: 200, p: 24 }, { box: 2, p: 4 }, { coins: 500, p: 12 }, { coins: 1000, p: 4 }, { coins: 3000, p: 2 }]; // box — серебряный бонус с картами
   const table = id => TABLES.find(t => t.id === id);
   const unit = t => t.stake * t.mult; // выигрыш первого места без жара
-  // деньги за место: доля движка × ставка × множитель; с выигрыша игра берёт FEE. В бесплатном режиме платит игра и никто не теряет
-  const pay = (t, share, x) => t.stake ? (share > 0 ? Math.floor(unit(t) * share * x * (1 - FEE)) : -Math.round(-unit(t) * share * x)) : share > 0 ? Math.round(t.free * share * x) : 0;
+  // деньги за место: доля движка × ставка × множитель: сколько двое выиграли, столько двое других проиграли. В бесплатном режиме платит игра и никто не теряет
+  const pay = (t, share, x) => t.stake ? Math.sign(share) * Math.round(unit(t) * Math.abs(share) * x) : share > 0 ? Math.round(t.free * share * x) : 0;
   // предел множителя для партии: худшее место не дороже половины самого тонкого кошелька среди живых игроков
   function capFor(t, wallets) { let c = t.cap; if (t.stake) { const w = Math.min(...wallets); while (c > 1 && unit(t) * c > w / 2) c /= 2 } return c }
   const can = (P, t) => P.coins >= t.need;
@@ -68,6 +68,6 @@
   const price = (kind, id) => LOOKS[kind] && LOOKS[kind][id], owns = (P, kind, id) => price(kind, id) === 0 || P.own.includes(kind + ':' + id);
   function buy(P, kind, id) { const c = price(kind, id); if (c == null || owns(P, kind, id) || P.gems < c) return false; P.gems -= c; P.own.push(kind + ':' + id); return true }
 
-  const M = { TABLES, WHEEL, SPINS, FEE, START, GIFT, GIFT_MS, FIRST_WIN, ADS, LEAGUES, CUPS, CUPS2, LOOKS, unit, pay, table, capFor, can, topTable, week, weekEnd, dayKey, fresh, daily, settle, giftLeft, gift, adsLeft, adCoins, spins, spin, roll1, price, owns, buy, seedOf };
+  const M = { TABLES, WHEEL, SPINS, START, GIFT, GIFT_MS, FIRST_WIN, ADS, LEAGUES, CUPS, CUPS2, LOOKS, unit, pay, table, capFor, can, topTable, week, weekEnd, dayKey, fresh, daily, settle, giftLeft, gift, adsLeft, adCoins, spins, spin, roll1, price, owns, buy, seedOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.META = M;
 })(typeof window !== 'undefined' ? window : globalThis);

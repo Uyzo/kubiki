@@ -43,7 +43,7 @@
   // ---- событие недели: восемь по кругу, новая неделя в понедельник, запускать руками не нужно
   const EVENTS = [
     { id: 'combo', name: 'Combo week', text: 'Drop two or more equal numbers in one move', goal: [9, 27, 55] },
-    { id: 'heat', name: 'Heat week', text: 'Turn up the heat: Heat cards, combos of three, long pluses', goal: [4, 13, 27] },
+    { id: 'heat', name: 'Heat week', text: 'Turn up the heat: Heat cards, combos of three, long pluses', goal: [3, 9, 18] },
     { id: 'win', name: 'Champion week', text: 'Win matches at any table', goal: [2, 6, 12] },
     { id: 'plus', name: 'Plus week', text: 'Send plus cards to the next player', goal: [9, 28, 55] },
     { id: 'games', name: 'Marathon week', text: 'Finish matches at any table', goal: [8, 22, 45] },
