@@ -56,11 +56,11 @@
 
   // ---- каркас
   function build() {
-    $('game').innerHTML = `<div class="felt f-${o.felt}" id="felt"><div class="glow"></div><canvas class="fire"></canvas>
+    $('game').innerHTML = `<div class="felt ${/^s_/.test(o.felt) ? 'fs' : 'f-' + o.felt}" id="felt" style="${/^s_/.test(o.felt) ? root.DECKS.felt(o.felt.slice(2)) : ''}">${/^s_/.test(o.felt) ? `<svg class="mot" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="0" stroke-linecap="round">${root.DECKS.motif(o.felt.slice(2))}</svg>` : ''}<div class="glow"></div><canvas class="fire"></canvas>
 <div class="bar"><button class="rb" id="quit" aria-label="${T('Leave the match')}">${A.I.x}</button><span class="tm" id="tm">${A.I.clock}<b>${mmss(E.TIME)}</b></span><span class="sp"></span><button class="rb" id="help" aria-label="${T('Rules')}">${A.I.help}</button></div>
 <div class="ring" id="ring"><svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 62A82 82 0 0 1 138 28M172 138A82 82 0 0 1 62 172"/><path d="M124 18l16 10-11 15M76 182l-16-10 11-15"/></g></svg></div>
 <div class="spot" id="spot"><i></i></div><button class="deck" id="deck" aria-label="${T('Take a card')}">${A.back(o.back)}</button>
-<div class="mid" id="mid"><div class="heat" id="heat"><i id="hf" hidden>${A.I.flame}</i><b id="hx"></b><span><small>${T(o.pairs ? 'Your pair wins' : '1st place')}</small><em><u id="bank"></u>${A.I.coin}</em></span></div></div>
+<div class="mid" id="mid"><div class="heat ${o.sub ? 'cup' : ''}" id="heat"><i id="hf" ${o.sub ? '' : 'hidden'}>${o.sub ? A.I.cup : A.I.flame}</i><b id="hx" ${o.sub ? 'hidden' : ''}></b><span><small>${o.sub || T(o.pairs ? 'Your pair wins' : '1st place')}</small><em><u id="bank"></u>${o.sub ? '' : A.I.coin}</em></span></div></div>
 <div class="low" id="low"><div class="now" id="now"></div><div class="msg" id="msg" role="status"></div></div>
 <div class="cards" id="cards"></div>
 ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><span class="av" style="background:${A.heroBg(p.hero)}"></span><b class="cnt"></b><em class="nick">${esc(p.name)}</em>${o.pairs && rel(i) === 2 ? `<u class="pal">${T('Partner')}</u>` : ''}</button>`).join('')}
@@ -75,7 +75,7 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
   function who(i) { el.seat.forEach((s, k) => s && s.classList.toggle('on', k === i)); $('mb').classList.toggle('on', i === ME) }
   function say(t) { el.msg.textContent = t || '' }
   function suitNow() { const c = A.COL[g.suit]; $('now').innerHTML = A.suit(g.suit) + `<span>${T(A.NAME[g.suit])}</span>`; $('now').style.setProperty('--s', c[0]); el.spot.style.setProperty('--s', c[0]); $('now').classList.toggle('bump', true); setTimeout(() => $('now') && $('now').classList.remove('bump'), 260) }
-  function heatNow() { $('hx').textContent = '×' + o.table.mult * shown; $('bank').textContent = '+' + num(prize()); $('hf').hidden = shown < 2; const l = Math.min(1, Math.log2(shown) / 3.4); el.felt.style.setProperty('--h', l.toFixed(2)); fire.set(l * 6) }
+  function heatNow() { $('hx').textContent = '×' + o.table.mult * shown; $('bank').textContent = o.sub ? T(o.table.cup === 3 ? 'The final' : 'Two move on') : '+' + num(prize()); if (!o.sub) $('hf').hidden = shown < 2; const l = Math.min(1, Math.log2(shown) / 3.4); el.felt.style.setProperty('--h', l.toFixed(2)); fire.set(l * 6) }
   function mark(i, html, cls) { const [x, y] = seatXY(i), d = document.createElement('div'); d.className = 'mk ' + (cls || ''); d.style.left = (i === ME ? W / 2 : Math.max(80, Math.min(W - 80, x))) + 'px'; d.style.top = y + (i === ME ? -14 : 0) + 'px'; d.innerHTML = html; el.fx.append(d); setTimeout(() => d.remove(), 1250 / Math.min(fast, 3)) }
   function big(t, cls) { const d = document.createElement('div'); d.className = 'big1 ' + (cls || ''); d.innerHTML = t; el.fx.append(d); setTimeout(() => d.remove(), 1150 / Math.min(fast, 3)) }
 
@@ -93,7 +93,7 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
         const c = E.DECK[e.ids[0]]; if (E.PLUS[c.k]) { S.play('plus'); say(T('+{n} for the next player', { n: g.pend || E.PLUS[c.k] })) } else say('');
       } else if (e.t === 'heat') {
         if (e.up) { shown = e.x; S.play('heat', e.x); S.buzz([30, 30, 60]); heatNow(); fire.burst(26); el.felt.classList.remove('flash'); void el.felt.offsetWidth; el.felt.classList.add('flash'); big(`<small>${T({ card: 'Heat!', combo: 'Hot combo!', chain: 'Overheat!' }[e.why])}</small>×${e.x * o.table.mult}`, 'ht'); await sleep(900) }
-        else { say(T('Maximum heat for this table')); await sleep(350) }
+        else if (!o.sub) { say(T('Maximum heat for this table')); await sleep(350) }
       } else if (e.t === 'dir') { S.play('turn'); el.ring.classList.toggle('rev', e.dir < 0); el.ring.classList.add('bump'); setTimeout(() => el.ring && el.ring.classList.remove('bump'), 400); await sleep(260) }
       else if (e.t === 'ice') { S.play('ice'); mood[e.who] = 'sad'; faces(); mark(e.who, `<svg viewBox="0 0 100 100" color="#bff3ff"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M50 10v80M38 18l12 11 12-11M38 82l12-11 12 11" transform="rotate(${a} 50 50)"/>`).join('')}</g></svg>`, 'ic1'); say(T('{p}: turn skipped', { p: nm(e.who) })); await sleep(620) }
       else if (e.t === 'draw') {

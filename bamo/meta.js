@@ -34,14 +34,19 @@
   const dayKey = now => { const d = new Date(now); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() };
   const seedOf = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 };
 
-  // вид: рубашки, столы, герои. Цена в алмазах, 0 — есть сразу
+  // облик: герои, уборы, наборы карт, рубашки, столы, рамки, реакции. Цена в алмазах, 0 — есть сразу. Чего здесь нет, то дают за коллекции
   const LOOKS = {
-    hero: { fox: 0, panda: 0, owl: 0, cat: 60, frog: 60, bear: 80, tiger: 120, robot: 150 },
+    hero: { fox: 0, panda: 0, owl: 0, cat: 60, frog: 60, chick: 60, bear: 80, dog: 80, rabbit: 80, koala: 100, penguin: 100, tiger: 120, monkey: 120, robot: 150, wolf: 150, raccoon: 150, hedgehog: 150, elephant: 180, giraffe: 180, deer: 200, lion: 250 },
+    hat: { none: 0, cap: 40, band: 40, beanie: 50, straw: 60, flower: 60, glasses: 80, party: 80, beret: 80, chef: 100, shades: 120, phones: 120, tophat: 150, pirate: 180, wizard: 200, crown: 400 },
+    card: { classic: 0, white: 80, candy: 100, night: 150, gold: 400 },
     back: { flame: 0, wave: 60, leaf: 60, moon: 80, gold: 200 },
     felt: { dusk: 0, forest: 60, ocean: 80, ruby: 120, space: 180 },
-    react: { happy: 0, wow: 0, sad: 0, sly: 0, like: 0, bamo: 0, heart: 40, zzz: 40, angry: 60, snow: 60, fire: 80, tomato: 80, clown: 100, bomb: 120, cash: 150, king: 200 }
+    react: { happy: 0, wow: 0, sad: 0, sly: 0, like: 0, bamo: 0, heart: 40, zzz: 40, angry: 60, snow: 60, fire: 80, tomato: 80, clown: 100, bomb: 120, cash: 150, king: 200 },
+    frame: { none: 0 }
   };
-  const fresh = now => ({ v: 1, id: Math.floor(Math.random() * 1e9), coins: START.coins, gems: START.gems, hero: 'fox', back: 'flame', felt: 'dusk', own: [], box: [3], picks: 0, likes: 0, games: 0, wins: 0, best: 0, bestx: 1, table: 'spark', gift: 0, day: '', spun: '', spinads: 0, ads: 0, adday: '', firstday: '', tier: 0, week: -1, cups: 0, snd: 1, mus: 1, vib: 1, pairs: 0, noads: 0, starter: 0 });
+  // облик одной строкой: его видят остальные за столом. Рисует ART.hero, проверяет сервер
+  const code = P => { const w = P.hat && P.hat !== 'none' ? P.hat : '', f = P.frame && P.frame !== 'none' ? P.frame : ''; return P.hero + (w || f ? '.' + w : '') + (f ? '.' + f : '') };
+  const fresh = now => ({ v: 1, id: Math.floor(Math.random() * 1e9), coins: START.coins, gems: START.gems, hero: 'fox', hat: 'none', card: 'classic', frame: 'none', back: 'flame', felt: 'dusk', own: [], mail: [], box: [3], picks: 0, likes: 0, games: 0, wins: 0, best: 0, bestx: 1, table: 'spark', gift: 0, day: '', spun: '', spinads: 0, ads: 0, adday: '', firstday: '', tier: 0, week: -1, cups: 0, snd: 1, mus: 1, vib: 1, pairs: 0, noads: 0, starter: 0 });
   function daily(P, now) { const d = dayKey(now); if (P.adday !== d) { P.adday = d; P.ads = 0; P.spinads = 0 } return d }
 
   // деньги за партию: R — result движка, i — моё место за столом, n — сколько игроков. Меняет кошелёк, возвращает разбор
@@ -68,6 +73,6 @@
   const price = (kind, id) => LOOKS[kind] && LOOKS[kind][id], owns = (P, kind, id) => price(kind, id) === 0 || P.own.includes(kind + ':' + id);
   function buy(P, kind, id) { const c = price(kind, id); if (c == null || owns(P, kind, id) || P.gems < c) return false; P.gems -= c; P.own.push(kind + ':' + id); return true }
 
-  const M = { TABLES, WHEEL, SPINS, START, GIFT, GIFT_MS, FIRST_WIN, ADS, LEAGUES, CUPS, CUPS2, LOOKS, unit, pay, table, capFor, can, topTable, week, weekEnd, dayKey, fresh, daily, settle, giftLeft, gift, adsLeft, adCoins, spins, spin, roll1, price, owns, buy, seedOf };
+  const M = { TABLES, WHEEL, SPINS, START, GIFT, GIFT_MS, FIRST_WIN, ADS, LEAGUES, CUPS, CUPS2, LOOKS, unit, pay, table, capFor, can, topTable, week, weekEnd, dayKey, fresh, daily, settle, giftLeft, gift, adsLeft, adCoins, spins, spin, roll1, price, owns, buy, code, seedOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.META = M;
 })(typeof window !== 'undefined' ? window : globalThis);

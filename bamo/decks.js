@@ -1,9 +1,9 @@
-// Bamo: коллекции. 60 месяцев, в каждом 10 колод по 8 игральных карт (1–7 и ×2), всего 80 карт.
-// Всё собирается из частей: тема месяца даёт краски, узор и наряд, колода — зверя, масть и свой оттенок, карта — число и настроение.
-// Порядок тем и зверей менять нельзя: по номерам клеток хранится собранное игроками.
+// Bamo: коллекции. Сезон длится 60 дней и посвящён одной теме, в нём три коллекции подряд: 10, 12 и 14 колод по 8 игральных карт (1–7 и ×2).
+// Всё собирается из частей: наряд коллекции (TH) даёт краски, узор и головной убор, колода — зверя, масть и свой оттенок, карта — число и настроение.
+// Порядок нарядов, зверей и сезонов менять нельзя: по номерам клеток хранится собранное игроками.
 (function (root) {
   'use strict';
-  const node = typeof module !== 'undefined' && module.exports, DECKS = 10, CARDS = 8, FACE = ['1', '2', '3', '4', '5', '6', '7', '×2'];
+  const node = typeof module !== 'undefined' && module.exports, SIZE = [10, 12, 14], CARDS = 8, FACE = ['1', '2', '3', '4', '5', '6', '7', '×2'];
   const ZOO = [['fox', 'Fox'], ['panda', 'Panda'], ['owl', 'Owl'], ['cat', 'Cat'], ['frog', 'Frog'], ['bear', 'Bear'], ['tiger', 'Tiger'], ['rabbit', 'Rabbit'], ['lion', 'Lion'], ['penguin', 'Penguin'], ['koala', 'Koala'], ['dog', 'Dog'], ['wolf', 'Wolf'], ['monkey', 'Monkey'], ['elephant', 'Elephant'], ['deer', 'Deer'], ['hedgehog', 'Hedgehog'], ['raccoon', 'Raccoon'], ['giraffe', 'Giraffe'], ['chick', 'Chick']];
   // id, название коллекции, имя колоды ({a} — зверь), первый оттенок, размах оттенков, насыщенность, наряд
   const TH = `space|Space|Cosmic {a}|230|110|62|helmet
@@ -22,18 +22,18 @@ pirates|Pirates|Pirate {a}|-15|50|52|pirate
 city|Big city|City {a}|205|60|42|cap
 egypt|Egypt|Egyptian {a}|28|40|66|nemes
 sky|Sky|Sky {a}|190|45|70|halo
-camp|Camping|Camping {a}|60|75|40|cap
+camp|Camping|Camping {a}|60|75|40|beanie
 cinema|Cinema|Movie {a}|335|60|54|shades
 farm|Farm|Country {a}|18|75|60|straw
 desert|Desert|Desert {a}|10|40|60|scarf
 arctic|Arctic|Polar {a}|175|95|42|beanie
 races|Racing|Racing {a}|-25|80|76|visor
 knights|Knights|Brave {a}|205|80|30|crown
-bakery|Bakery|Baker {a}|15|35|58|chef
+bakery|Bakery|Baker {a}|15|35|58|scarf
 school|School|Clever {a}|140|90|48|glasses
 circus|Circus|Circus {a}|-20|260|72|party
 japan|Japan|Japanese {a}|325|55|62|band
-meadow|Meadow|Meadow {a}|65|60|60|flower
+meadow|Meadow|Meadow {a}|65|60|60|bow
 beach|Beach|Beach {a}|15|180|72|shades
 autumn|Autumn|Autumn {a}|5|45|72|scarf
 castle|Castle|Royal {a}|265|70|50|crown
@@ -42,10 +42,10 @@ toys|Toys|Toy {a}|0|300|66|bow
 volcano|Volcano|Fiery {a}|-25|55|80|halo
 mexico|Mexico|Mexican {a}|-10|330|74|straw
 jazz|Jazz|Jazzy {a}|255|100|40|tophat
-lab|Science lab|Genius {a}|120|100|58|glasses
+lab|Science lab|Genius {a}|120|100|58|visor
 west|Wild West|Cowboy {a}|12|32|50|straw
 fruits|Fruits|Juicy {a}|-20|130|78|wreath
-samurai|Samurai|Samurai {a}|-20|50|60|horns
+samurai|Samurai|Samurai {a}|-20|50|60|band
 lantern|Lanterns|Glowing {a}|5|60|74|party
 clouds|Clouds|Dreamy {a}|195|140|46|halo
 harbor|Harbor|Sailor {a}|195|50|56|cap
@@ -54,25 +54,49 @@ greece|Greece|Mythic {a}|200|60|46|wreath
 balloon|Balloons|Flying {a}|-30|280|64|phones
 bazaar|Eastern bazaar|Eastern {a}|330|100|60|turban
 vikings|Vikings|Northern {a}|195|70|32|horns
-coffee|Coffee house|Coffee {a}|15|30|42|scarf
+coffee|Coffee house|Coffee {a}|15|30|42|beret
 neon|Neon|Neon {a}|160|180|88|visor
 safari|Safari|Sunny {a}|30|60|64|straw
 dance|Dance|Dancing {a}|280|110|70|band
-forest|Fairy forest|Forest {a}|90|90|40|flower
+forest|Fairy forest|Forest {a}|90|90|40|wreath
 art|Art studio|Colorful {a}|0|320|70|beret
 picnic|Picnic|Carefree {a}|-15|140|60|straw
 rain|Rainy day|Rainy {a}|190|70|36|umbrella
 mystery|Mystery|Mystery {a}|230|60|28|tophat
 wind|Wind|Windy {a}|165|60|44|scarf
 gems|Gemstones|Crystal {a}|170|180|62|crown
-fireworks|Fireworks|Festive {a}|240|150|72|party`.split('\n').map((x, i) => { const [id, name, deck, h, s, sat, wear] = x.split('|'); return { i, id, name, deck, h: +h, s: +s, sat: +sat, wear } });
+fireworks|Fireworks|Festive {a}|240|150|72|party
+heroes|Superheroes|Super {a}|-15|250|74|mask
+agents|Night agents|Secret {a}|215|70|34|shades
+newyear|New Year|New Year {a}|-15|165|68|santa`.split('\n').map((x, i) => { const [id, name, deck, h, s, sat, wear] = x.split('|'); return { i, id, name, deck, h: +h, s: +s, sat: +sat, wear } });
   // звери коллекции: 10 разных, соседние месяцы почти не повторяются. Порядок закреплён
   const rnd = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } };
-  for (let i = 0; i < TH.length; i += 2) { const r = rnd(7000 + i), z = ZOO.map((_, k) => k); for (let k = 19; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [z[k], z[j]] = [z[j], z[k]] } TH[i].zoo = z.slice(0, 10); if (TH[i + 1]) TH[i + 1].zoo = z.slice(10) }
+  for (let i = 0; i < TH.length; i += 2) { const r = rnd(7000 + i), z = ZOO.map((_, k) => k); for (let k = 19; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [z[k], z[j]] = [z[j], z[k]] } TH[i].zoo = z.slice(0, 14); if (TH[i + 1]) TH[i + 1].zoo = z.slice(10).concat(z.slice(0, 4)) }
+  // сезоны по 60 дней от START: id, название, три наряда по порядку уровней. Привязаны к датам мирового календаря (новый год, лето, учёба, премьеры); чужих героев и названий нет
+  const START = [2027, 1, 15], LONG = 60, SEASONS = `spring|Spring holidays|garden,meadow,forest
+heroes|Own superheroes|heroes,agents,neon
+summer|Big summer|beach,ocean,pirates
+study|Back to school|school,lab,chess
+magic|Night of magic|magic,mystery,castle
+newyear|New Year|newyear,winter,fireworks
+cosmos|Space flight|space,robots,sky
+world|Around the world|travel,japan,greece
+sport|Summer of sport|sport,races,balloon
+wild|Wild nature|jungle,safari,desert
+legends|Great legends|knights,samurai,vikings
+frost|Snow holidays|arctic,toys,lantern
+music|Music and dance|music,jazz,dance
+taste|Taste festival|food,fruits,bakery
+holiday|Summer road trip|camp,harbor,picnic
+harvest|Golden autumn|autumn,farm,coffee
+past|Ancient secrets|egypt,dinos,volcano
+cosy|Cosy winter|sweets,clouds,art
+show|Cinema and circus|cinema,circus,city
+bright|Bright east|bazaar,mexico,gems`.split('\n').map((x, i) => { const [id, name, th] = x.split('|'); return { i, id, name, th: th.split(',') } });
   const get = id => TH.find(t => t.id === id), animal = (t, d) => ZOO[t.zoo[d]];
   // имя колоды с учётом рода: «Космический {a}|Космическая {a}», список женских слов лежит в словаре под ключом @f
   const label = (t, d, T) => { const a = animal(t, d), q = T(t.deck).split('|'), f = q.length > 1 && T('@f').split(',').includes(a[0]); return q[f ? 1 : 0].replace('{a}', q.length > 1 ? T(a[1]).toLowerCase() : T(a[1])) };
-  const K = { TH, ZOO, DECKS, CARDS, FACE, get, animal, label }; if (node) { module.exports = K; return }
+  const K = { TH, ZOO, SIZE, SEASONS, START, LONG, CARDS, FACE, get, animal, label }; if (node) { module.exports = K; return }
 
   // ---- рисунки
   const A = root.ART, { nid, word } = A.kit, c = (x, y, r, e = '') => `<circle cx="${x}" cy="${y}" r="${r}" ${e}/>`, p = (d, e = '') => `<path d="${d}" ${e}/>`, l = (d, w = 2.4) => `<path d="${d}" fill="none" stroke-width="${w}"/>`;
@@ -86,10 +110,12 @@ fireworks|Fireworks|Festive {a}|240|150|72|party`.split('\n').map((x, i) => { co
     castle: p('M3 22V6h4v3h3V6h4v3h3V6h4v16z'), travel: p('M12 2a10 10 0 1 0 .1 0zM15.500 8.500l-2.500 5-5 2.500 2.500-5z', 'fill-rule="evenodd"'), toys: p('M3 9h18v12H3zM5 5h5v4H5zM14 5h5v4h-5z'), volcano: p('M12 2q7 7 7 13 0 7-7 7t-7-7q0-3 3-6 1 3 3 3-1-5 1-10z'), mexico: p('M9 22V11H5V6M9 14h6m0-3h4V6M9 22h6V4q-3-3-6 0z') + l('M5 7v5h4M19 7v6h-4', 4), jazz: l('M7 3h3v10a5 5 0 0 0 10 0', 4) + c(18, 11, 4), lab: p('M9 2h6v6l6 11q1 3-2 3H5q-3 0-2-3L9 8z'), west: p('M12 1l3 7h7l-5.500 5L18 22l-6-5-6 5 1.500-9L2 8h7z'),
     fruits: c(8, 17, 5) + c(17, 15, 5) + l('M8 13Q9 6 16 2q-1 5 1 9', 2), samurai: l('M3 21L20 4M4 14l7 7', 3), lantern: p('M6 5h12l2 6-3 8H7l-3-8z') + l('M12 1v4M12 19v4'), clouds: p('M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13 1 4.500 4.500 0 0 1 0 9z'), harbor: l('M12 7v14M5 14q0 7 7 7t7-7M8 10h8', 3) + c(12, 4.500, 3), chess: p('M8 22h8l-2-9h2l-2-3a4 4 0 1 0-4 0l-2 3h2z'), greece: p('M3 3h18v4H3zM6 8h3v10H6zM10.500 8h3v10h-3zM15 8h3v10h-3zM3 19h18v3H3z'), balloon: p('M12 1c5 0 8 4 8 8 0 5-5 8-6 10h-4C9 17 4 14 4 9c0-4 3-8 8-8z') + l('M10 22h4'),
     bazaar: p('M12 1l3 5 6 0-2 6 2 6-6 0-3 5-3-5-6 0 2-6-2-6 6 0z'), vikings: l('M5 22L16 6', 3) + p('M11 2q9 0 10 9-5-2-10-9z'), coffee: p('M4 8h13v7q0 6-6 6t-7-6z') + l('M17 10q5 0 4 4t-5 3M8 5V2M13 5V2'), neon: p('M14 1L4 14h7l-2 9L20 9h-7z'), safari: c(12, 15, 5) + c(5, 9, 2.800) + c(10, 5, 2.800) + c(15.500, 5.500, 2.800) + c(20, 10, 2.800), dance: c(12, 12, 10) , forest: p('M2 12Q2 3 12 3t10 9zM9 13h6v8H9z'), art: p('M12 2a10 10 0 1 0 0 20q3 0 2-3t2-3h4q2 0 2-4 0-10-10-10z'),
-    picnic: p('M12 21C3 15 2 10 4 7q5-5 8 0 3-5 8 0c2 3 1 8-8 14z'), rain: p('M12 2q7 9 7 13a7 7 0 0 1-14 0q0-4 7-13z'), mystery: l('M10 3a7 7 0 1 0 .1 0M15 15l6 6', 3.500), wind: l('M2 8h13a3 3 0 1 0-3-3M2 13h17a3 3 0 1 1-3 3M2 18h8', 2.600), gems: p('M7 3h10l5 7-10 12L2 10z'), fireworks: l('M12 1v6M12 17v6M1 12h6M17 12h6M4 4l4 4M16 16l4 4M20 4l-4 4M8 16l-4 4', 2.600)
+    picnic: p('M12 21C3 15 2 10 4 7q5-5 8 0 3-5 8 0c2 3 1 8-8 14z'), rain: p('M12 2q7 9 7 13a7 7 0 0 1-14 0q0-4 7-13z'), mystery: l('M10 3a7 7 0 1 0 .1 0M15 15l6 6', 3.500), wind: l('M2 8h13a3 3 0 1 0-3-3M2 13h17a3 3 0 1 1-3 3M2 18h8', 2.600), gems: p('M7 3h10l5 7-10 12L2 10z'), heroes: p('M12 1l9 3.500v7Q21 19 12 23 3 19 3 11.500v-7zM12.800 5L7 13h4l-1 6 6-8.500h-4z', 'fill-rule="evenodd"'), agents: l('M12 3a9 9 0 1 0 .1 0M12 1v6M12 17v6M1 12h6M17 12h6', 2.400), newyear: p('M12 1l5.500 7h-3l4.500 6h-3.500L20 20H4l4.500-6H5l4.500-6h-3zM10 20h4v3h-4z'), fireworks: l('M12 1v6M12 17v6M1 12h6M17 12h6M4 4l4 4M16 16l4 4M20 4l-4 4M8 16l-4 4', 2.600)
   };
   // наряды на голову 100×100: глаза около y=50, макушка около y=18
   const WEAR = {
+    mask: () => '<path d="M10 42q20-7 40 1 20-8 40-1 1 22-17 23-14 0-19-10h-8q-5 10-19 10Q9 64 10 42z" fill="#2b3df0"/><path d="M20 49q9-6 18 3-4 7-11 7-7-1-7-10zM80 49q-9-6-18 3 4 7 11 7 7-1 7-10z" fill="#fff"/><path d="M50 4l5 9 10 1-7 7 2 10-10-5-10 5 2-10-7-7 10-1z" fill="#ffd21f" stroke="#e08a00" stroke-width="1.500"/>',
+    santa: () => '<path d="M18 28Q16-8 56-10q24 2 34 24-14-8-20-4 8 6 12 18z" fill="#e8243c"/><rect x="12" y="22" width="76" height="13" rx="6.500" fill="#fff"/><circle cx="90" cy="16" r="8.500" fill="#fff"/>',
     helmet: () => '<circle cx="50" cy="52" r="48" fill="#bfe9ff" opacity=".22"/><circle cx="50" cy="52" r="48" fill="none" stroke="#fff" stroke-width="4"/><path d="M16 34q8-16 24-22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>',
     snorkel: () => '<rect x="14" y="36" width="72" height="28" rx="14" fill="#8fe3ff" opacity=".4"/><rect x="14" y="36" width="72" height="28" rx="14" fill="none" stroke="#ff8a1f" stroke-width="5"/><path d="M90 60V8" stroke="#ff8a1f" stroke-width="7" stroke-linecap="round"/><path d="M90 8v10" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
     chef: () => '<path d="M28 24q-14-2-10-13T34 5q5-9 16-8 11-1 16 8 12-5 16 6t-10 13v8H28z" fill="#fff"/><path d="M28 26h44v7H28z" fill="#dfe3f2"/>',
@@ -135,6 +161,9 @@ fireworks|Fireworks|Festive {a}|240|150|72|party`.split('\n').map((x, i) => { co
     const t = get(id), g = 'q' + nid(), [a] = tone(t, 1), [, b, e] = tone(t, 8), mo = MO[id];
     return A.kit.svg(100, 144, `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="144" rx="15" fill="${e}"/><rect width="100" height="140" rx="15" fill="url(#${g})"/><g fill="#fff" stroke="#fff" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><g opacity=".35">${[[14, 14], [66, 14], [14, 106], [66, 106]].map(q => `<g transform="translate(${q[0]} ${q[1]}) scale(.85)">${mo}</g>`).join('')}</g><g transform="translate(22 42) scale(2.350)" fill="#ffe07a" stroke="#ffe07a">${mo}</g></g><rect x="7" y="7" width="86" height="126" rx="10" fill="none" stroke="#ffe07a" stroke-width="3"/>`);
   }
+  // стол и рамка в цветах наряда: обычные CSS-краски
+  const felt = id => { const t = get(id), [a, b] = tone(t, 2), [, , e] = tone(t, 7); return `--f1:${a};--f2:${b};--f3:${e}` }, ring = id => { const t = get(id); return `--fc:${tone(t, 1)[0]};--fg:${tone(t, 8)[0]}` };
+  const motif = id => MO[id];
   const av = (id, d, m = 'happy') => A.kit.svg(100, 100, `<g transform="translate(9 14) scale(.82)">${head(get(id), d, m)}</g>`);
-  Object.assign(K, { card, back, av, tone, MO, WEAR }); root.DECKS = K;
+  Object.assign(K, { card, back, av, tone, felt, ring, motif, MO, WEAR }); root.DECKS = K;
 })(typeof window !== 'undefined' ? window : globalThis);
