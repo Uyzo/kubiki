@@ -66,7 +66,7 @@
     setInterval(() => push(), 45000); document.addEventListener('visibilitychange', () => { if (document.hidden) push() }); const app = root.Monet && root.Monet.plug('App');
     if (app) { app.addListener('appUrlOpen', e => { if (e && /^uz\.uyzo\.bamo:/.test(e.url)) back(e.url) }); if (app.getLaunchUrl) app.getLaunchUrl().then(e => { if (e && /^uz\.uyzo\.bamo:/.test(e.url)) back(e.url) }).catch(() => {}) }
     else if (/[?&#](code|error)=/.test(location.href) && localStorage.getItem(K1)) { const h = location.href; history.replaceState(null, '', location.pathname); back(h) }
-    if (can() && P().acc) N.rpc('bamo_load', {}).then(r => { if (r && r.data && r.rev !== P().rev) return choose(P(), r) }).catch(() => {});
+    if (can() && P().acc) SB().http('/auth/v1/user', null, 'GET').then(u => { if (u && u.is_anonymous) { delete P().acc; return keepLocal() } return N.rpc('bamo_load', {}) }).then(r => { if (r && r.data && r.rev !== P().rev) return choose(P(), r) }).catch(() => {});
   }
   root.ACC = { account, touch, push, start, can, back, wipe };
 })(window);

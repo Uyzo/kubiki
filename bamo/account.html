@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bamo: account</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% 0,#7a2fa8,#3d1a75 45%,#1b1033);color:#fff;font:17px/1.5 system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:36px 18px 60px}h1{font-size:28px;margin:0 0 6px}h2{font-size:21px;margin:0 0 10px}p{margin:0 0 14px}.note{color:#c9b8ea;font-size:15px}
+section{background:#2a1a52;border-radius:24px;padding:20px;margin-top:18px}input{width:100%;height:52px;border-radius:14px;border:2px solid #ffffff30;background:#0004;color:#fff;font:inherit;padding:0 14px;margin-bottom:10px}
+button{width:100%;min-height:52px;border:0;border-radius:16px;font:700 17px system-ui,sans-serif;cursor:pointer;margin-top:4px}button:disabled{opacity:.5}.a{background:#ffc53d;color:#4a1500}.b{background:#fff;color:#1f1f1f}.d{background:#e01e5a;color:#fff}.l{background:none;color:#c9b8ea;text-decoration:underline;min-height:44px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}#m{min-height:26px;margin-top:14px;font-weight:600}a{color:#ffd95c}[hidden]{display:none}ul{padding-inline-start:20px;margin:0 0 14px}
+</style>
+</head>
+<body><main>
+<h1>Bamo</h1><p class="note" data-t="sub"></p>
+<section id="in"><h2 data-t="signin"></h2><p class="note" data-t="why"></p><button class="b" id="gg" data-t="google"></button><p class="note" style="text-align:center;margin:12px 0 10px" data-t="or"></p><form id="f"><input id="em" type="email" autocomplete="email" required><input id="pw" type="password" autocomplete="current-password" required><button class="a" data-t="go"></button></form><button class="l" id="fg" data-t="forgot"></button></section>
+<section id="ok" hidden><h2 id="who"></h2><p data-t="what"></p><ul><li data-t="w1"></li><li data-t="w2"></li><li data-t="w3"></li></ul><p class="note" data-t="money"></p><button class="d" id="del" data-t="del"></button><button class="l" id="out" data-t="out"></button></section>
+<section id="np" hidden><h2 data-t="newpass"></h2><form id="g"><input id="p2" type="password" autocomplete="new-password" minlength="8" required><button class="a" data-t="save"></button></form></section>
+<p id="m" role="status"></p>
+<section><h2 data-t="guest"></h2><p class="note" data-t="guest2"></p></section>
+</main>
+<script>
+// Страница аккаунта Bamo: удалить аккаунт без игры и задать новый пароль по ссылке из письма
+(function () {
+  'use strict';
+  const TX = {
+    en: { sub: 'Account deletion and a new password', signin: 'Sign in to delete your account', why: 'Use the same way you signed in to the game.', google: 'Continue with Google', or: 'or', go: 'Sign in', forgot: 'Forgot the password?', em: 'E-mail', pw: 'Password', what: 'Deleting the account erases for good:', w1: 'coins, gems, cards, looks and cups', w2: 'friends, league results and match records', w3: 'your e-mail, nickname and the saved progress', money: 'It happens at once and cannot be undone. Purchases cannot be restored after this. Google keeps its own payment records.', del: 'Delete the account', sure: 'Tap once more to delete for good', out: 'Do not delete, sign out', done: 'The account is deleted.', bad: 'Wrong e-mail or password', net: 'It did not work. Check the connection and try again.', sent: 'We sent a letter with a link.', need: 'Write your e-mail first.', newpass: 'New password', np: 'At least 8 characters', save: 'Save', saved: 'The new password is saved. You can sign in to the game with it.', guest: 'Played without signing in?', guest2: 'Open the game: Menu, Account, Delete my data. If the game is already removed, write to asknova.ai.studio@gmail.com with your nickname and player code.' },
+    ru: { sub: 'Удаление аккаунта и новый пароль', signin: 'Войди, чтобы удалить аккаунт', why: 'Тем же способом, что и в игре.', google: 'Продолжить с Google', or: 'или', go: 'Войти', forgot: 'Не помню пароль', em: 'Почта', pw: 'Пароль', what: 'Удаление аккаунта навсегда сотрёт:', w1: 'монеты, алмазы, карты, облик и кубки', w2: 'друзей, места в лигах и записи партий', w3: 'почту, ник и сохранённый прогресс', money: 'Это происходит сразу, отменить нельзя. Покупки после этого не вернуть. Google хранит свои записи о платежах.', del: 'Удалить аккаунт', sure: 'Нажми ещё раз, чтобы удалить навсегда', out: 'Не удалять, выйти', done: 'Аккаунт удалён.', bad: 'Неверная почта или пароль', net: 'Не получилось. Проверь связь и попробуй ещё раз.', sent: 'Отправили письмо со ссылкой.', need: 'Сначала напиши почту.', newpass: 'Новый пароль', np: 'От 8 знаков', save: 'Сохранить', saved: 'Новый пароль сохранён. С ним можно войти в игру.', guest: 'Играл без входа?', guest2: 'Открой игру: «Меню», «Аккаунт», «Удалить мои данные». Если игра уже удалена, напиши на asknova.ai.studio@gmail.com ник и код игрока.' }
+  }, T = TX[/^ru|^uz|^kk|^ky|^be|^tg/.test(navigator.language || '') ? 'ru' : 'en'], $ = i => document.getElementById(i);
+  document.documentElement.lang = T === TX.ru ? 'ru' : 'en'; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[e.dataset.t] }); $('em').placeholder = T.em; $('pw').placeholder = T.pw; $('p2').placeholder = T.np;
+  const URL0 = /*SB*/'https://abdocsqqsrqruxtyvany.supabase.co', KEY = 'sb_publishable_oL6V51iL-aEhka9Q8QLMVg_h_bhFZbc', HERE = location.origin + location.pathname; let tok = '', sure = 0;
+  const say = t => { $('m').textContent = t || '' }, show = id => ['in', 'ok', 'np'].forEach(x => { $(x).hidden = x !== id });
+  async function api(path, body, method) { const r = await fetch(URL0 + path, { method: method || 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', ...(tok ? { Authorization: 'Bearer ' + tok } : {}) }, body: method === 'GET' ? undefined : JSON.stringify(body || {}) }), t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null } catch (_) {} if (!r.ok) { const e = new Error((j && (j.message || j.msg)) || r.status); e.status = r.status; throw e } return j }
+  async function mine() { const u = await api('/auth/v1/user', null, 'GET'); $('who').textContent = u.email || 'Bamo'; show('ok') }
+  const run = (b, f) => async e => { if (e) e.preventDefault(); say(''); b.disabled = true; try { await f() } catch (x) { say(x.status === 400 ? T.bad : T.net) } b.disabled = false };
+  $('f').onsubmit = run($('f').lastElementChild, async () => { tok = (await api('/auth/v1/token?grant_type=password', { email: $('em').value.trim(), password: $('pw').value })).access_token; await mine() });
+  $('gg').onclick = () => { location.href = URL0 + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(HERE) };
+  $('fg').onclick = run($('fg'), async () => { const m = $('em').value.trim(); if (!m) return say(T.need); await api('/auth/v1/recover?redirect_to=' + encodeURIComponent(HERE), { email: m }); say(T.sent) });
+  $('del').onclick = run($('del'), async () => { if (!sure) { sure = 1; $('del').textContent = T.sure; return } await api('/rest/v1/rpc/bamo_delete', {}); tok = ''; show(''); say(T.done) });
+  $('out').onclick = () => { tok = ''; sure = 0; $('del').textContent = T.del; show('in'); say('') };
+  $('g').onsubmit = run($('g').lastElementChild, async () => { await api('/auth/v1/user', { password: $('p2').value }, 'PUT'); show('in'); say(T.saved) });
+  const h = new URLSearchParams(location.hash.slice(1)); if (h.get('access_token')) { tok = h.get('access_token'); history.replaceState(null, '', location.pathname); if (h.get('type') === 'recovery') show('np'); else mine().catch(() => { tok = ''; say(T.net) }) } else if (h.get('error')) say(T.net);
+})();
+</script>
+</body></html>
