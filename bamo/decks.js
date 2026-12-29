@@ -162,7 +162,7 @@ bright|Bright east|bazaar,mexico,gems`.split('\n').map((x, i) => { const [id, na
     return A.kit.svg(100, 144, `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="144" rx="15" fill="${e}"/><rect width="100" height="140" rx="15" fill="url(#${g})"/><g fill="#fff" stroke="#fff" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><g opacity=".35">${[[14, 14], [66, 14], [14, 106], [66, 106]].map(q => `<g transform="translate(${q[0]} ${q[1]}) scale(.85)">${mo}</g>`).join('')}</g><g transform="translate(22 42) scale(2.350)" fill="#ffe07a" stroke="#ffe07a">${mo}</g></g><rect x="7" y="7" width="86" height="126" rx="10" fill="none" stroke="#ffe07a" stroke-width="3"/>`);
   }
   // стол и рамка в цветах наряда: обычные CSS-краски
-  const felt = id => { const t = get(id), [a, b] = tone(t, 2), [, , e] = tone(t, 7); return `--f1:${a};--f2:${b};--f3:${e}` }, ring = id => { const t = get(id); return `--fc:${tone(t, 1)[0]};--fg:${tone(t, 8)[0]}` };
+  const felt = id => { const t = get(id), [a, b] = tone(t, 1), [, , e] = tone(t, 8); return `--f1:${a};--f2:${b};--f3:${e}` }, ring = id => { const t = get(id); return `--fc:${tone(t, 1)[0]};--fg:${tone(t, 8)[0]}` };
   const motif = id => MO[id];
   const av = (id, d, m = 'happy') => A.kit.svg(100, 100, `<g transform="translate(9 14) scale(.82)">${head(get(id), d, m)}</g>`);
   Object.assign(K, { card, back, av, tone, felt, ring, motif, MO, WEAR }); root.DECKS = K;

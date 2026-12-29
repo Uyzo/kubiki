@@ -1,0 +1,51 @@
+// Bamo: друзья. Поиск по имени и коду, заявки, приглашения за стол, реванш парой. Сервер — bamo_hello, bamo_look, bamo_friend, bamo_call
+(function (root) {
+  'use strict';
+  const N = root.NET, M = root.META, L = root.LIVE, S = root.SND, A = root.ART, T = (k, v) => root.T(k, v), U = () => root.UI, P = () => root.APP.P, esc = x => root.GAME.esc(x), $ = id => document.getElementById(id), EMPTY = { tag: '', friends: [], asks: [], calls: [] };
+  let F = EMPTY, at = 0, view = null, shown = {};
+  const av = (h, m) => `<span class="av" style="background:${A.heroBg(h)}">${A.hero(h, m || 'idle')}</span>`, free = () => $('game').hidden || document.querySelector('.end');
+  const ago = s => s < 90 ? T('Online now') : s < 5400 ? T('{n} min ago', { n: Math.max(2, Math.round(s / 60)) }) : s < 129600 ? T('{n} h ago', { n: Math.round(s / 3600) }) : T('{n} d ago', { n: Math.round(s / 86400) });
+  // раз в несколько секунд: кто в сети, заявки, приглашения, письма
+  async function poll(force) {
+    if (!N.on() || document.hidden || (!force && (Date.now() - at < (view ? 6000 : 12000) || !free()))) return; at = Date.now();
+    try { const p = P(), r = await N.rpc('bamo_hello', { p_name: p.nick, p_hero: M.code(p) }); F = Object.assign({}, EMPTY, r); let k = 0; p.tag = r.tag;
+      for (const x of r.news || []) { const b = x.body[root.I18N.lang] || x.body.en; if (b && L.mail(p, 'news', { a: b[0], b: b[1] }, x.gift, Date.now(), 'n' + x.id)) k++ } for (const x of F.asks) if (L.mail(p, 'ask', { p: x.name }, null, Date.now(), 'a' + x.tag)) k++; if (k) U().save();
+      const b = $('fr'); if (b) b.classList.toggle('dot', F.asks.length > 0); if (view && view.isConnected) view.draw(); calls() } catch (_) {}
+  }
+  function calls() { // приглашение сверху экрана, если игрок не за столом
+    const c = F.calls.find(c => !shown[c.room + c.who.tag]); if (!c || !free() || U().tab) return; shown[c.room + c.who.tag] = 1; document.querySelectorAll('.inv1').forEach(x => x.remove()); const t = M.table(c.tbl), d = document.createElement('div'); d.className = 'inv1'; S.play('bell');
+    d.innerHTML = `${av(c.who.hero, 'happy')}<p><b>${T('{p} invites you', { p: esc(c.who.name) })}</b><small>${c.pairs ? T('Two on two') : T('Everyone for themselves')} · ${T(t.name)} ×${t.mult}</small></p><button class="soft">${A.I.x}</button><button class="go">${T('Sit down')}</button>`; document.body.append(d); const out = () => d.remove(); setTimeout(out, 25000); d.querySelector('.soft').onclick = out;
+    d.querySelector('.go').onclick = async () => { out(); try { const x = await N.join(c.room, P()); if (typeof x === 'number') return U().toast(T('The table is closed')); if (!$('game').hidden) root.GAME.stop(); $('layer').innerHTML = ''; root.APP.home(); root.APP.lobby(x) } catch (_) { U().toast(T('No connection, try again')) } };
+  }
+  const op = async (tag, o) => { try { const r = await N.rpc('bamo_friend', { p_tag: tag, p_op: o }); S.play(r === 'ok' ? 'win' : 'pick'); U().toast(T(o === 'block' ? 'You will not see each other' : r === 'ok' ? 'Now you are friends!' : r === 'out' ? 'Request sent' : r === 'no' ? 'This player does not take requests' : 'Done')); at = 0; await poll(true); return r } catch (e) { U().toast(T(/too_many/.test(e.message) ? 'Too many tries, wait a little' : /full/.test(e.message) ? 'The friends list is full' : 'No connection, try again')); return null } };
+  // позвать: открываем стол, если его ещё нет, и зовём туда
+  async function invite(tags, pairs) {
+    try { let x = U().tab; if (!x || x.dead || !x.st || x.st.open) { if (x) { x.leave(); U().tab = null } const p = P(), t = M.can(p, M.table(p.table)) ? p.table : M.topTable(p).id; x = await N.create(p, t, pairs); $('layer').innerHTML = ''; if (!$('game').hidden) root.GAME.stop(); root.APP.home(); root.APP.lobby(x) }
+      let n = 0; for (const t of tags) if (await N.rpc('bamo_call', { p_tag: t, p_room: x.id })) n++; U().toast(n ? T('Invitation sent') : T('This player cannot be invited now')) } catch (e) { U().toast(T(/too_many/.test(e.message) ? 'Too many tries, wait a little' : 'No connection, try again')) }
+  }
+  const line = (x, btns, small) => `<div class="rowb fl2">${av(x.hero)}<p><b>${x.on ? '<i class="on1"></i>' : ''}${esc(x.name)}</b><small>${small}</small></p>${btns}</div>`, b = (a, tag, t, c) => `<button class="${c || 'go'}" data-a="${a}" data-g="${tag}">${t}</button>`;
+  function friends(code) {
+    if (!N.on()) return U().sheet(T('Friends'), `<p>${T('Search, friends and tables by invitation will open once the server is on. Until then you can play against computer players.')}</p>`);
+    let found = null, last = ''; const d = view = U().sheet(T('Friends'), `<div class="myt"><p>${T('Your code')}<b class="tag"></b></p><button class="soft" data-a="copy">${T('Copy')}</button></div><div class="two"><button class="go" id="mk">${T('Open a table')}</button><div class="join"><input id="cd" maxlength="6" placeholder="${T('Table code')}" autocapitalize="off" autocomplete="off" spellcheck="false" value="${typeof code === 'string' ? N.code(code) : ''}"><button class="go" id="jn">${T('Join')}</button></div></div><div class="join"><input id="sr" maxlength="16" placeholder="${T('Find a player: name or code')}" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="go" id="fd">${T('Find')}</button></div><div class="lists"></div>`), q = s => d.querySelector(s);
+    const tie = x => x.tie === 'ok' ? `<small>${T('Friends')}</small>` : x.tie === 'out' ? `<small>${T('Request sent')}</small>` : x.tie === 'in' ? b('yes', x.tag, T('Accept')) : b('ask', x.tag, T('Add'));
+    d.draw = () => { q('.tag').textContent = F.tag ? '#' + F.tag : '…'; const near = (P().met || []).filter(m => !F.friends.some(f => f.tag === m.tag)).slice(0, 8);
+      const h = (found ? `<h3>${T('Search')}</h3>` + (found.length ? found.map(x => line(x, tie(x), '#' + x.tag)).join('') : `<p class="note">${T('Nobody found. Check the name or ask for the code.')}</p>`) : '') + (F.asks.length ? `<h3>${T('Requests')}</h3>` + F.asks.map(x => line(x, b('no', x.tag, A.I.x, 'soft sq') + b('yes', x.tag, T('Accept')), '#' + x.tag)).join('') : '')
+        + `<h3>${T('Friends')}${F.friends.length ? ' · ' + F.friends.length : ''}</h3>` + (F.friends.map(x => line(x, b('card', x.tag, '···', 'soft sq') + b('call', x.tag, T('Invite')), ago(x.ago))).join('') || `<p class="note">${T('No friends yet. Send them your code or add someone after a match.')}</p>`) + (near.length ? `<h3>${T('Played recently')}</h3>` + near.map(x => line(x, tie(Object.assign({ tie: (found || []).concat(F.asks).filter(f => f.tag === x.tag).map(f => f.tie)[0] }, x.sent ? { tie: 'out' } : {})) + (Date.now() - x.t < 33e5 ? b('call', x.tag, T('Invite')) : ''), '#' + x.tag)).join('') : '');
+      if (h !== last) { last = h; q('.lists').innerHTML = h } };
+    const busy = f => async () => { if (d.b) return; d.b = 1; try { await f() } catch (_) { U().toast(T('No connection, try again')) } d.b = 0 }, find = busy(async () => { const v = q('#sr').value.trim(); if (v.replace(/^#/, '').length < 3) return U().toast(T('At least three letters')); found = await N.rpc('bamo_look', { p_q: v }); d.draw() });
+    q('#mk').onclick = busy(async () => { const p = P(), x = await N.create(p, M.can(p, M.table(p.table)) ? p.table : M.topTable(p).id, p.pairs); d.onclose = null; d.remove(); view = null; root.APP.lobby(x) });
+    q('#jn').onclick = busy(async () => { const c = N.code(q('#cd').value); if (c.length < 6) return U().toast(T('The code has six characters')); const x = await N.join(c, P()); if (typeof x === 'number') return U().toast(T({ '-1': 'No table with this code', '-2': 'The table is full', '-3': 'A match is on, try again in a minute' }[x])); d.onclose = null; d.remove(); view = null; root.APP.lobby(x) }); q('#fd').onclick = find; q('#sr').onkeydown = e => { if (e.key === 'Enter') { e.target.blur(); find() } };
+    d.onclose = () => { view = null; root.APP.home() }; d.querySelector('.bd').addEventListener('click', async e => { const k = e.target.closest('[data-a]'); if (!k || k.disabled) return; const g = k.dataset.g, a = k.dataset.a; S.play('tap');
+      if (a === 'copy') { const t = T('Add me in Bamo! My code: {c}', { c: '#' + F.tag }), sh = root.Monet.plug('Share'); try { if (sh) await sh.share({ title: 'Bamo', text: t }); else { await navigator.clipboard.writeText('#' + F.tag); U().toast(T('Copied')) } } catch (_) {} return }
+      if (a === 'call') return invite([g], P().pairs); if (a === 'card') { const x = F.friends.find(f => f.tag === g); return x && person(x) } k.disabled = true; const r = await op(g, a); if (a === 'ask' && r) { const m = (P().met || []).find(m => m.tag === g); if (m) m.sent = 1 } if (found) for (const x of found) if (x.tag === g) x.tie = r; k.disabled = false; if (d.isConnected) d.draw() });
+    d.draw(); poll(true); return d;
+  }
+  function person(x) { const d = U().sheet(esc(x.name), `<div class="pf"><span class="av big" style="background:${A.heroBg(x.hero)}">${A.hero(x.hero, 'happy')}</span><p>#${x.tag}<br>${ago(x.ago)}</p></div><button class="soft wide" data-o="drop">${T('Remove from friends')}</button><button class="soft wide red" data-o="block">${T('Block')}</button>`); d.querySelector('.bd').onclick = e => { const o = e.target.closest('[data-o]'); if (o) { d.close(); op(x.tag, o.dataset.o) } } }
+  // после партии: кто был живой
+  function met(ps, me) { const p = P(), a = ps.filter((x, i) => i !== me && !x.bot && x.tag); if (!a.length) return []; p.met = a.map(x => ({ tag: x.tag, name: x.name, hero: x.hero, t: Date.now() })).concat((p.met || []).filter(m => !a.some(x => x.tag === m.tag))).slice(0, 12); return a }
+  const isFriend = tag => F.friends.some(f => f.tag === tag);
+  // кнопки в комнате: позвать друзей прямо туда
+  const crew = x => { const sit = x.st ? x.st.seats.map(s => s.tag) : [], a = F.friends.filter(f => f.on && !sit.includes(f.tag)).concat((P().met || []).filter(m => Date.now() - m.t < 33e5 && !isFriend(m.tag) && !sit.includes(m.tag))).slice(0, 8); return a.length ? `<div class="crew">${a.map(f => `<button data-i="${f.tag}">${av(f.hero)}<small>${esc(f.name)}</small></button>`).join('')}</div>` : '' };
+  setInterval(() => poll(), 3000);
+  root.SOC = { friends, poll, invite, op, met, isFriend, crew, get F() { return F } };
+})(window);

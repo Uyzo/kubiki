@@ -144,7 +144,10 @@ begin
   if uid is null then raise exception 'not_signed_in'; end if;
   select * into r from public.bamo_rooms where id = p_room; if not found then return null; end if;
   update public.bamo_seats set seen_at = now(), wallet = case when r.playing or p_wallet is null or p_wallet < 0 or p_wallet > 1000000000000 then wallet else p_wallet end where room = p_room and player = uid returning seat into s;
-  if not found then return null; end if;
+  if not found then  -- в этот миг хозяин мог рассаживать пары: ждём конца и смотрим ещё раз
+    select * into r from public.bamo_rooms where id = p_room for share; if not found then return null; end if;
+    update public.bamo_seats set seen_at = now(), wallet = case when r.playing or p_wallet is null or p_wallet < 0 or p_wallet > 1000000000000 then wallet else p_wallet end where room = p_room and player = uid returning seat into s;
+    if not found then return null; end if; end if;
   return json_build_object('gen', r.gen, 'playing', r.playing, 'seed', r.seed, 'tbl', r.tbl, 'floor', r.floor, 'open', r.open, 'pairs', r.pairs, 't', case when r.playing then round(extract(epoch from now() - r.started_at)::numeric, 1) else 0 end, 'me', s, 'host', (select seat from public.bamo_seats where room = r.id and player = r.host),
     'seats', (select json_agg(json_build_object('seat', x.seat, 'name', x.name, 'hero', x.hero, 'wallet', x.wallet, 'left', x.left_at is not null, 'gone', x.left_at is not null or x.seen_at < now() - interval '15 seconds', 'r', x.react, 'rn', x.react_n, 'tag', (select tag from public.bamo_people where player = x.player)) order by x.seat) from public.bamo_seats x where x.room = r.id),
     'moves', (select coalesce(json_agg(json_build_object('n', m.n, 's', m.seat, 'm', m.move) order by m.n), '[]') from public.bamo_moves m where m.room = r.id and m.gen = r.gen and m.n >= case when p_gen = r.gen then greatest(coalesce(p_from, 0), 0) else 0 end));
@@ -271,8 +274,8 @@ create or replace function public.bamo_look(p_q text) returns json language plpg
 declare uid uuid := public._bamo_in('fox', 0); q text := trim(left(coalesce(p_q, ''), 16));
 begin
   if (select count(*) from public.bamo_tries where player = uid and kind = 'look' and at > now() - interval '1 minute') >= 20 then raise exception 'too_many'; end if; insert into public.bamo_tries (player, kind) values (uid, 'look');
-  q := regexp_replace(q, '^#', ''); if char_length(q) < 3 then return '[]'::json; end if;
-  return (select coalesce(json_agg(public._bamo_card(uid, x)), '[]') from (select * from public.bamo_people x where x.player <> uid and (x.tag = upper(q) or lower(x.name) like replace(replace(replace(lower(q), '\', ''), '%', ''), '_', '\_') || '%') and coalesce(public._bamo_tie(uid, x.player), '') <> 'no' order by x.tag = upper(q) desc, x.seen_at desc limit 12) x);
+  q := regexp_replace(q, '^#|[%\\]', '', 'g'); if char_length(q) < 3 then return '[]'::json; end if;
+  return (select coalesce(json_agg(public._bamo_card(uid, x)), '[]') from (select * from public.bamo_people x where x.player <> uid and (x.tag = upper(q) or lower(x.name) like replace(lower(q), '_', '\_') || '%') and coalesce(public._bamo_tie(uid, x.player), '') <> 'no' order by x.tag = upper(q) desc, x.seen_at desc limit 12) x);
 end $$;
 -- p_op: ask — позвать дружить, yes — принять, no — отказать, drop — убрать, block — закрыться от игрока
 create or replace function public.bamo_friend(p_tag text, p_op text) returns text language plpgsql security definer set search_path = '' as $$

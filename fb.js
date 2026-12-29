@@ -6,12 +6,12 @@
   const SB = 'https://abdocsqqsrqruxtyvany.supabase.co', SBK = 'sb_publishable_oL6V51iL-aEhka9Q8QLMVg_h_bhFZbc';
   let auth = null, authP = null, game = '', kind = 'idea', root = null;
 
-  async function sbFetch(path, body, token) {
+  async function sbFetch(path, body, token, method) {
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 9000);
     try {
-      const r = await fetch(SB + path, { method: 'POST', signal: ac.signal, headers: { apikey: SBK, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body || {}) });
+      const r = await fetch(SB + path, { method: method || 'POST', signal: ac.signal, headers: { apikey: SBK, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, ...(method === 'GET' ? {} : { body: JSON.stringify(body || {}) }) });
       const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null } catch (e) {}
-      if (!r.ok) { const err = new Error((j && (j.message || j.msg)) || ('HTTP ' + r.status)); err.status = r.status; err.code = j && j.code; throw err }
+      if (!r.ok) { const err = new Error((j && (j.message || j.msg || j.error_description)) || ('HTTP ' + r.status)); err.status = r.status; err.code = j && (j.error_code || j.code); throw err }
       return j;
     } finally { clearTimeout(t) }
   }
@@ -70,6 +70,8 @@
   function tr(x) { return window.T ? window.T(x) : x }
   function close() { root.hidden = true }
   // общий доступ к серверу для игр (вызовы друзьям и т.п.)
-  window.KubikiSB = { rpc };
+  // вход (Bamo): http — запрос от имени текущего игрока, keep — запомнить нового, drop — забыть
+  const drop = () => { auth = null; try { localStorage.removeItem('kubiki.auth') } catch (e) {} };
+  window.KubikiSB = { rpc, token, keep, drop, url: SB, open: (path, body, method) => sbFetch(path, body, null, method), http: async (path, body, method) => sbFetch(path, body, await token(), method) };
   window.KubikiFB = { open(g) { game = g; if (!root) build(); root.querySelector('.m').textContent = ''; root.hidden = false; setTimeout(() => root.querySelector('textarea').focus(), 50) } };
 })();

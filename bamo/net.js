@@ -45,13 +45,14 @@
     t.leave = () => { if (t.dead) return Promise.resolve(); t.dead = true; clearTimeout(timer); if (game) game.close(); return rpc('bamo_leave', { p_room: id }).catch(() => {}) }; t.poll = poll;
     if (root.document) root.document.addEventListener('visibilitychange', () => { if (!root.document.hidden && !t.dead) poll() }); return t;
   }
-  const who = P => ({ p_name: P.nick, p_hero: P.hero, p_wallet: Math.floor(P.coins) });
+  const M = root.META || (typeof require !== 'undefined' && require('./meta.js'));
+  const who = P => ({ p_name: P.nick, p_hero: M.code(P), p_wallet: Math.floor(P.coins) });
   const NET = {
-    on, clean, rpc, code: s => String(s || '').toLowerCase().replace(/[^a-z2-9]/g, '').slice(0, 6),
+    on, clean, rpc, again() { known = null }, code: s => String(s || '').toLowerCase().replace(/[^a-z2-9]/g, '').slice(0, 6),
     async create(P, tbl, pairs) { const t = table(await rpc('bamo_create', { ...who(P), p_tbl: tbl, p_pairs: !!pairs }), () => Math.floor(P.coins)); await t.poll(); return t },
     async join(id, P) { const s = await rpc('bamo_join', { p_room: id, ...who(P) }); if (s < 0) return s; const t = table(id, () => Math.floor(P.coins)); await t.poll(); return t },
     async find(P, tbl, pairs) { const t = table(await rpc('bamo_find', { ...who(P), p_tbl: tbl, p_pairs: !!pairs }), () => Math.floor(P.coins)); await t.poll(); return t },
-    score: (P, cups) => rpc('bamo_score', { p_name: P.nick, p_hero: P.hero, p_cups: cups }), setup: () => rpc('bamo_setup', { p_region: String((root.navigator && root.navigator.language) || '').split('-')[1] || '' })
+    score: (P, cups) => rpc('bamo_score', { p_name: P.nick, p_hero: M.code(P), p_cups: cups }), setup: () => rpc('bamo_setup', { p_region: String((root.navigator && root.navigator.language) || '').split('-')[1] || '' })
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = NET; else root.NET = NET;
 })(typeof window !== 'undefined' ? window : globalThis);
