@@ -1,0 +1,21 @@
+# Bamo на всех языках: снимки узкого экрана → ветка bamo-langs
+name: bamo-langs
+on:
+  workflow_dispatch:
+  push: { branches: [bamo-play], paths: ['bamo/lang/**', 'bamo/style.css', 'bamo/tools/lang-shots.js', '.github/workflows/bamo-langs.yml'] }
+concurrency: { group: bamo-langs, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  langs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q fonts-noto-core fonts-noto-cjk >/dev/null; mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1 && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2; mkdir -p bamo/shots-langs; NODE_PATH=/tmp/pw/node_modules timeout 600 node bamo/tools/lang-shots.js 2>&1 | tee bamo/shots-langs/log.txt
+      - run: |
+          echo "${{ github.sha }}" > bamo/shots-langs/sha.txt; cd bamo/shots-langs; git init -q -b bamo-langs && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Языки Bamo"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bamo-langs
