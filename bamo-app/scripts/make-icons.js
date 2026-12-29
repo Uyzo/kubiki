@@ -1,0 +1,12 @@
+// Значок из рисунков игры (bamo/art.js) → art/src/*.svg, дальше PNG делает make-icons.py
+'use strict';
+const fs = require('fs'), path = require('path'); globalThis.window = globalThis; require('../../bamo/art.js'); const A = globalThis.ART, out = path.join(__dirname, '..', 'art', 'src'), ns = 'xmlns="http://www.w3.org/2000/svg"'; fs.mkdirSync(out, { recursive: true });
+let k = 0; const own = s => { const t = 'z' + (k++); return s.replace(/id="([^"]+)"/g, `id="$1${t}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${t})`) };
+const put = (svg, x, y, w, h, t = '') => `<g transform="translate(${x} ${y}) ${t}">` + own(svg).replace(/<svg[^>]*?viewBox="([^"]+)"[^>]*>/, (m, vb) => `<svg ${ns} viewBox="${vb}" width="${w}" height="${h}">`) + '</g>';
+const card = (c, x, y, w, r) => `<g transform="translate(${x} ${y}) rotate(${r})">${put(A.face(c), -w / 2, -w * .72, w, w * 1.44)}</g>`;
+const four = (x, y, w) => [[0, 'n', 1], [1, 'n', 2], [2, 'n', 3], [3, 'n', 4]].map((c, i) => { const a = -36 + i * 24, q = a * Math.PI / 180; return card({ s: c[0], k: c[1], n: c[2] }, x + Math.sin(q) * w * 1.15, y + w * .5 - Math.cos(q) * w * 1.15 + w * .55, w, a) }).join('');
+const word = (x, y, z) => { const t = (f, e = '') => `<text x="${x}" y="${y}" font-family="Rubik,sans-serif" font-weight="900" font-size="${z}" letter-spacing="-3" text-anchor="middle" fill="${f}" ${e}>BAMO</text>`; return `<defs><linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="0" y1="${y - z * .72}" x2="0" y2="${y}"><stop offset=".1" stop-color="#fff3b8"/><stop offset=".5" stop-color="#ffc53d"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient></defs><g transform="rotate(-6 ${x} ${y})">${t('#3a0a4a', 'stroke="#3a0a4a" stroke-width="34" stroke-linejoin="round" transform="translate(0 9)"')}${t('#fff', 'stroke="#fff" stroke-width="22" stroke-linejoin="round"')}${t('url(#gw)', 'stroke="#c2410c" stroke-width="3"')}</g>` };
+const fig = `${four(256, 222, 186)}${word(256, 424, 158)}`;
+const bg = `<defs><radialGradient id="bg" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#a03ad0"/><stop offset="1" stop-color="#2a0f5c"/></radialGradient></defs><rect width="512" height="512" fill="url(#bg)"/>`;
+fs.writeFileSync(path.join(out, 'icon.svg'), `<svg ${ns} viewBox="0 0 512 512">${bg}${fig}</svg>`);
+fs.writeFileSync(path.join(out, 'fore.svg'), `<svg ${ns} viewBox="0 0 512 512"><g transform="translate(256 256) scale(.62) translate(-256 -262)">${fig}</g></svg>`);

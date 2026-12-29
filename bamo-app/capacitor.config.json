@@ -1,0 +1,6 @@
+{
+  "appId": "uz.uyzo.bamo",
+  "appName": "Bamo",
+  "webDir": "www",
+  "android": { "backgroundColor": "#1b1033" }
+}
