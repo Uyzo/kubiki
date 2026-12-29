@@ -127,6 +127,6 @@ select,input{font:inherit;font-weight:700;color:#fff;background:#0005;border:2px
 .eb>*{position:relative;z-index:1}.eb>.conf{position:absolute;z-index:0}
 @keyframes rdy{to{filter:brightness(1.18)}}
 .rowb .cn svg,.starter .cn svg,.got .cn svg{width:20px;height:20px}
-.side{justify-content:flex-start;top:6px}.show .logo{align-self:end;margin:0 0 3%}.fan{margin-top:-22%}.fan i{width:min(24%,14vh)}
+.side{justify-content:flex-start;top:6px}.show .logo{align-self:end;margin:0 0 3%}.fan{margin-top:-22%}.fan i{width:min(20.5%,14vh)}.side{z-index:3}
 @media (max-width:379px){.dk b{font-size:12px}.an{width:42px;height:42px}.dk button{gap:6px;padding:7px 8px 7px 5px}.tabs button{font-size:13px}}
 @media (max-height:679px){.show .logo{font-size:min(24vw,15vh,96px);margin:0}.fan{margin-top:-44%}}
