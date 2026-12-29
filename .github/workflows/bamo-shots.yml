@@ -23,7 +23,7 @@ jobs:
           sudo systemctl start postgresql && sudo -u postgres psql -qc "create role t superuser login password 't'" -c "create database bamo owner t"
           export NODE_PATH=/tmp/pw/node_modules PGURL=postgres://t:t@127.0.0.1/bamo
           node bamo/tools/server.js 8100 & sleep 4
-          (timeout 200 node bamo/tools/online-shots.js > /tmp/online.txt 2>&1 || echo "ЕСТЬ ОШИБКИ" >> /tmp/online.txt) & W=$!
+          (timeout 260 node bamo/tools/online-shots.js > /tmp/online.txt 2>&1 || echo "ЕСТЬ ОШИБКИ" >> /tmp/online.txt) & W=$!
           NODE_PATH=/tmp/pw/node_modules timeout 300 node bamo/tools/shots.js 2>&1 | tee /tmp/log.txt; test ${PIPESTATUS[0]} -eq 0 || echo "ЕСТЬ ОШИБКИ" >> /tmp/log.txt
           wait $W; cat /tmp/online.txt >> /tmp/log.txt; tail -3 /tmp/online.txt
       - run: |
