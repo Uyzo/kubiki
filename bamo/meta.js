@@ -44,9 +44,15 @@
     react: { happy: 0, wow: 0, sad: 0, sly: 0, like: 0, bamo: 0, heart: 40, zzz: 40, angry: 60, snow: 60, fire: 80, tomato: 80, clown: 100, bomb: 120, cash: 150, king: 200 },
     frame: { none: 0 }
   };
+  // предметы, которые кидают в игроков. Роза и какашка есть всегда, остальные пачками по PACK: за монеты, за алмазы, из бонусов и пропуска. P.items — сколько осталось
+  const TOSS = { rose: {}, coffee: { coins: 600 }, kiss: { coins: 1200 }, cake: { gems: 12 }, star: { gems: 16 }, rocket: { gems: 25 }, poop: {}, tomato: { coins: 600 }, egg: { coins: 1200 }, pie: { gems: 12 }, slipper: { gems: 16 }, water: { gems: 25 } }, PACK = 10, FREEB = ['rose', 'poop'];
+  const items = P => P.items = P.items || {}, tossN = (P, id) => !TOSS[id] ? 0 : FREEB.includes(id) ? Infinity : items(P)[id] || 0;
+  function tossUse(P, id) { if (!(tossN(P, id) > 0)) return false; if (!FREEB.includes(id)) items(P)[id]--; return true }
+  const tossAdd = (P, id, n) => { items(P)[id] = Math.min(999, (items(P)[id] || 0) + n) };
+  function tossBuy(P, id) { const x = TOSS[id]; if (!x || !(x.coins || x.gems) || P.coins < (x.coins || 0) || P.gems < (x.gems || 0)) return false; P.coins -= x.coins || 0; P.gems -= x.gems || 0; tossAdd(P, id, PACK); return true }
   // облик одной строкой: его видят остальные за столом. Рисует ART.hero, проверяет сервер
   const code = P => { const w = P.hat && P.hat !== 'none' ? P.hat : '', f = P.frame && P.frame !== 'none' ? P.frame : ''; return P.hero + (w || f ? '.' + w : '') + (f ? '.' + f : '') };
-  const fresh = now => ({ v: 1, id: Math.floor(Math.random() * 1e9), coins: START.coins, gems: START.gems, hero: 'fox', hat: 'none', card: 'classic', frame: 'none', back: 'flame', felt: 'dusk', own: [], mail: [], box: [3], picks: 0, likes: 0, games: 0, wins: 0, best: 0, bestx: 1, table: 'spark', gift: 0, day: '', spun: '', spinads: 0, ads: 0, adday: '', firstday: '', tier: 0, week: -1, cups: 0, snd: 1, mus: 1, vib: 1, pairs: 0, noads: 0, starter: 0 });
+  const fresh = now => ({ v: 1, id: Math.floor(Math.random() * 1e9), coins: START.coins, gems: START.gems, hero: 'fox', hat: 'none', card: 'classic', frame: 'none', back: 'flame', felt: 'dusk', own: [], mail: [], box: [3], picks: 0, likes: 0, games: 0, wins: 0, best: 0, bestx: 1, table: 'spark', gift: 0, day: '', spun: '', spinads: 0, ads: 0, adday: '', firstday: '', tier: 0, week: -1, cups: 0, toss: 1, items: { tomato: 5, coffee: 5 }, snd: 1, mus: 1, vib: 1, pairs: 0, noads: 0, starter: 0 });
   function daily(P, now) { const d = dayKey(now); if (P.adday !== d) { P.adday = d; P.ads = 0; P.spinads = 0 } return d }
 
   // деньги за партию: R — result движка, i — моё место за столом, n — сколько игроков. Меняет кошелёк, возвращает разбор
@@ -70,9 +76,11 @@
   }
 
   // лига недели: места занимают только живые игроки, таблицу и переходы считает сервер (net.js, supabase/bamo.sql)
-  const price = (kind, id) => LOOKS[kind] && LOOKS[kind][id], owns = (P, kind, id) => price(kind, id) === 0 || P.own.includes(kind + ':' + id);
-  function buy(P, kind, id) { const c = price(kind, id); if (c == null || owns(P, kind, id) || P.gems < c) return false; P.gems -= c; P.own.push(kind + ':' + id); return true }
+  // пятница: дорогой облик (от DEAR алмазов) на OFF процентов дешевле, в остальные дни цена обычная
+  const OFF = 30, DEAR = 150, friday = now => new Date(now).getDay() === 5, full = (kind, id) => LOOKS[kind] && LOOKS[kind][id], price = (kind, id, now) => { const c = full(kind, id); return c >= DEAR && now && friday(now) ? Math.round(c * (100 - OFF) / 500) * 5 : c };
+  const owns = (P, kind, id) => full(kind, id) === 0 || P.own.includes(kind + ':' + id);
+  function buy(P, kind, id, now) { const c = price(kind, id, now); if (c == null || owns(P, kind, id) || P.gems < c) return false; P.gems -= c; P.own.push(kind + ':' + id); return true }
 
-  const M = { TABLES, WHEEL, SPINS, START, GIFT, GIFT_MS, FIRST_WIN, ADS, LEAGUES, CUPS, CUPS2, LOOKS, unit, pay, table, capFor, can, topTable, week, weekEnd, dayKey, fresh, daily, settle, giftLeft, gift, adsLeft, adCoins, spins, spin, roll1, price, owns, buy, code, seedOf };
+  const M = { TABLES, WHEEL, SPINS, START, GIFT, GIFT_MS, FIRST_WIN, ADS, LEAGUES, CUPS, CUPS2, LOOKS, unit, pay, table, capFor, can, topTable, week, weekEnd, dayKey, fresh, daily, settle, giftLeft, gift, adsLeft, adCoins, spins, spin, roll1, TOSS, PACK, FREEB, tossN, tossUse, tossAdd, tossBuy, OFF, DEAR, friday, full, price, owns, buy, code, seedOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.META = M;
 })(typeof window !== 'undefined' ? window : globalThis);

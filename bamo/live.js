@@ -46,10 +46,11 @@
     const w = { coins: Math.round(BC[d] * UP[l] / 50) * 50, gems: Math.round(BG[d] * UP[l]) }; if (d === 2) w.box = 2 + l; else if (d === 5) w.item = 'hat:' + t.wear; else if (d === 8 && l) w.box = 5; else if (d === n - 1) w.item = 'back:a_' + t.id; return w;
   }
   // положить награду игроку. Возвращает то, что он получил на самом деле
-  function give(P, w) { const o = Object.assign({}, w); if (o.item && P.own.includes(o.item)) { delete o.item; o.gems = (o.gems || 0) + TWICE } if (o.item) P.own.push(o.item); P.coins += o.coins || 0; P.gems += o.gems || 0; P.picks = (P.picks || 0) + (o.picks || 0); if (o.box != null) box(P, o.box); return o }
+  function give(P, w) { const o = Object.assign({}, w); if (o.item && P.own.includes(o.item)) { delete o.item; o.gems = (o.gems || 0) + TWICE } if (o.item) P.own.push(o.item); P.coins += o.coins || 0; P.gems += o.gems || 0; P.picks = (P.picks || 0) + (o.picks || 0); for (const k in o.toss || {}) M.tossAdd(P, k, o.toss[k]); if (o.box != null) box(P, o.box); return o }
   function claim(P, k, d) {
     if (!full(P, k, d) || claimed(P, k, d)) return null; P.colr[k] = mask(P, k) | 1 << d; if (d === size(k) && lOf(k) < 2) (P.lv = P.lv || {})[sOf(k)] = Math.max(P.lv[sOf(k)] || 0, lOf(k) + 1); return give(P, bon(k, d));
   }
+  const sumUp = (S, b) => { S.coins = (S.coins || 0) + (b.coins || 0); S.gems = (S.gems || 0) + (b.gems || 0); if (b.picks) S.picks = (S.picks || 0) + b.picks; for (const k in b.toss || {}) (S.toss = S.toss || {})[k] = (S.toss[k] || 0) + b.toss[k]; return S };
   const claims = (P, k) => Array.from({ length: size(k) + 1 }, (_, d) => d).filter(d => full(P, k, d) && !claimed(P, k, d));
 
   // ---- почта от игры: письма с подарками и новостями. Текст письма собирает экран по виду k и данным v; g — подарок
@@ -60,11 +61,12 @@
   // раз за заход: приветствие, новый сезон с наградами, забытыми в прошлом, новое событие недели, подарок после долгого перерыва
   function letters(P, now) {
     const n = season(now), w = M.week(now), was = P.seen || 0; let c = 0; const put = (...a) => { if (mail(P, ...a)) c++ };
-    if (!P.hello) { P.hello = 1; P.sea = n; P.evw = w; put('hello', {}, { coins: 500, box: 1 }, now, 'hello'); return c }
+    if (!P.hello) { P.hello = 1; P.sea = n; P.evw = w; P.psn = passNo(now); put('hello', {}, { coins: 500, box: 1 }, now, 'hello'); return c }
     if (was && now - was > 3 * DAY) put('back', {}, { coins: 300, box: 0 }, now, 'back' + dayNo(now));
     if (P.sea !== n) { const o = P.sea; P.sea = n; const sum = { coins: 0, gems: 0 }; let k0 = 0;
       for (const k of Object.keys(P.col || {}).map(Number).filter(k => sOf(k) < n)) for (const d of claims(P, k)) { P.colr[k] = mask(P, k) | 1 << d; const b = bon(k, d); k0++; sum.coins += b.coins; sum.gems += b.gems; if (b.box != null) box(P, b.box); if (b.item) { if (P.own.includes(b.item)) sum.gems += TWICE; else P.own.push(b.item) } }
       if (k0 && o != null) put('late', { s: about(o).name, n: k0 }, sum, now, 'late' + o); put('season', { s: about(n).name }, { box: 2 }, now, 'season' + n) }
+    const pp = passLate(P, now); if (pp) put('plate', { s: pp.name, n: pp.n }, pp.g, now, 'plate' + pp.m); if (P.psn !== passNo(now)) { P.psn = passNo(now); put('pass', { s: passTh(P.psn).name }, null, now, 'pass' + P.psn) }
     if (P.evw !== w) { P.evw = w; put('event', { e: event(now).name }, null, now, 'ev' + w) } return c;
   }
 
@@ -84,7 +86,7 @@
   function evClaim(P, now, k, r) { const e = ev(P, now), E = event(now); if (e.n < E.goal[k] || e.got >> k & 1) return null; e.got |= 1 << k; const w = PRIZE[k]; return give(P, w) }
   const evReady = (P, now) => { const e = ev(P, now), E = event(now); return E.goal.filter((g, k) => e.n >= g && !(e.got >> k & 1)).length };
   // что я сделал своим ходом: st копится за партию
-  const tally = () => ({ combo: 0, heat: 0, plus: 0, ice: 0, turn: 0 });
+  const tally = () => ({ toss: 0, combo: 0, heat: 0, plus: 0, ice: 0, turn: 0 });
   function note(st, evs, DECK) { for (const e of evs || []) { if (e.t === 'drop') { if (e.ids.length > 1) st.combo++; st.plus += e.ids.filter(i => DECK[i].k === 'p2' || DECK[i].k === 'p3').length } else if (e.t === 'heat' && e.up) st.heat++; else if (e.t === 'ice') st.ice++; else if (e.t === 'dir') st.turn++ } }
 
   // ---- сюрприз: открывается сам при случайном заходе на 2–4 часа. Время настоящее, между сюрпризами не меньше трёх суток
@@ -103,11 +105,46 @@
   function supSpin(P, now, r) { return use(P, 'spin', now) ? M.roll1(P, r) : null }
 
   function evAdd(P, R, st, now) { const e = ev(P, now), id = event(now).id, was = e.n; e.n += id === 'win' ? +R.won : id === 'games' ? 1 : id === 'two' ? +!!R.up : st[id] || 0; return e.n - was }
+  const TDROP = .16; // партия без бонуса с картами может дать три предмета
   // всё, что добавляется после партии: событие, сюрприз, бонус с картами. tbl — режим, R — разбор M.settle, st — tally()
   function after(P, R, st, now, r, tbl) {
     r = r || Math.random; const out = { box: -1, bonus: 0, cups: 0, ev: evAdd(P, R, st, now) };
     if (R.won && R.gain > 0 && use(P, 'bonus', now)) { out.bonus = Math.round(R.gain / 2); P.coins += out.bonus } if (R.cups && use(P, 'cups', now)) { out.cups = R.cups; P.cups += R.cups }
-    if (use(P, 'item', now) || r() < chance(tbl, R.won)) out.box = box(P, tier(tbl, r)); return out;
+    if (use(P, 'item', now) || r() < chance(tbl, R.won)) out.box = box(P, tier(tbl, r)); else if (r() < TDROP) { const a = Object.keys(M.TOSS).filter(x => !M.FREEB.includes(x)); out.toss = { [a[Math.floor(r() * a.length)]]: 3 }; give(P, { toss: out.toss }) }
+    out.ps = passAdd(P, R, st, now, Math.max(0, M.TABLES.findIndex(t => t.id === tbl))); return out;
+  }
+
+  // ---- сезонный пропуск: каждый календарный месяц новый, 30 уровней. Звёзды дают партии и три задания дня, уровней за день можно пройти сколько угодно.
+  // P.ps: m — номер месяца, s — звёзды, f и p — взятые награды обычного и особого ряда (биты), pay — особый куплен, x — взято сундуков после 30-го уровня, tk — задания дня
+  const LV = 30, STARS = [30, 22, 14, 10], STARS2 = [30, 12], need = l => 80 + 8 * l, upTo = Array.from({ length: LV + 1 }, (_, l) => Array.from({ length: l }, (_, i) => need(i)).reduce((a, b) => a + b, 0)), EXTRA = 300, LVUP = 45;
+  const passNo = now => { const d = new Date(now); return (d.getFullYear() - 2027) * 12 + d.getMonth() }, passStart = m => +new Date(2027, m, 1), passEnd = m => +new Date(2027, m + 1, 1), passTh = m => K.PASS[(m % 12 + 12) % 12];
+  // обычный ряд и особый: i — вещь сезона, b — бонус с картами, c — монеты, g — алмазы, k — карты на выбор, иначе предметы для бросков
+  const ROW = (s => s.split(' ').map(x => x.split('+').map(y => { const [, a, n] = /^([a-z]+)(\d*)$/.exec(y); return [a, +n] })));
+  const FREE1 = ROW('c200 tomato5 c300 b0 g5 coffee5 c500 b1 egg5 g10 c700 kiss5 b1 c900 k1 cake5 c1200 b2 pie5 g15 c1500 slipper5 b2 c2000 k1 star5 c2500 b3 g20 ib+c5000'), PAID = ROW('ih+g50 c1500 water10 b2 g40 c2500 k1 pie10 b3 ic+g20 c4000 g50 rocket10 b3 k2 c6000 g60 slipper15 b4 if c9000 g70 k3 water15 b5 c14000 g80 rocket20 b5 ir+g200+c30000');
+  // nobox: в странах, где случайные карты за деньги запрещены, вместо бонуса в особом ряду карты на выбор
+  function passBon(m, l, paid, nobox) { const w = {}, t = passTh(m); for (const [a, n] of (paid ? PAID : FREE1)[l]) { if (a === 'c') w.coins = n; else if (a === 'g') w.gems = n; else if (a === 'k') w.picks = n; else if (a === 'b') { if (paid && nobox) w.picks = Math.max(1, n - 2); else w.box = n } else if (a[0] === 'i') w.item = { ib: 'back:a_' + t.id, ih: 'hat:' + t.wear, ic: 'card:s_' + t.id, if: 'felt:s_' + t.id, ir: 'frame:' + t.id }[a]; else w.toss = { [a]: n } } return w }
+  const psNew = m => ({ m, s: 0, f: 0, p: 0, pay: 0, x: 0, tk: null });
+  function pass(P, now) { const m = passNo(now); if (!P.ps) P.ps = psNew(m); if (P.ps.m !== m) { if (passLeft(P.ps).length) P.pso = P.ps; P.ps = psNew(m) } return P.ps }
+  const lvOf = s => { let l = 0; while (l < LV && s >= upTo[l + 1]) l++; return l }, passLv = P => lvOf(P.ps.s), passBar = P => { const l = passLv(P), s = P.ps.s; return l < LV ? { l, a: s - upTo[l], b: need(l) } : { l, a: (s - upTo[LV]) % EXTRA, b: EXTRA, x: Math.floor((s - upTo[LV]) / EXTRA) - P.ps.x } };
+  // что пройдено, но не взято: [уровень, особый ли]
+  function passLeft(q) { const a = []; for (let l = 0; l < lvOf(q.s); l++) { if (!(q.f >> l & 1)) a.push([l, 0]); if (q.pay && !(q.p >> l & 1)) a.push([l, 1]) } return a }
+  function passClaim(P, l, paid, nobox) { const q = P.ps, k = paid ? 'p' : 'f'; if (l >= passLv(P) || q[k] >> l & 1 || (paid && !q.pay)) return null; q[k] |= 1 << l; return give(P, passBon(q.m, l, paid, nobox)) }
+  function passExtra(P) { const b = passBar(P); if (!(b.x > 0)) return null; P.ps.x++; return give(P, { box: 2 }) }
+  const passReady = (P, now) => passLeft(pass(P, now)).length + Math.max(0, passBar(P).x || 0);
+  // прошлый месяц кончился, а награды остались: монеты, алмазы и предметы уходят письмом, вещи и бонусы сразу в инвентарь
+  function passLate(P, now) { pass(P, now); const q = P.pso; if (!q) return null; delete P.pso; const left = passLeft(q), g = {}; for (const [l, paid] of left) { const b = passBon(q.m, l, paid, P.conf && P.conf.packs === false); sumUp(g, b); if (b.box != null) box(P, b.box); if (b.item) { if (P.own.includes(b.item)) g.gems += TWICE; else P.own.push(b.item) } } return { m: q.m, n: left.length, g, name: passTh(q.m).name } }
+  // уровень за алмазы: сразу добавляет недостающие звёзды
+  function passUp(P, now) { const q = pass(P, now), l = passLv(P); if (l >= LV || P.gems < LVUP) return false; P.gems -= LVUP; q.s = upTo[l + 1]; return true }
+  // скидка на особый пропуск: первые три дня месяца и последние пять
+  const passOff = now => { const m = passNo(now), a = passStart(m), z = passEnd(m); return now < a + 3 * DAY ? a + 3 * DAY : now >= z - 5 * DAY ? z : 0 };
+  // задания дня: три из восьми, по одному каждой трудности, одинаковые у всех
+  const TASKS = [[{ id: 'games', n: 3, s: 40, t: 'Finish {n} matches' }, { id: 'combo', n: 4, s: 40, t: 'Drop {n} combos' }, { id: 'toss', n: 3, s: 40, t: 'Throw something at a player: {n}' }], [{ id: 'two', n: 2, s: 50, t: 'Finish first or second: {n}' }, { id: 'plus', n: 5, s: 50, t: 'Send plus cards: {n}' }, { id: 'ice', n: 3, s: 50, t: 'Freeze other players: {n}' }], [{ id: 'win', n: 1, s: 60, t: 'Win matches: {n}' }, { id: 'heat', n: 2, s: 60, t: 'Turn up the heat: {n}' }]];
+  function tasks(P, now) { const q = pass(P, now), d = dayNo(now); if (!q.tk || q.tk.d !== d) q.tk = { d, n: [0, 0, 0] }; return TASKS.map((a, i) => { const x = a[d % a.length]; return Object.assign({ i, done: q.tk.n[i] >= x.n, now: Math.min(x.n, q.tk.n[i]) }, x) }) }
+  // звёзды за партию: место, режим и задания дня, которые этой партией закрылись. won/up — победа и плюс, k — номер режима
+  function passAdd(P, R, st, now, k) {
+    const q = pass(P, now), l0 = passLv(P), x0 = passBar(P).x || 0, base = (R.pairs ? STARS2 : STARS)[R.place] || 0, out = { base: base + (base ? 2 * k : 0), done: [] }; let s = out.base;
+    for (const t of tasks(P, now)) { if (t.done) continue; const n = q.tk.n[t.i] += t.id === 'games' ? 1 : t.id === 'win' ? +!!R.won : t.id === 'two' ? +!!R.up : (st && st[t.id]) || 0; if (n >= t.n) { s += t.s; out.done.push(t) } }
+    q.s += s; out.s = s; out.l = passLv(P); out.up = out.l - l0 + Math.max(0, (passBar(P).x || 0) - x0); return out;
   }
 
   // ---- турнир: 16 мест, три круга по четыре стола, с каждого стола дальше идут двое. Взнос — монеты, раз в день бронзовый бесплатно
@@ -127,9 +164,14 @@
     { id: 'bamo_pick_1', kind: 'pick', picks: 1, usd: '$0.99' }, { id: 'bamo_pick_4', kind: 'pick', picks: 4, usd: '$2.99' }, { id: 'bamo_pick_15', kind: 'pick', picks: 15, usd: '$8.99' }, { id: 'bamo_pick_40', kind: 'pick', picks: 40, usd: '$19.99' },
     { id: 'bamo_gems_50', kind: 'gems', gems: 50, usd: '$0.99' }, { id: 'bamo_gems_170', kind: 'gems', gems: 170, usd: '$2.99' }, { id: 'bamo_gems_300', kind: 'gems', gems: 300, usd: '$4.99' }, { id: 'bamo_gems_700', kind: 'gems', gems: 700, usd: '$9.99' }, { id: 'bamo_gems_1600', kind: 'gems', gems: 1600, usd: '$19.99' }, { id: 'bamo_gems_4500', kind: 'gems', gems: 4500, usd: '$49.99' }, { id: 'bamo_gems_10000', kind: 'gems', gems: 10000, usd: '$99.99' },
     { id: 'bamo_coins_5k', kind: 'coins', coins: 5000, usd: '$0.99' }, { id: 'bamo_coins_17k', kind: 'coins', coins: 17000, usd: '$2.99' }, { id: 'bamo_coins_32k', kind: 'coins', coins: 32000, usd: '$4.99' }, { id: 'bamo_coins_75k', kind: 'coins', coins: 75000, usd: '$9.99' }, { id: 'bamo_coins_170k', kind: 'coins', coins: 170000, usd: '$19.99' }, { id: 'bamo_coins_500k', kind: 'coins', coins: 500000, usd: '$49.99' }, { id: 'bamo_coins_1200k', kind: 'coins', coins: 1200000, usd: '$99.99' },
-    { id: 'bamo_noads', kind: 'noads', once: true, usd: '$2.99' },
+    { id: 'bamo_noads', kind: 'noads', once: true, usd: '$2.99' }, { id: 'bamo_pass', kind: 'pass', usd: '$4.99' }, { id: 'bamo_pass_sale', kind: 'sale', of: 'bamo_pass', usd: '$3.49' },
     { id: 'bamo_day_1', kind: 'day', usd: '$0.99' }, { id: 'bamo_day_2', kind: 'day', usd: '$1.99' }, { id: 'bamo_day_3', kind: 'day', usd: '$2.99' }
   ], SWAP = [{ gems: 20, coins: 1500 }, { gems: 60, coins: 5000 }, { gems: 200, coins: 18000 }, { gems: 600, coins: 60000 }], GPACK = [{ gems: 40, cards: 5 }, { gems: 100, cards: 12, picks: 1 }];
+  // пятничные цены: у Google скидка по расписанию каждую неделю не повторяется, поэтому у каждого крупного пакета есть двойник дешевле. Состав тот же, в магазине игры он виден только в пятницу
+  const CUT = { '$4.99': '$3.49', '$9.99': '$6.99', '$19.99': '$13.99', '$49.99': '$34.99', '$99.99': '$69.99' };
+  for (const p of PRODUCTS.filter(p => (p.kind === 'gems' || p.kind === 'coins') && CUT[p.usd])) PRODUCTS.push({ id: p.id + '_sale', kind: 'sale', of: p.id, coins: p.coins, gems: p.gems, usd: CUT[p.usd] });
+  // какой товар продаётся вместо id прямо сейчас: двойник со скидкой или он сам
+  const twin = (id, now) => { const s = PRODUCTS.find(p => p.of === id); return s && (id === 'bamo_pass' ? passOff(now) : M.friday(now)) ? s : null };
   // покупка дня: семь предложений по кругу, одно в день, случайного в них нет
   const DEALS = [{ sku: 1, coins: 9000 }, { sku: 1, gems: 80 }, { sku: 2, coins: 12000, gems: 120 }, { sku: 1, picks: 2 }, { sku: 2, gems: 180 }, { sku: 3, coins: 20000, gems: 200, picks: 2 }, { sku: 2, picks: 5 }];
   function dealOf(P, now, conf) { conf = conf || {}; const d = new Date(now), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); for (let k = 0; k < 7; k++) { const x = DEALS[(n + k) % 7]; if ((x.coins && conf.coins === false) || (x.gems && conf.gems === false)) continue; return Object.assign({ id: 'bamo_day_' + x.sku, done: P.dealday === M.dayKey(now) }, x) } return null }
@@ -138,15 +180,16 @@
   function grant(P, id, now, r, conf) {
     let p = PRODUCTS.find(x => x.id === id); if (!p) return null; now = now || Date.now(); if (p.once) { const k = 'buy:' + id; if (P.own.includes(k)) return null; P.own.push(k) }
     if (p.kind === 'day') { p = Object.assign({ kind: 'day' }, dealOf(P, now, conf) || DEALS[1]); P.dealday = M.dayKey(now) }
-    const got = put(P, p, now, r); if (p.kind === 'noads') P.noads = 1; if (p.back && !P.own.includes('back:' + p.back)) P.own.push('back:' + p.back); return Object.assign({}, p, { got });
+    const got = put(P, p, now, r); if (p.kind === 'noads') P.noads = 1; if (p.kind === 'pass' || p.of === 'bamo_pass') pass(P, now).pay = 1; if (p.back && !P.own.includes('back:' + p.back)) P.own.push('back:' + p.back); return Object.assign({}, p, { got });
   }
   const bought = (P, id) => P.own.includes('buy:' + id);
   function swap(P, i) { const s = SWAP[i]; if (!s || P.gems < s.gems) return false; P.gems -= s.gems; P.coins += s.coins; return true }
+  const passOn = (P, now) => !!pass(P, now).pay;
   function gpack(P, i, now, r) { const s = GPACK[i]; if (!s || P.gems < s.gems) return null; P.gems -= s.gems; return put(P, { cards: s.cards, picks: s.picks }, now, r) }
   // бесплатно каждый день: 100 монет и ещё 100 за ролик
   const FREE = 100, freeLeft = (P, now, ad) => P[ad ? 'free2' : 'free1'] !== M.dayKey(now);
   function free(P, now, ad) { if (!freeLeft(P, now, ad)) return 0; P[ad ? 'free2' : 'free1'] = M.dayKey(now); P.coins += FREE; return FREE }
 
-  const L = { RARE, CH, LIKE, PRICE, LIKES, LUCK, FULL, BOX, DROP, TWICE, season, seasonEnd, sOf, lOf, about, theme, size, cells, cur, got, count, deckN, deckOdds, deal, deals, box, open, tier, chance, trade, pick, bon, give, claim, claimed, claimedN, claims, full, mail, unread, mailTake, letters, TOURS, PAYT, weekend, tourNeed, tourFree, canTour, tourPrize, tourJoin, tourStep, EVENTS, PRIZE, event, evEnd, ev, evAdd, evClaim, evReady, tally, note, SUP, sup, visit, supSpin, after, PRODUCTS, SWAP, GPACK, DEALS, dealOf, dayEnd, grant, bought, swap, gpack, FREE, freeLeft, free };
+  const L = { RARE, CH, LIKE, PRICE, LIKES, LUCK, FULL, BOX, DROP, TWICE, season, seasonEnd, sOf, lOf, about, theme, size, cells, cur, got, count, deckN, deckOdds, deal, deals, box, open, tier, chance, trade, pick, bon, give, claim, claimed, claimedN, claims, full, mail, unread, mailTake, letters, LV, EXTRA, LVUP, TASKS, passNo, passEnd, passTh, passBon, pass, passLv, passBar, passLeft, passClaim, passExtra, passReady, passLate, passUp, passOff, passOn, tasks, passAdd, twin, need,  TOURS, PAYT, weekend, tourNeed, tourFree, canTour, tourPrize, tourJoin, tourStep, EVENTS, PRIZE, event, evEnd, ev, evAdd, evClaim, evReady, tally, note, SUP, sup, visit, supSpin, after, PRODUCTS, SWAP, GPACK, DEALS, dealOf, dayEnd, grant, bought, swap, gpack, FREE, freeLeft, free };
   if (typeof module !== 'undefined' && module.exports) module.exports = L; else root.LIVE = L;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -174,10 +174,10 @@ begin
   insert into public.bamo_moves (room, gen, n, seat, move) values (r.id, r.gen, p_n, p_seat, p_move); update public.bamo_rooms set moved_at = now() where id = r.id; return true;
 end $$;
 
--- реакция за столом: не чаще раза в секунду, видна всем сидящим
+-- реакция или брошенный предмет (egg@2 — предмет и место, куда летит): не чаще раза в секунду, видно всем сидящим
 create or replace function public.bamo_react(p_room text, p_r text) returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if auth.uid() is null then raise exception 'not_signed_in'; end if; if p_r is null or p_r !~ '^[a-z]{2,12}$' then raise exception 'bad_input'; end if;
+  if auth.uid() is null then raise exception 'not_signed_in'; end if; if p_r is null or p_r !~ '^[a-z]{2,12}(@[0-3])?$' then raise exception 'bad_input'; end if;
   update public.bamo_seats set react = p_r, react_n = react_n + 1, react_at = now() where room = p_room and player = auth.uid() and left_at is null and (react_at is null or react_at < now() - interval '1 second');
 end $$;
 
