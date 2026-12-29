@@ -2,7 +2,7 @@
 // PGURL=postgres://… node bamo/tools/server.js [порт] ; игрок отличается по ?u=1…9
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), { Pool } = require('pg'), ROOT = path.join(__dirname, '..', '..');
-const SQL = fs.readFileSync(path.join(ROOT, 'supabase', '007_bamo.sql'), 'utf8'), ARGS = { me: [] };
+const SQL = fs.readFileSync(path.join(ROOT, 'supabase', 'bamo.sql'), 'utf8'), ARGS = { me: [] };
 for (const m of SQL.matchAll(/create or replace function public\.(bamo_\w+)\(([^)]*)\)/g)) ARGS[m[1]] = m[2].split(',').map(x => x.trim().split(' ')[0]).filter(Boolean);
 const uid = u => '00000000-0000-4000-8000-' + String(u).padStart(12, '0');
 async function setup(pool) {
@@ -16,7 +16,7 @@ function rpc(pool) { // как PostgREST: роль authenticated и личнос
   return async (user, name, args) => {
     const c = await pool.connect();
     try { await c.query('begin'); if (user) await c.query("select set_config('app.uid', $1, true)", [uid(user)]); await c.query('set local role ' + (user ? 'authenticated' : 'anon'));
-      const k = ARGS[name], r = await c.query(`select public.${name}(${k.map((x, i) => x + ' => $' + (i + 1)).join(', ')}) as r`, k.map(x => x === 'p_move' ? JSON.stringify(args[x]) : args[x])); await c.query('commit'); const v = r.rows[0].r; return v === '' ? null : v }
+      const k = ARGS[name], r = await c.query(`select public.${name}(${k.map((x, i) => x + ' => $' + (i + 1)).join(', ')}) as r`, k.map(x => (x === 'p_move' || x === 'p_data') ? JSON.stringify(args[x]) : args[x])); await c.query('commit'); const v = r.rows[0].r; return v === '' ? null : v }
     catch (e) { await c.query('rollback'); throw e } finally { c.release() }
   };
 }

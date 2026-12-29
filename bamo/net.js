@@ -1,7 +1,7 @@
-// Bamo: живые соперники и лиги. Сервер (supabase/007_bamo.sql) хранит зерно партии и порядок ходов, карты каждый телефон считает сам.
+// Bamo: живые соперники и лиги. Сервер (supabase/bamo.sql) хранит зерно партии и порядок ходов, карты каждый телефон считает сам.
 (function (root) {
   'use strict';
-  // Включается, когда 007_bamo.sql загружен в Supabase. Для проверки свой сервер кладут в window.HOT_RPC
+  // Включается, когда bamo.sql загружен в Supabase. Для проверки свой сервер кладут в window.HOT_RPC
   const LIVE = false, on = () => LIVE || !!root.HOT_RPC, POLL = root.HOT_POLL || 0, LIMIT = root.HOT_LIMIT || 20000, GONE = Math.min(LIMIT, 7000), sleep = ms => new Promise(r => setTimeout(r, ms));
   const raw = (n, a) => root.HOT_RPC ? root.HOT_RPC(n, a) : root.KubikiSB ? root.KubikiSB.rpc(n, a) : Promise.reject(new Error('no_server'));
   let known = null; const rpc = async (n, a) => { if (!on()) throw new Error('off'); if (!known) known = raw('me', {}).catch(e => { known = null; throw e }); await known; return raw(n, a) };

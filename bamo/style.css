@@ -160,3 +160,6 @@ select,input{font:inherit;font-weight:700;color:#fff;background:#0005;border:2px
 .heat.cup{padding-inline-end:18px}.heat.cup small{font-size:12px}
 @media (max-width:379px){.tabs button{padding:0 2px}.scr button{padding:0 12px}}
 @media (max-height:679px){.side{gap:6px}.side button{height:52px;width:62px;font-size:10.5px}.side span{width:25px;height:25px}}
+.tc .cn .ic,.sum .cn .ic{width:20px;height:20px}.cupw .cn .ic{width:32px;height:32px}.tc>.ic>svg{width:48px;height:48px}.tc small{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center}.tc small .bx{width:24px;height:24px}.g4 .hp .ic{width:26px;height:26px;margin:0 -8px}.g4 .hp .ic:only-child{width:44px;height:34px;margin:0}.lvs button>svg{right:5px;top:5px;width:12px;height:12px}
+.grid b{overflow-wrap:anywhere;font-size:12.5px;line-height:1.2;text-align:center}
+.tcup{width:46px;height:46px;flex:none}.tcup .ic{width:46px;height:46px}

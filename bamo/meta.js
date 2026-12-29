@@ -69,7 +69,7 @@
     return roll1(P, r);
   }
 
-  // лига недели: места занимают только живые игроки, таблицу и переходы считает сервер (net.js, supabase/007_bamo.sql)
+  // лига недели: места занимают только живые игроки, таблицу и переходы считает сервер (net.js, supabase/bamo.sql)
   const price = (kind, id) => LOOKS[kind] && LOOKS[kind][id], owns = (P, kind, id) => price(kind, id) === 0 || P.own.includes(kind + ':' + id);
   function buy(P, kind, id) { const c = price(kind, id); if (c == null || owns(P, kind, id) || P.gems < c) return false; P.gems -= c; P.own.push(kind + ':' + id); return true }
 

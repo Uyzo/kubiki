@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [bamo-play]
-    paths: ['bamo/**', 'supabase/007_bamo.sql', '.github/workflows/bamo-shots.yml']
+    paths: ['bamo/**', 'supabase/bamo.sql', '.github/workflows/bamo-shots.yml']
 concurrency: { group: bamo-shots, cancel-in-progress: true }
 permissions:
   contents: write
