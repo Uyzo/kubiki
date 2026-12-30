@@ -79,6 +79,27 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
   function mark(i, html, cls) { const [x, y] = seatXY(i), d = document.createElement('div'); d.className = 'mk ' + (cls || ''); d.style.left = (i === ME ? W / 2 : Math.max(80, Math.min(W - 80, x))) + 'px'; d.style.top = y + (i === ME ? -14 : 0) + 'px'; d.innerHTML = html; el.fx.append(d); setTimeout(() => d.remove(), 1250 / Math.min(fast, 3)) }
   function big(t, cls) { const d = document.createElement('div'); d.className = 'big1 ' + (cls || ''); d.innerHTML = t; el.fx.append(d); setTimeout(() => d.remove(), 1150 / Math.min(fast, 3)) }
 
+  // «плюс» вылетает из стопки: в меня — прямо в экран, крупно, с хвостом из последних карт; в соседа — дугой в аватар.
+  // Только transform и opacity, карта сразу нарисована в полный размер, поэтому не мылится; игру показ не держит
+  function volley(cid, to) {
+    if (!el.fx || !el.fx.animate || to == null || !o.players[to] || (root.matchMedia && root.matchMedia('(prefers-reduced-motion:reduce)').matches)) return 0;
+    const [px, py] = pileXY(), mine = to === ME, me = run, t = (mine ? 820 : 520) / Math.min(fast, 3), w = cw * (mine ? 2.9 : 1.5), h = w * 1.44, k0 = cw / w, add = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html || ''; d.style.cssText = `width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h / 2}px`; el.fx.append(d); return d };
+    const end = d => setTimeout(() => d.remove(), t + 160), at = (x, y, a, k) => `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${a}deg) scale(${k.toFixed(3)})`;
+    const tail = pileNodes().slice(-4, -1).map(d => +d.dataset.id).filter(i => i !== cid), top = add('vol', A.face(E.DECK[cid]));
+    if (mine) {
+      const x = W / 2, y = H * .47, gl = add('volg'); gl.style.cssText = `left:${x - W}px;top:${y - W}px;width:${W * 2}px;height:${W * 2}px`; gl.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: .95, transform: 'scale(.8)', offset: .4 }, { opacity: .7, transform: 'scale(.9)', offset: .7 }, { opacity: 0, transform: 'scale(1.1)' }], { duration: t, fill: 'both' }); end(gl); el.fx.prepend(gl);
+      tail.reverse().forEach((i, n) => { const d = add('vol', A.face(E.DECK[i])), q = n + 1, a = -1.1 - n * .95, R = W * (.3 + n * .02); el.fx.insertBefore(d, top); d.animate([{ transform: at(px, py, 0, k0), opacity: 0 }, { transform: at((px + x) / 2 + Math.cos(a) * R * .5, (py + y) / 2 + Math.sin(a) * R * .5, 30 + q * 25, .42), opacity: 1, offset: .25 }, { transform: at(x + Math.cos(a) * R, y + Math.sin(a) * R * 1.15, 14 + q * 22, .74 - n * .1), opacity: 1, offset: .5 }, { transform: at(x + Math.cos(a) * R * 1.1, y + Math.sin(a) * R * 1.25, 18 + q * 23, .78 - n * .1), opacity: 1, offset: .7 }, { transform: at(x + Math.cos(a) * W * .95, y + Math.sin(a) * W * 1.1, 60 + q * 30, 1), opacity: 0 }], { duration: t, delay: 30 * q, fill: 'both', easing: 'ease-out' }); end(d) });
+      top.animate([{ transform: at(px, py, 0, k0), opacity: 1, easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: at(x, y, -16, 1.08), offset: .4 }, { transform: at(x, y, -10, 1), offset: .5 }, { transform: at(x, y + 4, -8, 1.02), opacity: 1, offset: .74, easing: 'ease-in' }, { transform: at(x, y + H * .12, 4, 1.75), opacity: 0 }], { duration: t, fill: 'both' }); end(top);
+      setTimeout(() => { if (me !== run || !el.felt) return; S.buzz([20, 20, 50]); fire.burst(18); el.felt.animate([{ transform: 'none' }, { transform: 'translate(-6px,4px)' }, { transform: 'translate(5px,-4px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'none' }], { duration: 230 }) }, t * .38);
+      return 430;
+    }
+    const [x, y] = seatXY(to), mx = (px + x) / 2 + (rel(to) === 2 ? W * .16 : 0), my = Math.min(py, y) + Math.abs(py - y) * .35 - (rel(to) === 2 ? 0 : H * .07), K = [{ transform: at(px, py, 0, k0), opacity: 1 }, { transform: at(mx, my, -160, 1), opacity: 1, offset: .5, easing: 'ease-in' }, { transform: at(x, y, -350, .42), opacity: 1, offset: .92 }, { transform: at(x, y, -360, .3), opacity: 0 }];
+    [.5, .25].forEach((q, n) => { const d = add('vol', A.face(E.DECK[cid])); el.fx.insertBefore(d, top); d.animate(K.map(f => ({ ...f, opacity: f.opacity * q })), { duration: t, delay: 45 * (n + 1), fill: 'both', easing: 'ease-out' }); end(d) });
+    top.animate(K, { duration: t, fill: 'both', easing: 'ease-out' }); setTimeout(() => top.remove(), t);
+    setTimeout(() => { if (me !== run || !el.felt) return; const a = avOf(to); a.classList.remove('bonk'); void a.offsetWidth; a.classList.add('bonk'); const g1 = document.createElement('div'); g1.className = 'volr'; g1.style.cssText = `left:${x}px;top:${y}px`; el.fx.append(g1); setTimeout(() => g1.remove(), 420) }, t * .86);
+    return 160;
+  }
+
   // ---- показ событий
   async function show(ev, id) {
     for (const e of ev || []) {
@@ -90,14 +111,14 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
           cards.delete(cid); d.className = 'c pl'; d.dataset.r = (Math.random() * 22 - 11).toFixed(1); d.dataset.dx = (Math.random() * 8 - 4).toFixed(1); put(d, px + +d.dataset.dx, py, +d.dataset.r, 1, ++z, true); S.play('drop', n++); await sleep(e.ids.length > 1 ? 170 : 60); if (id !== run) return;
         }
         sel = []; layout(); counts(); if (e.ids.length > 1) mark(e.who, `<b>${T('Combo')} ×${e.ids.length}</b>`, 'cb'); mood = mood.map((m, i) => i === e.who ? (e.left <= 2 ? 'sly' : 'idle') : m); await sleep(230); if (id !== run) return; suitNow(); trim();
-        const c = E.DECK[e.ids[0]]; if (E.PLUS[c.k]) { S.play('plus'); say(T('+{n} for the next player', { n: g.pend || E.PLUS[c.k] })) } else say('');
+        const c = E.DECK[e.ids[0]]; if (E.PLUS[c.k]) { S.play('plus'); say(T('+{n} for the next player', { n: g.pend || E.PLUS[c.k] })); const nx = ev.slice(ev.indexOf(e) + 1).find(x => x.t === 'turn'); if (nx) await sleep(volley(e.ids[e.ids.length - 1], nx.who)); if (id !== run) return } else say('');
       } else if (e.t === 'heat') {
         if (e.up) { shown = e.x; S.play('heat', e.x); S.buzz([30, 30, 60]); heatNow(); fire.burst(26); el.felt.classList.remove('flash'); void el.felt.offsetWidth; el.felt.classList.add('flash'); big(`<small>${T({ card: 'Heat!', combo: 'Hot combo!', chain: 'Overheat!' }[e.why])}</small>×${e.x * o.table.mult}`, 'ht'); await sleep(900) }
         else if (!o.sub) { say(T('Maximum heat for this table')); await sleep(350) }
       } else if (e.t === 'dir') { S.play('turn'); el.ring.classList.toggle('rev', e.dir < 0); el.ring.classList.add('bump'); setTimeout(() => el.ring && el.ring.classList.remove('bump'), 400); await sleep(260) }
       else if (e.t === 'ice') { S.play('ice'); mood[e.who] = 'sad'; faces(); mark(e.who, `<svg viewBox="0 0 100 100" color="#bff3ff"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">${[0, 60, 120].map(a => `<path d="M50 10v80M38 18l12 11 12-11M38 82l12-11 12 11" transform="rotate(${a} 50 50)"/>`).join('')}</g></svg>`, 'ic1'); say(T('{p}: turn skipped', { p: nm(e.who) })); await sleep(620) }
       else if (e.t === 'draw') {
-        const many = e.ids.length > 2; if (e.why === 'plus') { mood[e.who] = many ? 'wow' : 'sad'; mark(e.who, `<b>+${e.ids.length}</b>`, 'hit') } else if (e.why === 'caught') mood[e.who] = 'wow'; faces();
+        const many = e.ids.length > 2; if (e.why === 'plus') { mood[e.who] = many ? 'wow' : 'sad'; mark(e.who, `<b>+${e.ids.length}</b>`, 'hit pz') } else if (e.why === 'caught') mood[e.who] = 'wow'; faces();
         for (const cid of e.ids) { deal1(e.who, cid); S.play('draw'); layout(); counts(); await sleep(many ? 95 : 150); if (id !== run) return }
         if (e.why === 'plus') { say(e.who === ME ? T('You take {n}', { n: e.ids.length }) : T('{p} takes {n}', { p: nm(e.who), n: e.ids.length })); await sleep(430) } else await sleep(140);
       } else if (e.t === 'turn') { who(e.who); if (mood[e.who] === 'sad' || mood[e.who] === 'wow') mood[e.who] = 'idle' }
@@ -237,5 +258,5 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
   function tip(t) { const q = el.felt.querySelector('.tip'); if (q) q.remove(); if (!t) return; const d = document.createElement('div'); d.className = 'tip'; d.textContent = t; el.felt.append(d) }
   function stop() { run++; clearInterval(clock); S.music('menu'); if (net) net.close(); net = null; want = null; win = null; wild = null; fire.set(0); $('layer').innerHTML = ''; $('game').hidden = true; $('game').innerHTML = ''; el = {}; $('home').hidden = false }
   addEventListener('resize', () => { if (!$('game').hidden) size() });
-  root.GAME = { start, stop, esc, num, tap, give, take, aim, hurl, get g() { return g }, get want() { return want }, get sel() { return sel }, react, get left() { return left }, set left(x) { left = x }, speed(x) { fast = x } };
+  root.GAME = { start, stop, esc, num, tap, give, take, aim, hurl, volley, get g() { return g }, get want() { return want }, get sel() { return sel }, react, get left() { return left }, set left(x) { left = x }, speed(x) { fast = x } };
 })(window);
