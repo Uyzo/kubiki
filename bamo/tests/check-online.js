@@ -5,7 +5,7 @@ const { Pool } = require('pg'), { JSDOM, VirtualConsole } = require('jsdom'), fs
 const pool = new Pool({ connectionString: process.env.PGURL, max: 16 }), call = S.rpc(pool), sleep = ms => new Promise(r => setTimeout(r, ms)); let bad = 0, n = 0; const errs = [];
 const ok = (c, t) => { n++; if (!c) { bad++; console.log('НЕ ТАК:', t) } }, no = async (p, m, t) => { let e = null; try { await p } catch (x) { e = x } ok(e && e.message.includes(m), t + ' → ' + (e ? e.message : 'прошло')) };
 const until = async (f, ms, what) => { const t0 = Date.now(); while (!f() && Date.now() - t0 < ms) await sleep(15); ok(f(), 'не дождались: ' + what); return f() };
-const html = fs.readFileSync(path.join(P, 'index.html'), 'utf8').replace(/<link[^>]*>/g, '').replace(/<script src="([^"]+)"><\/script>/g, (m, f) => f.includes('fb.js') ? '' : `<script>${fs.readFileSync(path.join(P, f), 'utf8')}</script>`);
+const html = fs.readFileSync(path.join(P, 'index.html'), 'utf8').replace(/<link[^>]*>/g, '').replace(/<script src="([^"]+)"><\/script>/g, (m, f) => /fb\.js|fit\.js/.test(f) ? '' : `<script>${fs.readFileSync(path.join(P, f), 'utf8')}</script>`);
 function phone(u, coins) {
   const vc = new VirtualConsole(); vc.on('jsdomError', e => errs.push(u + ' ' + e.message + (e.detail ? e.detail.stack : '')));
   const w = new JSDOM(html, { runScripts: 'dangerously', url: 'https://x.test/bamo/', virtualConsole: vc, pretendToBeVisual: true, beforeParse(w) {

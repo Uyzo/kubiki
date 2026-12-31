@@ -105,8 +105,8 @@
   async function play(same, cup) {
     let t = cup ? cupTable(cup.t, cup.r) : M.table(P.table), prs = !cup && !!P.pairs; const seed = cup && !N.on() ? cup.seed : Math.floor(Math.random() * 2 ** 31); if (!cup && !M.can(P, t)) { t = M.topTable(P); P.table = t.id; save() } S.wake(); S.play('tap'); clearInterval(tick);
     if (N.on()) {
-      const d = seek(); mates = null; d.fill([{ name: P.nick, hero: me() }]); const t0 = Date.now(); let x = null;
-      try { x = tab = await N.find(P, t.id, prs); if (d.off) { x.leave(); tab = null; return } } catch (_) {}
+      const d = seek(); mates = null; d.fill([{ name: P.nick, hero: me() }]); let t0 = Date.now(), x = null;
+      try { x = tab = await N.find(P, t.id, prs); t0 = Date.now(); if (d.off) { x.leave(); tab = null; return } } catch (_) {}
       while (x && !x.dead && Date.now() - t0 < 16000) { const q = x.st; if (!q) break; if (q.playing) { if (d.off) return; return live(x) } d.fill([{ name: P.nick, hero: me() }].concat(q.seats.filter(z => z.seat !== q.me).map(z => ({ name: z.name, hero: z.hero })))); const k = q.seats.length, dt = Date.now() - t0; if (k > 1 && (k === 4 || dt > 3500)) { try { await x.start() } catch (_) {} } else if (k < 2 && dt > (root.HOT_SEEK || 6000)) break; await sleep(300); if (d.off) return }
       if (x) x.leave(); tab = null; if (d.off) return; mates = cup ? cup.mates : bots(t, seed); d.fill([{ name: P.nick, hero: me() }].concat(mates)); await sleep(700); if (d.off) return;
     } else if (cup) mates = cup.mates; else if (!same || !mates) { mates = bots(t, seed); const d = seek(), I1 = { name: P.nick, hero: me() }; for (let i = 0; i < 4; i++) { d.fill([I1].concat(mates.slice(0, i))); await sleep(i < 3 ? 420 + Math.random() * 380 : 600); if (d.off) return } }
