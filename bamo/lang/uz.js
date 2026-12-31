@@ -73,5 +73,6 @@ I18N.add('uz', {
 "Northern lights":"Qutb yogʻdusi","Season of hearts":"Yuraklar mavsumi","Butterflies":"Kapalaklar","Jokers":"Jokerlar","Honey season":"Asal mavsumi","Rainbow":"Kamalak","Ice cream":"Muzqaymoq","Falling stars":"Yulduzlar yomgʻiri","Dragons":"Ajdarlar","Pumpkins":"Qovoqlar",
 "Ninja":"Nindzya","Snow party":"Qor bayrami","Finish {n} matches":"Oʻyinlarni oxirigacha oʻyna: {n}","Drop {n} combos":"Kombo yigʻ: {n}","Throw something at a player: {n}":"Oʻyinchiga biror narsa ot: {n}","Finish first or second: {n}":"1- yoki 2-oʻrinni ol: {n}","Send plus cards: {n}":"Plyus kartalar yubor: {n}","Freeze other players: {n}":"Raqiblarni muzlat: {n}","Win matches: {n}":"Oʻyinlarda yut: {n}","Turn up the heat: {n}":"Taftni oshir: {n}",
 "Earmuffs":"Issiq quloqchin","Heart headband":"Yurakli obodok","Butterfly feelers":"Kapalak moʻylovlari","Jester hat":"Qiziqchi qalpogʻi","Bee hat":"Asalari qalpogʻi","Ice cream cone":"Muzqaymoq shoxchasi","Star tiara":"Yulduzli toj","Dragon crest":"Ajdar toji","Pumpkin":"Qovoq","Ninja headband":"Nindzya peshonabogʻi",
-"Antlers":"Bugʻu shoxlari"
+"Antlers":"Bugʻu shoxlari",
+"Ad":"Reklama","Our games":"Bizning oʻyinlar","Slide the cubes out through the gates of their color":"Kublarni oʻz rangidagi darvozadan olib chiq"
 });

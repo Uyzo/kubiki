@@ -73,5 +73,6 @@ I18N.add('et', {
 "Northern lights":"Virmalised","Season of hearts":"Südamete hooaeg","Butterflies":"Liblikad","Jokers":"Jokkerid","Honey season":"Meehooaeg","Rainbow":"Vikerkaar","Ice cream":"Jäätis","Falling stars":"Langevad tähed","Dragons":"Lohed","Pumpkins":"Kõrvitsad",
 "Ninja":"Ninja","Snow party":"Lumepidu","Finish {n} matches":"Mängi partiisid lõpuni: {n}","Drop {n} combos":"Käi kombosid: {n}","Throw something at a player: {n}":"Viska mängijat millegagi: {n}","Finish first or second: {n}":"Tule 1. või 2. kohale: {n}","Send plus cards: {n}":"Saada plusskaarte: {n}","Freeze other players: {n}":"Külmuta mängijaid: {n}","Win matches: {n}":"Võida partiisid: {n}","Turn up the heat: {n}":"Tõsta kuumust: {n}",
 "Earmuffs":"Kõrvasoojendajad","Heart headband":"Südametega peavõru","Butterfly feelers":"Liblika tundlad","Jester hat":"Narrimüts","Bee hat":"Mesilasemüts","Ice cream cone":"Jäätisetuutu","Star tiara":"Tähetiaara","Dragon crest":"Loheharjas","Pumpkin":"Kõrvits","Ninja headband":"Ninja peapael",
-"Antlers":"Hirvesarved"
+"Antlers":"Hirvesarved",
+"Ad":"Reklaam","Our games":"Meie mängud","Slide the cubes out through the gates of their color":"Lükka kuubikud oma värvi väravast välja"
 });

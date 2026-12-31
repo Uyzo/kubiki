@@ -73,5 +73,6 @@ I18N.add('ky', {
 "Northern lights":"Түндүк шооласы","Season of hearts":"Жүрөктөр сезону","Butterflies":"Көпөлөктөр","Jokers":"Жокерлер","Honey season":"Бал сезону","Rainbow":"Күн желеси","Ice cream":"Балмуздак","Falling stars":"Жылдыз жамгыры","Dragons":"Ажыдаарлар","Pumpkins":"Ашкабактар",
 "Ninja":"Ниндзя","Snow party":"Кар майрамы","Finish {n} matches":"Оюндарды аякта: {n}","Drop {n} combos":"Комбо чогулт: {n}","Throw something at a player: {n}":"Оюнчуга буюм ыргыт: {n}","Finish first or second: {n}":"1 же 2-орунду ал: {n}","Send plus cards: {n}":"Плюс карталарын жибер: {n}","Freeze other players: {n}":"Атаандаштарды тоңдур: {n}","Win matches: {n}":"Оюндарда жең: {n}","Turn up the heat: {n}":"Кызууну көтөр: {n}",
 "Earmuffs":"Жылуу кулакчын","Heart headband":"Жүрөктүү ободок","Butterfly feelers":"Көпөлөк муруттары","Jester hat":"Куудул калпагы","Bee hat":"Аары топусу","Ice cream cone":"Балмуздак рожогу","Star tiara":"Жылдыздуу таажы","Dragon crest":"Ажыдаар кыры","Pumpkin":"Ашкабак","Ninja headband":"Ниндзя боосу",
-"Antlers":"Бугу мүйүзү"
+"Antlers":"Бугу мүйүзү",
+"Ad":"Жарнама","Our games":"Биздин оюндар","Slide the cubes out through the gates of their color":"Кубиктерди өз түсүндөгү дарбазадан чыгар"
 });

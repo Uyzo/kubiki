@@ -73,5 +73,6 @@ I18N.add('sv', {
 "Northern lights":"Norrsken","Season of hearts":"Hjärtans säsong","Butterflies":"Fjärilar","Jokers":"Jokrar","Honey season":"Honungssäsong","Rainbow":"Regnbåge","Ice cream":"Glass","Falling stars":"Stjärnfall","Dragons":"Drakar","Pumpkins":"Pumpor",
 "Ninja":"Ninja","Snow party":"Snökalas","Finish {n} matches":"Spela klart matcher: {n}","Drop {n} combos":"Lägg kombos: {n}","Throw something at a player: {n}":"Kasta något på en spelare: {n}","Finish first or second: {n}":"Kom etta eller tvåa: {n}","Send plus cards: {n}":"Skicka pluskort: {n}","Freeze other players: {n}":"Frys andra spelare: {n}","Win matches: {n}":"Vinn matcher: {n}","Turn up the heat: {n}":"Höj hettan: {n}",
 "Earmuffs":"Öronmuffar","Heart headband":"Diadem med hjärtan","Butterfly feelers":"Fjärilsantenner","Jester hat":"Narrmössa","Bee hat":"Bimössa","Ice cream cone":"Glasstrut","Star tiara":"Stjärntiara","Dragon crest":"Drakkam","Pumpkin":"Pumpa","Ninja headband":"Ninjapannband",
-"Antlers":"Hjorthorn"
+"Antlers":"Hjorthorn",
+"Ad":"Annons","Our games":"Våra spel","Slide the cubes out through the gates of their color":"Skjut ut kuberna genom porten i samma färg"
 });

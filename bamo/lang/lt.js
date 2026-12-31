@@ -73,5 +73,6 @@ I18N.add('lt', {
 "Northern lights":"Šiaurės pašvaistė","Season of hearts":"Širdžių sezonas","Butterflies":"Drugeliai","Jokers":"Džokeriai","Honey season":"Medaus sezonas","Rainbow":"Vaivorykštė","Ice cream":"Ledai","Falling stars":"Krentančios žvaigždės","Dragons":"Drakonai","Pumpkins":"Moliūgai",
 "Ninja":"Nindzė","Snow party":"Sniego šventė","Finish {n} matches":"Pabaik partijų: {n}","Drop {n} combos":"Mesk kombo: {n}","Throw something at a player: {n}":"Mesk ką nors į žaidėją: {n}","Finish first or second: {n}":"Užimk 1 arba 2 vietą: {n}","Send plus cards: {n}":"Siųsk pliuso kortų: {n}","Freeze other players: {n}":"Užšaldyk žaidėjų: {n}","Win matches: {n}":"Laimėk partijų: {n}","Turn up the heat: {n}":"Kelk karštį: {n}",
 "Earmuffs":"Šiltos ausinės","Heart headband":"Lankelis su širdelėmis","Butterfly feelers":"Drugelio ūseliai","Jester hat":"Juokdario kepurė","Bee hat":"Bitės kepurė","Ice cream cone":"Ledų ragelis","Star tiara":"Žvaigždžių tiara","Dragon crest":"Drakono skiauterė","Pumpkin":"Moliūgas","Ninja headband":"Nindzės raištis",
-"Antlers":"Elnio ragai"
+"Antlers":"Elnio ragai",
+"Ad":"Reklama","Our games":"Mūsų žaidimai","Slide the cubes out through the gates of their color":"Išstumk kubelius pro jų spalvos vartus"
 });

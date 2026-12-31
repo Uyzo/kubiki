@@ -38,7 +38,7 @@ create table if not exists public.bamo_calls (to_player uuid not null references
 create table if not exists public.bamo_news (id bigint generated always as identity primary key, body jsonb not null, gift jsonb, at timestamptz not null default now(), until timestamptz not null default now() + interval '14 days');
 create table if not exists public.bamo_saves (player uuid primary key references public.players(id) on delete cascade, data jsonb not null, rev int not null default 1, at timestamptz not null default now());
 create table if not exists public.bamo_conf (key text primary key, val jsonb not null);
-insert into public.bamo_conf values ('coins_off', '["US","ID"]'), ('gems_off', '[]'), ('packs_off', '["BE","JP","BR"]') on conflict do nothing;   -- страны, где не показываем пакеты монет, алмазов и паки случайных карт
+insert into public.bamo_conf values ('coins_off', '["US","ID"]'), ('gems_off', '[]'), ('packs_off', '["BE","JP","BR"]'), ('promo', '[]') on conflict do nothing;   -- страны, где не показываем пакеты монет, алмазов и паки случайных карт
 create index if not exists bamo_rooms_wait on public.bamo_rooms (tbl, pairs, created_at) where open and not playing;
 create index if not exists bamo_rooms_host on public.bamo_rooms (host, created_at); create index if not exists bamo_rooms_created on public.bamo_rooms (created_at);
 create index if not exists bamo_people_name on public.bamo_people (lower(name) text_pattern_ops); create index if not exists bamo_friends_b on public.bamo_friends (b); create index if not exists bamo_calls_from on public.bamo_calls (from_player);
@@ -325,7 +325,8 @@ begin
   begin h := nullif(current_setting('request.headers', true), '')::json; exception when others then h := null; end;
   c := upper(coalesce(nullif(h->>'cf-ipcountry', ''), left(coalesce(p_region, ''), 2)));
   return json_build_object('coins', not coalesce((select val ? c or val ? '*' from public.bamo_conf where key = 'coins_off'), false), 'gems', not coalesce((select val ? c or val ? '*' from public.bamo_conf where key = 'gems_off'), false),
-    'packs', not coalesce((select val ? c or val ? '*' from public.bamo_conf where key = 'packs_off'), false));
+    'packs', not coalesce((select val ? c or val ? '*' from public.bamo_conf where key = 'packs_off'), false),
+    'promo', coalesce((select val from public.bamo_conf where key = 'promo'), '[]'::jsonb)); -- какие свои игры рекламировать, например ["cubes"]
 end $$;
 
 revoke all on function public._bamo_name(text, uuid), public._bamo_in(text, bigint), public._bamo_make(uuid, boolean, text, boolean, text, text, bigint), public._bamo_wk(), public._bamo_close(uuid), public._bamo_board(uuid, json), public.bamo_create(text, text, bigint, text, boolean), public.bamo_join(text, text, text, bigint),

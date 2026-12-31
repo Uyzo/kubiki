@@ -73,5 +73,6 @@ I18N.add('he', {
 "Northern lights":"זוהר הצפון","Season of hearts":"עונת הלבבות","Butterflies":"פרפרים","Jokers":"ג׳וקרים","Honey season":"עונת הדבש","Rainbow":"קשת בענן","Ice cream":"גלידה","Falling stars":"כוכבים נופלים","Dragons":"דרקונים","Pumpkins":"דלעות",
 "Ninja":"נינג׳ה","Snow party":"מסיבת שלג","Finish {n} matches":"סיימו משחקים: {n}","Drop {n} combos":"זרקו קומבו: {n}","Throw something at a player: {n}":"זרקו משהו על שחקן: {n}","Finish first or second: {n}":"סיימו במקום ראשון או שני: {n}","Send plus cards: {n}":"שלחו קלפי פלוס: {n}","Freeze other players: {n}":"הקפיאו שחקנים אחרים: {n}","Win matches: {n}":"נצחו במשחקים: {n}","Turn up the heat: {n}":"העלו את הלהט: {n}",
 "Earmuffs":"מחממי אוזניים","Heart headband":"קשת לבבות","Butterfly feelers":"מחושי פרפר","Jester hat":"כובע ליצן חצר","Bee hat":"כובע דבורה","Ice cream cone":"גביע גלידה","Star tiara":"כתר כוכבים","Dragon crest":"רעמת דרקון","Pumpkin":"דלעת","Ninja headband":"סרט נינג׳ה",
-"Antlers":"קרני אייל"
+"Antlers":"קרני אייל",
+"Ad":"פרסומת","Our games":"המשחקים שלנו","Slide the cubes out through the gates of their color":"הוציאו את הקוביות דרך השערים בצבע שלהן"
 });

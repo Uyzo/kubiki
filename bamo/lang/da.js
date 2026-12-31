@@ -73,5 +73,6 @@ I18N.add('da', {
 "Northern lights":"Nordlys","Season of hearts":"Hjerternes sæson","Butterflies":"Sommerfugle","Jokers":"Jokere","Honey season":"Honningsæson","Rainbow":"Regnbue","Ice cream":"Is","Falling stars":"Stjerneskud","Dragons":"Drager","Pumpkins":"Græskar",
 "Ninja":"Ninja","Snow party":"Snesjov","Finish {n} matches":"Spil kampe færdig: {n}","Drop {n} combos":"Læg komboer: {n}","Throw something at a player: {n}":"Kast noget på en spiller: {n}","Finish first or second: {n}":"Bliv nummer et eller to: {n}","Send plus cards: {n}":"Send pluskort: {n}","Freeze other players: {n}":"Frys andre spillere: {n}","Win matches: {n}":"Vind kampe: {n}","Turn up the heat: {n}":"Skru op for varmen: {n}",
 "Earmuffs":"Ørevarmere","Heart headband":"Hårbøjle med hjerter","Butterfly feelers":"Sommerfugleantenner","Jester hat":"Narrehat","Bee hat":"Bihue","Ice cream cone":"Isvaffel","Star tiara":"Stjernediadem","Dragon crest":"Dragekam","Pumpkin":"Græskar","Ninja headband":"Ninjapandebånd",
-"Antlers":"Gevir"
+"Antlers":"Gevir",
+"Ad":"Reklame","Our games":"Vores spil","Slide the cubes out through the gates of their color":"Skub klodserne ud gennem porten i deres farve"
 });

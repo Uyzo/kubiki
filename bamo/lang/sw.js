@@ -73,5 +73,6 @@ I18N.add('sw', {
 "Northern lights":"Mianga ya kaskazini","Season of hearts":"Msimu wa mioyo","Butterflies":"Vipepeo","Jokers":"Jokeri","Honey season":"Msimu wa asali","Rainbow":"Upinde wa mvua","Ice cream":"Aiskrimu","Falling stars":"Nyota zinazoanguka","Dragons":"Mazimwi","Pumpkins":"Maboga",
 "Ninja":"Ninja","Snow party":"Sherehe ya theluji","Finish {n} matches":"Maliza mechi: {n}","Drop {n} combos":"Tupa kombo: {n}","Throw something at a player: {n}":"Mrushie mchezaji kitu: {n}","Finish first or second: {n}":"Maliza wa kwanza au wa pili: {n}","Send plus cards: {n}":"Tuma kadi za jumlisha: {n}","Freeze other players: {n}":"Gandisha wachezaji wengine: {n}","Win matches: {n}":"Shinda mechi: {n}","Turn up the heat: {n}":"Ongeza joto: {n}",
 "Earmuffs":"Vifunika masikio","Heart headband":"Utepe wa mioyo","Butterfly feelers":"Papasi za kipepeo","Jester hat":"Kofia ya mcheshi","Bee hat":"Kofia ya nyuki","Ice cream cone":"Koni ya aiskrimu","Star tiara":"Taji la nyota","Dragon crest":"Kishungi cha zimwi","Pumpkin":"Boga","Ninja headband":"Utepe wa ninja",
-"Antlers":"Pembe za kulungu"
+"Antlers":"Pembe za kulungu",
+"Ad":"Tangazo","Our games":"Michezo yetu","Slide the cubes out through the gates of their color":"Toa vibweta kupitia malango ya rangi yake"
 });

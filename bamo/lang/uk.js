@@ -73,5 +73,6 @@ I18N.add('uk', {
 "Northern lights":"Північне сяйво","Season of hearts":"Сезон сердець","Butterflies":"Метелики","Jokers":"Джокери","Honey season":"Медовий сезон","Rainbow":"Веселка","Ice cream":"Морозиво","Falling stars":"Зорепад","Dragons":"Дракони","Pumpkins":"Гарбузи",
 "Ninja":"Ніндзя","Snow party":"Сніжне свято","Finish {n} matches":"Дограй партій: {n}","Drop {n} combos":"Збери комбо: {n}","Throw something at a player: {n}":"Кинь предмет у гравця: {n}","Finish first or second: {n}":"Посядь 1 або 2 місце: {n}","Send plus cards: {n}":"Кинь карти з плюсом: {n}","Freeze other players: {n}":"Заморозь суперників: {n}","Win matches: {n}":"Виграй партій: {n}","Turn up the heat: {n}":"Підніми жар: {n}",
 "Earmuffs":"Теплі навушники","Heart headband":"Обідок із серцями","Butterfly feelers":"Вусики метелика","Jester hat":"Ковпак блазня","Bee hat":"Шапка бджоли","Ice cream cone":"Ріжок","Star tiara":"Зоряна діадема","Dragon crest":"Гребінь дракона","Pumpkin":"Гарбуз","Ninja headband":"Пов’язка ніндзя",
-"Antlers":"Ріжки оленя"
+"Antlers":"Ріжки оленя",
+"Ad":"Реклама","Our games":"Наші ігри","Slide the cubes out through the gates of their color":"Виведи кубики крізь ворота їхнього кольору"
 });

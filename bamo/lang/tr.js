@@ -73,5 +73,6 @@ I18N.add('tr', {
 "Northern lights":"Kuzey ışıkları","Season of hearts":"Kalpler sezonu","Butterflies":"Kelebekler","Jokers":"Jokerler","Honey season":"Bal sezonu","Rainbow":"Gökkuşağı","Ice cream":"Dondurma","Falling stars":"Yıldız yağmuru","Dragons":"Ejderhalar","Pumpkins":"Bal kabakları",
 "Ninja":"Ninja","Snow party":"Kar şenliği","Finish {n} matches":"Maç tamamla: {n}","Drop {n} combos":"Kombo yap: {n}","Throw something at a player: {n}":"Bir oyuncuya eşya fırlat: {n}","Finish first or second: {n}":"Birinci ya da ikinci ol: {n}","Send plus cards: {n}":"Artı kartı gönder: {n}","Freeze other players: {n}":"Rakiplerini dondur: {n}","Win matches: {n}":"Maç kazan: {n}","Turn up the heat: {n}":"Harareti yükselt: {n}",
 "Earmuffs":"Kulak ısıtıcı","Heart headband":"Kalpli taç","Butterfly feelers":"Kelebek antenleri","Jester hat":"Soytarı şapkası","Bee hat":"Arı şapkası","Ice cream cone":"Dondurma külahı","Star tiara":"Yıldızlı taç","Dragon crest":"Ejderha ibiği","Pumpkin":"Bal kabağı","Ninja headband":"Ninja bandı",
-"Antlers":"Geyik boynuzları"
+"Antlers":"Geyik boynuzları",
+"Ad":"Reklam","Our games":"Oyunlarımız","Slide the cubes out through the gates of their color":"Küpleri kendi renklerindeki kapılardan çıkar"
 });

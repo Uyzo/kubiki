@@ -73,5 +73,6 @@ I18N.add('de', {
 "Northern lights":"Polarlicht","Season of hearts":"Saison der Herzen","Butterflies":"Schmetterlinge","Jokers":"Joker","Honey season":"Honigsaison","Rainbow":"Regenbogen","Ice cream":"Eiscreme","Falling stars":"Sternschnuppen","Dragons":"Drachen","Pumpkins":"Kürbisse",
 "Ninja":"Ninja","Snow party":"Schneeparty","Finish {n} matches":"Beende Partien: {n}","Drop {n} combos":"Leg Kombos ab: {n}","Throw something at a player: {n}":"Bewirf einen Spieler: {n}","Finish first or second: {n}":"Werde Erster oder Zweiter: {n}","Send plus cards: {n}":"Schick Pluskarten: {n}","Freeze other players: {n}":"Friere andere Spieler ein: {n}","Win matches: {n}":"Gewinne Partien: {n}","Turn up the heat: {n}":"Dreh die Hitze auf: {n}",
 "Earmuffs":"Ohrenschützer","Heart headband":"Haarreif mit Herzen","Butterfly feelers":"Schmetterlingsfühler","Jester hat":"Narrenkappe","Bee hat":"Bienenmütze","Ice cream cone":"Eistüte","Star tiara":"Sternendiadem","Dragon crest":"Drachenkamm","Pumpkin":"Kürbis","Ninja headband":"Ninja-Stirnband",
-"Antlers":"Geweih"
+"Antlers":"Geweih",
+"Ad":"Werbung","Our games":"Unsere Spiele","Slide the cubes out through the gates of their color":"Schieb die Würfel durch die Tore ihrer Farbe hinaus"
 });

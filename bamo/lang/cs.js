@@ -73,5 +73,6 @@ I18N.add('cs', {
 "Northern lights":"Polární záře","Season of hearts":"Sezóna srdcí","Butterflies":"Motýli","Jokers":"Žolíci","Honey season":"Medová sezóna","Rainbow":"Duha","Ice cream":"Zmrzlina","Falling stars":"Padající hvězdy","Dragons":"Draci","Pumpkins":"Dýně",
 "Ninja":"Nindža","Snow party":"Sněhová párty","Finish {n} matches":"Dohraj partie: {n}","Drop {n} combos":"Zahraj komba: {n}","Throw something at a player: {n}":"Hoď něco po hráči: {n}","Finish first or second: {n}":"Obsaď 1. nebo 2. místo: {n}","Send plus cards: {n}":"Pošli karty s plusem: {n}","Freeze other players: {n}":"Zmraz soupeře: {n}","Win matches: {n}":"Vyhraj partie: {n}","Turn up the heat: {n}":"Zvyš žár: {n}",
 "Earmuffs":"Klapky na uši","Heart headband":"Čelenka se srdíčky","Butterfly feelers":"Motýlí tykadla","Jester hat":"Šaškovská čepice","Bee hat":"Včelí čepice","Ice cream cone":"Kornout zmrzliny","Star tiara":"Hvězdná čelenka","Dragon crest":"Dračí hřeben","Pumpkin":"Dýně","Ninja headband":"Čelenka nindži",
-"Antlers":"Parůžky"
+"Antlers":"Parůžky",
+"Ad":"Reklama","Our games":"Naše hry","Slide the cubes out through the gates of their color":"Vysuň kostky branami jejich barvy"
 });

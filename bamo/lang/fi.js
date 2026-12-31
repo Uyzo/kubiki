@@ -73,5 +73,6 @@ I18N.add('fi', {
 "Northern lights":"Revontulet","Season of hearts":"Sydänten kausi","Butterflies":"Perhoset","Jokers":"Jokerit","Honey season":"Hunajakausi","Rainbow":"Sateenkaari","Ice cream":"Jäätelö","Falling stars":"Tähdenlennot","Dragons":"Lohikäärmeet","Pumpkins":"Kurpitsat",
 "Ninja":"Ninja","Snow party":"Lumijuhlat","Finish {n} matches":"Pelaa pelejä loppuun: {n}","Drop {n} combos":"Pelaa komboja: {n}","Throw something at a player: {n}":"Heitä jotain pelaajalle: {n}","Finish first or second: {n}":"Sijoitu 1. tai 2. sijalle: {n}","Send plus cards: {n}":"Lähetä pluskortteja: {n}","Freeze other players: {n}":"Jäädytä pelaajia: {n}","Win matches: {n}":"Voita pelejä: {n}","Turn up the heat: {n}":"Nosta kuumuutta: {n}",
 "Earmuffs":"Korvaläpät","Heart headband":"Sydänpanta","Butterfly feelers":"Perhosen tuntosarvet","Jester hat":"Narrinhattu","Bee hat":"Mehiläishattu","Ice cream cone":"Jäätelötötterö","Star tiara":"Tähtitiara","Dragon crest":"Lohikäärmeen harja","Pumpkin":"Kurpitsa","Ninja headband":"Ninjan otsanauha",
-"Antlers":"Peuransarvet"
+"Antlers":"Peuransarvet",
+"Ad":"Mainos","Our games":"Pelimme","Slide the cubes out through the gates of their color":"Liu’uta kuutiot ulos omanvärisistään porteista"
 });

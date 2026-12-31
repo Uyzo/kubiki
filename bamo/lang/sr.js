@@ -73,5 +73,6 @@ I18N.add('sr', {
 "Northern lights":"Поларна светлост","Season of hearts":"Сезона срца","Butterflies":"Лептири","Jokers":"Џокери","Honey season":"Медена сезона","Rainbow":"Дуга","Ice cream":"Сладолед","Falling stars":"Звезде падалице","Dragons":"Змајеви","Pumpkins":"Бундеве",
 "Ninja":"Нинџа","Snow party":"Снежна журка","Finish {n} matches":"Заврши партије: {n}","Drop {n} combos":"Баци комбое: {n}","Throw something at a player: {n}":"Баци нешто на играча: {n}","Finish first or second: {n}":"Заврши на 1. или 2. месту: {n}","Send plus cards: {n}":"Пошаљи плус карте: {n}","Freeze other players: {n}":"Заледи друге играче: {n}","Win matches: {n}":"Победи у партијама: {n}","Turn up the heat: {n}":"Подигни жар: {n}",
 "Earmuffs":"Штитници за уши","Heart headband":"Трака са срцима","Butterfly feelers":"Лептирови пипци","Jester hat":"Капа дворске луде","Bee hat":"Пчелиња капа","Ice cream cone":"Корнет","Star tiara":"Звездана тијара","Dragon crest":"Змајева креста","Pumpkin":"Бундева","Ninja headband":"Нинџа трака",
-"Antlers":"Јелењи рогови"
+"Antlers":"Јелењи рогови",
+"Ad":"Реклама","Our games":"Наше игре","Slide the cubes out through the gates of their color":"Изведи коцке кроз капије њихове боје"
 });

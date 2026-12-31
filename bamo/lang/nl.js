@@ -73,5 +73,6 @@ I18N.add('nl', {
 "Northern lights":"Noorderlicht","Season of hearts":"Seizoen van harten","Butterflies":"Vlinders","Jokers":"Jokers","Honey season":"Honingseizoen","Rainbow":"Regenboog","Ice cream":"IJsje","Falling stars":"Vallende sterren","Dragons":"Draken","Pumpkins":"Pompoenen",
 "Ninja":"Ninja","Snow party":"Sneeuwpret","Finish {n} matches":"Speel potjes uit: {n}","Drop {n} combos":"Leg combo’s: {n}","Throw something at a player: {n}":"Gooi iets naar een speler: {n}","Finish first or second: {n}":"Word eerste of tweede: {n}","Send plus cards: {n}":"Stuur pluskaarten: {n}","Freeze other players: {n}":"Bevries andere spelers: {n}","Win matches: {n}":"Win potjes: {n}","Turn up the heat: {n}":"Voer de hitte op: {n}",
 "Earmuffs":"Oorwarmers","Heart headband":"Haarband met hartjes","Butterfly feelers":"Vlindervoelsprieten","Jester hat":"Narrenkap","Bee hat":"Bijenmuts","Ice cream cone":"IJshoorntje","Star tiara":"Sterrentiara","Dragon crest":"Drakenkam","Pumpkin":"Pompoen","Ninja headband":"Ninjahoofdband",
-"Antlers":"Gewei"
+"Antlers":"Gewei",
+"Ad":"Advertentie","Our games":"Onze games","Slide the cubes out through the gates of their color":"Schuif de blokken naar buiten door de poort in hun kleur"
 });

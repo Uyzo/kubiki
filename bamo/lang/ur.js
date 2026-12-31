@@ -73,5 +73,6 @@ I18N.add('ur', {
 "Northern lights":"شمالی روشنیاں","Season of hearts":"دلوں کا سیزن","Butterflies":"تتلیاں","Jokers":"جوکرز","Honey season":"شہد کا سیزن","Rainbow":"قوسِ قزح","Ice cream":"آئس کریم","Falling stars":"ٹوٹتے ستارے","Dragons":"ڈریگن","Pumpkins":"کدو",
 "Ninja":"ننجا","Snow party":"برف پارٹی","Finish {n} matches":"میچ مکمل کریں: {n}","Drop {n} combos":"کومبو پھینکیں: {n}","Throw something at a player: {n}":"کھلاڑی پر کچھ پھینکیں: {n}","Finish first or second: {n}":"پہلی یا دوسری پوزیشن لیں: {n}","Send plus cards: {n}":"+ کارڈ بھیجیں: {n}","Freeze other players: {n}":"دوسرے کھلاڑیوں کو فریز کریں: {n}","Win matches: {n}":"میچ جیتیں: {n}","Turn up the heat: {n}":"گرمی بڑھائیں: {n}",
 "Earmuffs":"کان گرم کرنے والے","Heart headband":"دل والا بینڈ","Butterfly feelers":"تتلی کے اینٹینا","Jester hat":"مسخرے کی ٹوپی","Bee hat":"شہد کی مکھی ٹوپی","Ice cream cone":"آئس کریم کون","Star tiara":"ستارہ تاج","Dragon crest":"ڈریگن کی کلغی","Pumpkin":"کدو","Ninja headband":"ننجا پٹی",
-"Antlers":"ہرن کے سینگ"
+"Antlers":"ہرن کے سینگ",
+"Ad":"اشتہار","Our games":"ہمارے گیمز","Slide the cubes out through the gates of their color":"کیوبز کو ان کے رنگ کے دروازوں سے باہر نکالیں"
 });

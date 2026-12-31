@@ -73,5 +73,6 @@ I18N.add('bg', {
 "Northern lights":"Северно сияние","Season of hearts":"Сезон на сърцата","Butterflies":"Пеперуди","Jokers":"Жокери","Honey season":"Меден сезон","Rainbow":"Дъга","Ice cream":"Сладолед","Falling stars":"Падащи звезди","Dragons":"Дракони","Pumpkins":"Тикви",
 "Ninja":"Нинджа","Snow party":"Снежно парти","Finish {n} matches":"Завърши мачове: {n}","Drop {n} combos":"Хвърли комбо: {n}","Throw something at a player: {n}":"Хвърли нещо по играч: {n}","Finish first or second: {n}":"Заеми 1-во или 2-ро място: {n}","Send plus cards: {n}":"Прати карти с плюс: {n}","Freeze other players: {n}":"Замрази съперници: {n}","Win matches: {n}":"Спечели мачове: {n}","Turn up the heat: {n}":"Вдигни жегата: {n}",
 "Earmuffs":"Наушници","Heart headband":"Диадема със сърца","Butterfly feelers":"Антенки на пеперуда","Jester hat":"Шапка на шут","Bee hat":"Шапка на пчела","Ice cream cone":"Фунийка сладолед","Star tiara":"Звездна диадема","Dragon crest":"Гребен на дракон","Pumpkin":"Тиква","Ninja headband":"Лента на нинджа",
-"Antlers":"Еленови рога"
+"Antlers":"Еленови рога",
+"Ad":"Реклама","Our games":"Нашите игри","Slide the cubes out through the gates of their color":"Изкарай кубчетата през вратите с техния цвят"
 });
