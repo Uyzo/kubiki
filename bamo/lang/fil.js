@@ -74,5 +74,6 @@ I18N.add('fil', {
 "Ninja":"Ninja","Snow party":"Snow party","Finish {n} matches":"Tumapos ng laro: {n}","Drop {n} combos":"Gumawa ng combo: {n}","Throw something at a player: {n}":"Maghagis ng gamit sa player: {n}","Finish first or second: {n}":"Magtapos na una o ikalawa: {n}","Send plus cards: {n}":"Magpadala ng plus: {n}","Freeze other players: {n}":"I-freeze ang ibang player: {n}","Win matches: {n}":"Manalo sa laro: {n}","Turn up the heat: {n}":"Pataasin ang init: {n}",
 "Earmuffs":"Panakip sa tainga","Heart headband":"Headband na may puso","Butterfly feelers":"Antena ng paruparo","Jester hat":"Sombrero ng payaso","Bee hat":"Sombrerong bubuyog","Ice cream cone":"Apa ng ice cream","Star tiara":"Tiyarang bituin","Dragon crest":"Palong ng dragon","Pumpkin":"Kalabasa","Ninja headband":"Headband ng ninja",
 "Antlers":"Sungay ng usa",
-"Ad":"Patalastas","Our games":"Mga laro namin","Slide the cubes out through the gates of their color":"Ilabas ang mga cube sa mga gate na kakulay nila"
+"Ad":"Patalastas","Our games":"Mga laro namin","Slide the cubes out through the gates of their color":"Ilabas ang mga cube sa mga gate na kakulay nila",
+"Save your purchases":"I-save ang mga binili mo","Buy without signing in":"Bumili nang hindi nagsa-sign in","Purchases from both are kept.":"Mananatili ang mga binili sa parehong progreso."
 });

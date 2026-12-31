@@ -74,5 +74,6 @@ I18N.add('vi', {
 "Ninja":"Ninja","Snow party":"Tiệc tuyết","Finish {n} matches":"Chơi xong trận: {n}","Drop {n} combos":"Đánh combo: {n}","Throw something at a player: {n}":"Ném đồ vào người chơi: {n}","Finish first or second: {n}":"Về nhất hoặc nhì: {n}","Send plus cards: {n}":"Gửi lá cộng: {n}","Freeze other players: {n}":"Đóng băng người chơi khác: {n}","Win matches: {n}":"Thắng trận: {n}","Turn up the heat: {n}":"Tăng nhiệt: {n}",
 "Earmuffs":"Bịt tai ấm","Heart headband":"Băng đô trái tim","Butterfly feelers":"Râu bướm","Jester hat":"Mũ chú hề","Bee hat":"Mũ ong","Ice cream cone":"Kem ốc quế","Star tiara":"Vương miện ngôi sao","Dragon crest":"Mào rồng","Pumpkin":"Bí ngô","Ninja headband":"Băng đô ninja",
 "Antlers":"Sừng tuần lộc",
-"Ad":"Quảng cáo","Our games":"Trò chơi của chúng tôi","Slide the cubes out through the gates of their color":"Đưa các khối ra ngoài qua cổng cùng màu"
+"Ad":"Quảng cáo","Our games":"Trò chơi của chúng tôi","Slide the cubes out through the gates of their color":"Đưa các khối ra ngoài qua cổng cùng màu",
+"Save your purchases":"Giữ lại món đã mua","Buy without signing in":"Mua không cần đăng nhập","Purchases from both are kept.":"Món đã mua ở cả hai đều được giữ."
 });

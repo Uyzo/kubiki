@@ -74,5 +74,6 @@ I18N.add('id', {
 "Ninja":"Ninja","Snow party":"Pesta salju","Finish {n} matches":"Selesaikan pertandingan: {n}","Drop {n} combos":"Buat kombo: {n}","Throw something at a player: {n}":"Lempar barang ke pemain: {n}","Finish first or second: {n}":"Selesai di posisi 1 atau 2: {n}","Send plus cards: {n}":"Kirim kartu plus: {n}","Freeze other players: {n}":"Bekukan pemain lain: {n}","Win matches: {n}":"Menangkan pertandingan: {n}","Turn up the heat: {n}":"Naikkan panas: {n}",
 "Earmuffs":"Penutup telinga","Heart headband":"Bando hati","Butterfly feelers":"Antena kupu-kupu","Jester hat":"Topi badut istana","Bee hat":"Topi lebah","Ice cream cone":"Es krim cone","Star tiara":"Tiara bintang","Dragon crest":"Jambul naga","Pumpkin":"Labu","Ninja headband":"Ikat kepala ninja",
 "Antlers":"Tanduk rusa",
-"Ad":"Iklan","Our games":"Game kami","Slide the cubes out through the gates of their color":"Geser kubus keluar lewat gerbang yang sewarna"
+"Ad":"Iklan","Our games":"Game kami","Slide the cubes out through the gates of their color":"Geser kubus keluar lewat gerbang yang sewarna",
+"Save your purchases":"Simpan pembelianmu","Buy without signing in":"Beli tanpa masuk","Purchases from both are kept.":"Pembelian dari keduanya tetap ada."
 });

@@ -74,5 +74,6 @@ I18N.add('ja', {
 "Ninja":"忍者","Snow party":"雪のパーティー","Finish {n} matches":"試合を終える：{n}","Drop {n} combos":"コンボを出す：{n}","Throw something at a player: {n}":"プレイヤーに何か投げる：{n}","Finish first or second: {n}":"1位か2位になる：{n}","Send plus cards: {n}":"プラスカードを送る：{n}","Freeze other players: {n}":"相手をフリーズする：{n}","Win matches: {n}":"試合に勝つ：{n}","Turn up the heat: {n}":"ヒートを上げる：{n}",
 "Earmuffs":"イヤーマフ","Heart headband":"ハートのカチューシャ","Butterfly feelers":"チョウの触角","Jester hat":"道化師の帽子","Bee hat":"ハチの帽子","Ice cream cone":"アイスのコーン","Star tiara":"星のティアラ","Dragon crest":"ドラゴンのトサカ","Pumpkin":"かぼちゃ","Ninja headband":"忍者のハチマキ",
 "Antlers":"トナカイの角",
-"Ad":"広告","Our games":"ほかのゲーム","Slide the cubes out through the gates of their color":"同じ色のゲートからキューブを出そう"
+"Ad":"広告","Our games":"ほかのゲーム","Slide the cubes out through the gates of their color":"同じ色のゲートからキューブを出そう",
+"Save your purchases":"購入内容を守ろう","Buy without signing in":"ログインせずに購入","Purchases from both are kept.":"購入したものは両方とも残ります。"
 });

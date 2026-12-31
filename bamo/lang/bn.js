@@ -74,5 +74,6 @@ I18N.add('bn', {
 "Ninja":"নিনজা","Snow party":"তুষার উৎসব","Finish {n} matches":"ম্যাচ শেষ করো: {n}","Drop {n} combos":"কম্বো ফেলো: {n}","Throw something at a player: {n}":"কোনো খেলোয়াড়কে কিছু ছুড়ে মারো: {n}","Finish first or second: {n}":"প্রথম বা দ্বিতীয় হও: {n}","Send plus cards: {n}":"প্লাস কার্ড পাঠাও: {n}","Freeze other players: {n}":"অন্য খেলোয়াড়দের জমাট করো: {n}","Win matches: {n}":"ম্যাচ জেতো: {n}","Turn up the heat: {n}":"তাপ বাড়াও: {n}",
 "Earmuffs":"কানঢাকা","Heart headband":"হৃদয় হেডব্যান্ড","Butterfly feelers":"প্রজাপতির শুঁড়","Jester hat":"ভাঁড়ের টুপি","Bee hat":"মৌমাছি টুপি","Ice cream cone":"আইসক্রিম কোন","Star tiara":"তারার মুকুট","Dragon crest":"ড্রাগনের ঝুঁটি","Pumpkin":"কুমড়ো","Ninja headband":"নিনজা ব্যান্ড",
 "Antlers":"হরিণের শিং",
-"Ad":"বিজ্ঞাপন","Our games":"আমাদের গেম","Slide the cubes out through the gates of their color":"কিউবগুলোকে তাদের রঙের গেট দিয়ে বের করো"
+"Ad":"বিজ্ঞাপন","Our games":"আমাদের গেম","Slide the cubes out through the gates of their color":"কিউবগুলোকে তাদের রঙের গেট দিয়ে বের করো",
+"Save your purchases":"তোমার কেনাকাটা সংরক্ষণ করো","Buy without signing in":"সাইন ইন ছাড়া কেনো","Purchases from both are kept.":"দুই জায়গার কেনাকাটাই থাকবে।"
 });

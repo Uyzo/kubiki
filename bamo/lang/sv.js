@@ -74,5 +74,6 @@ I18N.add('sv', {
 "Ninja":"Ninja","Snow party":"Snökalas","Finish {n} matches":"Spela klart matcher: {n}","Drop {n} combos":"Lägg kombos: {n}","Throw something at a player: {n}":"Kasta något på en spelare: {n}","Finish first or second: {n}":"Kom etta eller tvåa: {n}","Send plus cards: {n}":"Skicka pluskort: {n}","Freeze other players: {n}":"Frys andra spelare: {n}","Win matches: {n}":"Vinn matcher: {n}","Turn up the heat: {n}":"Höj hettan: {n}",
 "Earmuffs":"Öronmuffar","Heart headband":"Diadem med hjärtan","Butterfly feelers":"Fjärilsantenner","Jester hat":"Narrmössa","Bee hat":"Bimössa","Ice cream cone":"Glasstrut","Star tiara":"Stjärntiara","Dragon crest":"Drakkam","Pumpkin":"Pumpa","Ninja headband":"Ninjapannband",
 "Antlers":"Hjorthorn",
-"Ad":"Annons","Our games":"Våra spel","Slide the cubes out through the gates of their color":"Skjut ut kuberna genom porten i samma färg"
+"Ad":"Annons","Our games":"Våra spel","Slide the cubes out through the gates of their color":"Skjut ut kuberna genom porten i samma färg",
+"Save your purchases":"Spara dina köp","Buy without signing in":"Köp utan att logga in","Purchases from both are kept.":"Köp från båda behålls."
 });

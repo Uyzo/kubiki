@@ -74,5 +74,6 @@ I18N.add('el', {
 "Ninja":"Νίντζα","Snow party":"Χιονοπάρτι","Finish {n} matches":"Τελείωσε παρτίδες: {n}","Drop {n} combos":"Ρίξε κόμπο: {n}","Throw something at a player: {n}":"Πέτα κάτι σε παίκτη: {n}","Finish first or second: {n}":"Βγες 1ος ή 2ος: {n}","Send plus cards: {n}":"Στείλε χαρτιά με συν: {n}","Freeze other players: {n}":"Πάγωσε άλλους παίκτες: {n}","Win matches: {n}":"Κέρδισε παρτίδες: {n}","Turn up the heat: {n}":"Ανέβασε τη ζέστη: {n}",
 "Earmuffs":"Καλύμματα αυτιών","Heart headband":"Στέκα με καρδιές","Butterfly feelers":"Κεραίες πεταλούδας","Jester hat":"Καπέλο γελωτοποιού","Bee hat":"Καπέλο μέλισσας","Ice cream cone":"Χωνάκι παγωτό","Star tiara":"Τιάρα με αστέρια","Dragon crest":"Λοφίο δράκου","Pumpkin":"Κολοκύθα","Ninja headband":"Κορδέλα νίντζα",
 "Antlers":"Ελαφίσια κέρατα",
-"Ad":"Διαφήμιση","Our games":"Τα παιχνίδια μας","Slide the cubes out through the gates of their color":"Βγάλε τους κύβους από τις πύλες του χρώματός τους"
+"Ad":"Διαφήμιση","Our games":"Τα παιχνίδια μας","Slide the cubes out through the gates of their color":"Βγάλε τους κύβους από τις πύλες του χρώματός τους",
+"Save your purchases":"Κράτησε τις αγορές σου","Buy without signing in":"Αγορά χωρίς σύνδεση","Purchases from both are kept.":"Οι αγορές και από τα δύο διατηρούνται."
 });

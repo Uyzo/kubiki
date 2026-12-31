@@ -74,5 +74,6 @@ I18N.add('ar', {
 "Ninja":"نينجا","Snow party":"حفلة الثلج","Finish {n} matches":"أكمل مباريات: {n}","Drop {n} combos":"ارمِ كومبو: {n}","Throw something at a player: {n}":"ارمِ شيئًا على لاعب: {n}","Finish first or second: {n}":"احصل على المركز الأول أو الثاني: {n}","Send plus cards: {n}":"أرسل بطاقات +: {n}","Freeze other players: {n}":"جمّد لاعبين آخرين: {n}","Win matches: {n}":"افز بمباريات: {n}","Turn up the heat: {n}":"ارفع الحرارة: {n}",
 "Earmuffs":"غطاء أذنين","Heart headband":"طوق القلوب","Butterfly feelers":"قرون الفراشة","Jester hat":"قبعة المهرج","Bee hat":"قبعة النحلة","Ice cream cone":"مخروط آيس كريم","Star tiara":"تاج النجوم","Dragon crest":"عرف التنين","Pumpkin":"يقطينة","Ninja headband":"عصابة النينجا",
 "Antlers":"قرون الغزال",
-"Ad":"إعلان","Our games":"ألعابنا","Slide the cubes out through the gates of their color":"أخرج المكعبات عبر البوابات التي بلونها"
+"Ad":"إعلان","Our games":"ألعابنا","Slide the cubes out through the gates of their color":"أخرج المكعبات عبر البوابات التي بلونها",
+"Save your purchases":"احفظ مشترياتك","Buy without signing in":"الشراء دون تسجيل الدخول","Purchases from both are kept.":"تبقى المشتريات من كليهما."
 });

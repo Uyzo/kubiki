@@ -74,5 +74,6 @@ I18N.add('nl', {
 "Ninja":"Ninja","Snow party":"Sneeuwpret","Finish {n} matches":"Speel potjes uit: {n}","Drop {n} combos":"Leg combo’s: {n}","Throw something at a player: {n}":"Gooi iets naar een speler: {n}","Finish first or second: {n}":"Word eerste of tweede: {n}","Send plus cards: {n}":"Stuur pluskaarten: {n}","Freeze other players: {n}":"Bevries andere spelers: {n}","Win matches: {n}":"Win potjes: {n}","Turn up the heat: {n}":"Voer de hitte op: {n}",
 "Earmuffs":"Oorwarmers","Heart headband":"Haarband met hartjes","Butterfly feelers":"Vlindervoelsprieten","Jester hat":"Narrenkap","Bee hat":"Bijenmuts","Ice cream cone":"IJshoorntje","Star tiara":"Sterrentiara","Dragon crest":"Drakenkam","Pumpkin":"Pompoen","Ninja headband":"Ninjahoofdband",
 "Antlers":"Gewei",
-"Ad":"Advertentie","Our games":"Onze games","Slide the cubes out through the gates of their color":"Schuif de blokken naar buiten door de poort in hun kleur"
+"Ad":"Advertentie","Our games":"Onze games","Slide the cubes out through the gates of their color":"Schuif de blokken naar buiten door de poort in hun kleur",
+"Save your purchases":"Bewaar je aankopen","Buy without signing in":"Kopen zonder in te loggen","Purchases from both are kept.":"Aankopen uit beide blijven behouden."
 });

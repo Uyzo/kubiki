@@ -74,5 +74,6 @@ I18N.add('fa', {
 "Ninja":"نینجا","Snow party":"جشن برفی","Finish {n} matches":"بازی تمام کن: {n}","Drop {n} combos":"کمبو بینداز: {n}","Throw something at a player: {n}":"چیزی به بازیکنی پرت کن: {n}","Finish first or second: {n}":"اول یا دوم شو: {n}","Send plus cards: {n}":"کارت + بفرست: {n}","Freeze other players: {n}":"بازیکنان دیگر را منجمد کن: {n}","Win matches: {n}":"بازی ببر: {n}","Turn up the heat: {n}":"داغی را بالا ببر: {n}",
 "Earmuffs":"گوش‌گرم‌کن","Heart headband":"تل قلبی","Butterfly feelers":"شاخک پروانه","Jester hat":"کلاه دلقک درباری","Bee hat":"کلاه زنبور","Ice cream cone":"بستنی قیفی","Star tiara":"نیم‌تاج ستاره‌ای","Dragon crest":"تاج اژدها","Pumpkin":"کدو تنبل","Ninja headband":"پیشانی‌بند نینجا",
 "Antlers":"شاخ گوزن",
-"Ad":"تبلیغ","Our games":"بازی‌های ما","Slide the cubes out through the gates of their color":"مکعب‌ها را از دروازهٔ هم‌رنگشان بیرون ببر"
+"Ad":"تبلیغ","Our games":"بازی‌های ما","Slide the cubes out through the gates of their color":"مکعب‌ها را از دروازهٔ هم‌رنگشان بیرون ببر",
+"Save your purchases":"خریدهایت را حفظ کن","Buy without signing in":"خرید بدون ورود","Purchases from both are kept.":"خریدهای هر دو حفظ می‌شوند."
 });

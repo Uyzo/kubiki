@@ -74,5 +74,6 @@ I18N.add('zh-CN', {
 "Ninja":"忍者","Snow party":"雪地派对","Finish {n} matches":"打完对局：{n}","Drop {n} combos":"打出连击：{n}","Throw something at a player: {n}":"朝玩家扔道具：{n}","Finish first or second: {n}":"获得第一或第二名：{n}","Send plus cards: {n}":"打出加牌：{n}","Freeze other players: {n}":"冰冻其他玩家：{n}","Win matches: {n}":"赢得对局：{n}","Turn up the heat: {n}":"提升热度：{n}",
 "Earmuffs":"毛绒耳罩","Heart headband":"爱心发箍","Butterfly feelers":"蝴蝶触角","Jester hat":"小丑帽","Bee hat":"蜜蜂帽","Ice cream cone":"甜筒","Star tiara":"星星头冠","Dragon crest":"龙冠","Pumpkin":"南瓜","Ninja headband":"忍者头带",
 "Antlers":"鹿角",
-"Ad":"广告","Our games":"我们的游戏","Slide the cubes out through the gates of their color":"让方块从同色的门滑出去"
+"Ad":"广告","Our games":"我们的游戏","Slide the cubes out through the gates of their color":"让方块从同色的门滑出去",
+"Save your purchases":"保存你的购买","Buy without signing in":"不登录直接购买","Purchases from both are kept.":"两边购买的内容都会保留。"
 });

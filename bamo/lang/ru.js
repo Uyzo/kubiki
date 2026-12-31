@@ -61,5 +61,6 @@ I18N.add('ru', {
 "Pass {s} is over":"Пропуск «{s}» закончился","New thing!":"Новая вещь!","Northern lights":"Северное сияние","Season of hearts":"Сезон сердец","Butterflies":"Бабочки","Jokers":"Джокеры","Honey season":"Медовый сезон","Rainbow":"Радуга","Ice cream":"Мороженое","Falling stars":"Звездопад","Dragons":"Драконы","Pumpkins":"Тыквы",
 "Ninja":"Ниндзя","Snow party":"Снежный праздник","Finish {n} matches":"Доиграй матчей: {n}","Drop {n} combos":"Собери комбо: {n}","Throw something at a player: {n}":"Кинь предмет в игрока: {n}","Finish first or second: {n}":"Займи 1 или 2 место: {n}","Send plus cards: {n}":"Кинь карты с плюсом: {n}","Freeze other players: {n}":"Заморозь соперников: {n}","Win matches: {n}":"Выиграй матчей: {n}","Turn up the heat: {n}":"Подними жар: {n}","Earmuffs":"Тёплые наушники","Heart headband":"Ободок с сердцами",
 "Butterfly feelers":"Усики бабочки","Jester hat":"Колпак шута","Bee hat":"Шапка пчелы","Ice cream cone":"Рожок","Star tiara":"Звёздная диадема","Dragon crest":"Гребень дракона","Pumpkin":"Тыква","Ninja headband":"Повязка ниндзя","Antlers":"Рожки оленя",
-"Ad":"Реклама","Our games":"Наши игры","Slide the cubes out through the gates of their color":"Выведи кубики через ворота их цвета"
+"Ad":"Реклама","Our games":"Наши игры","Slide the cubes out through the gates of their color":"Выведи кубики через ворота их цвета",
+"Save your purchases":"Сохрани свои покупки","Buy without signing in":"Купить без входа","Purchases from both are kept.":"Покупки из обоих сохранятся."
 });

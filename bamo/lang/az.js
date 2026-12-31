@@ -74,5 +74,6 @@ I18N.add('az', {
 "Ninja":"Nindza","Snow party":"Qar bayramı","Finish {n} matches":"Oyunları axıra çatdır: {n}","Drop {n} combos":"Kombo yığ: {n}","Throw something at a player: {n}":"Oyunçuya əşya at: {n}","Finish first or second: {n}":"1-ci və ya 2-ci yeri tut: {n}","Send plus cards: {n}":"Plyus kartları göndər: {n}","Freeze other players: {n}":"Rəqibləri dondur: {n}","Win matches: {n}":"Oyunlarda qalib gəl: {n}","Turn up the heat: {n}":"Hərarəti artır: {n}",
 "Earmuffs":"İsti qulaqcıq","Heart headband":"Ürəkli saç halqası","Butterfly feelers":"Kəpənək bığcıqları","Jester hat":"Təlxək papağı","Bee hat":"Arı papağı","Ice cream cone":"Dondurma buynuzu","Star tiara":"Ulduzlu tac","Dragon crest":"Əjdaha yalı","Pumpkin":"Balqabaq","Ninja headband":"Nindza bağı",
 "Antlers":"Maral buynuzları",
-"Ad":"Reklam","Our games":"Oyunlarımız","Slide the cubes out through the gates of their color":"Kubları öz rənglərindəki qapılardan çıxar"
+"Ad":"Reklam","Our games":"Oyunlarımız","Slide the cubes out through the gates of their color":"Kubları öz rənglərindəki qapılardan çıxar",
+"Save your purchases":"Alışlarını qoru","Buy without signing in":"Daxil olmadan al","Purchases from both are kept.":"Hər ikisindəki alışlar qalır."
 });

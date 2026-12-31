@@ -74,5 +74,6 @@ I18N.add('he', {
 "Ninja":"נינג׳ה","Snow party":"מסיבת שלג","Finish {n} matches":"סיימו משחקים: {n}","Drop {n} combos":"זרקו קומבו: {n}","Throw something at a player: {n}":"זרקו משהו על שחקן: {n}","Finish first or second: {n}":"סיימו במקום ראשון או שני: {n}","Send plus cards: {n}":"שלחו קלפי פלוס: {n}","Freeze other players: {n}":"הקפיאו שחקנים אחרים: {n}","Win matches: {n}":"נצחו במשחקים: {n}","Turn up the heat: {n}":"העלו את הלהט: {n}",
 "Earmuffs":"מחממי אוזניים","Heart headband":"קשת לבבות","Butterfly feelers":"מחושי פרפר","Jester hat":"כובע ליצן חצר","Bee hat":"כובע דבורה","Ice cream cone":"גביע גלידה","Star tiara":"כתר כוכבים","Dragon crest":"רעמת דרקון","Pumpkin":"דלעת","Ninja headband":"סרט נינג׳ה",
 "Antlers":"קרני אייל",
-"Ad":"פרסומת","Our games":"המשחקים שלנו","Slide the cubes out through the gates of their color":"הוציאו את הקוביות דרך השערים בצבע שלהן"
+"Ad":"פרסומת","Our games":"המשחקים שלנו","Slide the cubes out through the gates of their color":"הוציאו את הקוביות דרך השערים בצבע שלהן",
+"Save your purchases":"שמירת הרכישות שלך","Buy without signing in":"קנייה בלי להתחבר","Purchases from both are kept.":"הרכישות משניהם נשמרות."
 });

@@ -8,19 +8,20 @@
   const why = e => T(say[e && e.code] || (/too_many/.test(e && e.message) ? 'Too many tries, wait a little' : 'No connection, try again'));
 
   // ---- сохранение на сервере
-  let dirty = false, busy = false, asked = false; const slim = p => { const o = Object.assign({}, p); delete o.acc; delete o.rev; return o };
-  function take(p, data, rev) { const acc = p.acc; for (const k of Object.keys(p)) delete p[k]; Object.assign(p, M.fresh(Date.now()), data, { acc, rev }); dirty = false; A.setSkin(p.card); U().save(); root.APP.home() }
+  let dirty = false, busy = false, asked = false; const slim = p => { const o = Object.assign({}, p); delete o.acc; delete o.rev; return o }, sig = p => [p.games, p.coins, p.gems, (p.own || []).length, (p.buys || []).length].join();
+  function take(p, data, rev) { const acc = p.acc, old = Object.assign({}, p); for (const k of Object.keys(p)) delete p[k]; Object.assign(p, M.fresh(Date.now()), data, { acc, rev }); if (acc) acc.sig = sig(p); const n = L.carry(p, old, Date.now()); A.setSkin(p.card); U().save(); dirty = n > 0; if ($('game').hidden) { $('layer').innerHTML = ''; root.APP.home() } if (n) setTimeout(() => push(true), 50) }
   async function push(force) {
-    const p = P(); if (!can() || !p.acc || busy || (!dirty && !force)) return; busy = true; dirty = false;
-    try { const r = await N.rpc('bamo_save', { p_data: slim(p), p_rev: p.rev || 0 }); if (r.data) await choose(p, r); else { p.rev = r.rev; p.acc.at = Date.now(); keepLocal() } } catch (_) { dirty = true } finally { busy = false }
+    const p = P(); if (!can() || !p.acc || busy || (!dirty && !force) || (!force && !$('game').hidden && !document.hidden)) return; busy = true; dirty = false; const s = sig(p);
+    try { const r = await N.rpc('bamo_save', { p_data: slim(p), p_rev: p.rev || 0 }); if (r.data) await choose(p, r); else { p.rev = r.rev; p.acc.at = Date.now(); p.acc.sig = s; keepLocal() } } catch (_) { dirty = true } finally { busy = false }
   }
   let quiet = false; const keepLocal = () => { quiet = true; U().save(); quiet = false }, touch = () => { if (!quiet) dirty = true };
-  // на сервере другой прогресс: игрок выбирает, какой оставить. Пустой телефон берёт серверный молча
+  // на сервере другой прогресс: игрок выбирает, какой оставить. Пустой телефон и телефон, где с прошлого сохранения ничего не менялось, берут серверный молча.
+  // Купленное за деньги переносится в любом случае (L.carry)
   function choose(p, r) {
-    if (p.games < 3 && !p.own.some(x => x.startsWith('buy:'))) { take(p, r.data, r.rev); return Promise.resolve() } if (asked) return Promise.resolve(); asked = true;
+    if (p.games < 3 || (p.rev && p.acc && p.acc.sig === sig(p))) { take(p, r.data, r.rev); return Promise.resolve() } if (asked) return Promise.resolve(); asked = true;
     const card = (q, t, id) => `<button class="rowb" id="${id}"><span class="av" style="background:${A.heroBg(M.code(q))}">${A.hero(M.code(q), 'idle')}</span><p><b>${T(t)}</b><small>${T('Matches')}: ${q.games || 0} · ${T('Wins')}: ${q.wins || 0}</small><span class="in1">${U().coin(q.coins || 0)}${U().gem(q.gems || 0)}</span></p></button>`;
-    return new Promise(done => { const d = U().sheet(T('Which progress to keep?'), card(Object.assign(M.fresh(0), r.data), 'From the account', 'c1') + card(p, 'From this phone', 'c2') + `<p class="note">${T('The other one will be replaced.')}</p>`), end = () => { asked = false; d.onclose = null; d.remove(); done() }; d.onclose = () => { asked = false; dirty = true; done() };
-      d.querySelector('#c1').onclick = () => { take(p, r.data, r.rev); end() }; d.querySelector('#c2').onclick = () => { p.rev = r.rev; keepLocal(); dirty = true; end(); setTimeout(() => push(true), 50) } });
+    return new Promise(done => { const d = U().sheet(T('Which progress to keep?'), card(Object.assign(M.fresh(0), r.data), 'From the account', 'c1') + card(p, 'From this phone', 'c2') + `<p class="note">${T('The other one will be replaced.')} ${T('Purchases from both are kept.')}</p>`), end = () => { asked = false; d.onclose = null; d.remove(); done() }; d.onclose = () => { asked = false; dirty = true; done() };
+      d.querySelector('#c1').onclick = () => { take(p, r.data, r.rev); end() }; d.querySelector('#c2').onclick = () => { p.rev = r.rev; L.carry(p, r.data, Date.now()); keepLocal(); dirty = true; if ($('game').hidden) root.APP.home(); end(); setTimeout(() => push(true), 50) } });
   }
   // вход получился: чей это игрок, что у него сохранено
   async function entered(kind, mail) {
@@ -59,6 +60,12 @@
       q.querySelector('#fg').onclick = run(async () => { const m = q.querySelector('#em').value.trim(); if (!okMail(m)) return U().toast(T('Write your e-mail above')); await SB().open('/auth/v1/recover?redirect_to=' + encodeURIComponent(PAGE), { email: m }); U().toast(T('We sent a letter with a link')) }) }
     q.querySelector('#rm').onclick = () => { const z = U().sheet(T('Delete everything?'), `<p>${T('Coins, gems, cards, looks, friends and the account will be erased for good. Purchases cannot be restored after this.')}</p><div class="two"><button class="soft" data-x>${T('Keep')}</button><button class="bad" id="yes">${T('Delete')}</button></div>`, 'ctr'); z.querySelector('#yes').onclick = run(async () => { await N.rpc('bamo_delete', {}); SB().drop(); wipe() }) };
   }
+  // перед первой покупкой гостя: вход по желанию. true — можно платить, false — закрыл или пошёл входить
+  function ask() {
+    const p = P(); if (!can() || p.acc || p.buyask || (p.buys || []).length) return Promise.resolve(true);
+    return new Promise(res => { let go = false; const d = U().sheet(T('Save your purchases'), `<p>${T('You play as a guest. Sign in so that coins, cards and purchases are not lost with the phone.')}</p>${p.accgift ? '' : `<div class="rowb hotb"><span class="ic">${A.box(GIFT.box)}</span><p><b>${T('A gift for signing in')}</b><span class="in1">${U().prize(GIFT)}</span></p></div>`}<button class="go big wide" id="as">${T('Sign in')}</button><button class="soft wide" id="ab">${T('Buy without signing in')}</button>`, 'ctr'); d.onclose = () => res(go);
+      d.querySelector('#ab').onclick = () => { p.buyask = 1; U().save(); go = true; d.close() }; d.querySelector('#as').onclick = () => { S.play('tap'); d.close(); account() } });
+  }
   const PAGE = 'https://uyzo.github.io/kubiki/bamo/account.html';
   function wipe() { const p = P(), snd = [p.snd, p.mus, p.vib]; for (const k of Object.keys(p)) delete p[k]; Object.assign(p, M.fresh(Date.now()), { nick: root.APP.nick() }); [p.snd, p.mus, p.vib] = snd; p.col = {}; p.colr = {}; dirty = false; N.again(); A.setSkin('classic'); keepLocal(); $('layer').innerHTML = ''; root.APP.home() }
 
@@ -68,5 +75,5 @@
     else if (/[?&#](code|error)=/.test(location.href) && localStorage.getItem(K1)) { const h = location.href; history.replaceState(null, '', location.pathname); back(h) }
     if (can() && P().acc) SB().http('/auth/v1/user', null, 'GET').then(u => { if (u && u.is_anonymous) { delete P().acc; return keepLocal() } return N.rpc('bamo_load', {}) }).then(r => { if (r && r.data && r.rev !== P().rev) return choose(P(), r) }).catch(() => {});
   }
-  root.ACC = { account, touch, push, start, can, back, wipe };
+  root.ACC = { account, ask, touch, push, start, can, back, wipe };
 })(window);

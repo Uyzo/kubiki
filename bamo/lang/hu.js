@@ -74,5 +74,6 @@ I18N.add('hu', {
 "Ninja":"Nindzsa","Snow party":"Havas buli","Finish {n} matches":"Játssz végig partikat: {n}","Drop {n} combos":"Dobj kombókat: {n}","Throw something at a player: {n}":"Dobj meg valamivel egy játékost: {n}","Finish first or second: {n}":"Végezz az 1. vagy 2. helyen: {n}","Send plus cards: {n}":"Küldj pluszlapokat: {n}","Freeze other players: {n}":"Fagyassz le játékosokat: {n}","Win matches: {n}":"Nyerj partikat: {n}","Turn up the heat: {n}":"Növeld a forróságot: {n}",
 "Earmuffs":"Fülvédő","Heart headband":"Szívecskés hajpánt","Butterfly feelers":"Pillangócsápok","Jester hat":"Bolondsapka","Bee hat":"Méhecskesapka","Ice cream cone":"Fagyitölcsér","Star tiara":"Csillagos tiara","Dragon crest":"Sárkánytaraj","Pumpkin":"Tök","Ninja headband":"Nindzsa fejpánt",
 "Antlers":"Agancs",
-"Ad":"Hirdetés","Our games":"Játékaink","Slide the cubes out through the gates of their color":"Csúsztasd ki a kockákat a saját színű kapujukon"
+"Ad":"Hirdetés","Our games":"Játékaink","Slide the cubes out through the gates of their color":"Csúsztasd ki a kockákat a saját színű kapujukon",
+"Save your purchases":"Mentsd el a vásárlásaidat","Buy without signing in":"Vásárlás bejelentkezés nélkül","Purchases from both are kept.":"Mindkettő vásárlásai megmaradnak."
 });

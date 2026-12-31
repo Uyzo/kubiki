@@ -74,5 +74,6 @@ I18N.add('ka', {
 "Ninja":"ნინძა","Snow party":"თოვლის ზეიმი","Finish {n} matches":"დაასრულე პარტია: {n}","Drop {n} combos":"გააკეთე კომბო: {n}","Throw something at a player: {n}":"ესროლე მოთამაშეს ნივთი: {n}","Finish first or second: {n}":"დაიკავე 1-ლი ან მე-2 ადგილი: {n}","Send plus cards: {n}":"გაუგზავნე პლუსიანი კარტი: {n}","Freeze other players: {n}":"გაყინე სხვა მოთამაშეები: {n}","Win matches: {n}":"მოიგე პარტია: {n}","Turn up the heat: {n}":"მოუმატე სიცხეს: {n}",
 "Earmuffs":"თბილი ყურსასმენი","Heart headband":"თმის რგოლი გულებით","Butterfly feelers":"პეპლის ულვაშები","Jester hat":"მასხარას ქუდი","Bee hat":"ფუტკრის ქუდი","Ice cream cone":"ნაყინის ჭიქა","Star tiara":"ვარსკვლავებიანი დიადემა","Dragon crest":"დრაკონის ქოჩორი","Pumpkin":"გოგრა","Ninja headband":"ნინძას თავსაკრავი",
 "Antlers":"ირმის რქები",
-"Ad":"რეკლამა","Our games":"ჩვენი თამაშები","Slide the cubes out through the gates of their color":"გაიყვანე კუბები მათი ფერის კარიბჭით"
+"Ad":"რეკლამა","Our games":"ჩვენი თამაშები","Slide the cubes out through the gates of their color":"გაიყვანე კუბები მათი ფერის კარიბჭით",
+"Save your purchases":"შეინახე შენაძენები","Buy without signing in":"იყიდე შესვლის გარეშე","Purchases from both are kept.":"ორივეს შენაძენები შენარჩუნდება."
 });

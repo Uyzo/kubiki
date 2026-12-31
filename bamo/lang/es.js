@@ -74,5 +74,6 @@ I18N.add('es', {
 "Ninja":"Ninja","Snow party":"Fiesta de nieve","Finish {n} matches":"Termina partidas: {n}","Drop {n} combos":"Tira combos: {n}","Throw something at a player: {n}":"Lánzale algo a un jugador: {n}","Finish first or second: {n}":"Termina primero o segundo: {n}","Send plus cards: {n}":"Manda cartas +: {n}","Freeze other players: {n}":"Congela a otros jugadores: {n}","Win matches: {n}":"Gana partidas: {n}","Turn up the heat: {n}":"Sube el calor: {n}",
 "Earmuffs":"Orejeras","Heart headband":"Diadema de corazones","Butterfly feelers":"Antenas de mariposa","Jester hat":"Gorro de bufón","Bee hat":"Gorro de abeja","Ice cream cone":"Cono de helado","Star tiara":"Tiara de estrellas","Dragon crest":"Cresta de dragón","Pumpkin":"Calabaza","Ninja headband":"Cinta ninja",
 "Antlers":"Cuernos de ciervo",
-"Ad":"Anuncio","Our games":"Nuestros juegos","Slide the cubes out through the gates of their color":"Saca los cubos por las puertas de su color"
+"Ad":"Anuncio","Our games":"Nuestros juegos","Slide the cubes out through the gates of their color":"Saca los cubos por las puertas de su color",
+"Save your purchases":"Guarda tus compras","Buy without signing in":"Comprar sin iniciar sesión","Purchases from both are kept.":"Se conservan las compras de ambos."
 });

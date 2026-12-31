@@ -74,5 +74,6 @@ I18N.add('nb', {
 "Ninja":"Ninja","Snow party":"Snømoro","Finish {n} matches":"Spill ferdig kamper: {n}","Drop {n} combos":"Legg komboer: {n}","Throw something at a player: {n}":"Kast noe på en spiller: {n}","Finish first or second: {n}":"Bli nummer én eller to: {n}","Send plus cards: {n}":"Send plusskort: {n}","Freeze other players: {n}":"Frys andre spillere: {n}","Win matches: {n}":"Vinn kamper: {n}","Turn up the heat: {n}":"Skru opp varmen: {n}",
 "Earmuffs":"Ørevarmere","Heart headband":"Hårbøyle med hjerter","Butterfly feelers":"Sommerfuglantenner","Jester hat":"Narrelue","Bee hat":"Bielue","Ice cream cone":"Kjeksis","Star tiara":"Stjernetiara","Dragon crest":"Dragekam","Pumpkin":"Gresskar","Ninja headband":"Ninjapannebånd",
 "Antlers":"Gevir",
-"Ad":"Annonse","Our games":"Spillene våre","Slide the cubes out through the gates of their color":"Skyv kubene ut gjennom porten i sin egen farge"
+"Ad":"Annonse","Our games":"Spillene våre","Slide the cubes out through the gates of their color":"Skyv kubene ut gjennom porten i sin egen farge",
+"Save your purchases":"Ta vare på kjøpene","Buy without signing in":"Kjøp uten å logge inn","Purchases from both are kept.":"Kjøp fra begge beholdes."
 });

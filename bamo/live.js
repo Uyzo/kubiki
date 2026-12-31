@@ -177,10 +177,19 @@
   function dealOf(P, now, conf) { conf = conf || {}; const d = new Date(now), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); for (let k = 0; k < 7; k++) { const x = DEALS[(n + k) % 7]; if ((x.coins && conf.coins === false) || (x.gems && conf.gems === false)) continue; return Object.assign({ id: 'bamo_day_' + x.sku, done: P.dealday === M.dayKey(now) }, x) } return null }
   const dayEnd = now => { const d = new Date(now); return +new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) };
   const put = (P, x, now, r) => { P.coins += x.coins || 0; P.gems += x.gems || 0; P.picks = (P.picks || 0) + (x.picks || 0); return x.cards ? deals(P, now, x.cards, 0, r) : null };
-  function grant(P, id, now, r, conf) {
+  // tx — номер оплаты: каждая покупка за деньги записывается в P.buys, чтобы её можно было вернуть (carry)
+  function grant(P, id, now, r, conf, tx) {
     let p = PRODUCTS.find(x => x.id === id); if (!p) return null; now = now || Date.now(); if (p.once) { const k = 'buy:' + id; if (P.own.includes(k)) return null; P.own.push(k) }
     if (p.kind === 'day') { p = Object.assign({ kind: 'day' }, dealOf(P, now, conf) || DEALS[1]); P.dealday = M.dayKey(now) }
-    const got = put(P, p, now, r); if (p.kind === 'noads') P.noads = 1; if (p.kind === 'pass' || p.of === 'bamo_pass') pass(P, now).pay = 1; if (p.back && !P.own.includes('back:' + p.back)) P.own.push('back:' + p.back); return Object.assign({}, p, { got });
+    const got = put(P, p, now, r), e = { k: p.once ? 'once:' + id : String(tx || 'x' + now + Math.floor((r || Math.random)() * 1e6)), id }; if (p.coins) e.c = p.coins; if (p.gems) e.g = p.gems; if (p.picks) e.p = p.picks; if (p.cards) e.n = p.cards; if (isPass(p)) e.s = passNo(now);
+    P.buys = (P.buys || []).concat(e).slice(-600); extra(P, p, now); return Object.assign({}, p, { got });
+  }
+  const isPass = p => p.kind === 'pass' || p.of === 'bamo_pass', extra = (P, p, now) => { if (p.kind === 'noads') P.noads = 1; if (isPass(p)) pass(P, now).pay = 1; if (p.back && !P.own.includes('back:' + p.back)) P.own.push('back:' + p.back) };
+  // вход в аккаунт, где уже есть другой прогресс: остаётся один, но всё купленное за деньги в другом переносится. Каждая оплата один раз
+  function carry(P, from, now, r) {
+    const have = new Set((P.buys = P.buys || []).map(e => e.k)); let n = 0; if (!from) return 0;
+    for (const e of from.buys || []) { if (!e || !e.k || have.has(e.k)) continue; const p = PRODUCTS.find(x => x.id === e.id) || {}, own = 'buy:' + e.id; have.add(e.k); if (/^once:/.test(e.k)) { if (P.own.includes(own)) continue; P.own.push(own) } put(P, { coins: e.c, gems: e.g, picks: e.p, cards: e.n }, now, r); if (!isPass(p) || e.s === passNo(now)) extra(P, p, now); P.buys.push(e); n++ }
+    if (from.noads) P.noads = 1; return n;
   }
   const bought = (P, id) => P.own.includes('buy:' + id);
   function swap(P, i) { const s = SWAP[i]; if (!s || P.gems < s.gems) return false; P.gems -= s.gems; P.coins += s.coins; return true }
@@ -190,6 +199,6 @@
   const FREE = 100, freeLeft = (P, now, ad) => P[ad ? 'free2' : 'free1'] !== M.dayKey(now);
   function free(P, now, ad) { if (!freeLeft(P, now, ad)) return 0; P[ad ? 'free2' : 'free1'] = M.dayKey(now); P.coins += FREE; return FREE }
 
-  const L = { RARE, CH, LIKE, PRICE, LIKES, LUCK, FULL, BOX, DROP, TWICE, season, seasonEnd, sOf, lOf, about, theme, size, cells, cur, got, count, deckN, deckOdds, deal, deals, box, open, tier, chance, trade, pick, bon, give, claim, claimed, claimedN, claims, full, mail, unread, mailTake, letters, LV, EXTRA, LVUP, TASKS, passNo, passEnd, passTh, passBon, pass, passLv, passBar, passLeft, passClaim, passExtra, passReady, passLate, passUp, passOff, passOn, tasks, passAdd, twin, need,  TOURS, PAYT, weekend, tourNeed, tourFree, canTour, tourPrize, tourJoin, tourStep, EVENTS, PRIZE, event, evEnd, ev, evAdd, evClaim, evReady, tally, note, SUP, sup, visit, supSpin, after, PRODUCTS, SWAP, GPACK, DEALS, dealOf, dayEnd, grant, bought, swap, gpack, FREE, freeLeft, free };
+  const L = { RARE, CH, LIKE, PRICE, LIKES, LUCK, FULL, BOX, DROP, TWICE, season, seasonEnd, sOf, lOf, about, theme, size, cells, cur, got, count, deckN, deckOdds, deal, deals, box, open, tier, chance, trade, pick, bon, give, claim, claimed, claimedN, claims, full, mail, unread, mailTake, letters, LV, EXTRA, LVUP, TASKS, passNo, passEnd, passTh, passBon, pass, passLv, passBar, passLeft, passClaim, passExtra, passReady, passLate, passUp, passOff, passOn, tasks, passAdd, twin, need,  TOURS, PAYT, weekend, tourNeed, tourFree, canTour, tourPrize, tourJoin, tourStep, EVENTS, PRIZE, event, evEnd, ev, evAdd, evClaim, evReady, tally, note, SUP, sup, visit, supSpin, after, PRODUCTS, SWAP, GPACK, DEALS, dealOf, dayEnd, grant, carry, bought, swap, gpack, FREE, freeLeft, free };
   if (typeof module !== 'undefined' && module.exports) module.exports = L; else root.LIVE = L;
 })(typeof window !== 'undefined' ? window : globalThis);

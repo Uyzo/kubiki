@@ -20,8 +20,8 @@
     const own = root.PROMO && root.PROMO.next(t); if (own && ++k % 2 === 0) { lastI = t; await root.PROMO.show(own); lastI = Date.now(); return }
     try { await ads.prepareInterstitial({ adId: AD.inter, isTesting: AD.testing }); await ads.showInterstitial(); lastI = Date.now() } catch (_) { if (own) { k++; lastI = t; await root.PROMO.show(own); lastI = Date.now() } }
   }
-  // true — оплачено, false — нет; в браузере всегда true (проба без денег)
-  async function buy(id, once) { const shop = plug('NativePurchases'); if (!shop) return !cap(); try { const t = await shop.purchaseProduct({ productIdentifier: id, productType: 'inapp', isConsumable: !once }); return !!(t && t.transactionId) } catch (_) { return false } }
+  // номер оплаты — оплачено, false — нет; в браузере всегда «оплачено» (проба без денег). По номеру покупка не выдаётся дважды и не теряется при входе
+  async function buy(id, once) { const shop = plug('NativePurchases'); if (!shop) return cap() ? false : 'w' + Date.now() + Math.floor(Math.random() * 1e4); try { const t = await shop.purchaseProduct({ productIdentifier: id, productType: 'inapp', isConsumable: !once }); return (t && t.transactionId) || false } catch (_) { return false } }
   async function restore() { const shop = plug('NativePurchases'); if (!shop) return []; try { await shop.restorePurchases(); const r = await shop.getPurchases({ productType: 'inapp' }); return ((r && r.purchases) || []).filter(x => ['PURCHASED', '1'].includes(String(x.purchaseState || ''))).map(x => x.productIdentifier || x.productId) } catch (_) { return [] } }
   root.Monet = { init, rewarded, between, buy, restore, native: () => !!cap(), plug, price: p => prices[p.id] || p.usd, sum: p => sums[p.id] || (cap() ? 0 : +p.usd.slice(1)), known: p => !cap() || !!prices[p.id] };
 })(window);

@@ -74,5 +74,6 @@ I18N.add('lv', {
 "Ninja":"Nindzja","Snow party":"Sniega svētki","Finish {n} matches":"Pabeidz partijas: {n}","Drop {n} combos":"Met kombo: {n}","Throw something at a player: {n}":"Met kaut ko spēlētājam: {n}","Finish first or second: {n}":"Izcīni 1. vai 2. vietu: {n}","Send plus cards: {n}":"Sūti plusa kārtis: {n}","Freeze other players: {n}":"Sasaldē spēlētājus: {n}","Win matches: {n}":"Uzvari partijās: {n}","Turn up the heat: {n}":"Cel karstumu: {n}",
 "Earmuffs":"Siltās austiņas","Heart headband":"Stīpiņa ar sirdīm","Butterfly feelers":"Tauriņa ūsiņas","Jester hat":"Āksta cepure","Bee hat":"Bites cepure","Ice cream cone":"Saldējuma vafele","Star tiara":"Zvaigžņu tiāra","Dragon crest":"Pūķa sekste","Pumpkin":"Ķirbis","Ninja headband":"Nindzjas lente",
 "Antlers":"Brieža ragi",
-"Ad":"Reklāma","Our games":"Mūsu spēles","Slide the cubes out through the gates of their color":"Izbīdi kubus pa to krāsas vārtiem"
+"Ad":"Reklāma","Our games":"Mūsu spēles","Slide the cubes out through the gates of their color":"Izbīdi kubus pa to krāsas vārtiem",
+"Save your purchases":"Saglabā pirkumus","Buy without signing in":"Pirkt bez pieteikšanās","Purchases from both are kept.":"Abu pirkumi saglabājas."
 });

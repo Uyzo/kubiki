@@ -74,5 +74,6 @@ I18N.add('hy', {
 "Ninja":"Նինձյա","Snow party":"Ձյան տոն","Finish {n} matches":"Ավարտիր խաղեր՝ {n}","Drop {n} combos":"Հավաքիր կոմբո՝ {n}","Throw something at a player: {n}":"Իր նետիր խաղացողին՝ {n}","Finish first or second: {n}":"Զբաղեցրու 1-ին կամ 2-րդ տեղը՝ {n}","Send plus cards: {n}":"Ուղարկիր պլյուսով քարտեր՝ {n}","Freeze other players: {n}":"Սառեցրու մյուսներին՝ {n}","Win matches: {n}":"Հաղթիր խաղեր՝ {n}","Turn up the heat: {n}":"Բարձրացրու տապը՝ {n}",
 "Earmuffs":"Տաք ականջակալներ","Heart headband":"Սրտերով գլխակապ","Butterfly feelers":"Թիթեռի բեղիկներ","Jester hat":"Խեղկատակի գլխարկ","Bee hat":"Մեղվի գլխարկ","Ice cream cone":"Պաղպաղակի եղջյուր","Star tiara":"Աստղային դիադեմ","Dragon crest":"Վիշապի կատար","Pumpkin":"Դդում","Ninja headband":"Նինձյայի գլխակապ",
 "Antlers":"Եղջերուի եղջյուրներ",
-"Ad":"Գովազդ","Our games":"Մեր խաղերը","Slide the cubes out through the gates of their color":"Հանիր խորանարդներն իրենց գույնի դարպասներով"
+"Ad":"Գովազդ","Our games":"Մեր խաղերը","Slide the cubes out through the gates of their color":"Հանիր խորանարդներն իրենց գույնի դարպասներով",
+"Save your purchases":"Պահպանիր գնումներդ","Buy without signing in":"Գնել առանց մուտքի","Purchases from both are kept.":"Երկուսի գնումներն էլ պահպանվում են։"
 });

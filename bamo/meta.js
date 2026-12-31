@@ -52,7 +52,7 @@
   function tossBuy(P, id) { const x = TOSS[id]; if (!x || !(x.coins || x.gems) || P.coins < (x.coins || 0) || P.gems < (x.gems || 0)) return false; P.coins -= x.coins || 0; P.gems -= x.gems || 0; tossAdd(P, id, PACK); return true }
   // облик одной строкой: его видят остальные за столом. Рисует ART.hero, проверяет сервер
   const code = P => { const w = P.hat && P.hat !== 'none' ? P.hat : '', f = P.frame && P.frame !== 'none' ? P.frame : ''; return P.hero + (w || f ? '.' + w : '') + (f ? '.' + f : '') };
-  const fresh = now => ({ v: 1, id: Math.floor(Math.random() * 1e9), coins: START.coins, gems: START.gems, hero: 'fox', hat: 'none', card: 'classic', frame: 'none', back: 'flame', felt: 'dusk', own: [], mail: [], box: [3], picks: 0, likes: 0, games: 0, wins: 0, best: 0, bestx: 1, table: 'spark', gift: 0, day: '', spun: '', spinads: 0, ads: 0, adday: '', firstday: '', tier: 0, week: -1, cups: 0, toss: 1, items: { tomato: 5, coffee: 5 }, snd: 1, mus: 1, vib: 1, pairs: 0, noads: 0, starter: 0 });
+  const fresh = now => ({ v: 1, id: Math.floor(Math.random() * 1e9), coins: START.coins, gems: START.gems, hero: 'fox', hat: 'none', card: 'classic', frame: 'none', back: 'flame', felt: 'dusk', own: [], mail: [], box: [3], picks: 0, likes: 0, games: 0, wins: 0, best: 0, bestx: 1, table: 'spark', gift: 0, day: '', spun: '', spinads: 0, ads: 0, adday: '', firstday: '', tier: 0, week: -1, cups: 0, toss: 1, items: { tomato: 5, coffee: 5 }, snd: 1, mus: 1, vib: 1, pairs: 0, noads: 0, starter: 0, buys: [] });
   function daily(P, now) { const d = dayKey(now); if (P.adday !== d) { P.adday = d; P.ads = 0; P.spinads = 0 } return d }
 
   // деньги за партию: R — result движка, i — моё место за столом, n — сколько игроков. Меняет кошелёк, возвращает разбор

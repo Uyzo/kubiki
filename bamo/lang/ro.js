@@ -74,5 +74,6 @@ I18N.add('ro', {
 "Ninja":"Ninja","Snow party":"Petrecere în zăpadă","Finish {n} matches":"Termină partide: {n}","Drop {n} combos":"Fă combo-uri: {n}","Throw something at a player: {n}":"Aruncă ceva într-un jucător: {n}","Finish first or second: {n}":"Termină pe locul 1 sau 2: {n}","Send plus cards: {n}":"Trimite cărți +: {n}","Freeze other players: {n}":"Îngheață alți jucători: {n}","Win matches: {n}":"Câștigă partide: {n}","Turn up the heat: {n}":"Ridică jarul: {n}",
 "Earmuffs":"Apărători de urechi","Heart headband":"Bentiță cu inimi","Butterfly feelers":"Antene de fluture","Jester hat":"Coif de bufon","Bee hat":"Căciulă de albină","Ice cream cone":"Cornet de înghețată","Star tiara":"Tiară cu stele","Dragon crest":"Creastă de dragon","Pumpkin":"Dovleac","Ninja headband":"Bandană ninja",
 "Antlers":"Coarne de cerb",
-"Ad":"Reclamă","Our games":"Jocurile noastre","Slide the cubes out through the gates of their color":"Scoate cuburile prin porțile de culoarea lor"
+"Ad":"Reclamă","Our games":"Jocurile noastre","Slide the cubes out through the gates of their color":"Scoate cuburile prin porțile de culoarea lor",
+"Save your purchases":"Păstrează-ți achizițiile","Buy without signing in":"Cumpără fără conectare","Purchases from both are kept.":"Achizițiile din ambele se păstrează."
 });

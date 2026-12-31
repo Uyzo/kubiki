@@ -74,5 +74,6 @@ I18N.add('ky', {
 "Ninja":"Ниндзя","Snow party":"Кар майрамы","Finish {n} matches":"Оюндарды аякта: {n}","Drop {n} combos":"Комбо чогулт: {n}","Throw something at a player: {n}":"Оюнчуга буюм ыргыт: {n}","Finish first or second: {n}":"1 же 2-орунду ал: {n}","Send plus cards: {n}":"Плюс карталарын жибер: {n}","Freeze other players: {n}":"Атаандаштарды тоңдур: {n}","Win matches: {n}":"Оюндарда жең: {n}","Turn up the heat: {n}":"Кызууну көтөр: {n}",
 "Earmuffs":"Жылуу кулакчын","Heart headband":"Жүрөктүү ободок","Butterfly feelers":"Көпөлөк муруттары","Jester hat":"Куудул калпагы","Bee hat":"Аары топусу","Ice cream cone":"Балмуздак рожогу","Star tiara":"Жылдыздуу таажы","Dragon crest":"Ажыдаар кыры","Pumpkin":"Ашкабак","Ninja headband":"Ниндзя боосу",
 "Antlers":"Бугу мүйүзү",
-"Ad":"Жарнама","Our games":"Биздин оюндар","Slide the cubes out through the gates of their color":"Кубиктерди өз түсүндөгү дарбазадан чыгар"
+"Ad":"Жарнама","Our games":"Биздин оюндар","Slide the cubes out through the gates of their color":"Кубиктерди өз түсүндөгү дарбазадан чыгар",
+"Save your purchases":"Сатып алганыңды сакта","Buy without signing in":"Кирбей сатып алуу","Purchases from both are kept.":"Экөөнөн тең сатып алынганы сакталат."
 });

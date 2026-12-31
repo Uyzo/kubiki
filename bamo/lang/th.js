@@ -74,5 +74,6 @@ I18N.add('th', {
 "Ninja":"นินจา","Snow party":"ปาร์ตี้หิมะ","Finish {n} matches":"เล่นแมตช์ให้จบ: {n}","Drop {n} combos":"ลงคอมโบ: {n}","Throw something at a player: {n}":"ปาของใส่ผู้เล่น: {n}","Finish first or second: {n}":"เข้าอันดับหนึ่งหรือสอง: {n}","Send plus cards: {n}":"ส่งไพ่บวก: {n}","Freeze other players: {n}":"แช่แข็งผู้เล่นคนอื่น: {n}","Win matches: {n}":"ชนะแมตช์: {n}","Turn up the heat: {n}":"เพิ่มฮีต: {n}",
 "Earmuffs":"ที่ปิดหูกันหนาว","Heart headband":"ที่คาดผมหัวใจ","Butterfly feelers":"หนวดผีเสื้อ","Jester hat":"หมวกตัวตลก","Bee hat":"หมวกผึ้ง","Ice cream cone":"ไอศกรีมโคน","Star tiara":"มงกุฎดาว","Dragon crest":"หงอนมังกร","Pumpkin":"ฟักทอง","Ninja headband":"ผ้าคาดหัวนินจา",
 "Antlers":"เขากวาง",
-"Ad":"โฆษณา","Our games":"เกมของเรา","Slide the cubes out through the gates of their color":"เลื่อนลูกบาศก์ออกทางประตูสีเดียวกัน"
+"Ad":"โฆษณา","Our games":"เกมของเรา","Slide the cubes out through the gates of their color":"เลื่อนลูกบาศก์ออกทางประตูสีเดียวกัน",
+"Save your purchases":"เก็บของที่ซื้อไว้","Buy without signing in":"ซื้อโดยไม่เข้าสู่ระบบ","Purchases from both are kept.":"ของที่ซื้อจากทั้งสองที่จะยังอยู่"
 });

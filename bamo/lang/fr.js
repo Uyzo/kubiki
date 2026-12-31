@@ -74,5 +74,6 @@ I18N.add('fr', {
 "Ninja":"Ninja","Snow party":"Fête de la neige","Finish {n} matches":"Termine des parties : {n}","Drop {n} combos":"Pose des combos : {n}","Throw something at a player: {n}":"Lance un objet à un joueur : {n}","Finish first or second: {n}":"Termine premier ou deuxième : {n}","Send plus cards: {n}":"Envoie des cartes + : {n}","Freeze other players: {n}":"Gèle d’autres joueurs : {n}","Win matches: {n}":"Gagne des parties : {n}","Turn up the heat: {n}":"Fais monter la chaleur : {n}",
 "Earmuffs":"Cache-oreilles","Heart headband":"Serre-tête à cœurs","Butterfly feelers":"Antennes de papillon","Jester hat":"Chapeau de bouffon","Bee hat":"Bonnet d’abeille","Ice cream cone":"Cornet de glace","Star tiara":"Tiare étoilée","Dragon crest":"Crête de dragon","Pumpkin":"Citrouille","Ninja headband":"Bandeau ninja",
 "Antlers":"Bois de cerf",
-"Ad":"Publicité","Our games":"Nos jeux","Slide the cubes out through the gates of their color":"Fais sortir les cubes par les portes de leur couleur"
+"Ad":"Publicité","Our games":"Nos jeux","Slide the cubes out through the gates of their color":"Fais sortir les cubes par les portes de leur couleur",
+"Save your purchases":"Garde tes achats","Buy without signing in":"Acheter sans se connecter","Purchases from both are kept.":"Les achats des deux sont conservés."
 });

@@ -74,5 +74,6 @@ I18N.add('hr', {
 "Ninja":"Nindža","Snow party":"Snježna zabava","Finish {n} matches":"Završi partije: {n}","Drop {n} combos":"Baci kombe: {n}","Throw something at a player: {n}":"Baci nešto na igrača: {n}","Finish first or second: {n}":"Završi na 1. ili 2. mjestu: {n}","Send plus cards: {n}":"Pošalji plus karte: {n}","Freeze other players: {n}":"Zaledi druge igrače: {n}","Win matches: {n}":"Pobijedi u partijama: {n}","Turn up the heat: {n}":"Podigni žar: {n}",
 "Earmuffs":"Štitnici za uši","Heart headband":"Traka sa srcima","Butterfly feelers":"Leptirova ticala","Jester hat":"Kapa dvorske lude","Bee hat":"Pčelinja kapa","Ice cream cone":"Kornet","Star tiara":"Zvjezdana tijara","Dragon crest":"Zmajeva kresta","Pumpkin":"Bundeva","Ninja headband":"Nindža traka",
 "Antlers":"Jelenji rogovi",
-"Ad":"Oglas","Our games":"Naše igre","Slide the cubes out through the gates of their color":"Izvuci kocke kroz vrata njihove boje"
+"Ad":"Oglas","Our games":"Naše igre","Slide the cubes out through the gates of their color":"Izvuci kocke kroz vrata njihove boje",
+"Save your purchases":"Sačuvaj svoje kupnje","Buy without signing in":"Kupi bez prijave","Purchases from both are kept.":"Kupnje iz oba ostaju sačuvane."
 });
