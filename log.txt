@@ -1,0 +1,20 @@
+de tour шире P.:Bronzepokal
+Champion:
+1 400
+Startgeld: h | шире P.:Silberpokal
+Champion:
+7 000
+Startgeld:
+1
+fa events шире SPAN.pz:10
+1 تا به انتخاب تو
+fil shoplookhat шире BUTTON.:Sombrerong dayami
+60 | шире BUTTON.:Sombrero ng salamangkero
+200
+pl shoplookhat шире BUTTON.:Okulary przeciwsłoneczne
+120
+nl events шире SPAN.pz:10
+1 naar keuze
+sr shoplookhat шире BUTTON.:Чаробњачки шешир
+200
+без ошибок
