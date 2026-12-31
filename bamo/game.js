@@ -111,7 +111,7 @@ ${o.players.map((p, i) => i === ME ? '' : `<button class="seat" data-s="${i}"><s
           cards.delete(cid); d.className = 'c pl'; d.dataset.r = (Math.random() * 22 - 11).toFixed(1); d.dataset.dx = (Math.random() * 8 - 4).toFixed(1); put(d, px + +d.dataset.dx, py, +d.dataset.r, 1, ++z, true); S.play('drop', n++); await sleep(e.ids.length > 1 ? 170 : 60); if (id !== run) return;
         }
         sel = []; layout(); counts(); if (e.ids.length > 1) mark(e.who, `<b>${T('Combo')} ×${e.ids.length}</b>`, 'cb'); mood = mood.map((m, i) => i === e.who ? (e.left <= 2 ? 'sly' : 'idle') : m); await sleep(230); if (id !== run) return; suitNow(); trim();
-        const c = E.DECK[e.ids[0]]; if (E.PLUS[c.k]) { S.play('plus'); say(T('+{n} for the next player', { n: g.pend || E.PLUS[c.k] })); const nx = ev.slice(ev.indexOf(e) + 1).find(x => x.t === 'turn'); if (nx) await sleep(volley(e.ids[e.ids.length - 1], nx.who)); if (id !== run) return } else say('');
+        const c = E.DECK[e.ids[0]]; if (E.PLUS[c.k]) { S.play('plus'); const hit = E.plus(g, ev, e); say(T('+{n} for the next player', { n: hit.n })); await sleep(volley(e.ids[e.ids.length - 1], hit.who)); if (id !== run) return } else say('');
       } else if (e.t === 'heat') {
         if (e.up) { shown = e.x; S.play('heat', e.x); S.buzz([30, 30, 60]); heatNow(); fire.burst(26); el.felt.classList.remove('flash'); void el.felt.offsetWidth; el.felt.classList.add('flash'); big(`<small>${T({ card: 'Heat!', combo: 'Hot combo!', chain: 'Overheat!' }[e.why])}</small>×${e.x * o.table.mult}`, 'ht'); await sleep(900) }
         else if (!o.sub) { say(T('Maximum heat for this table')); await sleep(350) }

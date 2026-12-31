@@ -106,6 +106,8 @@
     }
     g.result = { winner: order[0], out: w, time: w < 0, order, place, share, pts, x: g.x, pairs: g.pairs }; ev.push(Object.assign({ t: 'over' }, g.result)); return ev;
   }
+  // кому летит «плюс» из события drop и сколько карт набежало. Последней картой партия кончается сразу: хода нет, есть только взятие
+  function plus(g, ev, e) { const a = ev.slice(ev.indexOf(e) + 1), d = a.find(x => x.t === 'draw' && x.why === 'plus'), t = d || a.find(x => x.t === 'turn'); return { who: t ? t.who : null, n: d ? d.ids.length : g.pend || PLUS[DECK[e.ids[0]].k] } }
   function act(g, m) { return m.a === 'drop' ? drop(g, m.ids, m.suit) : m.a === 'draw' ? draw(g) : m.a === 'keep' ? keep(g) : m.a === 'shout' ? shout(g, m.who) : m.a === 'snitch' ? snitch(g, m.who, m.on) : m.a === 'stop' ? stop(g) : null }
 
   // ---- боты. Видят только то же, что человек на их месте
@@ -137,6 +139,6 @@
   // крикнет ли бот вовремя и поймает ли чужое молчание
   const says = (p, r) => r() < [0, .72, .9, .97][p.level], sees = (p, r) => r() < [0, .15, .4, .7][p.level];
 
-  const E = { SUITS, DECK, PLUS, WILD, PAY, TIME, CHAIN, COMBO, HAND, create, card, top, next, fits, legal, mates, act, drop, draw, keep, shout, snitch, stop, mate, side, view, think, says, sees, points, rng };
+  const E = { SUITS, DECK, PLUS, WILD, PAY, TIME, CHAIN, COMBO, HAND, create, card, top, next, fits, legal, mates, act, drop, plus, draw, keep, shout, snitch, stop, mate, side, view, think, says, sees, points, rng };
   if (typeof module !== 'undefined' && module.exports) module.exports = E; else root.HOT = E;
 })(typeof window !== 'undefined' ? window : globalThis);
